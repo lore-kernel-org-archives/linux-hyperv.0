@@ -1,61 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795936254;
-	b=cItinUEu62WDz2i+v9Ie2qsod5Zi/WXvW7932cTjdtjDHKjtnt74B/CcgUWgQ5Y/NMvL
-	 SQhv3iG7K6XGnUihDC2P0QGkkL13HlWhYUBT3THJtlGVt6gWX+3C4MovVjBpcuxCalseM
-	 SNwy2iVXqJMHT8yQ+IbXgi6pM4yY0cJS85vAYkvdK3MP0b8zQINWFfB2uOso3Y1bziE+l
-	 jQp6mbF/vZx8L+mtcd0rwV4yT2aOH6tQzn4ELuG01WgDiGq9Ve60JVmye1n8s1H0dhNcs
-	 fhjUV6HqMSRiG2l4CN4fSy/HhkpbVqeC54xn1tIKLAY377y79Ikhm7ha5YnNWB5ypAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795936254;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=s4UkENEZ94gMYiu4Syeai05/WE3vUK5d1DXoqagCSJE=;
-	b=x6/6W9PiBy85Y5ycf0r43YWO7ra8BuYRAtqp8LkAgtSEqoLdALo/RRS/2EWC1adatLLT
-	 p+mlTt8laMQZCJ2LXLH9s47+xt0FpzfMYP8G5lnyAIRtbtz9seQIX4+q9u3UV1iDfooNo
-	 QC7x8e2B918AFcapQyrk7pu4x5uEZ7DFNomKOXDflQDp1qzGUNA+5vrQYyOnCueKBLrki
-	 b1xY8aD5eqCh3shIf3cXvCIlmmO4l/dqRIJSo0DhIx7CueZZDeBdqi+Uk/lN7JGsXVzGz
-	 HafGqmRIT51N3Z4F7F6ZaezBQOsRUZLM/iKa303NOq4jDUYyF8//tskUH7PbdrfQr/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCMAQIMu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.140
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795948911;
+	b=5ZYaBzdzH4kuofHWf30m1Noqd65KkCSyM3OWbgbe1emmVz9QS7WCxwkZiAx39+Oge0tx
+	 OV4MWJBuqiSO/t5VvRWQhLRH7F8xQNsIFntP5ExJ4OyCIAs5vMLdIMvlY0AlQORyLJGdT
+	 jSRPrzixDRybvKrt82weewo63vOUw8Gd2saHoHITkfDK1C+CGK0qSg8/3frT8efm0PaWA
+	 S28A0jZGo0CP+Skmww2AJ8EWGgssODN4iycOPkXmDn1aahOhCmVQa0MPzwqvjISHU8Msw
+	 1Baxy6vgzkaxhFky5+kkSVgj2InWArbLZ/Ln+qlHignwClcuWqdyK0hc/7hZEizBP4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795948911;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dM2yYSINr8hVXj7g13EJ3Kw+26308TSyUKRa0bV6/XM=;
+	b=ejuM9/miHLJomzTkGfDEmRhbQePZvESJlUKt/XJG9p5qUoczKmVgRWOgKBZ1K6+A6vcO
+	 le4Z0ozHS0Iu4Q/gAEmV2WWR0uVnX9KrUh93OJhgzGAcELsB5MmRVZQaGBRK3nB4US5LZ
+	 7H5iIfVIZXUWzwoF5Np8IIRzQSHKqfAOWDJk5O6I0O+z75rBhyPRjR5GO8RHIg2ADWe7b
+	 Thlyh029VRD3V1T5uPdAFikR7sTIavd0rrMHzvSPDipkUyOERBhtSMPwmqQTNg7itkBvi
+	 N0Cu/Z8IBYShvZRg+KmOmm7Wp/XmQiqEqKV/D/ZuQPSACieQi1cELExrS1Orofsv/Jw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microsoft.com;
+	spf=pass smtp.mailfrom=microsoft.com;
+	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=dc6QlHNI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.140
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022140.outbound.protection.outlook.com [52.101.126.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB9A606A31C;
-	Sun, 29 Nov 2026 07:10:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929A5606A31C;
+	Sun, 29 Nov 2026 10:41:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 929A5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PCMAQIMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3A81F00899;
-	Sun, 29 Nov 2026 07:10:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795936253;
-	bh=s4UkENEZ94gMYiu4Syeai05/WE3vUK5d1DXoqagCSJE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PCMAQIMu0cPBzIhBmWwEm6lVNNzr1ymgAroX6SsBqxDKJjSTwnnai9BeuPkV7LVfU
-	 7u59yo7Nu+QrHWVS23aT6bAawnGu/KobGfnnV8VAHEAdsTpgqCKdp8Z98H9+QaUgJ3
-	 9INwdbzXwkZbmXSM2eEPACUBKaAgJyLplMYYKOXx6p6qqXpwSLzAltQPZPMlHVpyGV
-	 YU3qzr8bJCWr+VUydgcf90PLPzhVf7YPHFlArYmj1kSLMbtu1Uk1PeyzDaI7Ny6wF9
-	 uLBIXxqWGo4XCCICJ2IEOOGq/+XRNHdEtsQFOjKi5jEypm6cqwOS/jKLXBOjpWZPUd
-	 ztsyzj9SFaduA==
-Subject: Re: [PATCH net] net: hv_netvsc: Preserve RSS indirection table across
- device recreation
-From: netdev-bot+sashiko@kernel.org
-To: gargaditya@linux.microsoft.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
-Date: Sun, 29 Nov 2026 07:10:52 +0000
-Message-ID: <179593625222.3146.9294740311224290988@kernel.org>
-In-Reply-To: <20261125065620.1604647-1-gargaditya@linux.microsoft.com>
-References: <20261125065620.1604647-1-gargaditya@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=dc6QlHNI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jxc/IO46zd09xsRK1s/EThFr2jq2nx1/s+LJioUAzxy0Z985zRSQSaRJ0o6QM5nZ1VRtDDS+1JCT3pCNcS/r4vX/4GrfHQZ64bNa/hX0O5APYCDAoekn6nuWeO2t6FQ6Y4G6J2adJrQ6CkCJjSytD0HsPZJgwR4VmrEP4+UunOQIZn3qYYh9kAMRlyJNEm2oVtzpqxkhMvFNaelNvvVpC9WfqSXJd5GjhZpjGmSeRBPAwGVtPTYixWIQe5nFlB0Gmwoz+qxfqgP7irKqlV4eOAtg8bL8xI6wp4XQ+CqUY2zMp4iSKkooJF1LVlrLAnsfkBWeY3nm+yB4VPZ092MnyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=dM2yYSINr8hVXj7g13EJ3Kw+26308TSyUKRa0bV6/XM=;
+ b=HISrE3WglJmsYgaXs6q/NkbhZ8DpSMYDKiHgyf7uJlL0GCKt7+l4ThkbFJqnGpp3syzRpzHDlInbQI/hSDViPKv0cddtQ9QUvJyA3VM3zyddZQarpB+OLOtpVMZlWrCNl5c2MiEQA00qO2iJWdJPk1XPRpeICTrChU34pqDWmw8HtAS1lr1alPK44ovvm2iREgjyCMabaYv9GQPdHZTWyi8AB6X5qfQ1ut4AQJFoP1o55Sl2nIv6avwvlBi+dMWH/aKiiVhiY9snqU+vzz+ys2V7jXQvv86e/m+nZfHhoHsrDOOZALNEfiM7At+EDD9s4/uER1TAWWMSfLLS7FM3KA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=microsoft.com; dmarc=pass action=none
+ header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dM2yYSINr8hVXj7g13EJ3Kw+26308TSyUKRa0bV6/XM=;
+ b=dc6QlHNI1CVzX1PttS/yusr4V93OF9pf9NVXRxGc9PBkeU4xIfokSpbOgzwjmXnO+lo5s041HXYV5JJ5OTXdzMowg9PAa6p1apU4U+W9UGgeCOov0NbTkm1Fr7ZhWLqr2vZFiy4/05aKNEQqxJVseiETL/bZSpLPhIAoNizsYJc=
+Received: from SE3P153MB1848.APCP153.PROD.OUTLOOK.COM (2603:1096:101:340::5)
+ by KUXP153MB1681.APCP153.PROD.OUTLOOK.COM with HTTP via P2P; Sun, 29 Nov 2026
+ 10:41:42 +0000
+Received: from SE3P153MB1848.APCP153.PROD.OUTLOOK.COM
+ ([fe80::8f4e:575a:4706:a56e]) by SE3P153MB1848.APCP153.PROD.OUTLOOK.COM
+ ([fe80::8f4e:575a:4706:a56e%4]) with mapi id 15.21.0709.000; Sun, 29 Nov 2026
+ 10:41:42 +0000
+From: Wei Hu <weh@microsoft.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>,
+	"weh@linux.microsoft.com" <weh@linux.microsoft.com>
+CC: "longli@kernel.org" <longli@kernel.org>, Konstantin Taranov
+	<kotaranov@microsoft.com>, "kuba@kernel.org" <kuba@kernel.org>,
+	"davem@davemloft.net" <davem@davemloft.net>, "pabeni@redhat.com"
+	<pabeni@redhat.com>, "edumazet@google.com" <edumazet@google.com>,
+	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>, "jgg@ziepe.ca"
+	<jgg@ziepe.ca>, "leon@kernel.org" <leon@kernel.org>, Haiyang Zhang
+	<haiyangz@microsoft.com>, "wei.liu@kernel.org" <wei.liu@kernel.org>, Dexuan
+ Cui <DECUI@microsoft.com>, "shradhagupta@linux.microsoft.com"
+	<shradhagupta@linux.microsoft.com>, "horms@kernel.org" <horms@kernel.org>,
+	"ernis@linux.microsoft.com" <ernis@linux.microsoft.com>,
+	"stephen@networkplumber.org" <stephen@networkplumber.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>,
+	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"gargaditya@linux.microsoft.com" <gargaditya@linux.microsoft.com>,
+	"kees+treewide@kernel.org" <kees+treewide@kernel.org>, "kees@kernel.org"
+	<kees@kernel.org>, "mawasthi@linux.microsoft.com"
+	<mawasthi@linux.microsoft.com>, "edumazet@kernel.org" <edumazet@kernel.org>,
+	"shacharr@microsoft.com" <shacharr@microsoft.com>
+Subject: RE: [EXTERNAL] Re: [PATCH net-next v12 4/5] net: mana: support
+ concurrent HWC requests
+Thread-Topic: [EXTERNAL] Re: [PATCH net-next v12 4/5] net: mana: support
+ concurrent HWC requests
+Thread-Index: AQHdfCpNFe/R9BAh30K3SxIrQ0ssL7dDtdiAgAEs5nA=
+Date: Sun, 29 Nov 2026 10:41:42 +0000
+Message-ID:
+ <SE3P153MB1848D599C3CD236EEBA52DC3BB4F2@SE3P153MB1848.APCP153.PROD.OUTLOOK.COM>
+References: <hwc-v12.91ec3eff9cb647d5bc5cc932b3c6f60c.4@linux.microsoft.com>
+ <179588399135.3135.15300357859014042755@kernel.org>
+In-Reply-To: <179588399135.3135.15300357859014042755@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ActionId=053a4183-e123-4dcf-b72a-95433bbad88f;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ContentBits=0;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Enabled=true;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Method=Standard;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Name=Internal;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SetDate=2026-11-29T10:36:47Z;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SiteId=72f988bf-86f1-41af-91ab-2d7cd011db47;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Tag=10,
+ 3, 0, 1;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=microsoft.com;
+x-ms-traffictypediagnostic: SE3P153MB1848:EE_|KUXP153MB1681:EE_
+x-ms-publictraffictype: Email
+client-request-id: 35d166ab-31ef-4b41-ba17-ce77f8f2a326
+request-id: fd34d378-0437-41f2-7f72-08df4e055b31
+x-ms-office365-filtering-correlation-id: fd34d378-0437-41f2-7f72-08df4e055b31
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|42112799006|366016|376014|7416014|1800799024|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|7053199004|56012099006|10067099003|261102123227099003|261026140227099003|261021121427099003|261028144727099003|261026121527099003|261022105027099003|38070700021|7146999003;
+x-microsoft-antispam-message-info:
+ kDap9eGrtNhOB8Xd7fT/9OosV8os3QmJWKmffOkflUXE4auma+2cHDGjyU0PGKZrZk4xBj1VqWbzmQBiwAjoDdEDeiuv4wePEjyKKtuPXqup2RLxXdNyU7cfIkADZfMyqIh7beO5fu2/WLMjgKehUEpmiQMOqHbzzLoNdfLD9sTFXWKBm0EsrND0Rhs0q0x8/irpP/BPpN1Xh/IiFja/2BoeD+6eDSVvqlhk03nKOEz7OXtm/bPhZccc7Cryxfhs/zOZ1ep5P8CFJILcWhDVduF1yvFaHAe/IMuzYMHVfIKXM5gZHMM3rowOaEbhsASOeLK1L+e4edCsJ0QBwIalylFm8QydGHZ9W4ICSEEEJEeEw+NF0oR22TB9AEDnKxTSg4J7/p3dWvtGSEuOYupBiIFy740dhN+15YecFmvpKvYT8HPecc1gbOv45BVY+gMvm/nxXSaMh2MqdMTqgzhvs+4pm7WAp7ZQCjZYvntdOHDKI2nsiECgYLqDMjiJphhC3JOy98n29WES+RdaN6JJd0u1hGPNvAVu9PpN+WJ4hI4gyOqf8zx58ZA+AHAb8UP6pzgYGGk5zotvmGd5QMYJbPgSZYQ3rewKvYYDjFFeVktbsVTiMjkjI5l0mJtKks77Nm9ilamkGWIbmPdd7HgwK2uWsSOVylI82ye05i7gsoe6i0s9G0UR0/dIfKXVFHqjYLT6AyQr5dsAYNauXMtXR69rTgaXMyfDhQDZEP2WV2k=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(42112799006)(366016)(376014)(7416014)(1800799024)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(7053199004)(56012099006)(10067099003)(261102123227099003)(261026140227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022105027099003)(38070700021)(7146999003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?ngUWHRAPfr0IVU2GvDqQ1Z4v4G5lGWtksPzUr5YQPytwSBKtmz6vaIn5JjH4?=
+ =?us-ascii?Q?6ijbiUT7xzgmUMIpY5OeTk6ZoFOKYSUXkxtcPvBygslbk5cL0YJ6sVK2qr+f?=
+ =?us-ascii?Q?rgqqK/dh9dxFEHI3zojURC4HRRdiKM9rJDLppt3EU+aVNbe/a54bwPxA6pWK?=
+ =?us-ascii?Q?QUzle9j1pf2wE8Qa5aDQnmUiYsP4DXBbzAgTmDwGbI1GFjr7pZkK87Fwvk4T?=
+ =?us-ascii?Q?rb3ApEoIaWc8inhrQ8r/L7fxJkwSjIB9EylkodxqwTSkV8KOxGJ+3OZgi9fv?=
+ =?us-ascii?Q?mjhsLTdNBbNMY65qUmcewr6cGdwlxTptezUmm+XHy7TidZSwwbo2y4+InL6o?=
+ =?us-ascii?Q?0rmNc9hYxbKNbpoD5Ba80J86CkwdPRAZLXWGfh/luaOOuqprjjztDfgxFMop?=
+ =?us-ascii?Q?z5aU3/rrrL8fyYJyVKGXQwVTXvJmi1sD0h8bSblVRVGIJyTd0xYIv9sju99d?=
+ =?us-ascii?Q?cZARB8T8IPUQ7sVPGkNKsq/r9oFgDBkODU+QS2B0IIGvbb89OdL8zis799SG?=
+ =?us-ascii?Q?j/hvsLTMuax0ukyH9zx45gbl7F+SfQaTtgpkXr8G40D9mWA34BGSXa3F2eqM?=
+ =?us-ascii?Q?rQk5TfwJlO1zyrgcBfdhoF1u/oVlSZhuYRWeSqz3ZaZ+htVZYGMrutkbaLc7?=
+ =?us-ascii?Q?LGBaD0TzpQ92xBzv1Rax1x3JkwQBY2GVN96O2N6So2xHz1BcxGhtvHZFGvoD?=
+ =?us-ascii?Q?plIXxnmtG2tI39SAe4eMVodbd8kWZTQHbxJ/h59L9CqbfjEeovHTlWg5aHhK?=
+ =?us-ascii?Q?E3pyLItrO9n7Nmn52gYbk+rKZZU5sBAZVhSmDLSPGVzrGUP9ZeOVqK8IIRcu?=
+ =?us-ascii?Q?c5AVJOZ7O5cUhUvJyVe5ebesb2dTA8xSzgFG/XkHE2M1qgbjkyIhQWDhK//V?=
+ =?us-ascii?Q?s8lvDa2xAW9nKMbBlwF/oWJvimlgmxZF0ww43JckvGVUJtPtjyOenMi4UHW4?=
+ =?us-ascii?Q?P/+MEvms2vsYgenBkWLqp/Tih7egTbG600ik4Vr7xJE9Jid4t6DgYrAEDlLU?=
+ =?us-ascii?Q?yeQtjJ842y3HVgyVbcuVR/NanPb5QkBsrj82AYlxLIk05aOueg6j9M336KH2?=
+ =?us-ascii?Q?fXe4PEhkiWUXN7xJEU9UN0G3gNGNBf7RageLAekrWSv4NK5TlWoIGLSWb3Lr?=
+ =?us-ascii?Q?2oKQqwn0BJapa8+L6Ff2X5kCq/OF0rFbh2YomQmuJBc2aDxCGSAMuqlEjqGo?=
+ =?us-ascii?Q?7OXyKhuhRnKo+96bk/LabRJxmZ8BPZWmNSnya2jmYVkBA6WVoJsrTPk395JY?=
+ =?us-ascii?Q?4k+DWT6711XZkaioOoI65fs6fGYq/nSzpv6nmbwFWTE3phtWQ0RtM4DIfx61?=
+ =?us-ascii?Q?LL5COIbxn/b/3csCXNAFK3UinCwpm4AjXYuyOIfm249O8M1ee+fP3d738Vxj?=
+ =?us-ascii?Q?eaAJ3DcOQ5ndt9Kjd/6+Otn649t/Srl0B9yLR7RJxBsAU9FcRATvo1CtyYT6?=
+ =?us-ascii?Q?OdHziuUSjgIjvG/LVnBt5koMcYWHWQTO8k0lF+wcwmcp0exrzV+DpdK/Sta3?=
+ =?us-ascii?Q?G/ogb3VGi5odsBkYC/a82WbTGSSrJrT+ZTS1xyQ2OQds8VXRw3MW5B/FsMOi?=
+ =?us-ascii?Q?XRWF+2so+oRGNfqQ4Ia2xGor+FHTEFtM+5u5TDAXLqSj0wvjtmrdc9ypDwQ0?=
+ =?us-ascii?Q?vGaBhr4vb/ErVEZkb5QDhVENfEcQ+VBo+EiQ/T+7KH8C3eGF0mQ+T5DaH1uz?=
+ =?us-ascii?Q?+b344LvLZVwSwa4C5epFlE8FaUn7H9tyEEB/d8WRUZUtzCw3?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -65,222 +167,43 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: microsoft.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SE3P153MB1848.APCP153.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: fd34d378-0437-41f2-7f72-08df4e055b31
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 10:41:42.0890
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: E0oH1Fn2hlWwQEaZq2agkzSCuO81CCpwUSMOH2qGQCRWM84/0HTYnZeSfQXRWmR0pRj/DnDyTuyxnG3c6S3AYg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXP153MB1681
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] When subchannel setup or RSS programming fails,
-  netvsc_attach() runs memset(nvdev->extension->rss_key, 0,…
-- [Medium] When rndis_set_subchannel() succeeds, so num_chn > 1 and the
-  real RX queue count is already raised, but…
-- [Low] The commit message understates what the patch changes.
-- [Low] The Fixes: tag points to 4cab498f33f7 (June 2023, v6.5 era).
-- [Low] netvsc_devinfo_get() adds a kmemdup() of the RSS indirection
-  table (rx_table_sz u16 entries, at most ITAB_NUM_MAX = 256, so up to…
-
---
-
-net: hv_netvsc: Preserve RSS indirection table across device recreation
-
-This patch saves the user-configured RSS indirection table before the
-RNDIS device is torn down. It restores the table after subchannel
-negotiation if the table is still valid, and also carries the cached RSS
-key across recreation. If RSS restore fails, it clears the cached table
-and key and reports the table lost via ethtool_rxfh_indir_lost().
-
-Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
-
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-> index 1d43c73fd73f1..f51e7b349d7f7 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
-
-[ ... ]
-
-> @@ -939,6 +940,21 @@ struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
->  	if (nvdev) {
->  		ASSERT_RTNL();
->  
-> +		ndc = netdev_priv(nvdev->extension->ndev);
-> +		if (netif_is_rxfh_configured(nvdev->extension->ndev) &&
-> +		    ndc->rx_table_sz) {
-> +			dev_info->rss_indir_table =
-> +				kmemdup(ndc->rx_table,
-> +					ndc->rx_table_sz * sizeof(*ndc->rx_table),
-> +					GFP_ATOMIC);
-
-[Severity: Low]
-Does this kmemdup() need GFP_ATOMIC? Only four callers reach this
-branch: netvsc_set_channels(), netvsc_change_mtu(),
-netvsc_set_ringparam() and netvsc_suspend(). All of them run in process
-context with RTNL held, as the ASSERT_RTNL() above shows.
-
-If this allocation fails, the MTU, channel or ring change now returns
--ENOMEM, or suspend is aborted. GFP_KERNEL would be less likely to fail
-here.
-
-> +			if (!dev_info->rss_indir_table) {
-> +				kfree(dev_info);
-> +				return NULL;
-> +			}
-
-[ ... ]
-
-> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->  		if (ret) {
->  			nvdev->max_chn = 1;
->  			nvdev->num_chn = 1;
-> +		} else {
-> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
-> +		}
-> +
-> +		if (ret) {
-> +			netdev_err(ndev,
-> +				   "unable to restore RSS parameters (ret %d).\n",
-> +				   ret);
-> +			/* Do not report the saved parameters as restored. */
-> +			memset(ndev_ctx->rx_table, 0,
-> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
-
-[Severity: Medium]
-What happens to RX steering when rndis_set_subchannel() succeeds but
-rndis_filter_set_rss_param() fails?
-
-In that case num_chn is still greater than one and the real RX queue
-count has already been raised. Every entry in ndev_ctx->rx_table now
-points to queue 0.
-
-If a user table was configured, ethtool_rxfh_indir_lost() is called
-later. That tells the core the table is unconfigured, so the core
-assumes the default spread. netvsc_get_rxfh() reports the all-zero
-table instead.
-
-If no user table was configured, nothing is reported. Before this patch,
-that case kept the ethtool_rxfh_indir_default() table.
-
-A later key-only change such as "ethtool -X ethX hkey ..." reaches
-netvsc_set_rxfh() with rxfh->indir == NULL. rndis_set_rss_param_msg()
-then sends the table unchanged:
-
-rndis_set_rss_param_msg() {
-    ...
-    itab[i] = ndc->rx_table[i];
-    ...
-}
-
-Would that program an all-zero indirection table while several channels
-are open? All RX would go to queue 0 while ethtool reports the default
-table.
-
-> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-
-[Severity: Medium]
-Can this zeroed key later be programmed into the host as the real
-Toeplitz key? Nothing in the driver treats an all-zero rss_key as
-invalid.
-
-The next recreation can be an MTU change, ethtool -L, ethtool -G, or a
-resume. In each case netvsc_devinfo_get() copies the zero key into
-dev_info->rss_key. The new memcpy() in rndis_filter_device_add() then
-copies it into the new rndis_device, and netvsc_attach() programs it:
-
-netvsc_attach()
-    rndis_set_subchannel()   /* succeeds this time */
-    rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key)
-
-A table-only "ethtool -X" retry also uses the zero key. When no hkey is
-given, netvsc_set_rxfh() gets rxfh->key == NULL and falls back to the
-cached key:
-
-netvsc_set_rxfh() {
-    ...
-    key = rndis_dev->rss_key;
-    ...
-}
-
-rndis_set_rss_param_msg() copies the key into an NDIS_HASH_FUNC_TOEPLITZ
-request. A Toeplitz hash with an all-zero key is 0 for every packet, so
-every flow would select indirection entry 0. Isn't that the same
-all-RX-on-one-queue symptom this patch is fixing?
-
-On success, rndis_set_rss_param_msg() also writes the key back into
-rdev->rss_key. The zero key would then persist across later recreations
-until the user sets a key explicitly.
-
-The commit message says the caches are cleared so that netlink retries
-are not skipped as matching. Could the driver keep the last valid key
-(or netvsc_hash_key) for programming, and track the "not applied" state
-separately?
-
-> +			rss_failed = true;
->  		}
->  	}
-
-[ ... ]
-
-> @@ -1066,6 +1097,14 @@ static int netvsc_attach(struct net_device *ndev,
->  			netif_carrier_on(ndev);
->  	}
->  
-> +	/* Check whether the custom RSS table was lost and notify ethtool. */
-> +	if (netif_is_rxfh_configured(ndev) &&
-> +	    (rss_failed || !ndev_ctx->rx_table_sz ||
-> +	     ndev_ctx->rx_table_sz != dev_info->rss_indir_size ||
-> +	     memcmp(ndev_ctx->rx_table, dev_info->rss_indir_table,
-> +		    dev_info->rss_indir_size * sizeof(*ndev_ctx->rx_table))))
-> +		ethtool_rxfh_indir_lost(ndev);
-
-[Severity: Low]
-The Fixes: tag points to 4cab498f33f7 ("hv_netvsc: Allocate rx
-indirection table size dynamically"), which is from the v6.5 era. This
-fix depends on two things added much later, in commit 0475f9e779b456
-(2026): ethtool_rxfh_indir_lost(), and the netif_is_rxfh_configured()
-that reads dev->ethtool->rss_indir_user_size.
-
-Stable trees that have 4cab498f33f7 but not 0475f9e779b456 can't take
-this patch as written. A backport would need another way to clear the
-user-configured state, such as the older IFF_RXFH_CONFIGURED flag.
-Should the commit message mention this dependency?
-
-> +
->  	return 0;
-
-[ ... ]
-
-> @@ -2719,6 +2758,11 @@ static int netvsc_suspend(struct hv_device *dev)
->  		goto out;
->  	}
->  	ret = netvsc_detach(net, nvdev);
-> +	if (ret) {
-> +		netvsc_devinfo_put(ndev_ctx->saved_netvsc_dev_info);
-> +		ndev_ctx->saved_netvsc_dev_info = NULL;
-> +	}
-
-[Severity: Low]
-This isn't a bug, but this hunk is a separate fix that the commit
-message doesn't mention. Before this patch, a failed netvsc_detach()
-leaked the saved devinfo and its bpf_prog reference.
-saved_netvsc_dev_info is otherwise only freed in netvsc_resume(). Could
-the commit message describe this change?
-
-The commit message also says:
-
-  "Changing the MTU recreates the RNDIS device and frees the RSS
-  indirection table."
-
-MTU changes are not the only trigger. netvsc_set_channels(),
-netvsc_set_ringparam() and netvsc_resume() use the same
-netvsc_devinfo_get()/netvsc_detach()/netvsc_attach() sequence. They had
-the same zeroed-table problem and are fixed here too. Could the commit
-message list these triggers as well?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261125065620.1604647-1-gargaditya%40linux.microsoft.com
+On Sat, Nov 28, 2026, netdev-bot+sashiko@kernel.org wrote:
+ > Can this throw away a reply the PF has already sent?
+=20
+ Yes. V12 can overwrite a reply the VF already stored if another request
+ times out before the sender runs. I'll fix that in v13 so the sender
+ gets the original reply, including any error from the PF.
+=20
+ > Should mana_hwc_check_deadlines() run before the reply in hand has been
+ > accepted?
+=20
+ Yes. The deadline is the full PF response timeout as seen by the VF.
+ If it expires before the VF accepts a posted command's reply, the PF
+ guarantees that old client DMA has stopped, even if the PF wrote the
+ reply on time and the VF serviced the interrupt late.
+=20
+ > Can this report a DESTROY_MR, DESTROY_DM or DESTROY_PD as successful
+ > when the PF never received it?
+=20
+ Yes. Once that timeout covers all posts on the channel, zero means
+ the teardown helper can finish local cleanup, not that the PF acked
+ the destroy. Ordinary requests get -ETIMEDOUT. A failed post or a wait
+ for a free slot gives no such guarantee. The HWC buffers still need a
+ DESTROY_HWC ack before they can be freed.
+=20
+ Thanks,
+ Wei
+=20
+ pw-bot: cr
