@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062040;
-	b=biXl/auimkO5xCcyidkuNPcBkbm1EjRH04FA2qMyDQySpWYCH9QrynzXT5V58I43tfL1
-	 pipE7WyUgF2YzFrdZO45tNDZPO6gzBw5NR+ZSMv2yg6wFv5Ht2EfR8g8EWzz+pKYWSlJq
-	 BfMt6vca8139moPorqH/7lW6VgiXibbr0F1XMoEcoNWlYisaG4h/oxjnJtxGOEcAfrjAJ
-	 6c/XrXfzmltg13kYi7BwvdHjCu5i9XlQ1AmpRqrHozeD5AyOOdqKMvWNUUwC5QG/NAhsl
-	 FxTchuHeY3UgVR4hOqd3QYPvvJrZQKg7sIox9sxWSViUzeHW4WrIf3gGAYhC0a78ZfQ==
+	t=1796064145;
+	b=lNMPinBw1KK02/cw67HEsccFwpyKt3YSufAUtzO2OWqjDB7R76L+niQBsXNdMqBv7hyG
+	 x6vF6MzK+QqydMX13ClMB2PB+F2cF9/Z0zo4OcoiRBWtuVVqa7qKsFQlw5Vt1hwx0ByHa
+	 FQfmULU1hw86ERCl5BK01H6+Gv6BNNxtXlUV/1jaY2L+zCSVFbPl7EZlW3Pa7vltdkN5/
+	 syIJvD25pANCk7DLTIO1Mz/BVG1k8CianB6rm2VFB0mNtOgAJzoSoPIpPQlf0ICENVm1/
+	 iPE/SYBznlUBWGNlCqCjA3zVGG4pjXHUs8Qo43g2U3soFPK8ZRex9/IhTb4asvIc45Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064145;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
 	 X-SRS-Rewrite;
-	bh=RIqGONBewjMmxacnNUZl85TVWnWT4khOufI+segWIns=;
-	b=Tgmgd+gzZ4VDeiIhSBnnVfuOIUu/3ySsoKXf0L7mWN4mT4A7Ld1FkGomcJpyerH0thlv
-	 0hKmsHkQ6URJopm0HqbRI6tPyg4TtecZ8uTgdZMAsDq8CdEE0yoMJcAXSjKhRGLGhPO4S
-	 tAVRS1RUXadN1KA1UTB52VgC3uCvWJVm/6xUmhn6+o4XOvZXvxOIYXK1QrQTrX+sLooWI
-	 trtG7lLxJxhBTd3LxIHfrsNLDyvZiWab1wyXHhEn2MoPxs3u9TS3zRQZvRooh20CiMr9r
-	 I1vVLMjknFX0QXkgxiXreyDtltSNw4HdtE+BXT8Oi0d48/iX87gR51kUhj4lnoVP1Ew==
+	bh=0XcznW72dWOmjo7BogqvWVvXaNWH1FVrgRrwRYEt4Xo=;
+	b=axcydQoPq6jKRAj0Aq0riR4he9qXyrKjZaQ0L1phN58qN6kXQ/X7CaBgjFgOlGAA73V9
+	 dSkyyuqqyUFrLd6f+khj+wuzpT2nLqIaj6cXtQZQhwj0f50Ih3wzoVX1pHlDfI8wWun1I
+	 MTSK+oO0zooS32sdIf0j1jGQF29aF1tU+p5Y5I07liABudRRtSgRGkExlKAHMGn0YDXNN
+	 i02esSF0nrGwodKWLi9eHiFhS8sePJx5oSY+P/NAl16ljsuqEOuGivmXeAyOUVwabl2a0
+	 DIOispxazQTU2Qw3OhwwmujzR6ab1XtQoriQX0N7b8Y2F4zb4ysR53IbA7F7poud+QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=none smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hJKrs68V;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=IdRNK5AV;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165AD606A31C;
-	Mon, 30 Nov 2026 18:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 165AD606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51365606A31C;
+	Mon, 30 Nov 2026 18:42:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51365606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=hJKrs68V
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=IdRNK5AV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=RIqGONBewjMmxacnNUZl85TVWnWT4khOufI+segWIns=; b=hJKrs68VldCEscLCEMKpsOXUiR
-	yzwM3S+ijxn20H4aa7mNE4VGLPyb66AoLlJrJkdfgRMNFbWe1Ydvn2+Pdl/xhhNfEZ68hK1ycGLqg
-	VsxO0g14HLyg0nXPECUbqX1k7qGJD1V9aJN4KVxKUMbS23SPTYK5g40S6fUzDiLN6x+Rg38IbB+OS
-	aADRUwvRzvoA3xugjBvIiTgKXW0lVtu9Pa7612nbrQzAOWki8Qx9hMGh37ChWEQbJvuZ6UBVmmkkW
-	bRvnM3OSmYa/cfE5SoYD7wv0tsg2wK/x8JR5e7O8ptLi8cWyqj4sJml8Y5nLzdADbS2cHsXYKDnYT
-	O+NFZ1gg==;
+	bh=0XcznW72dWOmjo7BogqvWVvXaNWH1FVrgRrwRYEt4Xo=; b=IdRNK5AVP5+1lVvkm/kUTk9wZI
+	hFew7R7TR7GKHvQITSr71I9omwLPNPgdDivv0m0AwSW+CEu6h1uo09nVrK5kpQGUB/tXWPh0PSNhL
+	XDPjEiBE/2+bLp1MqX0XVp0nT93ewybRdYNpde6uydM7e8tYy05AXTnZZdf56fBpoY5mJ1WqhA1UU
+	i2sXs/C0VqZIqcgtcxDuTY/nS5iqy70csYy/f1gqBCEmwHWYFMtA2nnsZXW7ZAoG973REDtI9fYRK
+	c+in92BpAuivjRklFtm7LYkM33NXi3xHIUjajXB58Icjca54wBNb/i9PfYwObPeRviK8RUR8mTPbc
+	tnxde8/g==;
 Received: from 54-240-197-227.amazon.com ([54.240.197.227] helo=freeip.amazon.com)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY5mT-0000000GMPi-1H2y;
-	Mon, 30 Nov 2026 18:07:13 +0000
-Message-ID: <64287f89f88e885448bfbcab9e93fc2a9c424ee6.camel@infradead.org>
-Subject: Re: [PATCH v3 00/15] KVM: x86: Exit handling for Hyper-V hcalls,
- register intercept
+	id 1xY6KR-0000000Gfyr-0X40;
+	Mon, 30 Nov 2026 18:42:19 +0000
+Message-ID: <f8048aeb500567332c8b434bc695996eca764dc9.camel@infradead.org>
+Subject: Re: [PATCH v3 02/15] KVM: Define what completing an exit does with
+ its instruction
 From: David Woodhouse <dwmw2@infradead.org>
 To: Zack Rusin <zack.rusin@broadcom.com>
 Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
@@ -72,12 +72,13 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
  <xin@zytor.com>, Francesco Lavra <flavra@baylibre.com>,  Radim
  =?UTF-8?Q?Kr=C4=8Dm=C3=A1=C5=99?=	 <rkrcmar@ventanamicro.com>, Liran Alon
  <liran.alon@oracle.com>, Arbel Moshe	 <arbel.moshe@oracle.com>
-Date: Mon, 30 Nov 2026 18:07:11 +0000
-In-Reply-To: <CABQX2QO40gGGqQEPCqaUmtR=Rv4yyXiMVwYvuHKVTn7Fx1rb0A@mail.gmail.com>
+Date: Mon, 30 Nov 2026 18:42:17 +0000
+In-Reply-To: <CABQX2QOCgjK6iBWhetqYELxecJVERUp9=2k3aCeXeH4e+2QcCA@mail.gmail.com>
 References: <20261127152730.99319-1-dwmw2@infradead.org>
-	 <CABQX2QO40gGGqQEPCqaUmtR=Rv4yyXiMVwYvuHKVTn7Fx1rb0A@mail.gmail.com>
+	 <20261127152730.99319-3-dwmw2@infradead.org>
+	 <CABQX2QOCgjK6iBWhetqYELxecJVERUp9=2k3aCeXeH4e+2QcCA@mail.gmail.com>
 Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-oxeEmcuZYqtR2bxci6ox"
+	boundary="=-plTDkP9AmBnGddsDLe9C"
 User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
@@ -91,28 +92,129 @@ MIME-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
 
---=-oxeEmcuZYqtR2bxci6ox
+--=-plTDkP9AmBnGddsDLe9C
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, 2026-11-30 at 12:19 -0500, Zack Rusin wrote:
+On Mon, 2026-11-30 at 12:23 -0500, Zack Rusin wrote:
+> On Fri, Nov 27, 2026 at 10:27=E2=80=AFAM David Woodhouse <dwmw2@infradead=
+.org> wrote:
+> >=20
+> > From: David Woodhouse <dwmw@amazon.co.uk>
+> >=20
+> > The KVM_RUN after an exit which left an instruction to complete retires
+> > that instruction.=C2=A0 Only MSR exits offer anything else: their 'erro=
+r'
+> > byte asks for #GP instead.
+> >=20
+> > Define one set of values for such exits: complete the instruction,
+> > inject #GP or #UD at it, or do nothing and resume the guest as
+> > userspace left it.=C2=A0 Add the x86 helper which acts on them; a guest=
+ with
+> > protected state can only have the instruction completed.=C2=A0 No exit =
+takes
+> > them yet.
+> >=20
+> > Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+> > ---
+> > =C2=A0Documentation/virt/kvm/api.rst | 50 +++++++++++++++++++++++++++++=
++++++
+> > =C2=A0arch/x86/kvm/x86.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 32 ++++++++++++++++++++++
+> > =C2=A0include/uapi/linux/kvm.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=
+=A0 9 ++++++
+> > =C2=A03 files changed, 91 insertions(+)
+> >=20
+> > diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/ap=
+i.rst
+> > index e95c9cda085d..d15dddd79e5b 100644
+> > --- a/Documentation/virt/kvm/api.rst
+> > +++ b/Documentation/virt/kvm/api.rst
+> > @@ -6976,6 +6976,56 @@ to the byte array.
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 to complete pending operations wit=
+hout allowing any further instructions
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 to be executed.
+> >=20
+> > +.. _kvm_insn_action:
+> > +
+> > +Some exits which need completion let userspace choose what the
+> > +completion does with the guest instruction that caused the exit.=C2=A0=
+ Their
+> > +descriptions say which field takes the choice, and when.=C2=A0 The val=
+ues are
+> > +the same for all of them::
+> > +
+> > +=C2=A0 #define KVM_INSN_COMPLETE=C2=A0=C2=A0=C2=A0 0
+> > +=C2=A0 #define KVM_INSN_GP=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 1
+> > +=C2=A0 #define KVM_INSN_UD=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 2
+> > +=C2=A0 #define KVM_INSN_RESUME=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 3
+> > +
+> > +KVM_INSN_COMPLETE
+> > +=C2=A0 The instruction completes: KVM writes its result, if it has one=
+, and
+> > +=C2=A0 retires it, i.e. moves RIP past it, clears RFLAGS.RF and the in=
+terrupt
+> > +=C2=A0 shadow, and honours single-stepping.=C2=A0 KVM sets the field t=
+o this.=C2=A0 RIP
+> > +=C2=A0 must still point at the instruction, and RFLAGS be as the exit =
+left
+> > +=C2=A0 it: userspace which changes either retires the instruction itse=
+lf,
+> > +=C2=A0 with KVM_INSN_RESUME.
 >=20
-> My unposted v4 drops the exception fields and any non-zero ret leaves
-> the instruction alone.=C2=A0 I think with your numbering, that would give=
- 1
-> and 2 a different meaning for VMware.
+> Our userspace returns arithmetic flags as part of the hypercall
+> result: a successful VMware hypercall through VMCALL returns with them
+> cleared.=C2=A0 Could KVM_INSN_COMPLETE allow userspace to update the
+> arithmetic flags that an exit defines as outputs?
+
+Yes, I suppose so. Although I think we're inconsistent about that,
+aren't we? For most exits kvm_skip_emulated_instruction() will consume
+what userspace sets, but if the exit is raised from the *emulator* it
+doesn't. Should we fix the latter? Or just keep quiet about it and let
+it continue to be inconsistent?
+
+I think I can fix the Hyper-V exit to check the RIP, perhaps only under
+the new CAP as it's strictly an API change?
+
+> > +
+> > +KVM_INSN_GP, KVM_INSN_UD
+> > +=C2=A0 The instruction faults: KVM injects #GP with a zero error code,=
+ or
+> > +=C2=A0 #UD, and RIP stays at the instruction.=C2=A0 Every exit which t=
+akes these
+> > +=C2=A0 values takes both; userspace chooses the one which the CPU woul=
+d raise
+> > +=C2=A0 for the instruction.
+> > +
+> > +KVM_INSN_RESUME
+> > +=C2=A0 KVM does nothing for the instruction.=C2=A0 It writes no result=
+ and injects
+> > +=C2=A0 nothing, and the guest resumes from its state as userspace left=
+ it.
+> > +=C2=A0 The instruction has not retired, so the interrupt shadow and RF=
+LAGS.RF
+> > +=C2=A0 stay as they are and no single-step trap is raised, neither a #=
+DB for
+> > +=C2=A0 the guest nor KVM_EXIT_DEBUG.=C2=A0 What the guest sees is up t=
+o userspace:
+> > +
+> > +=C2=A0 - with an exception queued by KVM_SET_VCPU_EVENTS, the guest ta=
+kes the
+> > +=C2=A0=C2=A0=C2=A0 exception at the instruction;
 >=20
-> Could VMware take just 0 (complete if the linear RIP still matches)
-> and 3 (resume as userspace left it)?=C2=A0 KVM_RUN could fail with -EINVA=
-L
-> for anything else, leaving 1 and 2 available for #GP(0) and #UD.
+> One thing I'd mention is that queuing a pending exception requires
+> enabling KVM_CAP_EXCEPTION_PAYLOAD and setting
+> KVM_VCPUEVENT_VALID_PAYLOAD.=C2=A0 afaict later KVM_SET_REGS clears the
+> pending exception, so userspace has to write the registers first, or
+> mark REGS and EVENTS dirty on the same KVM_RUN.
 
-Any reason *not* to allow #GP(0) and #UD? I'd have been OK with not
-supporting those at all, and only having COMPLETE/RESUME. But the MSR
-handling already has the #GP(0) option. Now I'm just trying to be a
-little more consistent.
+Makes sense. How about this:
+https://git.infradead.org/users/dwmw2/linux.git/blob/exit-insn-v4:/Document=
+ation/virt/kvm/api.rst#l7075
 
---=-oxeEmcuZYqtR2bxci6ox
+--=-plTDkP9AmBnGddsDLe9C
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -210,22 +312,22 @@ vFEOOmuaq7VamuLEPFQtJM4olmipOW6CzrLcFz6J/6yAecEG3P1ZDoy08eSHvM40MAUgpwGa/w6o
 MAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMTowOAYDVQQDEzFEaWdpQ2VydCBB
 c3N1cmVkIEcyIFNNSU1FIFJTQTQwOTYgU0hBMzg0IDIwMjQgQ0ExAhADNSi2uzJskfEdOMo4hV0g
 MA0GCWCGSAFlAwQCAQUAoIIBezAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJ
-BTEPFw0yNjExMzAxODA3MTFaMC8GCSqGSIb3DQEJBDEiBCAj1mbtFw7852FFpaKMAwSPWT1uXGbg
-53QrzR/QFqwojzCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
+BTEPFw0yNjExMzAxODQyMTdaMC8GCSqGSIb3DQEJBDEiBCAlBIuHg3ymCwGtl5uL4S2LhQuCtxl2
+wJraa/kbCc1rPDCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
 aUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBT
 SEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAwgYcGCyqGSIb3DQEJEAILMXigdjBiMQsw
 CQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFz
 c3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAw
-DQYJKoZIhvcNAQEBBQAEggIAxdpfa/hZPuYbHQSvalLvSqXfuZ7U0l9QF2MVCVHnVdWGRbIUenS8
-AjNUAObAFgHsCOoqjfROOf1yJsjHJ+6wpPHT8jyxvsO9qCW4pTcMWsXU19Q8LsZ2EWNNX8SM7Bee
-MbVkgTFTKny7rq/T3U1D9H0vslSqABkbwMDy1NWBo4uPuq0QqQRngvXiwKocYkAbD99tWQ6v00Oy
-WoM6b7ahVRQKJdtkeblRjSxy9md8PiajUONnmdj8rYr22M1cNKw2/zFii5lMvX0HiaIfOLout1sm
-KZr10d2F5Tl64jlmD37vnecUU4GC33d1HcBLyUe4cltkiUqixNdTpbPC7XOEQB3NLv6FJtejLSIH
-c3cjdrVP+aCi7cvfjHB2kKYsaNtQzYIaGAdN48jxmgB2OcUr77GVavjj1v6vEhGmx598o4xdBCnd
-lvJDGUxopnp1tcnPrFS74UNS4fT9SZCO3b3ErBlNOgVvNdIQ8FuMHfJ94edFY01a2UtI9LAW9jBW
-OLHI2elMo6slWXZXlSAo/JJZzDJ1/9YgmChTrg6pQr5eL9z0W0q+ROb+kPiDG1Hs+9Jq1rzGyb0d
-x+7B2eMd8sAw/36HjQo4cBpZeNHvlcp8FsJ1I2DRmLQD37w4LskMrHLrKkzdZ4lxCSrhWqysZYU3
-e9GdvR5QhPDvcmgkknEm2QkAAAAAAAA=
+DQYJKoZIhvcNAQEBBQAEggIAVPL+FD58CuGY+hRzvXyiYbTrhfTVVIoXHCwJeTyGnQlttxvMZoYH
+UQOHwpAauHGtDwQ7geY5rVAf5n3duVbiQt5EAM8uQK6m4cN3n/O8NDDuelonKAWdJidP3pe7fbj9
+IX4E6IGUozgV9Q4I+H0g3DEeqe/GEzNYUILh8z3rHDbEzvBheu97B50Df6a0pA4toSfmioAlSpNv
+uB4FqTqgz+TEPzW9BFl/Bh1YCZnheG0fgAV1YKII1BoNNMIQL35htvyXgM7fpPg2Z7qgs8AJVppJ
+mseAQSYH7vBD6urI55zuGeJJnXO8eiYqt6gvwbrEWGEQ1l9bpmeSw0CnzQnWH0lMNkpJ9RDV+g/O
+75o5avzkJANOPgiiTuSrs9hHPhTahO906snhY6qGERWGNBj7r03Na2Rg/Zu1clAobfC1thEuBkjF
+uTp0tG45l8+NxNX1THHY6Y1Lplx8AZUTX4PXA7U72SGtW7DXAsmd1MAdaEz3+ioCr/TaNBZPlJfy
+5p9DWiQlXbnF913LJdIDt3C1FAFo6yhCx5L2BXkwKd12jmTx1S0sPB6De3xy+z7u4WVVt/XTBI8x
+xq+g8w0ftwxFoL4h0oPpJZpBLefU98gkpR7bIjgb+4KOr1R1atcIhMRtTFL5kfdS+ms6kUoCZXFG
+MPILe6+KD0pzhUiOb1Dy0YsAAAAAAAA=
 
 
---=-oxeEmcuZYqtR2bxci6ox--
+--=-plTDkP9AmBnGddsDLe9C--
