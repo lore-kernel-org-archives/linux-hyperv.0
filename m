@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020573;
-	b=vhQK0Y3g9nkiVK6p9r+Rcekyis0jBE/c/OI+hrHC/+bTdQgcmYLdDT/hhKxzCMUoBbth
-	 tHzDD6OJYetNwyE2kxl+QJ3bDLg8GaG1dWOdsqt8yhSxKBH7xcMqKgZfklKOXlu8jJS5J
-	 CMtR6xf0Ehp+GZmBeJs5/KlZwfl9bVkS/PwNVxwWDqAZ93qmB1KAamQP+2FYmRUYm1P0R
-	 rV44JFMX+Bvz/QSyvTWuSuVqhf4sOi1dLoO0pww7VbFY7n9wAYVOcfOwY7RaBp1AeWX0K
-	 5mML1Fd3x9xIOgzyqFTyH2GceUtrQ4uxwtTEFLUrvivkIwcJ0JEawFqUmaz3QjVIcFg==
+	t=1796027602;
+	b=HJlCBA0hxj35r7VjLu4H2d43JS4vLNwQ3HNQ68acLAhPBM/u/y0QxFqjUEqwlBtQj/vY
+	 767nf0sA15wNC5BqVRCudExj5ZIbr0YvSuVJzsRly0HB1ymWZxDMVaLfdYvJ4++IHMFhJ
+	 PWUS8IMM7VTcfYAfdkwF0DGfDHu+MfkLgHo9YGST9maf9a0m+Gy6zXtqx4K4bpBIz2HGz
+	 oFXXvboaBmh+gLcAx0+DW79GqpTEIAdkGBz0yX0lf/Cd07IYS6I2OK+FVcApCFp1VsK6u
+	 R6iYnkvMctJrZBVS+cp6eugpglVV5KT3bTl1DlF6GEFu2BWbBElNWJWAA3QE91bOi5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020573;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9AGjZggtv5lPTFTnAkcRIBpXw+ZJW2C2PTjjOtnpM0U=;
-	b=5LBHsVk3jwTaIdxq0856zQy70twy7IIvyhI0dTSpVuMftdbf6HqgiixjWLCFW3ciZs5Z
-	 kI23VVciw2iNOt+J5kUaq5H7fIMZ8wosfI6MRnGc97bsiOjSrZiHThuYVF50g3/iZKLSx
-	 XDSsp1m0ySpL2acwspF/SgpICoU0Nlzbnzlvkdi8DAjytmmDGwTJlVusIRlvfuPmBycGe
-	 5GmWAox2wJMSu0lln7sn8ZH+Gf6eLqve3pzuOjqDWikOu3/LtTM+GGM9xgDnWspYuxiLj
-	 p/jSfF0F9ZkWjjCVgq5m+Lg3QiFa2OmWaludtMw3+5C05XYHCJaFEuEFEY/3V4luhTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027602;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=yAZYSBlFWnMGdL4jX5IkWw64uvkdDWx3jPt63qy4RyI=;
+	b=rXD3hXEV0RP2YKwAP1q+oSscz46xMVLa3plLBiQazPIxF2u6xPP0bQk9P+uTXrijSutC
+	 nvlpcqGcKzN2E4KeF6bhNil5gQ8eGa0v9DfPNJtKEnD4FKTiOn2YUijLCCYf7cLsaOD7m
+	 KYmhuHrgXKoY2XrRroZMkkBWigvAR3jaFAYfZqN5kcePmUBcOXHNVw6fW/BZFHRzvTDpf
+	 CFxtJIjaHySeE95ZzKU+Dvo1mGF8P9Bf6PfHiqpHzeHSxQFjrG1uULK1GM1YZ7oXT2Q3X
+	 q9+JWe1yxjTtv52LqvxqwAt/VdZAeyGJQEgespKUQujgpyOXhw9Z6lFmLMkqOwgizLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1n2v3VZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC76606A31C;
-	Mon, 30 Nov 2026 06:36:12 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dtPoETln;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9B4F0606A68F;
+	Mon, 30 Nov 2026 08:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B4F0606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1n2v3VZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F401F000C1;
-	Mon, 30 Nov 2026 06:36:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796020572;
-	bh=9AGjZggtv5lPTFTnAkcRIBpXw+ZJW2C2PTjjOtnpM0U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=D1n2v3VZa23H7j0tGmmXUA3uQFZayZlsUmzIUlZaIM2uZ+AtubXW8qBsUyrgrI0wy
-	 RmGS7t1VWGE8YY5TI1tksJ1rmhymyFd9OehXBN0SXtScjF1483j0CJ6zQYuXT7mKAZ
-	 5uhixaJdW3MWXt5pWcOIwTw3O0jB7gkvnf+D0f3U=
-Date: Mon, 30 Nov 2026 07:36:10 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Yuho Choi <oss.patchbox@gmail.com>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Emerson Busson <emersonbusson@gmail.com>,
-	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] uio_hv_generic: Close the channel on remove if it is
- still open
-Message-ID: <2026113020-parched-impeding-40b2@gregkh>
-References: <20261129184024.1092604-2-oss.patchbox@gmail.com>
- <2026112954-oops-pretext-8feb@gregkh>
- <CAGG=RgB-GKZFLsUSvDNO4ycRxfKhRPMT+10ecumpF3ZDHfR=yA@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dtPoETln
+Received: from [10.95.64.116] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6EC1A20B7166;
+	Mon, 30 Nov 2026 00:33:10 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6EC1A20B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796027592;
+	bh=yAZYSBlFWnMGdL4jX5IkWw64uvkdDWx3jPt63qy4RyI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=dtPoETlnr1lQNRY1byhkXDO428fNm7+yav+JMBwywC+WN9CeaN2HfOAqCTNnxHnQw
+	 S/FJsmRsjStJnh20w6SoquSwblZHAOTFWLnCdZhbB09rqBkvaVtlVG7bXpBhsUQtRn
+	 Gk/UpXeyrExJprLkwBfAEOhM8KgGYJCRjFcmFPVw=
+Message-ID: <5bb09f89-0301-45a6-80c2-7f04e787cb74@linux.microsoft.com>
+Date: Mon, 30 Nov 2026 14:03:15 +0530
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -59,58 +53,92 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAGG=RgB-GKZFLsUSvDNO4ycRxfKhRPMT+10ecumpF3ZDHfR=yA@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] uio_hv_generic: Close the channel on remove if it is
+ still open
+To: Yuho Choi <oss.patchbox@gmail.com>, Haiyang Zhang
+ <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Michael Kelley <mhklinux@outlook.com>,
+ Emerson Busson <emersonbusson@gmail.com>, linux-hyperv@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261129184024.1092604-2-oss.patchbox@gmail.com>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <20261129184024.1092604-2-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, Nov 29, 2026 at 06:25:13PM -0500, Yuho Choi wrote:
-> Thank you for the review. I should have said this in the patch:
-> I used an LLM to help write the patch and changelog. The test below the
-> "---" was run as described.
-> 
-> On Sun, 29 Nov 2026 at 13:59, Greg Kroah-Hartman
-> <gregkh@linuxfoundation.org> wrote:
-> >
-> > > +     if (atomic_read(&pdata->refcnt)) {
-> > > +             vmbus_disconnect_ring(dev->channel);
-> > > +             pdata->keep_ring = true;
-> >
-> > What's to keep the refcnt from changing right after you read it?
-> 
-> It cannot change there. uio_unregister_device() clears idev->info under
-> info_lock, and the uio core only calls ->open() and ->release() under
-> that lock while info is set, so neither can run after it returns. I
-> will add a comment.
-> 
-> > LLMs love to add boolean flags, are you sure you can't do it without it
-> > and just properly use the reference count logic instead?
-> 
-> You are right, it is not needed. The refcnt check in hv_uio_remove() is
-> enough, and I will drop the hv_uio_release() part, which I could not
-> trigger.
-> 
-> > > +     }
-> > > +     put_device(uio_dev);
-> >
-> > This feels wrong, how is this code working at all today without this
-> > reference count decrement?
-> 
-> It pairs with the get_device() added above uio_unregister_device().
-> hv_uio_channel_cb() uses info->uio_dev, and if the file is closed right
-> after unregistering, uio_release() may free the uio device while the
-> callback can still run. The reference keeps it until
-> vmbus_disconnect_ring() returns.
-> 
-> > And why does pdata have a reference count independent of uio_dev?
-> 
-> It counts open files, so the channel is opened on the first open and
-> closed on the last close (cdfa835c6e5e). The uio device's count also
-> includes the registration, and the driver is not told when it drops.
 
-Attempting to count open/close is a nightmare, I should have noticed
-this in that patch.  A real object with a reference count should be used
-instead of "open coding" a reference count like this.
 
-thanks,
+On 11/30/2026 12:08 AM, Yuho Choi wrote:
+> hv_uio_release() closes the VMBus channel when the last file is closed,
+> and hv_uio_remove() then frees the ring buffer. But once
+> uio_unregister_device() has run, the uio core no longer calls
+> ->release() for files that are still open. If the device is unbound
+> while a process has /dev/uioX open, the channel is never closed:
+> 
+>   - the host keeps the channel open and the ring GPADL established;
+>   - hv_uio_channel_cb() stays installed, and dereferences a NULL drvdata
+>     the next time the host signals the channel;
+>   - after the driver is bound again, opening the device fails, since
+>     vmbus_connect_ring() finds the channel still open.
+> 
+> hv_uio_remove() also frees the ring in that case. In most VMs the pages
+> happen to be leaked instead, because ringbuffer_gpadlhandle.decrypted is
+> still set. A channel with a confidential ring buffer never sets it, so
+> there the pages go back to the allocator while the GPADL still covers
+> them. The same happens when vmbus_disconnect_ring() fails in
+> hv_uio_release().
+> 
+> Close the channel in hv_uio_remove() if it is still open, and hold a
+> reference to the uio device until then, as hv_uio_channel_cb() uses it.
+> A process may still have the ring mapped, and uio maps it with
+> remap_pfn_range(), which takes no page references, so keep the ring
+> memory in that case. Keep it too when closing the channel failed in
+> hv_uio_release(), as vmbus_close() does, and warn when the ring is
+> leaked.
+> 
+> Fixes: cdfa835c6e5e ("uio_hv_generic: defer opening vmbus until first use")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 
-greg k-h
+<snip>
+
+>   }
+> @@ -385,15 +389,35 @@ static void
+>   hv_uio_remove(struct hv_device *dev)
+>   {
+>   	struct hv_uio_private_data *pdata = hv_get_drvdata(dev);
+> +	struct device *uio_dev;
+>   
+>   	if (!pdata)
+>   		return;
+>   
+>   	hv_remove_ring_sysfs(dev->channel);
+> +
+> +	/* hv_uio_channel_cb() may use it until the channel is closed */
+> +	uio_dev = get_device(&pdata->info.uio_dev->dev);
+>   	uio_unregister_device(&pdata->info);
+> +
+> +	/*
+> +	 * The uio core does not call hv_uio_release() for files that are
+> +	 * still open after the device is unregistered, so close the channel
+> +	 * here. A process may still have the ring mapped, so keep it.
+> +	 */
+> +	if (atomic_read(&pdata->refcnt)) {
+> +		vmbus_disconnect_ring(dev->channel);
+
+
+This can free a subchannel's ring pages while an application still
+has them mapped. The sysfs removal above only unmaps the primary
+ring. The application can still access the subchannel pages after
+they've been freed, even if the kernel has allocated them for
+something else.
+
+Can we remove each subchannel's ring file before freeing its pages?
+You may also want to check Sashiko's comments on this patch.
+
+Regards,
+Naman
+
