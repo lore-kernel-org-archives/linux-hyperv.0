@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059197;
-	b=MFOKeffl6BT0Cdg/4DWg0PtC7e/B5izJMvtjVI4+dWyDwYGWfj+NWjXoEP9m+rfI8ju4
-	 ZtOgaW4RYpYw3Wb1QT2g4EJx/SR1zKguCvAOJhI6y6k1Wfuw48vg26uQozlpZVXUEdrHY
-	 IjHyKnToilFK8x2PnffCsWrOdIs11nRvW+rsTi5ip7MGX8lcfbN8Bkc16hj9tCLmqTdAP
-	 TXC8I/iQmyTlBbo03eONg3sHUTt7FXC8TU5VC1mxmyH+x6TZBOlFXeaqn7tUjUezGJkt5
-	 GraxAut70ikHknG8gm9gTPDmw9eCOpUR9xYCPROiaexWGCPVgVr7L6ILd8x1OY6TfTQ==
+	t=1796059410;
+	b=3YZO6yAQrmqGUoEd1hCP+Xf0IuyltBa20kaoMRTPKeX4e8MlL6EUTeZIMx9P17R8PVa7
+	 o9lqxGgNJtcDGWUchZbVzKDRXK94Ft/Id1TXNm9/wxjR3e2PJcgWE0A0xwvUGjTlFXvV1
+	 j5mEpaOJ0ZRYC5xe0TON3SPdzcGSOM0o+N2lSEPzZBo8yNt8CnzTyMswPN+P8i/RXJfDp
+	 OlFYI34qate8srcRC3teGCiSw9OTHmNClXdlE9sIizucOoInrMycrMKeptPZMIouYxsLb
+	 viAkS6PV9aHa64zeUk5+mGMP211sk2Cqvo/bRglHJsEkn0bdAmCiqCU6ikWlLSNPBCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059410;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
 	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
 	 Content-Type;
-	bh=3465nuXuYGj7OzU8sDf6uUWVE6/GkJ+FsS6K4OUMudA=;
-	b=oLwBDujKnhBCIHFL5esSzUXE3tFjTYaWtc+UmBaXNRDnKjjrM2/0yQDCczmUV/1wy357
-	 zzznofCJdhto9w+gPSMR0OY8EoY+tRn0Cox65Ij2CfDBMEIkd/5tZwP3mgqyuE+F2uwp/
-	 tMT++sNB+dQ20mbAjjpKLDePabE5tV04ERPVftUDDLLjgLq/eahiY9+rxPvjJWhpulVZ1
-	 PDPKcEJ4yrBsZjMNz6MgLDoJk7yL5ptv/RxXVvNI30y03wtFP4gNXp/bKV/btkcf0bi7+
-	 l9wGJfC0XIk+qXo+sHczloPx3IubgfduC02XooC4jx2GjGF0EPBDA9GxcQ4ryf2k/DA==
+	bh=+AthBLMwFVQeLSCWTiXvtyoaMU+IjL3BB/SweXPxps0=;
+	b=S0wMehuynFiTYpZI2P5Ee3LQM4u5PpaxgCWLchPGn/MDHBxqnFv5G2OSDX5cbFZz3RYi
+	 6jxMA0LjmphG9xbykV7rDb4i0l9eQ4KV9Bb7zHezWqPkOZe7X1vDVcuolIbsDIiy/1HNw
+	 TvG1imKyU//3s+SMmfmQwtYmdlV/BDkw8jvEmKMpS2z4W5nbAjr1bsfCE7+GHdqjdwWh4
+	 YAZCeyArk0gB2Ou1EwXcrGcM28C1M8bwcz9Vj2sqeiP8NaBgk//WvDxCTEE1+uHD/+dzC
+	 Jjwown+6ZVRgSlJyAFn6jyLR+l2EWrRISvO/R4cZ24FopVD7o/0zZ59K3O8TEzLHsMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="Ik2RP/hk";
-	arc=none smtp.remote-ip=209.85.128.227
-Received: from mail-yw1-f227.google.com (mail-yw1-f227.google.com [209.85.128.227])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gvBXrm1b;
+	arc=none smtp.remote-ip=74.125.82.227
+Received: from mail-dy1-f227.google.com (mail-dy1-f227.google.com [74.125.82.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C589606A69D
-	for <linux-hyperv@vger.kernel.org>; Mon, 30 Nov 2026 17:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C589606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A96606A32A
+	for <linux-hyperv@vger.kernel.org>; Mon, 30 Nov 2026 17:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A96606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ik2RP/hk
-Received: by mail-yw1-f227.google.com with SMTP id 00721157ae682-8b4e04eda5aso78550917b3.1
-        for <linux-hyperv@vger.kernel.org>; Mon, 30 Nov 2026 09:19:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gvBXrm1b
+Received: by mail-dy1-f227.google.com with SMTP id 5a478bee46e88-386c71feeeaso7823336eec.0
+        for <linux-hyperv@vger.kernel.org>; Mon, 30 Nov 2026 09:23:29 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059195; x=1796663995;
+        d=1e100.net; s=20260707; t=1796059409; x=1796664209;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3465nuXuYGj7OzU8sDf6uUWVE6/GkJ+FsS6K4OUMudA=;
-        b=FOENoZvjHAOuCyEl9JtOHht4eG0ZQWGlmhi5mJx9ve+sHXnenKz1PlOe53vNyFaI2H
-         TO2fli9kjBYMaZw5q92f0D7cQku4enDozMw3ATCnrN5PEhJsJBp3idwkMnKK1GTuw5w/
-         TShLoZlGA8id5DIOS9uKRomsHRDdHaxjrLKhaw36ABTzv9LHDevb927wu2BMIk5N9im7
-         V62a/eTBWfv+KGygnPlyQg55EGVwEPn8k6OGOWC0eR3M/KmHLVIyXfecAAuoC0M2NY3Q
-         lkDAwV3mbdz41xuU/zHNHkKemPtxpqLELvhl4A+Y5ROU33KnC9Ou7AAXqAhXGRMBkzQo
-         1eQA==
-X-Forwarded-Encrypted: i=1; AL+hErFA9E6XpWX2vMaNd2tJM+VYpu1H43lSQgAnLZtxwyKm25XxlU+pd7QeGEow3lhcSCi3Evi8NLkqfAkv1CM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ftY6A5dZ+NlsWCfeoKj+NXkQhlPqOoqxJiU/87WgEjK5GYIRj
-	0DLaz5eGQEysEe0A/hJ5GDzcKvqdh08h3rtpv2/Nt03aQIrdyxSi/dP2mq9Vw/5Dzg20PG8RKLg
-	+OuVaP+BRgVQ20VGV6fyHc1oes8Jceiq2Oo5GjQj+9k9xqY0FHtexcooffjauig2Xxjn7NRQVof
-	WA/FKQEN6/cqID5ri/07ImETiGS9JvsnbwH2LlfKxGSrQMwvDYOjWby0lVNDxwBRzVWaSK1hcPz
-	cxqZvmLaW3tUzkp
-X-Gm-Gg: AZFdTZe0eloSO+yaJDAPwlN/2NbyNpjoGHF/vwSV9abcab3ktPYbI4uWh7z1gtTx4hC
-	+mLPB32bY1+Yn8+vFjbbM+Vz5PPQiZmx/NMzFkqVYF0dUdf0/S2QiAFYhM85n++a5OHVzTlS+Jf
-	QxTaRWCy5VJQOUC/WaCEuDmvg8PJuTGwlPDCVwO2yfkiWT/aV4dc7vzkADi5pqylGn1QJOR7EJ4
-	YIAqHg+IHvhdLHqMSyGf1UaBkKGNpxE1/cTbrXvnJgZydPg2iul8Kn5PDdQUe6YYVTv8FHuV/Wo
-	cDGlFbOy4Jx75JxXpfJkouH6d5gcN/LSGMgtPHtB12BQGajVMseQfFJV2Q8V8ABNd+CpODSuQ1z
-	PG/AZgrzygMYkdL4mqF7ZNNH7vz7L20drlJXfNeU6iP/Y4rpApAWbikrvAFp0l0HtQZC8Gw1dq6
-	QI2wFuoAXFyTk8E68O8aBoVy+/SWJvgxlrv6M=
-X-Received: by 2002:a05:690e:4807:b0:679:bad8:7dd0 with SMTP id 956f58d0204a3-67df43f5f3fmr10758729d50.27.1796059195377;
-        Mon, 30 Nov 2026 09:19:55 -0800 (PST)
+        bh=+AthBLMwFVQeLSCWTiXvtyoaMU+IjL3BB/SweXPxps0=;
+        b=FMYap42f1C0z852nzBqg/to94LWLG0Pi0Ibk1KFIQcID4C0zhQDBnsmcfeZmxi/9lr
+         e0Tf7Os+Mk8XTI/TJ38y0aHhENGEzxSZMw/EP5Q0CjiZaFP6aRQya+wz2/eryPJf+GXd
+         //7wkuLJTvTntoxBflykwyE9pUvzoL78AB4P5+KGCwGrPvZD/UYiLxBpOkApXL9NMd0u
+         EPccEhb3Gl5K7UFog3iKngFoIQ1y38XUBPfa9MitwO2d4V0rWd0/XCQW7m3ENt5wFV0G
+         gBFDFiz8oygr2wxYp0RLDYcke9dS/UE1LzXq9m9GfT0v04cHCMVS4FR5gTsjfI8lp5eH
+         OjEQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFzub28plqQQCGQdfaP4AlBGNCFdWPlMOlpUHxwU8FI0SIvXwYo6SudFfjHgDRbFKIyhSFC+tikZkYCU8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8W3YiCIiDRdxeKoOFHwrFAZTazrcBIzDKE50lhaNd6AS3kxpih
+	8+gp2XlN3C7pavBNZHuJarNlOs8Lin+FwlxfJ9936srfCgPS+KTwlYvqcjcLG/FN6zHLOoW0hOL
+	HSCsxGu3fmLerEH8WQhlqSzvM/mfYG+496EDOqMMWdlVL/T1NDD5193JGAbxyGlSQJsHTn7gkoI
+	jFRpN3NEqS/If7P7bryTrdX6UnilHOZbSweACuAUdalX//bKl1UrbdGQDFFMnSFika+J0Z2gRL/
+	1D0yXHLHd0cSV0R
+X-Gm-Gg: AZFdTZeMrhZwOyNDL4H3zcCb7qtL7z4MWI3xQqv5LyjzeCbMVj4T41uIlNr//uB/sMO
+	zy1uLwVlxsLPFTwA+dbd4jFwPA0jNXQnkELQF88HcOeKRn1M21d6ymuOM9xlllG0GTwpVLVZac7
+	x0nL0lsLpbjmyl6SazkUMeGx0/RLAUSjY47rBurYk6HxX3b4Cbri/guU+8Mf6Fwo19qBSAzyLYv
+	QrNj6ndSy5wICnPQ+GlF2jk/P4a9pBVffXidJpvplZh8cg7jvz2NF+ADcK5pqCbC05UetaO68ni
+	SmdEz4VVnYKFMVpp+/Mw8HGWwZz2cAaTiyoNmwxhG9SRDkejZeSitCZH1WB1tBS/wczlGqXUVsd
+	WvPQwzbEGGmxLH02SrxkssEkDN1PkEPZKL7yhH9aIhylR+7/KZ7mfkcHfIfGK/u1rV/XkSBaH99
+	Ngwjz108UMdE2BATAJBuVkIVEWTlvf4L0wjUE=
+X-Received: by 2002:a05:693c:4143:10b0:36a:1f4f:3e9 with SMTP id 5a478bee46e88-386b1067bf5mr27928431eec.20.1796059408421;
+        Mon, 30 Nov 2026 09:23:28 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
-        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-949bb3baaa8sm274485385a.15.2026.11.30.09.19.53
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38566dd1e87sm5707922eec.11.2026.11.30.09.23.27
         for <linux-hyperv@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 30 Nov 2026 09:19:55 -0800 (PST)
+        Mon, 30 Nov 2026 09:23:28 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-lf1-f72.google.com with SMTP id 2adb3069b0e04-5c157b6cb9fso500220e87.0
-        for <linux-hyperv@vger.kernel.org>; Mon, 30 Nov 2026 09:19:53 -0800 (PST)
+Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5c3512a44d2so577873e87.0
+        for <linux-hyperv@vger.kernel.org>; Mon, 30 Nov 2026 09:23:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796059192; x=1796663992; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796059406; x=1796664206; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3465nuXuYGj7OzU8sDf6uUWVE6/GkJ+FsS6K4OUMudA=;
-        b=Ik2RP/hkHJNTgGD/8q/nmAbrUyGexh0vq6ArlrjoYlnQBI+aVf+fNkAtyEsa9OaNis
-         gDlpyHyHjay73KSAcjO/I8ID/gGtO1CwNIp4L6MZ+xjo6YXYEvlQ1opSo11zsixgH3UX
-         HiaQE6sMm9fJt/k/p/1D/yAb9tmKj8kHGcOgA=
-X-Forwarded-Encrypted: i=1; AL+hErGgxBariQ8aqkMlMEn3D0IGn+CPc5MZHmf63R+URcL0QG84oVLbdL6h+UVYUOjpZZ5QxQRc0asItMoMG6w=@vger.kernel.org
-X-Received: by 2002:a05:6512:3c8e:b0:5c0:c5e:3ca with SMTP id 2adb3069b0e04-5c1bc7f974bmr10582166e87.37.1796059192280;
-        Mon, 30 Nov 2026 09:19:52 -0800 (PST)
-X-Received: by 2002:a05:6512:3c8e:b0:5c0:c5e:3ca with SMTP id
- 2adb3069b0e04-5c1bc7f974bmr10582140e87.37.1796059191771; Mon, 30 Nov 2026
- 09:19:51 -0800 (PST)
+        bh=+AthBLMwFVQeLSCWTiXvtyoaMU+IjL3BB/SweXPxps0=;
+        b=gvBXrm1brdH3KZQTdSZDmUAZZfEcKfOKcx1cG5Kbixgqt4bhiJF0+N63pYe5rB/DsO
+         i5Kr/CNLEHTP/fuaSsyQ6Zj+0wXxAKonJM2mxKhxO+MK2h0jtHYT6QZ3dkyWGW0iu9gm
+         cROQIBiuUOa3EWgYzvZS8uhEtST7OyEQpMw0o=
+X-Forwarded-Encrypted: i=1; AL+hErG4hyFUN/sx7rji9QiRgI1C0+clj98fXXQZz91TplPzK7QubYomdyQ7aLZRbqXgqwn50fnIEahn1Jg6uWE=@vger.kernel.org
+X-Received: by 2002:a05:6512:401c:b0:5bf:cf80:dfd8 with SMTP id 2adb3069b0e04-5c1bc7bd74bmr10865720e87.23.1796059405661;
+        Mon, 30 Nov 2026 09:23:25 -0800 (PST)
+X-Received: by 2002:a05:6512:401c:b0:5bf:cf80:dfd8 with SMTP id
+ 2adb3069b0e04-5c1bc7bd74bmr10865701e87.23.1796059405145; Mon, 30 Nov 2026
+ 09:23:25 -0800 (PST)
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -98,14 +98,14 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127152730.99319-1-dwmw2@infradead.org>
-In-Reply-To: <20261127152730.99319-1-dwmw2@infradead.org>
+References: <20261127152730.99319-1-dwmw2@infradead.org> <20261127152730.99319-3-dwmw2@infradead.org>
+In-Reply-To: <20261127152730.99319-3-dwmw2@infradead.org>
 From: Zack Rusin <zack.rusin@broadcom.com>
-Date: Mon, 30 Nov 2026 12:19:37 -0500
-X-Gm-Features: Aa3M54olYykNFaPAH6Av5uX9AW7ilQw7L1-WosYB32YxQ3V-NSxjvgq7P-RR32E
-Message-ID: <CABQX2QO40gGGqQEPCqaUmtR=Rv4yyXiMVwYvuHKVTn7Fx1rb0A@mail.gmail.com>
-Subject: Re: [PATCH v3 00/15] KVM: x86: Exit handling for Hyper-V hcalls,
- register intercept
+Date: Mon, 30 Nov 2026 12:23:11 -0500
+X-Gm-Features: Aa3M54pVa9oOdQFimRGAJXZSMDHqKt8j1pFWXYwwZdPecHTTKGB95zG7oMvGmk4
+Message-ID: <CABQX2QOCgjK6iBWhetqYELxecJVERUp9=2k3aCeXeH4e+2QcCA@mail.gmail.com>
+Subject: Re: [PATCH v3 02/15] KVM: Define what completing an exit does with
+ its instruction
 To: David Woodhouse <dwmw2@infradead.org>
 Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-hyperv@vger.kernel.org, linux-kselftest@vger.kernel.org, 
@@ -127,9 +127,9 @@ Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
 	David Woodhouse <dwmw@amazon.co.uk>
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="0000000000003144f40661819eb5"
+	boundary="000000000000e6bb72066181aae0"
 
---0000000000003144f40661819eb5
+--000000000000e6bb72066181aae0
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -138,53 +138,84 @@ rg> wrote:
 >
 > From: David Woodhouse <dwmw@amazon.co.uk>
 >
-> Add KVM_CAP_HYPERV_FORWARD_HCALL. As with KVM_CAP_XEN_HVM and
-> KVM_CAP_EXIT_HYPERCALL, KVM_CHECK_EXTENSION returns a bitmask of
-> features and KVM_ENABLE_CAP takes the subset to enable. The first
-> feature, KVM_HYPERV_HCALL_FORWARD_UNKNOWN, surfaces unknown hypercalls
-> to userspace through the existing KVM_EXIT_HYPERV_HCALL exit.
+> The KVM_RUN after an exit which left an instruction to complete retires
+> that instruction.  Only MSR exits offer anything else: their 'error'
+> byte asks for #GP instead.
 >
-> A second feature, KVM_HYPERV_HCALL_RET, allows userspace to choose
-> whether/how the kernel should complete the hypercall, populating a
-> 'ret' field with one of:
+> Define one set of values for such exits: complete the instruction,
+> inject #GP or #UD at it, or do nothing and resume the guest as
+> userspace left it.  Add the x86 helper which acts on them; a guest with
+> protected state can only have the instruction completed.  No exit takes
+> them yet.
 >
->   KVM_INSN_COMPLETE   finish the instruction, as now
->   KVM_INSN_GP         inject #GP(0) at it
->   KVM_INSN_UD         inject #UD at it
->   KVM_INSN_RESUME     do nothing; resume the guest as userspace left it
+> Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+> ---
+>  Documentation/virt/kvm/api.rst | 50 ++++++++++++++++++++++++++++++++++
+>  arch/x86/kvm/x86.h             | 32 ++++++++++++++++++++++
+>  include/uapi/linux/kvm.h       |  9 ++++++
+>  3 files changed, 91 insertions(+)
 >
-> Hyper-V needs to do this in some cases, for example HvCallVtlCall and
-> HvCallVtlReturn are supposed to raise #UD when they are refused.
+> diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.=
+rst
+> index e95c9cda085d..d15dddd79e5b 100644
+> --- a/Documentation/virt/kvm/api.rst
+> +++ b/Documentation/virt/kvm/api.rst
+> @@ -6976,6 +6976,56 @@ to the byte array.
+>        to complete pending operations without allowing any further instru=
+ctions
+>        to be executed.
 >
-> Further features will follow for HvCallVtlCall and HvCallVtlReturn on
-> VMs with planes, so that KVM can handle VTL transitions in the kernel.
->
-> Also add KVM_CAP_X86_REG_WRITE_FILTER for trapping control register
-> writes (CR0, CR4, XCR0, IDTR, LDTR, etc.).
->
-> Add KVM_CAP_X86_MSR_EXIT_INSN to allow MSR exits to gain the same
-> ability to COMPLETE/GP/UD/RESUME so that they can be handled by
-> another plane too. The existing 'error' field was already a u8 there,
-> so userspace can just opt in to using the new KVM_INSN_xxx values in
-> place of the existing 'non-zero means #GP' behaviour.
->
-> The VMware hypercall series=C2=B9 needs to fault its instruction too, and
-> with more than #GP. As posted, it has its exit carry a vector, an
-> error code and a fault address for KVM to inject. It can use the same
-> model, and the complex faults can be injected with KVM_SET_VCPU_EVENTS
-> followed by a ret of KVM_INSN_RESUME.
+> +.. _kvm_insn_action:
+> +
+> +Some exits which need completion let userspace choose what the
+> +completion does with the guest instruction that caused the exit.  Their
+> +descriptions say which field takes the choice, and when.  The values are
+> +the same for all of them::
+> +
+> +  #define KVM_INSN_COMPLETE    0
+> +  #define KVM_INSN_GP          1
+> +  #define KVM_INSN_UD          2
+> +  #define KVM_INSN_RESUME      3
+> +
+> +KVM_INSN_COMPLETE
+> +  The instruction completes: KVM writes its result, if it has one, and
+> +  retires it, i.e. moves RIP past it, clears RFLAGS.RF and the interrupt
+> +  shadow, and honours single-stepping.  KVM sets the field to this.  RIP
+> +  must still point at the instruction, and RFLAGS be as the exit left
+> +  it: userspace which changes either retires the instruction itself,
+> +  with KVM_INSN_RESUME.
 
-My unposted v4 drops the exception fields and any non-zero ret leaves
-the instruction alone.  I think with your numbering, that would give 1
-and 2 a different meaning for VMware.
+Our userspace returns arithmetic flags as part of the hypercall
+result: a successful VMware hypercall through VMCALL returns with them
+cleared.  Could KVM_INSN_COMPLETE allow userspace to update the
+arithmetic flags that an exit defines as outputs?
 
-Could VMware take just 0 (complete if the linear RIP still matches)
-and 3 (resume as userspace left it)?  KVM_RUN could fail with -EINVAL
-for anything else, leaving 1 and 2 available for #GP(0) and #UD.
+> +
+> +KVM_INSN_GP, KVM_INSN_UD
+> +  The instruction faults: KVM injects #GP with a zero error code, or
+> +  #UD, and RIP stays at the instruction.  Every exit which takes these
+> +  values takes both; userspace chooses the one which the CPU would raise
+> +  for the instruction.
+> +
+> +KVM_INSN_RESUME
+> +  KVM does nothing for the instruction.  It writes no result and injects
+> +  nothing, and the guest resumes from its state as userspace left it.
+> +  The instruction has not retired, so the interrupt shadow and RFLAGS.RF
+> +  stay as they are and no single-step trap is raised, neither a #DB for
+> +  the guest nor KVM_EXIT_DEBUG.  What the guest sees is up to userspace:
+> +
+> +  - with an exception queued by KVM_SET_VCPU_EVENTS, the guest takes the
+> +    exception at the instruction;
+
+One thing I'd mention is that queuing a pending exception requires
+enabling KVM_CAP_EXCEPTION_PAYLOAD and setting
+KVM_VCPUEVENT_VALID_PAYLOAD.  afaict later KVM_SET_REGS clears the
+pending exception, so userspace has to write the registers first, or
+mark REGS and EVENTS dirty on the same KVM_RUN.
 
 z
 
---0000000000003144f40661819eb5
+--000000000000e6bb72066181aae0
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -277,13 +308,13 @@ SNd/GwH7Eum7lKVRYQfV6r6kBfOCH1KcOboYxFZzGGvijaPBSZK5tajkpnccTtuYB+rAqwhcSHJG
 acn3OxGYi9WPM3V3cyH7C54e0tCDhade9Igbt9wJiaoGF8lUxa7fi13bsQXD2DXxoKNDBLD1skfa
 ud69Jmnvttt7sZyhhzGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAXBgNVBAoTEEdsb2Jh
 bFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1FIENBIDIwMjMCDCqU
-2SIMuM8/fjS+izANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgdYaDUh6RPRBQW08W
-gyuXnVJqm793TQgXoijGJ3zcOtgwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
-CQUxDxcNMjYxMTMwMTcxOTUyWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
+2SIMuM8/fjS+izANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg0JuQfWVwIDYNy7bn
+AlXQNT9cUQioT5dEEK5C71OTZ6AwGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
+CQUxDxcNMjYxMTMwMTcyMzI2WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
 ZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzALBglghkgBZQMEAgEw
-DQYJKoZIhvcNAQEBBQAEggEAC5aBshBnjvj3MZhJY7FxIzWI60gNohOpKsbNAnhn4RkaZ5wXhOf0
-3sfYr1PbTezRmU9Bc7KUMuduI7L/WuuZpiyfcoQT0Z+Sfw1+HyWfEyoSSdvamonv1Qz/oTcEOHIf
-bXNwMY+AZeX0CB2yVw+vgrvRRMUw53l66vXRJibJlN0xzaSsF26uITQ+dfiHFgWcFf/s7v135Bfo
-xmY3e6BA/DDmWFfA7aMx/lMfihc4n3FZ2xJ/on6bDFzxzWMNbo8Z58D98Av6VW+h2CocwKTb9qgR
-qjroJ71TvhvYKXtTKQPeHXYLglm4AnohdklNYy7YziCBc8x5NQS33Ej6Wv+2DQ==
---0000000000003144f40661819eb5--
+DQYJKoZIhvcNAQEBBQAEggEAzKYnL14mEssPPDE/eEQEevOSCZ4DlKWT9kLttSNUJclqr0obt5RJ
+5/y4vDjtfCgNgwbqhdJsBtalowywI6XGrNKUT3zkv4i9KPvUrPpOtsygZzsSfxAAEHcWkXQikaNq
+kl5OB/NaMJgVfMF5f2iJsCJiWEkRM+tFzMnGxnBpRevOlbGhPodFLNARvQzwLsJL4bS5KBYf66fN
+JDIbv+cgrhj9WUqnXEGvWsi2UYO8qA4/AHfjrRMBqow8tU6lWWXpihJJSSVmXgM9hZPaqNLl6gbm
+g08aO3rSYRnAuUSzGOS32JtR4sMcpPs7N8RlNQKS0QpTpggE6lf5w+qc3xpkPg==
+--000000000000e6bb72066181aae0--
