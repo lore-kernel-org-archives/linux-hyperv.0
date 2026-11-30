@@ -1,99 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795994727;
-	b=ugwl8QeInC71dbi3MIhpqU6yX3zd3kzltNZERM5N+ZecUxuq9x76GInQr3IzWPXh7Bvg
-	 LhhbF3gGgtX5N2M1QMVKG5bwJ2UqfCu/RydmZnYAETVQyaOmHMIqLT6kcnClDzub96NLm
-	 1oolsV4dP0WsT7QaZpAG+0WrbOBqelwpYnhrOkrPZJHzZs/SdwJRpJOgkTB0FShvtlFnH
-	 I9KcxDJyVJrVgQSTbE4EjDrFoKPRr5u9W5Z7FeGtK/YAjDjj/k6I25mxzt+oBYynFV2/7
-	 OF32rZlxyYBs3H+mT+iufGaImE3SOB8Y95S6fPkPwkWfvzZLCi1vf0GC5T/rpZd2gog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795994727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=6MAI4P7sUz9iWdfKU5kB2L2nDYbGcQQzhTukROUMT6I=;
-	b=KZG5MJ1qEieZA1gHKVd/Z3eIb5XP/kPTJ7DIyp2lTH/y4A/Voj8P8Mhbsn7XWZD0oKW+
-	 f9C85XKl1DKCSrKQOGYX7uj/1ychzsw0oJSrgM8gaRx4eaMLRDf3terOBG4ycGdUGXBcU
-	 vCwutQZcChg5GHJ2g5hVAKR0oCQCMfuYF8VFSkuZEz2CFHBw6FaFeUkACLVNwXKXxrbdV
-	 eWsKSr8eBXcFag8b810Ggg/cgeGLLQ2mvKwjt1IRdF8w1It/VHd+7HDLxV6oo1/YlR+aN
-	 4d90VPrXsALkz1PrjzNXzB2L1YYEOQzAFabdtOtp52Y19vFLZVXJ9rDP6+hKhTK+/6g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BPntBggI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796010012;
+	b=a/FW8W5YlDp5gmvFxV+MclfhVF/eSsYoiMNzogxDkprLKqL15Q631ViMV6rJw5WvBfgr
+	 e8Xnr2MO3TBjgqavbGECa5kkXJgW5sm2g0ESWEdiJ8kBWQb78mM08w/SNZcwZiDwpCn5l
+	 nrG/K7m6FI0tKMWUlNjIAnNRdMtj9MskHTHk3FUYC0bbGXslL0fmsAEEiSzHb2W1rFIZ4
+	 crdzAtDSEuZVGW7Mtba7eyNUwuH/HlOxNn2gfeGfwVpEfKGOWw3zwtjQfVBQexz9uK5+c
+	 RBUy8r1wO1o9ZsQFHzfc5RklV5mJmaDNzLGydXDtIyorz99e/6Eo/uJktQc/f89fXkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010012;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=SuubuYnsEQtEST6SJGuKJh9sWgdVU+luRgGuZEveN1c=;
+	b=p1S8/SduiWTZN8YQ+DX1+2I8+FMOIYe/8QrLfnm8Cp/6nSt0rUbzZuTB0E9ZLfXo/c2M
+	 7omYOJBkP/m3OuMTsJ+T8ZfYnnUoJGaYcZVHJ8v99COQkNdYKMMpHel+xSThn8/cGlGX4
+	 a4iz8JECw3G08XH8YVT7Jy6yU0c60EUqJecXV93mrYr6q7BQKDX8b0/gGxjQUYEyKXHCt
+	 zuf27WTCLpK66jw2hGboNDFqsRWlBlWWlg4f/czJImV8LgEU7kQmeRb/FDVdSLLhveRG1
+	 jlApz5fQsP45yj6fprMtadMuzWDAzxOl7tsZ1gny7Xa/suvWOuOmIh022S9+w2E5Jyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IZXGAoI9;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED273606A31C
-	for <linux-hyperv@vger.kernel.org>; Sun, 29 Nov 2026 23:25:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED273606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D89B606A31C;
+	Mon, 30 Nov 2026 03:40:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D89B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BPntBggI
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso11413184e87.1
-        for <linux-hyperv@vger.kernel.org>; Sun, 29 Nov 2026 15:25:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795994725; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sm+A0FySuVqzUJpuh8T537LRSc0jwDKI+XVs4SxOhDJbc8IXupLk8XgqMSnAdIYlis
-         oqAm7Ow5EuADWbQDpQ5ETx9z8NuaQa2bpO2kr75llxmUOytE4V3Heoa9ZHQzvycJyk4t
-         LiUbpbF9Sbm4R8iMMU2kCH5WbzoqetB93P9lXGa8jnlLRfnVIjnrIDkkzWECR2BOBBcX
-         34n/Anlh0vTwFblW96cnkQ/5C6QkEVXPcxHzvIu2ARIU/YNCveRldQbVQT8X1eh4aChW
-         g1a8MtYwqoErd+ZmUR9YRG0LGQJPKKb6kizePTXi/ddPDYstSNS3GLJH5G+pyIxH1cQX
-         dUiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=6MAI4P7sUz9iWdfKU5kB2L2nDYbGcQQzhTukROUMT6I=;
-        fh=JO3+2kuPWaS4NewSATtc+5cNj6HJONzjQPuB66586LI=;
-        b=YsPKJCAPyuNOiK3VY57aAEEnDlgggSytb4jq1CHub63LIcl1J8nqTbALrZC6GXIe/O
-         DZYnnZeTYbPJADj0DJDEXiATvlGhxdtgdFypEYF+0cKqGp8/zKWnnQ24YQS1F97lBaM8
-         TfjEBLGnO3lO00xa7C1scILpSwvNCWlTHZl63n0Y7dOIT0eZFyMsIZQVFpbcA4SKbtMw
-         1T/We83gR7UXXlqDWuNI0bVI9SEQMXq9doQPiV35C7sYWRMLBXyMcrqZxCxvhBEO3UdP
-         rqIuxAIA0dL7ymT7Uz+qNUJu8zM9gW0F3N+JPqpPMFLLoJ2nrRp2FAKsMeubTO0WCALe
-         thig==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795994725; x=1796599525; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6MAI4P7sUz9iWdfKU5kB2L2nDYbGcQQzhTukROUMT6I=;
-        b=BPntBggIhbG1BlUgGJO6+M8VU2IzUdvvcvRNaJ96+t0xTD1XcNBPJWnq9Jx80vN8Qb
-         y47xjS0ecGfneLR5KoGQ119llvau/44f41jWURQATtNd3oxnqdI2pYi+A+pX5tZnMqc5
-         jjRN8pvnyaw5h/X9tklvb8AxjK9DwjxQUo07V6NvaTntxI/uFRHuoueivecbHL82Vt4L
-         CPLpiuLIU65OTVOgKUjwXpf1UgiJRKTIdtS4NMLqyCy4hxyjz/eu/65g9RVIwEFrRnQq
-         ELhXRajPm2kF0bezmltBHqHTfs0B4Vy5S38aVTVynV+3OG31bBAkYn6Qax1QrtEDAr7C
-         /pyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795994725; x=1796599525;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6MAI4P7sUz9iWdfKU5kB2L2nDYbGcQQzhTukROUMT6I=;
-        b=Ib/w+rYesHZJKzXuQ2SUQ8CcOpHTZx+uEs4+DTeGFcARrU0Qub2kirCe7WoE+2T/UL
-         6WzR1eBqceL/lRhXSe2NobSExrWmDIE2BYKZWMINTvNcrGR61KWRfeoYQ4t9ctqSLcCt
-         x2I4HY+qCJRzeudJvwWvmne+H8LEna2InrUp2AKah2kJwHwFQpBuO6TETA3QKBQxVL96
-         6UTnMdfqWSatcoDLrheAMeTwGY8ys5FIJJHpe3ym5NjajHOezT0IGPjuUicX/MGvSGdn
-         Z3Z1vC6ArnNxAWf/hRi4aiBJH1TgC92+Yu8V+k12/ddrwC3C0ZGyGNodfOzIIVpDoaLI
-         eeKw==
-X-Forwarded-Encrypted: i=1; AL+hErEhnkwCJ+bT0lwBTIiTJbueF7hu3km2sEQofk2GARO7257BapJsnhAv2zrDFJZhi5lg0C71YBhIKfqkLZ8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DEQZFoUsRUXR76u12tDKtW1yOeP/YeSsNHffldqUOcMAiVJxR
-	6b5DievojZSQUsH0b4u7eRn33nd6Ex+krt2236UY2y7PQuK8H7xgEY53zj+fJXj1JOPbI2v5Soq
-	NuPZXSzSN75bHkrtGp0dVmQAP4s7HC5Q=
-X-Gm-Gg: AZFdTZf/WkZF0QikgVf7moER7iYOPr2HfpYb9QA6Pc3t2j/O11QZalSCNbGg6DgTNVr
-	ZUuzKxNwyxtQtk84vYBN/h5KRncEXWb4+XpPj98sVXOaJKIHLkN/eJ2FsSXQtzwulPG1N1X7WSc
-	V46Jdj+pYBQ01tStUVm/7DON7RVkgA+XEicMvJ0tXjfe1Is6DIeSmUzkhkL8u8vSMUHFWef6x4m
-	slOmb21wry1gZgtT7nKaJpG2WD8G0hDc3yymHZLx/fYJ+vnv2yj+8WOYTzSuw1vtf06tx6ts4+I
-	GJIv1Ak0nYrWKFwFenHgZ1XR1NdMFMr9GXnHjD8VB1UAM+rTCZ1TIA4clzlW4Z32VIt4SOGyg+m
-	4dg/prEpVM0gj+6Gdw/U8csWSU8MrI4nwVipl
-X-Received: by 2002:a05:6512:3993:b0:5c3:36da:61a2 with SMTP id
- 2adb3069b0e04-5c336dbd284mr2438864e87.30.1795994724856; Sun, 29 Nov 2026
- 15:25:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IZXGAoI9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796010011; x=1827546011;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=4rBas+xP//LNV+9j+2Bnl707cPHqnFnhvvvcg+Azaac=;
+  b=IZXGAoI9n+ionzUtZTwtl3Ea6LpKl12YE6lJwzy1RGRHTW7/qRgBPXR2
+   NbgFJEz+BISq0mEy10VyHSvL0l6liFYAyib7tNvcOAHjl6vdnQ44QN9Gs
+   xjZ5fFMSwfeRmK1/qqxfjma4HJZx+hz6VL7QQ+ebJAPYIJXnHCFFLp4LP
+   XA/nj8YRH+xPAMEGmhPU8vKEWnwLj8TSI5EGZkn1awHlkmPf0h2NxglYF
+   VS7qvdinXICJB2HNfqmxFZkE+BmRT7z4EA2N7hsH7x8xdkvNf+mnDkAJw
+   9a8DmaOVpFPJPg0H9IMZRrzfQWm6lASBdMhavrWQAm7FjwTjzv/H4JEkT
+   w==;
+X-CSE-ConnectionGUID: JMMJDRYrR2Odwg2PT28egQ==
+X-CSE-MsgGUID: KjCsXyaTR5aZpF1p3RcaAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4848202"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4848202"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 19:40:09 -0800
+X-CSE-ConnectionGUID: R+Nek4YfQma7Mt8QaeXjsg==
+X-CSE-MsgGUID: cV24wSxiQ7+yOwgLup314Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12950956"
+Received: from pankris-x299-ud4-pro.bj.intel.com ([10.238.152.122])
+  by fmviesa005.fm.intel.com with ESMTP; 29 Nov 2026 19:40:00 -0800
+From: Kris Pan <kris.pan@intel.com>
+To: tglx@kernel.org,
+	maz@kernel.org
+Cc: mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	hpa@zytor.com,
+	x86@kernel.org,
+	peterz@infradead.org,
+	frederic@kernel.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	longman@redhat.com,
+	tj@kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	dwmw2@infradead.org,
+	baolu.lu@linux.intel.com,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	iommu@lists.linux.dev,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	linux-hyperv@vger.kernel.org,
+	bhelgaas@google.com,
+	lpieralisi@kernel.org,
+	linux-pci@vger.kernel.org,
+	steve.wahl@hpe.com,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	radu@rendec.net,
+	linux-kernel@vger.kernel.org,
+	Kris Pan <kris.pan@intel.com>
+Subject: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from runtime-isolated CPUs
+Date: Mon, 30 Nov 2026 11:36:58 +0800
+Message-ID: <20261130033709.2704805-1-kris.pan@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -103,64 +116,273 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129184024.1092604-2-oss.patchbox@gmail.com> <2026112954-oops-pretext-8feb@gregkh>
-In-Reply-To: <2026112954-oops-pretext-8feb@gregkh>
-From: Yuho Choi <oss.patchbox@gmail.com>
-Date: Sun, 29 Nov 2026 18:25:13 -0500
-X-Gm-Features: Aa3M54pp_jJtiqIyyB2vWQbLvfDGWeldayesMSjTDW5OIJfg0Yd-es1UmcQLSOc
-Message-ID: <CAGG=RgB-GKZFLsUSvDNO4ycRxfKhRPMT+10ecumpF3ZDHfR=yA@mail.gmail.com>
-Subject: Re: [PATCH] uio_hv_generic: Close the channel on remove if it is
- still open
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
-	Dexuan Cui <decui@microsoft.com>, Michael Kelley <mhklinux@outlook.com>, 
-	Emerson Busson <emersonbusson@gmail.com>, linux-hyperv@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Thank you for the review. I should have said this in the patch:
-I used an LLM to help write the patch and changelog. The test below the
-"---" was run as described.
+cpuset.cpus.partition=isolated removes CPUs from scheduler load
+balancing and HK_TYPE_DOMAIN housekeeping at runtime, but genirq does
+not consume that state.  Drivers requesting IRQs after container
+start, reopening an interface, or resetting hardware can still route
+unmanaged interrupts onto isolated CPUs.
 
-On Sun, 29 Nov 2026 at 13:59, Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> > +     if (atomic_read(&pdata->refcnt)) {
-> > +             vmbus_disconnect_ring(dev->channel);
-> > +             pdata->keep_ring = true;
->
-> What's to keep the refcnt from changing right after you read it?
+  - Patch 1 defines the IRQCHIP_AFFINITY_FILTERABLE flag and its
+    hierarchy contract.
+  - Patch 2 adds the sched/isolation runtime-isolated helper.
+  - Patch 3 records the placement provenance (automatic or explicit)
+    and adds the core-only irq_set_affinity_auto() helper; a bare
+    irq_set_affinity() is an explicit pin.
+  - Patch 4 adds the filter, the shared mask selection and the
+    late-IRQF_NOBALANCING re-align.
+  - Patch 5 reapplies the requested affinity when the isolation set
+    changes; the policy query lives in isolation.c.
+  - Patch 6 keeps the requested mask in the affinity notifier, reports
+    a deferred move again when it completes, and aligns the IRQ threads
+    with the filtered mask; consumers which build a reverse map follow
+    the programmed mask.
+  - Patch 7 handles hotplug, suspend/resume replay and the CPU-online
+    restore.
+  - Patch 8 opts x86 APIC in, filters its vector fallbacks and marks
+    the forwarding irqchips PASSTHROUGH.
+  - Patch 9 publishes runtime isolation and documents the boundaries.
+  - Patch 10 keeps the netdev core-managed affinity automatic and
+    steers its ARFS map by the programmed mask while runtime isolation
+    is active; it is the consumer of patches 3 and 6.
 
-It cannot change there. uio_unregister_device() clears idev->info under
-info_lock, and the uio core only calls ->open() and ->release() under
-that lock while info is set, so neither can run after it returns. I
-will add a comment.
+Runtime-isolated CPUs are detected as DOMAIN_BOOT - DOMAIN.  A mask
+which still has an online target after that subtraction keeps its
+boot-time isolcpus=domain CPUs, whether it was placed automatically or
+explicitly.  Only when no online target remains may an automatically
+placed IRQ fall back to online HK_TYPE_DOMAIN CPUs, preferring the
+nodes the request covers and then irq_default_affinity and the device
+node, so a queue hinted onto another socket is not pulled back.  The
+x86 vector fallback
+subtracts only the runtime set, so boot isolcpus=domain fallback
+targets do not change; a CPU which is both boot-isolated and part of
+an isolated partition is not in the runtime set either, so its
+interrupt behaviour is unchanged.  The -ENOSPC retry in the core honours
+irq_default_affinity first and then widens to the other online
+HK_TYPE_DOMAIN CPUs, so a boot-time isolcpus=domain CPU is never used
+as an emergency target and the request itself stays the last resort.
 
-> LLMs love to add boolean flags, are you sure you can't do it without it
-> and just properly use the reference count logic instead?
+Automatic placement is tracked in a genirq-private IRQS_AFFINITY_AUTO
+state bit in desc->istate rather than in a public IRQD bit or in
+status_use_accessors: it is core-internal, survives
+free_irq()/request_irq(), and irq_modify_status() cannot reach it.
+Default placement, unmanaged affinity descriptors, the hint API
+(irq_set_affinity_and_hint() and its deprecated alias) and the
+core-only irq_set_affinity_auto() record automatic placement.  A bare
+irq_set_affinity() is an explicit pin, the safe default for per-CPU
+PMU, timer and architecture code; a driver which wants a queue to
+follow the housekeeping set uses the hint API, so no driver has to
+change.  IRQF_NOBALANCING is applied after the interrupt is activated,
+so a default placement still starts on a housekeeping CPU; an explicit
+request which was narrowed before the flag was applied is then
+programmed again, because the filter is inert for a non-balancing
+interrupt.  The replay runs through the regular affinity path, so a
+chip which cannot move in process context reprograms it from interrupt
+context.  It only runs while runtime isolation is active, on a chip
+which opted in, for a request which was actually set and still has an
+online target.  /proc writes and irq_force_affinity() are
+explicit and are never redirected: while the mask keeps an online
+non-isolated target the filter still subtracts the runtime-isolated
+CPUs, but the request itself remains the last resort and is never
+widened to CPUs outside it.  A default placement has no target of its
+own and is still chosen among housekeeping CPUs when IRQF_NOBALANCING
+is passed to request_irq(); a driver which pre-marks the IRQ with
+irq_set_status_flags() skips both steps.
 
-You are right, it is not needed. The refcnt check in hv_uio_remove() is
-enough, and I will drop the hv_uio_release() part, which I could not
-trigger.
+Per-CPU and managed interrupts are excluded.  The affinity notifier
+keeps reporting the requested mask for the pending and programmed
+paths, as it does upstream: a consumer which stores the notified mask
+as the request (net/core does) must not be handed the filtered policy,
+or removing the partition later cannot restore the CPU.  A consumer
+which spreads work over several CPUs follows the mask the core asks
+the chip to program, irq_copy_programmed_affinity(): the request minus
+the runtime-isolated CPUs, or the automatic relocation.  The effective
+affinity is deliberately not used there; on chips with
+IRQD_SINGLE_TARGET it is one CPU, and a reverse map built from it would
+collapse to a single entry.  Patch 10 converts net/core and
+lib/cpu_rmap.c.  A driver which registers its own irq_affinity_notify
+callback and steers hardware to a single CPU (bnxt TPH) is left
+unchanged here; it keeps following the notified request, and
+converting it needs a per-driver decision about which CPU actually
+handles the interrupt.  The other custom callbacks (i40e's polling
+check, the mask caches of ionic, funeth, hfi1, qla2xxx and qedf) are
+left on the request for the same reason; only the reverse-map
+consumers are converted.
+The notifier is scheduled from the reapply path as well, and a deferred
+move is reported when it is queued and again when the pending mask has
+been programmed, so a consumer which follows the programmed mask
+converges on the new target.  A CPU which enters isolation re-applies
+the interrupts which have a notifier consumer even when the chip
+already targets another member of the request, because the policy mask
+lost that CPU and a reverse map has to drop it.  Without a notifier
+nothing observes the change, so the chip is left alone.  An explicit mask which loses every
+online target is not relocated and keeps its request.  When a CPU leaves a
+partition the preserved request is handed to the irqchip again even if the
+current effective mask still intersects it, so a chip which can place the
+interrupt elsewhere includes the returning CPU and the notifier and the
+IRQ threads see the restored request.  A single-target IRQ is no
+exception: x86 marks its vector IRQs IRQD_SINGLE_TARGET, so the chip
+keeps the current target, but the re-apply still restores the reverse
+map and the thread mask.  A broad mask whose IRQs were all evicted to
+one housekeeping CPU therefore stays there physically until a balancer
+or an explicit affinity write moves it.  An automatic IRQ whose whole
+request became isolated is different: the fallback moved it outside the
+request, so its current CPU is not in the mask and the chip does move
+it back when the request becomes placeable again.  A CPU which returns
+also completes an automatic fallback which had parked an interrupt
+outside its requested mask after -ENOSPC.  A threaded IRQ escapes to
+the requested mask when its delayed hardware move still points at a
+runtime-isolated CPU; the move marks the IRQ threads when it is queued,
+not only when it completes.  Reapply runs under cpuset_top_mutex ->
+irq_isolation_mutex -> cpus_read_lock -> sparse_irq_lock -> desc->lock,
+with the CPU hotplug read lock taken once around the static key update
+and the reapply walk.
 
-> > +     }
-> > +     put_device(uio_dev);
->
-> This feels wrong, how is this code working at all today without this
-> reference count decrement?
+Points for maintainer feedback:
 
-It pairs with the get_device() added above uio_unregister_device().
-hv_uio_channel_cb() uses info->uio_dev, and if the file is closed right
-after unregistering, uio_release() may free the uio device while the
-callback can still run. The reference keeps it until
-vmbus_disconnect_ring() returns.
+  - Placement provenance: a bare irq_set_affinity() is explicit, the
+    hint API keeps automatic placement, and core code which manages an
+    affinity on a driver's behalf uses irq_set_affinity_auto().  The
+    helper is not exported and its only consumer is net/core (patch
+    10), so no driver changes.  A tree-wide audit of all 69 bare
+    irq_set_affinity() call sites confirms that none binds a
+    multiqueue NIC queue (they are per-CPU PMU/timer/portal,
+    irqchip/MSI-mux, or explicit management pins), whereas multiqueue
+    drivers already use the hint API (129 call sites tree-wide, 69
+    under drivers/net) or core-managed NAPI/PCI affinity.  Is that the
+    preferred shape?
 
-> And why does pdata have a reference count independent of uio_dev?
+  - Hierarchy contract for IRQCHIP_AFFINITY_FILTERABLE.  Every level
+    of the parent chain which implements .irq_set_affinity has to
+    declare itself either FILTERABLE (the level which programs
+    delivery) or PASSTHROUGH (a forwarder which derives no state from
+    the mask); an unmarked level keeps filtering off for the whole
+    chain.  This makes an unaudited domain default-off instead of
+    inheriting the capability from its parent.  On x86 the vector
+    domain is FILTERABLE and the IO-APIC, PCI-MSI, DMAR, HPET,
+    INTEL-IR, AMD-IR and HYPERV-IR levels, the Hyper-V PCI MSI parents
+    and the UV core domain are PASSTHROUGH.  ARM64/
+    GICv3-ITS would have to mark the ITS level explicitly before it
+    can be enabled.  Is this the
+    contract you want, or should a delivery level be able to opt in on
+    behalf of its children?
 
-It counts open files, so the channel is opened on the first open and
-closed on the last close (cdfa835c6e5e). The uio device's count also
-includes the registration, and the driver is not told when it drops.
+  - Trigger policy vs. genirq mechanism (LPC 2026 cgroup IRQ isolation
+    discussions): this RFC wires the filter directly to runtime
+    HK_TYPE_DOMAIN changes (DOMAIN_BOOT - DOMAIN) so existing
+    cpuset.cpus.partition=isolated users get unmanaged IRQ eviction out
+    of the box.  We are aware of the discussions around exposing a
+    dedicated cgroup knob or a separate housekeeping type for IRQ
+    isolation, and of the subsystem-specific queue management for
+    networking.  The genirq filtering and x86 vector mechanics in
+    patches 1 and 4-8 are intentionally decoupled from how the isolated
+    mask is configured, and can be switched to a dedicated housekeeping
+    mask or cgroup toggle with a contained change to
+    housekeeping_runtime_isolated().
 
-I will send a v2 without the flag, incorporating your comments.
+Testing:
 
-Thanks
+  - x86_64 and ARM64 build with W=1 and no warnings in the touched
+    files.
+  - focused KVM test, 8 vCPUs, with isolcpus=domain,2 and also without
+    boot-time isolcpus: automatic and explicit filtering, the
+    boot-isolated mask preservation, the -ENOSPC fallback, the
+    late-IRQF_NOBALANCING replay, the threaded IRQ escape, de-isolation
+    restore, the explicit pin and the empty-effective-affinity case all
+    pass.
+  - a QEMU boot with intel-iommu,intremap=on and an e1000e NIC: a
+    PCIe MSI-X IRQ behind INTEL-IR is moved off the isolated CPU when
+    its request is widened to include that CPU, which exercises the
+    FILTERABLE/PASSTHROUGH walk on the real PCI-MSI -> INTEL-IR ->
+    vector chain.
+  - scaling up to 4096 unmanaged filterable IRQs, all evicted from and
+    restored to the isolated CPU, adds ~1 ms (~0.24 us/IRQ) over the
+    ~8.5 ms no-IRQ baseline; the cpuset write path remains dominated by
+    housekeeping_update().  Those are whole-request evictions: the
+    fallback left them outside the request, so the chip moves them back
+    on de-isolation.  A broad mask which was only narrowed is the case
+    which is not re-spread.
+
+Boundaries:
+
+  - managed IRQs, queue reallocation and APIC vector compression are
+    out of scope;
+  - x86 APIC without interrupt remapping migrates on the next
+    interrupt;
+  - irqbalance must be disabled from boot: stopping it later does not
+    restore the automatic placement of the single-CPU /proc pins it
+    already wrote.  Writing a broad mask back keeps it explicit but
+    still filters the runtime-isolated CPUs; only an IRQ whose entire
+    online mask is isolated loses the fallback to other housekeeping
+    CPUs.  A balancer which reads cpuset.cpus.isolated is the
+    alternative; it cannot close the window in which a driver calls
+    request_irq() or pci_alloc_irq_vectors() while the container is
+    already running, and there is no balancer on a no-daemon edge
+    system.  The kernel-side filter covers that window;
+  - de-isolation hands the preserved request to the irqchip again and
+    restores the reverse map, but does not force a re-spread.  A
+    single-target IRQ (x86 marks its vector IRQs IRQD_SINGLE_TARGET)
+    whose effective CPU is still in the request keeps that CPU, because
+    the x86 vector code does not move an interrupt whose target is
+    still valid; IRQs which were only narrowed (a broad mask evicted to
+    one housekeeping CPU) stay there physically after the partition is
+    gone, so a balancer which reads cpuset.cpus.isolated, or a new
+    affinity write, is needed to spread them again.  An IRQ whose whole
+    request was isolated is moved back, because the fallback left it
+    outside the request;
+  - on PREEMPT_RT the IRQ thread processes IRQTF_AFFINITY at the top of
+    its wait loop and blocks in set_cpus_allowed_ptr() until it has
+    been moved.  The wake-up is queued against the old scheduling
+    affinity, so the thread can still be scheduled once on the isolated
+    CPU before it migrates; the handler itself runs on the housekeeping
+    CPU.  Keep latency-critical RT tasks at a higher real-time priority
+    than the threaded IRQ default, or let the device settle before
+    entering the critical loop;
+  - only the x86 APIC vector chip opts in today; ARM64 is
+    compile-tested only, GICv3/ITS does not opt in yet.
+
+Kris Pan (10):
+  genirq: Add IRQCHIP_AFFINITY_FILTERABLE flag
+  sched/isolation: Add runtime isolation helpers
+  genirq: Track automatic vs. explicit affinity provenance
+  genirq: Filter unmanaged IRQ affinity against runtime isolation
+  genirq: Reapply unmanaged IRQ affinity on isolation changes
+  genirq: Align affinity notifiers and IRQ threads with isolation
+  genirq: Handle runtime isolation across hotplug and suspend
+  x86/apic: Support runtime IRQ isolation
+  sched/isolation: Publish runtime isolation to genirq
+  net: Keep core-managed IRQ affinity automatic
+
+ Documentation/admin-guide/cpu-isolation.rst | 102 ++++
+ arch/x86/hyperv/irqdomain.c                 |   4 +-
+ arch/x86/kernel/apic/io_apic.c              |   6 +-
+ arch/x86/kernel/apic/msi.c                  |   8 +-
+ arch/x86/kernel/apic/vector.c               | 105 +++-
+ arch/x86/kernel/hpet.c                      |   3 +-
+ arch/x86/platform/uv/uv_irq.c               |   1 +
+ drivers/iommu/amd/iommu.c                   |   1 +
+ drivers/iommu/hyperv/hv-irq-remap-x86.c     |   2 +
+ drivers/iommu/intel/irq_remapping.c         |   2 +
+ drivers/pci/controller/pci-hyperv.c         |   2 +
+ include/linux/interrupt.h                   |   8 +
+ include/linux/irq.h                         |  54 ++
+ include/linux/sched/isolation.h             |  42 ++
+ kernel/irq/Makefile                         |   1 +
+ kernel/irq/cpuhotplug.c                     |  12 +-
+ kernel/irq/debugfs.c                        |   4 +
+ kernel/irq/internals.h                      |  62 ++
+ kernel/irq/irqdesc.c                        |  10 +
+ kernel/irq/isolation.c                      | 623 ++++++++++++++++++++
+ kernel/irq/manage.c                         | 385 ++++++++++--
+ kernel/irq/migration.c                      |  10 +
+ kernel/irq/pm.c                             |  15 +
+ kernel/sched/isolation.c                    |  33 ++
+ lib/cpu_rmap.c                              |  32 +-
+ net/core/dev.c                              |  24 +-
+ 26 files changed, 1481 insertions(+), 70 deletions(-)
+ create mode 100644 kernel/irq/isolation.c
+
+-- 
+2.43.0
+
