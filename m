@@ -1,64 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098120;
-	b=z9Pf8a1irkQNJAkl+V1YpW/NB6AkFH5/gu+OjyqezHMX52grQNdxsO7Z4Kc4HWNuaIPG
-	 h9qfj0FN8jgVRnTR1JFRg+MRSZ01s3E3zFYK1lDyrKCSw+9TDwlZ+9nWgcYzquA8h03kJ
-	 mn6At3iZ5PXMObBuz0tvErNeaxxZyx+DX28CyaKGnBkdPV1gP8//qpoOxtz307+PY1aLe
-	 TZiYk53u7rVYp55d7P84fjvuWHNoZCus+0vpI73+j2jKEeCFbjEof1QKeT3a5zduAQ8wW
-	 gX3FJGKzqlOIImMZFCcZg9puComc3sRUPHvzplTyyTMFS7mCiLXKWct3+04Mms6zq1g==
+	t=1796099818;
+	b=UDc9G4VhA2cHxcdlzN77tdQ3n1Tc5kDWxm3EjAN3BGCl2BLidyrkAKZMFgL+gw1DURXc
+	 tAqFQF4cRh93GH+SCRJxu5S8S3+Aq+flzA+fkyT0dony9Omz5bm5z59xflx1HZ0bDs22B
+	 XqHxFORNhOOC011AnTTvwL4QW1s8SL/cjGd1kxjTMXJ9oWMYI9gzSYRVGaSEAv35DuI+R
+	 EGJQ9z+ED2RROiSzfhwwTdzdCP8SpvTftIt/lkZAkjVeoUbnubYX1EDoIoiVPZSnUvyHF
+	 xCdo92B/+OWCKbphFJiCLTY99hLb3IEk81I81Wh2vuqJ4+t+hYE8dqPcJ4TGxncsWCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098120;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=OH6emWhnszU2WzbOmWZtFoc0J6+hbNA7zYKQedy3c3Pr40gseVHCU9lYkTT7SszwLnSN
-	 1byuaymdBzXvCWyregUFvnKnaOV+5PEOA8cJgdj5OZ6s3BzwYCYy9dOkKBFqPWf+iKIi7
-	 Lw38auE2uhlMzVIRbgOy2jscji/WzcVF40czuprjMv3HQzLNDnBm4nP8ZHLzaVoFpjku7
-	 /BRhjTknSyCUhgWJwceXn1DJnTC6t7A5v4Ir7WzOfwBdc06M21oBMcBKVTG7bgfLNZihi
-	 r3vft4nINNmRyR6qFUJ6WFB9pf99znKxfyk/QPpLFC/qXHiVTec2Df6AkM+vgmj2xvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099818;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=h+tZaWmZkmtsgQdkJx9LYtoYJ8JRzOPyVHVWT+H/bLE=;
+	b=zFBQgoLzqSbkzcj7zn2UmJlEs379PWsEf+6RKX5jETk6oKUEx2RN/pAHRCbYeB3SAIJe
+	 SjZ7fcviwqdtNvJ7UNnLICYj4H3rXg1pe0AoQu4A2C21PqVq7wAByfh0TlMQPecCGvLhB
+	 c0AtoUu5Zu43u0s7XoVmEHIQxNdvy5aLJE5vyYoEX1QWC8QA2zdE5YK/8pYF05UunmXIb
+	 H7J1FUQMX0aRZIMBb5Rnf65UY3T/5T4fLLYi/weALu3EIcEtlLyooFw/Y34n6EoiMY3nD
+	 UUON/26FoRtYzoTV8S+DUgNYNFIyXnNsvCqv1y5UBxWWm4VsBnFBQFe6i+nBSpnaoPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYjw2cHJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17FAB606A31A;
-	Tue,  1 Dec 2026 04:08:40 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jigqvtHW;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5053E606A320;
+	Tue,  1 Dec 2026 04:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5053E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYjw2cHJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5322E1F000C1;
-	Tue,  1 Dec 2026 04:08:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796098119;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eYjw2cHJTqMEx86FmKZun64PKESUb1CrYOgj/vZiA6GjJI/+wwdGLcw7phZ46J+GM
-	 cs/w4o9vcH+9px3ntes7X0kg07CNz4Lsy91cXFw8a0OcjRkAvFY3b703WAv9QHKxqy
-	 Y7g42u0zgAXiq6HgZMgxd5XW74TVaecEpBrBgZJDJ5JMqoh6z7MbOI4icCsZZewruL
-	 bUwCyVgreoOw2YEF6z6DvZG5SqBC1vNY+b8G29k4n6gBaiLta/JgyzCVuZcv1O/Cmy
-	 EoqolJ5+BybiQbf0MIpsxiAco87M5bKQPqhpMfMRd23zs6JEigeAAUvspk6NKwwvRF
-	 iejl/SDSZMNbg==
-From: netdev-bot+sinfo@kernel.org
-To: Wei Hu <weh@linux.microsoft.com>
-Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
- davem@davemloft.net, pabeni@redhat.com, edumazet@google.com,
- andrew+netdev@lunn.ch, jgg@ziepe.ca, leon@kernel.org, haiyangz@microsoft.com,
- wei.liu@kernel.org, decui@microsoft.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, ernis@linux.microsoft.com, stephen@networkplumber.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- gargaditya@linux.microsoft.com, kees+treewide@kernel.org, kees@kernel.org,
- mawasthi@linux.microsoft.com, weh@microsoft.com, edumazet@kernel.org
-Subject: Re: [PATCH net-next v13 0/5] net: mana: concurrent HWC requests
-Date: Tue, 01 Dec 2026 04:08:37 +0000
-Message-ID: <179609811780.3305.13441355847769906346@kernel.org>
-In-Reply-To: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0@linux.microsoft.com>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.0@linux.microsoft.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=jigqvtHW
+Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.23])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 06E1E20B7167;
+	Mon, 30 Nov 2026 20:36:44 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 06E1E20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796099810;
+	bh=h+tZaWmZkmtsgQdkJx9LYtoYJ8JRzOPyVHVWT+H/bLE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=jigqvtHWTVFNbCP+2czNicrac9SQIN9lijiOEUZ6qXbQS6TXp5sVQbCfVyNf6T6/y
+	 GRCPs9VwPEF8TXf+WW/4rfPGUktrtt18ZSwtzSwXOiTXjynzQrVHZ7AetICe3aSIQ9
+	 oJ+3QJch1b8bBySBGwvv1j96Bok45+Wp+O13sn4M=
+From: Naman Jain <namjain@linux.microsoft.com>
+To: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	luto@kernel.org,
+	peterz@infradead.org
+Cc: dave.hansen@intel.com,
+	hpa@zytor.com,
+	riel@surriel.com,
+	mhklinux@outlook.com,
+	schandna@linux.microsoft.com,
+	namjain@linux.microsoft.com,
+	qq570070308@gmail.com,
+	houwenlong.hwl@antgroup.com,
+	zhouchuyi@bytedance.com,
+	jgross@suse.com,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/5] x86/hyperv: Reject unrepresentable TLB flush VP sets
+Date: Tue,  1 Dec 2026 04:36:38 +0000
+Message-ID: <20261201043642.1054258-2-namjain@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201043642.1054258-1-namjain@linux.microsoft.com>
+References: <20261201043642.1054258-1-namjain@linux.microsoft.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -68,30 +79,37 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+cpumask_to_vpset_skip() returns zero if hv_max_vp_index is at least
+4096, beyond the range of its sparse VP set. Treat zero as an error
+instead of issuing an extended flush with an empty target set.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This makes hyperv_flush_tlb_multi() fall back to native flushing,
+matching the extended IPI path.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+This is a defensive check and the issue is not seen in practice.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+---
+ arch/x86/hyperv/mmu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+diff --git a/arch/x86/hyperv/mmu.c b/arch/x86/hyperv/mmu.c
+index cfcb60468b01c..1ea57d642faa4 100644
+--- a/arch/x86/hyperv/mmu.c
++++ b/arch/x86/hyperv/mmu.c
+@@ -199,7 +199,7 @@ static u64 hyperv_flush_tlb_others_ex(const struct cpumask *cpus,
+ 	flush->hv_vp_set.format = HV_GENERIC_SET_SPARSE_4K;
+ 	nr_bank = cpumask_to_vpset_skip(&flush->hv_vp_set, cpus,
+ 			info->freed_tables ? NULL : cpu_is_lazy);
+-	if (nr_bank < 0)
++	if (nr_bank <= 0)
+ 		return HV_STATUS_INVALID_PARAMETER;
+ 
+ 	/*
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
