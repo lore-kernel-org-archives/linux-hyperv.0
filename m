@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796100284;
-	b=B375kPDx1mNdc5/VfH/lVd/GDw4Ks5DZTWsbf5ofEhGHiDXUDC3yXa9mB00eRZv9MEJa
-	 KogErLqTHDRG6KgtWPfQP82WBPwKHG/DkEO4SgT4/MQGN1Z3F7v4P0g/Ufk0+/+jGVYDM
-	 4yKkVNZzvBLQ2wMZ7b6uNQPL/KWwlESc4NskGkWrRqxnD256MF6BHGQxMMWeDlU9/pIu9
-	 ZkhsV30tIdnmOClTLI6BeowkV9iaZoIsdy6Gz13V4uXC5Qcr++paNc+yElp06+em5NOpk
-	 70xI94TLx2GnhlR1Rf/5UFSmzTb3KRYWHt8mDpFRDw+KtWCJONN4Ir9Oq0xpolmHUAg==
+	t=1796100819;
+	b=1wrtohulS+H30XcW8QstzGbN0hn1p5g4LhjFrUdWcxGgReNrBJjQkIQhIWTirOBT/06B
+	 hBQ3M8cSbv2cnZt5gDPzVs0hoa1MED6uoDCIWxnb+B6MUzz0zqfOQe3Zs3kgvh+w/bKnA
+	 pFcCtnxNe/52LIX38NJOKRhY/j16BIXT5UgolUF2i3kZkftCN77Gk1b36SojASPajAyrG
+	 16rz7zuFmTjl16lAZiye6+eUmawLXwgFoHocC2RZW6U57Pm1wahnV+xBRUSeh2NJLWeiB
+	 TbP5OZSG39xK0FkNRP9V6EmVDFMtodBYbgcsapqbZ1r+NpoLKWzciPg/XE9gfVgNnIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796100819;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Mj34/i/ntf5fkPmZfqzCwfImVQ6OT+LPY9dQU3IJNDE=;
-	b=hik8Ytte+jUTQb7AoJhzKEfBcH7Cn3CXUvAeQcwnVwhLSreVhr2Jiwu39mFrnSe9kdYD
-	 KJPrKj8nD83lhFs5wICY8SCwUxT8J453HM8sSMaSceOumqAme28XFpqoSK9kynfsluGdC
-	 FFc8CoQ+1xRFDfU1VQlzn5HFMpvOxFb4ZsdH/SQAC9qI/NYaeUOCPwLrUntPfbkBi9xZ7
-	 bTiJ5C3rbCi3HmR4YmdsrEQGkW+hrdFY+ELAxc5wAPMFsv5Wyw0x1ldy0c6rVn/GGta79
-	 7/nbm4m6vjQE2ag9rfWNid2anzf7YxzITISUji3FOJFJhERwU20MPhqGKdy4IknkDug==
+	bh=fO3OlCeTTXJzwD2SR8WxAL8jsutS3+ZV1YlbAIz6zAE=;
+	b=kVVDJZobOrNyqCUhplTodxrQqm4gqOzbFS/LejALzWnR7q7LVLdL5No/5cutinGO7FNW
+	 vJUHpfgUT25ePnZNJ9gHENVTrxHPpE3WIrHXMWfQyFx0XhbDNO2PtivMRmQgNvttDSAZX
+	 TL5Sfz2Ch/Sw66gcuG12AmRWlfzzEoO/36umUIoZ/hIoa+ThJUC6roHw9nHP5+d3GyQzE
+	 A7Q1CBiLzWARTgPJFFltlHN1LzB8ktUGnAka/3CFqZEj1Ofa2wbcF2oqvxLeP8VbSyRcG
+	 JeJNNrb79hxkQQXJNl8EUgFQu8J2P1jXxq0Dx36Y7Khs7aF9PTHlkWv9JD5Wo1j1J+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upy8hmwV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evb+tMsl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D78606A31A
-	for <linux-hyperv@vger.kernel.org>; Tue,  1 Dec 2026 04:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17BA5606A31A
+	for <linux-hyperv@vger.kernel.org>; Tue,  1 Dec 2026 04:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Upy8hmwV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D18641F000C1;
-	Tue,  1 Dec 2026 04:44:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=evb+tMsl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AEA91F00893;
+	Tue,  1 Dec 2026 04:53:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796100283;
-	bh=Mj34/i/ntf5fkPmZfqzCwfImVQ6OT+LPY9dQU3IJNDE=;
+	s=k20260515; t=1796100818;
+	bh=fO3OlCeTTXJzwD2SR8WxAL8jsutS3+ZV1YlbAIz6zAE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Upy8hmwVjQkaOdgFFTaIbYV7Wss5482A5EbDrGVmM3GMh1E0WAnwkEYVKCpF3AA0N
-	 We2v93PVMs9/WxIiCgfRfv1SvTKg0orQ/8+vHa840T18ZxfBBPXFPSh4Tocz0alWx0
-	 YeuTUSO6S/i/oQnPRIcsbx0/FeunpEkvflqbfqwlOZcqShf97Xtxm3Q4MKTZg+6hlL
-	 xSXFvkbvV9O9bnzse4swygAv/oSWG/kaxD9+1yztPq1+0iCCbVC5/iFjPKnoSn0bHf
-	 f5TbBoIHPf4fust+pKL22drvzexUq1s8IqLPwYzXFeNKAF6dlhnS28mALH3iGkCyQt
-	 r3vHXTsyN0h2g==
-Message-ID: <sashiko-outbox-242536@kernel.org>
+	b=evb+tMslT1hxoKY9kRj2gRvzcZCNdvZ4ketpbaKgcZZHwFXuF5DAYKhEYJbdmtADY
+	 vCj/B573u7H//tv2EH6deVCdJiyN1z+M7JnVf2kduwKU50R7kpA5mEle7dEdj7ZyGh
+	 JxacPN2Wtd6j9aP7zlQpm1MFE+xjP5Wrh+/WW7yW0f1JQuNaFUHFTmN1mN+amruBOw
+	 K+iJYdeQRBBPJJxZvUnUksSkjz84raz2WEBXqgFdQZtu8MMX6cBxpe/QhkiH8Rzhq4
+	 N4UdorIYxi2kM9y3mbkoS2lSjXE6yH7esElOzM4m85rGxBhd57NQlE/StA+kdu0yt8
+	 UViwglO9SbB9Q==
+Message-ID: <sashiko-outbox-242546@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/5] x86/hyperv: Filter TLB targets before building
- hypercalls
+Subject: Re: [PATCH v3 5/5] x86/hyperv: Request mask cleanup when no remote
+ target remains
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Naman Jain" <namjain@linux.microsoft.com>
 Cc: linux-hyperv@vger.kernel.org
-In-Reply-To: <20261201043642.1054258-5-namjain@linux.microsoft.com>
+In-Reply-To: <20261201043642.1054258-6-namjain@linux.microsoft.com>
 References: <20261201043642.1054258-1-namjain@linux.microsoft.com>
- <20261201043642.1054258-5-namjain@linux.microsoft.com>
+ <20261201043642.1054258-6-namjain@linux.microsoft.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 04:44:43 +0000
+Date: Tue, 01 Dec 2026 04:53:38 +0000
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -63,44 +63,67 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] x86/hyperv: missing Fixes tag for commit 209954cbc7d0
+- [Medium] x86/hyperv: unthrottled mm_cpumask trimming in
+  hyperv_flush_tlb_multi()
 --
 
-commit ffd1be8a9bff8ab7dcfc38d55cedf5571c8c7235
+commit 23e911529adea55b9d5f4467fb5c265f2dce940f
 Author: Naman Jain <namjain@linux.microsoft.com>
 
-> x86/hyperv: Filter TLB targets before building hypercalls
->
-> SuperBench's eight-GPU PyTorch LSTM training on Azure MI300X VMs
-> regressed between Linux 6.8 and 7.0. Recreating DataLoader workers each
-> epoch caused host-to-GPU copy stalls and timeouts. Bisection identified
-> commit 209954cbc7d0 ("x86/mm/tlb: Update mm_cpumask lazily") as the cause
-> of the regression.
->
-> That change leaves a CPU's bit set in mm_cpumask() even after the CPU
-> switches to another mm. Native flush callbacks remove these stale bits,
-> but successfully taking the Hyper-V hypercall path does not run those
-> callbacks. A CPU running another mm need not be in lazy TLB mode, so the
-> existing lazy-TLB check does not exclude it. If the mask includes all
-> present CPUs, hyperv_flush_tlb_multi() selects HV_FLUSH_ALL_PROCESSORS
-> before checking individual CPUs.
->
-> Use should_flush_tlb() to build a per-CPU target mask before selecting
-> HV_FLUSH_ALL_PROCESSORS or either hypercall format. Keep the full mask
-> when freeing page tables, since should_flush_tlb() excludes lazy CPUs
-> that still need invalidation in that case. Retain the empty basic-mask
-> check because filtering can leave no targets.
->
-> This patch does not affect when trimming is requested.
->
-> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+x86/hyperv: Request mask cleanup when no remote target remains
 
-[Severity: Low]
-Since this fixes a regression caused by lazy mm_cpumask updates, should the
-commit message include:
+This commit falls back to native_flush_tlb_multi() with trim_cpumask
+enabled when target filtering leaves no remote CPUs in flush_cpus, and
+removes the redundant empty processor_mask check.
 
-  Fixes: 209954cbc7d0 ("x86/mm/tlb: Update mm_cpumask lazily")
+> diff --git a/arch/x86/hyperv/mmu.c b/arch/x86/hyperv/mmu.c
+> index 15809bb4a5ebb..c74d3f109aa13 100644
+> --- a/arch/x86/hyperv/mmu.c
+> +++ b/arch/x86/hyperv/mmu.c
+> @@ -102,6 +102,21 @@ static void hyperv_flush_tlb_multi(const struct cpum=
+ask *cpus,
+>  		}
+>  	}
+> =20
+> +	/*
+> +	 * If no remote target remains after filtering, request native cleanup
+> +	 * of stale, non-lazy memberships so later flushes can take the local
+> +	 * fast path when possible. Lazy memberships may remain.
+> +	 */
+> +	if (cpumask_any_but(flush_cpus, smp_processor_id()) >=3D nr_cpu_ids) {
+> +		/* Keep the caller's const request unchanged. */
+> +		struct flush_tlb_info trim_info =3D *info;
+> +
+> +		trim_info.trim_cpumask =3D 1;
+> +		local_irq_restore(flags);
+> +		native_flush_tlb_multi(cpus, &trim_info);
+> +		return;
+> +	}
+
+[Severity: Medium]
+Does forcing trim_info.trim_cpumask =3D 1 and passing the unfiltered cpus
+mask here bypass should_trim_cpumask()'s 1 Hz rate limit?
+
+hyperv_flush_tlb_multi() already branches to do_native when
+info->trim_cpumask is set by flush_tlb_mm_range(), so this block only
+runs when should_trim_cpumask() throttled trimming.  In workloads where
+sibling threads frequently run on remote CPUs and switch away between
+TLB flushes, forcing trim_cpumask =3D 1 on the unfiltered cpus mask causes
+should_flush_tlb() to match every stale non-lazy CPU in mm_cpumask(mm),
+sending synchronous trim IPIs and contending on mm_cpumask(mm) on every
+local-only flush instead of at most once per second.
+
+When the stale remote CPUs in mm_cpumask(mm) are in lazy TLB mode,
+should_flush_tlb() returns false even with trim_cpumask =3D 1, so passing
+cpus rather than flush_cpus does not clear them from mm_cpumask(mm) and
+instead makes smp_call_function_many_cond() rescan all remote CPUs in
+cpus and re-run should_flush_tlb() on every flush.
+
+Passing flush_cpus and info without overriding trim_cpumask
+(native_flush_tlb_multi(flush_cpus, info)) would flush only the local
+CPU without IPIs, hypercalls or remote CPU rescans while leaving
+mm_cpumask trimming to the 1 Hz should_trim_cpumask() path.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201043642.1054=
-258-1-namjain@linux.microsoft.com?part=3D4
+258-1-namjain@linux.microsoft.com?part=3D5
