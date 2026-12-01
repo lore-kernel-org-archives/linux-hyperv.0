@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796080500;
-	b=dc26UDV6YKSYgtFaTj1ucZSNoAvmjdINA6FVywzLsWPghoDsTS0CrMMRwBgqYqjTYyZB
-	 1UzGAt8L1hHOsj+QQgoIJSrzr3pKR6t0vhl5FTzCt+MTNKoofi5+x4mMa6Y2EFZxO1dZW
-	 itO+NXFPXlUEtmHWMRRs5ZbNRPFnftGTqhfZd0QRWnXYIZQGBOLGCzSnvQburA/r1718Z
-	 BPALFJGzKlo+jgR7QRV9iBjSi2uYp81tB9AdQV9UB0fa8NU9CxNlm3yIztHwYEW2QEwcJ
-	 vltkDS011cTkeG2A2yn2CT7yiqKkhN3/QxO1iwuDcm8xdi6VqevLwEUg6dfwW1uPOwQ==
+	t=1796096511;
+	b=1sGOx590uQmivQacnpzU5stDu0j5Je7EEANVXplXwOHAHlw1zeRGCzARLDU4sBEW5h2S
+	 jrpuqAwLT4gCivXcL+tYoCm7AftQAKDoGjt3lu0Nkbv7WhHhdWTQQN2dWiF1k4iwj7IgN
+	 cFv7jLwrpsplDunKsBiv/DnaIsmTgKQSRqZhhbWr0H+ZuREVFNiPb86gwBAefCDweUcjR
+	 QfoIYTubIJottCEGIj78gPeFidlQDF+fbf+INBERhIC6a+ZTR7O3lwhrj6plOYNgPQWKv
+	 AuVS4xj0LdUAD8o/0OsmUK8dW+GTqbxcEvGTCOHqTfuAgBpE7R3TRzdA9j9PBC8f74A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796080500;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=uSUqMSTec3NAgHCQe6EsIdq4k6wfzPEuEtWnqJlS0E4=;
-	b=LW8hdizPl2nPN0ea2CbaSFFz7zt0TTB7D+Gy+BEfPzPhmw0WfjGVV+0A63uk0epumOAL
-	 EJdltwsohhQgXaUgPfeSnCM1b0vWvApEBEpATDqMoG3iEpYeKolfyBEVy2ikPV3wH4aKd
-	 VKosCtsqdrFO/FKkeeXBp1TITZ1KoDpRo40Olb+7pcDoqwHGDKn9xzSt9Bon6nLPF3/JF
-	 5lM/VidkFg+Onot9cuzF8GXR3z6JQbVCVYkpp2/WjILroFNb+V4BzYD1mOmzZIgfYYfZC
-	 Pw8AGSlGyLu/5nM5rEksauuglUiUxaK/JZNT866QUZuUxUs6l6LXJp0LeLeDZrn4W5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096511;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jWU85q4P+eWhblogYZT3fQM0ObA/Vin+toKsy9aJOLM=;
+	b=q9ox4qP09/zUK9t6xmzn8D8cW9+vlC2JLEOgtaLNKtYxP6koOVLNTtFm6qZW/meNfJX2
+	 ltnWwAc3ZrgV/563TufBPrtmIHzItkJxpGdOEFHzwIwvzxjcM7qnMbej41CiEbuqvwXjv
+	 +nQKGIwiLW0BwJJr95rzgIQ32MQPEjPRmLwUAD2GO4Sl1md2QSOOXY3g5se/S73/ZI/5s
+	 AtqMUCQjEPdgHqhfi3IBLHbpOWQOGO5gKzC8fxlk4Z5/QGdH1UZLLKFl9tjxZbFmWb25Y
+	 B8goZbuNhf+EhjuKvFEc42FZNDtfkdPXBK9GTjvY+48+wZP1LYmuux6ZENypZJZjMEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kukPTDc9;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CC542606A32A;
-	Mon, 30 Nov 2026 23:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC542606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cvf/ljam";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D77F606A331;
+	Tue,  1 Dec 2026 03:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kukPTDc9
-Received: by linux.microsoft.com (Postfix, from userid 1216)
-	id D54C320B7166; Mon, 30 Nov 2026 15:14:51 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D54C320B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796080491;
-	bh=uSUqMSTec3NAgHCQe6EsIdq4k6wfzPEuEtWnqJlS0E4=;
-	h=From:To:Cc:Subject:Date:From;
-	b=kukPTDc98d+CgE4MgBKRZEOvd6+vh9B1BJ/Qe74kqjb1cicQEc6UhanK6fmZPi+yM
-	 g3zNNvHTdeXSPYZzRyhN0hPbuAIgznABTMPS1l5R+LN04de15DLe1Gfn3KRCGp7xff
-	 5QR7HWzvqKx2TbBxbVR97vqk6z0UBN5grzuk4mTY=
-From: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-To: netdev@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Wei Hu <weh@microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-Subject: [PATCH net-next] net: mana: add UDP segmentation offload support
-Date: Mon, 30 Nov 2026 18:14:09 -0500
-Message-ID: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cvf/ljam
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6ADB1F00919;
+	Tue,  1 Dec 2026 03:41:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796096511;
+	bh=jWU85q4P+eWhblogYZT3fQM0ObA/Vin+toKsy9aJOLM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cvf/ljamnK+QSmhFtXrUUUgKgVXO6D1fpF6Yh8DpNqMIMDUZbrisaPsfoc+SatTcW
+	 DhmGdK77P9kXYy2xQS1SY9Y/vPEzpcQgNBicFpENvwPbalNKFWVJ/SrJY8KcremZ9v
+	 jJhi4ugNIGSduMXKMEtdCDLjIUWT+x04uLw8wnStfeacIRKm89gfX4R+iFpd30juC9
+	 +wODcXrlnIyulpHk379sokBcdyVCREvfr+aZa4yFthPYDT03F70gLucI/drz/ENWiW
+	 DoVPoNvzQ3jAmiJrYfRW+FUzaWN7FcCUyg7jzFDztfPzfmK2j+uMtaTo7uLoUAtGwk
+	 ps6D37DiqfTHQ==
+Message-ID: <sashiko-outbox-242460@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 05/10] genirq: Reapply unmanaged IRQ affinity on
+ isolation changes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kris Pan" <kris.pan@intel.com>
+Cc: linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130033709.2704805-6-kris.pan@intel.com>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
+ <20261130033709.2704805-6-kris.pan@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 03:41:50 +0000
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -68,154 +60,282 @@ List-Subscribe: <mailto:linux-hyperv+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The hardware segments both TCP and UDP. In LSO mode it takes the L4
-protocol from the parsed header, rewrites the IP total/payload length,
-the IPv4 ID and the UDP length of each segment, and computes the L4
-checksum from scratch. However, it reports a non-fatal error if neither
-the TCP nor the UDP checksum offload bit is set in the TX OOB.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] genirq: trapped auto-placed IRQ not moved in
+  irq_reapply_affinity()
+- [Low] genirq: dead and inverted trapped checks in
+  irq_isolation_needs_reapply()
+--
 
-Advertise NETIF_F_GSO_UDP_L4 and, for SKB_GSO_UDP_L4 skbs, set
-comp_udp_csum instead of comp_tcp_csum and seed the UDP checksum
-rather than the TCP one. Everything else, including the header size
-calculation in mana_get_gso_hs(), is shared with TSO.
+commit 14a3c1ca3828631268f1df40b6be7e180646bfa2
+Author: Kris Pan <kris.pan@intel.com>
 
-Advertise this change to the PF with the new driver capability flag
-GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD.
+genirq: Reapply unmanaged IRQ affinity on isolation changes
 
-Tested between two Azure Standard_E372is_v7 VMs on different hosts,
-where the MANA device is the VM's only network interface. The changes
-below are relative to the same kernel with tx-udp-segmentation turned
-off.
+This commit tracks changes to the runtime-isolated CPU set and walks active
+unmanaged interrupt descriptors to reapply their requested affinity masks w=
+hen
+affected by an isolation update.
 
-udpgso_bench_tx, one sender pinned to a CPU, 61600 byte sends split
-into 1400 byte segments, median of three 10 second runs:
+> diff --git a/kernel/irq/isolation.c b/kernel/irq/isolation.c
+> index af7244ce181a4..4ff45da90f909 100644
+> --- a/kernel/irq/isolation.c
+> +++ b/kernel/irq/isolation.c
 
-                 throughput  CPU per byte
-  IPv4                +307%          -84%
-  IPv6                +348%          -84%
-  IPv4 zerocopy       +498%          -80%
-  IPv6 zerocopy       +190%          -79%
+[ ... ]
 
-CPU is the user plus system time of the sending process. With USO a
-single sender is no longer CPU bound. Its throughput varied widely,
-both within and between runs, but its CPU time per byte did not.
+> @@ -221,3 +239,248 @@ bool irq_isolation_widen_mask_full(struct irq_desc =
+*desc,
+>  	return !cpumask_empty(out) && !cpumask_subset(out, mask);
+>  }
+> =20
+> +/*
+> + * Return true when @changed contains a CPU which left a runtime-isolated
+> + * partition and is part of @affinity.  Such a CPU was filtered out befo=
+re
+> + * and is a valid target again.
+> + *
+> + * Must be called under RCU read lock.
+> + */
+> +static bool irq_reapply_restores_target(const struct cpumask *changed,
+> +					const struct cpumask *affinity)
+> +{
+> +	unsigned int cpu;
+> +
+> +	for_each_cpu_and(cpu, changed, affinity) {
+> +		if (!housekeeping_runtime_isolated_cpu(cpu))
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+> +/**
+> + * irq_isolation_needs_reapply - Does @changed affect this interrupt?
+> + * @desc:	Interrupt descriptor, desc->lock held
+> + * @changed:	Old/current difference of the runtime-isolated set
+> + *
+> + * A change may isolate a CPU the interrupt is running on, take a CPU out
+> + * of the requested mask, return a CPU to it, move the programmed mask, =
+or
+> + * leave an emergency fallback outside the request while isolation is
+> + * going away.  Only the interrupts where one of those applies have to be
+> + * re-applied; everything else keeps its programming untouched.  A CPU
+> + * which enters isolation while it sits in the request changes the policy
+> + * mask even when the chip already targets another member, so a register=
+ed
+> + * notifier has to run and the reverse map has to drop it.  An automatic
+> + * placement which sits outside its request is in the emergency fallback;
+> + * its mask follows the housekeeping set, so every change reaches it.
+> + *
+> + * Returns: true when the interrupt has to be re-applied.
+> + */
+> +bool irq_isolation_needs_reapply(struct irq_desc *desc,
+> +				 const struct cpumask *changed)
+> +{
+> +	struct irq_data *data =3D &desc->irq_data;
+> +	const struct cpumask *eff, *affinity;
+> +	bool restored, trapped =3D false;
+> +	bool unaffected, needs_restore, notify_changed;
+> +
+> +	lockdep_assert_held(&desc->lock);
+> +	WARN_ON_ONCE(!changed);
+> +
+> +	eff =3D irq_data_get_effective_affinity_mask(data);
+> +	affinity =3D desc->irq_common_data.affinity;
+> +
+> +	rcu_read_lock();
+> +
+> +	/*
+> +	 * An automatic placement may be stuck on an isolated CPU, or
+> +	 * parked outside its request after the isolation went away.
+> +	 *
+> +	 * While isolation is active, an automatic placement which sits
+> +	 * outside its request is in the emergency fallback: its programmed
+> +	 * mask is derived from the housekeeping set, not from the request,
+> +	 * so every isolation change can change it.  Converge it even when
+> +	 * the change does not touch the current CPU.
+> +	 */
+> +	if (irq_affinity_is_auto(desc)) {
+> +		if (irq_isolation_active())
+> +			trapped =3D cpumask_empty(eff) ||
+> +				  housekeeping_runtime_isolated_intersects(eff) ||
+> +				  (!cpumask_empty(eff) &&
+> +				   !cpumask_intersects(eff, affinity));
+> +		else
+> +			trapped =3D !cpumask_empty(eff) &&
+> +				  !cpumask_intersects(eff, affinity);
+> +	}
+> +
+> +	/*
+> +	 * A CPU which left a runtime-isolated partition is a valid target
+> +	 * again.  Hand the full requested mask to the irqchip again even
+> +	 * when the current effective mask still intersects it, so a chip
+> +	 * which can place the interrupt on another target includes the
+> +	 * returning CPU, and so that the notifier and the IRQ threads see
+> +	 * the restored request.  The request itself is never changed.
+> +	 */
+> +	restored =3D irq_reapply_restores_target(changed, affinity);
+> +
+> +	/*
+> +	 * A CPU which enters isolation changes the policy mask even if the
+> +	 * chip is not delivering on it: the request loses a target, so a
+> +	 * consumer which follows the programmed mask has to be told.
+> +	 * Only the notifier consumer needs the update, and only it gets
+> +	 * the chip reprogrammed; an interrupt without a notifier keeps its
+> +	 * current target and does not pay for a hardware write.  While a
+> +	 * move is queued, the pending mask carries the newest request and
+> +	 * is the mask the notifier reports.
+> +	 */
+> +	notify_changed =3D desc->affinity_notify &&
+> +			 (cpumask_intersects(changed, affinity) ||
+> +			  (irq_move_pending(data) &&
+> +			   cpumask_intersects(changed,
+> +					      irq_desc_get_pending_mask(desc))));
+> +
+> +	rcu_read_unlock();
+> +
+> +	/*
+> +	 * A CPU which just left a runtime-isolated partition must pull back
+> +	 * an interrupt that was displaced away from it, even while other
+> +	 * partitions remain active.
+> +	 */
+> +	if (cpumask_intersects(changed, affinity) &&
+> +	    !cpumask_intersects(eff, affinity))
+> +		trapped =3D true;
+> +
+> +	/*
+> +	 * An empty effective mask means the chip does not report its
+> +	 * programming; treat the programmed placement as unaffected here
+> +	 * and let @trapped, @restored and @notify_changed decide.  A
+> +	 * change which does not touch the effective CPU and does not
+> +	 * change the request leaves the chip alone.
+> +	 */
+> +	unaffected =3D cpumask_empty(eff) || !cpumask_intersects(changed, eff);
 
-With 8 IPv4 senders, each on its own core, the total throughput went
-up by 432% while the senders' CPU usage went down by 51%. With the
-default 212992 byte send buffer, a socket can only have about three
-such sends in flight, so the rate also depends on TX completion
-latency. With net.core.wmem_default raised to 4 MiB, 8, 16 and 32
-senders all came close to the VMs' network limit, with 604% to 656%
-more throughput than software GSO.
+[Severity: Low]
+Are the two trapped assignments in irq_isolation_needs_reapply() doing what
+their comments describe?
 
-Uploads with msquic's secnetperf (which uses UDP_SEGMENT):
+In the irq_affinity_is_auto(desc) block, starting the OR chain with
+cpumask_empty(eff) makes the later !cpumask_empty(eff) check dead code and
+marks every automatic interrupt as trapped on chips that do not report
+effective affinity, which conflicts with the comment on unaffected below.
 
-                 throughput  CPU per byte
-  1 connection         +39%          -48%
-  8 connections       +104%          -56%
+In the second trapped check:
 
-IPv6 results were similar. Sending without GSO is unaffected.
+	if (cpumask_intersects(changed, affinity) &&
+	    !cpumask_intersects(eff, affinity))
+		trapped =3D true;
 
-NOTE: netvsc does not advertise NETIF_F_GSO_UDP_L4. On VMs with
-accelerated networking, where traffic goes through the netvsc device
-and is then passed to the VF, UDP GSO packets are therefore still
-segmented in software until netvsc supports USO as well. Where the
-MANA device is the VM's network interface, as in the tests above,
-this patch is enough.
+any CPU in changed & affinity that left isolation already sets restored =3D=
+ true
+via irq_reapply_restores_target(changed, affinity).  This check therefore o=
+nly
+changes the result when every CPU in changed & affinity entered isolation, =
+and
+because it also omits !cpumask_empty(eff), it triggers a reapply for explic=
+it
+interrupts without a notifier when eff is empty or was previously displaced
+outside affinity.
 
-Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
----
- drivers/net/ethernet/microsoft/mana/mana_en.c | 26 ++++++++++++-------
- include/net/mana/gdma.h                       |  6 ++++-
- 2 files changed, 22 insertions(+), 10 deletions(-)
+> diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
+> index 25f42256aeabf..76c8cb679f4cc 100644
+> --- a/kernel/irq/manage.c
+> +++ b/kernel/irq/manage.c
+> @@ -354,6 +354,66 @@ static int irq_try_set_affinity(struct irq_data *dat=
+a,
+>  	return ret;
+>  }
+> =20
+> +#ifdef CONFIG_CPU_ISOLATION
+> +/*
+> + * Reapply the requested affinity after a global isolation change.
+> + * Does not set IRQD_AFFINITY_SET.
+> + */
+> +void irq_reapply_affinity(struct irq_desc *desc, const struct cpumask *c=
+hanged)
+> +{
+> +	struct irq_chip *chip =3D irq_desc_get_chip(desc);
+> +	struct irq_data *data =3D &desc->irq_data;
+> +
+> +	lockdep_assert_held(&desc->lock);
+> +
+> +	if (!chip || !chip->irq_set_affinity)
+> +		return;
+> +	if (!irq_isolation_can_filter(data))
+> +		return;
+> +	if (irqd_affinity_is_managed(data))
+> +		return;
+> +	if (!irqd_can_balance(data))
+> +		return;
+> +	if (!irqd_is_activated(data))
+> +		return;
+> +
+> +	/*
+> +	 * The caller holds desc->lock, so the query sees a stable request
+> +	 * and effective mask.  Skip interrupts which cannot be affected by
+> +	 * the changed set; the pre-check in the caller is only advisory
+> +	 * and avoids taking desc->lock for clearly inactive descriptors.
+> +	 */
+> +	if (changed && !irq_isolation_needs_reapply(desc, changed))
+> +		return;
+> +
+> +	if (desc->istate & IRQS_SUSPENDED)
+> +		return;
+> +
+> +	if (irq_can_move_pcntxt(data)) {
+> +#ifdef CONFIG_GENERIC_PENDING_IRQ
+> +		if (irqd_is_setaffinity_pending(data))
+> +			goto pending;
+> +#endif
+> +		irq_try_set_affinity(data, desc->irq_common_data.affinity,
+> +				     false);
+> +		return;
+> +	}
 
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a8..b8c21e26a2aeb 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
- 		ipv6 = true;
- 
- 	if (skb_is_gso(skb)) {
-+		bool is_uso = skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
-+		u8 l4_proto = is_uso ? IPPROTO_UDP : IPPROTO_TCP;
-+		__sum16 *l4_check;
- 		int num_sge;
- 
- 		gso_hs = mana_get_gso_hs(skb);
-@@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
- 		pkg.tx_oob.s_oob.is_outer_ipv6 = ipv6;
- 
- 		pkg.tx_oob.s_oob.comp_iphdr_csum = 1;
--		pkg.tx_oob.s_oob.comp_tcp_csum = 1;
-+		if (is_uso) {
-+			pkg.tx_oob.s_oob.comp_udp_csum = 1;
-+			l4_check = &udp_hdr(skb)->check;
-+		} else {
-+			pkg.tx_oob.s_oob.comp_tcp_csum = 1;
-+			l4_check = &tcp_hdr(skb)->check;
-+		}
- 		pkg.tx_oob.s_oob.trans_off = skb_transport_offset(skb);
- 
- 		pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
-@@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
- 		if (ipv4) {
- 			ip_hdr(skb)->tot_len = 0;
- 			ip_hdr(skb)->check = 0;
--			tcp_hdr(skb)->check =
--				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
--						   ip_hdr(skb)->daddr, 0,
--						   IPPROTO_TCP, 0);
-+			*l4_check = ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
-+						       ip_hdr(skb)->daddr, 0,
-+						       l4_proto, 0);
- 		} else {
- 			ipv6_hdr(skb)->payload_len = 0;
--			tcp_hdr(skb)->check =
--				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
--						 &ipv6_hdr(skb)->daddr, 0,
--						 IPPROTO_TCP, 0);
-+			*l4_check = ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
-+						     &ipv6_hdr(skb)->daddr, 0,
-+						     l4_proto, 0);
- 		}
- 	} else if (skb->ip_summed == CHECKSUM_PARTIAL) {
- 		csum_type = mana_checksum_info(skb);
-@@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
- 	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
- 	ndev->hw_features |= NETIF_F_RXCSUM;
- 	ndev->hw_features |= NETIF_F_TSO | NETIF_F_TSO6;
-+	ndev->hw_features |= NETIF_F_GSO_UDP_L4;
- 	ndev->hw_features |= NETIF_F_RXHASH;
- 	ndev->features = ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
- 			 NETIF_F_HW_VLAN_CTAG_RX;
-diff --git a/include/net/mana/gdma.h b/include/net/mana/gdma.h
-index e17219a29fa5f..7d957241ee0c1 100644
---- a/include/net/mana/gdma.h
-+++ b/include/net/mana/gdma.h
-@@ -783,6 +783,9 @@ enum {
- /* Enforce min 1 usec, 1 frames for Interrupt Moderation */
- #define GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE BIT_ULL(33)
- 
-+/* Driver supports USO */
-+#define GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD BIT_ULL(35)
-+
- /* Capabilities in the PCI-only group below rely on dynamic MSI-X allocation
-  * and on the servicing and reset paths reached through
-  * mana_schedule_serv_work(). Transports that provide neither leave
-@@ -809,7 +812,8 @@ enum {
- 	 GDMA_DRV_CAP_FLAG_1_DYN_INTERRUPT_MODERATION | \
- 	 GDMA_DRV_CAP_FLAG_1_NON_CONTIGUOUS_BUFFERS | \
- 	 GDMA_DRV_CAP_FLAG_1_THROTTLED_EVENT_QUEUE | \
--	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE)
-+	 GDMA_DRV_CAP_FLAG_1_SET_MIN_INTR_MOD_VALUE | \
-+	 GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD)
- 
- #define GDMA_DRV_CAP_FLAGS2 0
- 
--- 
-2.56.1
+[Severity: Medium]
+Can an automatic interrupt that was redirected to a fallback housekeeping C=
+PU
+remain trapped on that CPU when the fallback CPU is later isolated?
 
+If all online CPUs in desc->irq_common_data.affinity (say CPU 2) are isolat=
+ed,
+irq_isolation_select_mask() redirects the effective affinity to a fallback
+housekeeping CPU (say CPU 0) while keeping desc->irq_common_data.affinity as
+{CPU 2}.  If CPU 2 is then taken offline, migrate_one_irq() sees that the
+effective mask {CPU 0} is still online and leaves affinity untouched.  When
+CPU 2 leaves the isolated set and CPU 0 enters isolation,
+irq_isolation_needs_reapply() marks the interrupt trapped and
+irq_reapply_affinity() calls irq_try_set_affinity() with {CPU 2}, but
+irq_isolation_select_mask() returns early because {CPU 2} no longer interse=
+cts
+the runtime-isolated mask:
+
+kernel/irq/isolation.c:irq_isolation_select_mask() {
+    ...
+	housekeeping_runtime_isolated(out);
+	cpumask_andnot(out, src, out);
+	if (cpumask_equal(out, src)) {
+		rcu_read_unlock();
+		return false;
+	}
+
+	auto_placed =3D irq_affinity_is_auto(irq_data_to_desc(data));
+	if (!cpumask_intersects(out, cpu_online_mask) && auto_placed)
+		irq_isolation_fallback_mask(data, src, out);
+    ...
+}
+
+irq_do_set_affinity() then intersects {CPU 2} with cpu_online_mask and fails
+with -EINVAL (or skips the -ENOSPC widening path because prog_mask =3D=3D m=
+ask when
+affinity is online but out of vectors), leaving the interrupt programmed on=
+ the
+newly isolated CPU 0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130033709.2704=
+805-1-kris.pan@intel.com?part=3D5
