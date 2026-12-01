@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796096513;
-	b=a5EoRmf32qo3s3E+Q4et9kTPbN7ZFRgdwOA73wx8i9wsaY0Z0tfulqfa0b9gzgIJS1GR
-	 qiAXIMICh8T9IgrKVRCnT2Xaj7wgDXeNUkARKMqlfBpBjB3ihEEW7cLzyCVXhfzeN30Q+
-	 M6UwN3h4+6aLDPmyIrBKSegW84NmilBem6GS0FcqhoD6iGQAEqQZge1nEd1z9W2yf323c
-	 TmaQqAXgkjxnLFnb/WLIgn1ATw7YLNlXyCRENogCY1wXKU3PnC/cH9f0a7g5U7M1h2VD3
-	 35x4jsy8Do6iNKAOkmQvuVEjm9/Knw3q3G6AGWqhHmmOGQXVYaWSkYQ+CMPdQYdrwPg==
+	t=1796096514;
+	b=KiLPkKpqWpQO50qmFVCjv1rEPS7jJtBeMHWlCC6CN/2zHvWLvlGp8yIh5eyLMxciNQbJ
+	 +saYMtLEeNpOLPE53AS3fiDql1tMw+GSwk0xPb9bPZUjPO6n4KdJzrkp4OPt3CY3kyD40
+	 H308SQvJjprvMfIWXxhIenf6yGn+YKGj1gH3Ndeqf7XhZPA+byIUAaArbZcTUxhi+IAco
+	 rIHz/tKF74Lf7DLuEtAIPdRve/jrn6mo/3wJbE+0vDwOQkI5LusltOFSmCMWx2zBNcO+Q
+	 4NDEvislfYet5zR9vl2zATQRPc5zQ1x8u0LQeWE9Bc8A1yhoo/EdPKZSnoGzZTwGDxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796096513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096514;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=E68h6Pr+0jYrxiB5B25RGdVwYUcEKFO0W+UJfqrP22g=;
-	b=bharAamgNXLe3LRfYgtbLoRZNDUuJQ95ibOfYIAbUXnyksvugc59rBlUUsw3HqlO04J4
-	 swhtmgDIG+3kia6zJSNpxF1Iuy4lGaWGrFaqeaNM/xSOx/zAqSRI7Q7eHrXDA5dLZCO/o
-	 1jyRfJgZqVONq0zc8ye8Dv3S5KnUXtF72ctvQqd6e3HHZT2U0EP/x64l2C4Mu8FTpBlzk
-	 B8rWmZ3MJNOby6a6DjsWH1KxJ7Us0xCwa/wr8k8a6siI9fcQIprg2sH9gulMGFtElZaL1
-	 PisMNXIucAUFdhXSIL1U1LbS/ICWNrzL0bNJv45LrrEgJ3XG3UriOOL/6Sscsf7D9xg==
+	bh=VehVvi/VfJ5AwYb0sHFWFLA0m0Gumb0JbSEORNmM/hY=;
+	b=z98HdYMOXrOAWnueRI6yetut7U/3uyCMv9Ep6gN5Ok37Ttebo6wmu+fSS3gHGiaayNhp
+	 tfxmCKaxAoUtXxZF7Y4rVdGQQxoHQ+1smXdh6uEijQ6LHXf2TbKLfIFDBqQ7VdOL8eZ7j
+	 MIqbEQCSLccaxzClzEESJg17AUTOPHujK85xshG1Ah6RlpLqAuaRp3VIoymlJFbY45o1V
+	 xxS5QKwR7V+aAVa1CAvA4yISd5evRjNaZQgfN/wKY0s43ltN5jIvYwF4pyPLjKyiHCjNe
+	 0T/CRh671jPyx0M45SpHcgtw+lVwVEztNwWJXqzi+yYRQe438xqfIldwF6a3/XHQSjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOldjaHk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmIWEz4j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9299F606A6B2;
-	Tue,  1 Dec 2026 03:41:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4FA606A327;
+	Tue,  1 Dec 2026 03:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QOldjaHk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E08D1F00925;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmIWEz4j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC22F1F00924;
 	Tue,  1 Dec 2026 03:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796096513;
-	bh=E68h6Pr+0jYrxiB5B25RGdVwYUcEKFO0W+UJfqrP22g=;
+	s=k20260515; t=1796096514;
+	bh=VehVvi/VfJ5AwYb0sHFWFLA0m0Gumb0JbSEORNmM/hY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QOldjaHkdCNa/r0EfbR5OJAW75X0tLOVQz3FQmJNP6qILqukrR2yoPHmkPLnMl9Bj
-	 OewNdTt2VxExQDsaRebk0471/seNxWdcs5m+6kZ/grIsVL24UyD+5oyt2AEEKJD0F2
-	 cwr7RdXJUqR6dGq38Wi/E4F+5oDLQ9gccG+25tpAE5Q6/7vpvCfxBLkg1zcLcAJxIV
-	 S95cLtjdIc5Szp5hwo4enyCwFbKsYM3YaDmbLAi1n4aFSJJPz6HNcg/zQy/RU7gA8C
-	 JS7d3RFz3kLjm0VTbDPx7Lz32cSf3FlQCv4g0s33Q5Y+2SzGB4sLuwM6N8osBWc9tD
-	 3IrOmFgaHnmCA==
-Message-ID: <sashiko-outbox-242463@kernel.org>
+	b=NmIWEz4jPKAk8sd1Z5rcOzE1T7KRb0mIuABjN4VgkFrN4OZmGrtfvwDdbunjb0pyO
+	 +hF3J3ahJH/nRdY0ypRMMCdY+BWkLJkgo9wlzYvsoq+Y6dbuAeUd/seYe5CFurT9nK
+	 /gjzKf6g61LcUWtVsj5zcZxl5V3Sel5/lQTVoIKlpTl0cE1azLuWQaFBgeBzGCmHZ3
+	 gOI/6ZNxS5DyWQeH6WxaECMt4BhpdvsKrkdSuE6/HCEBmdo/BYUtslqwPcRgIgCIjA
+	 KbIPD0mXABhhuHAvwAyn5HEY7qZrdZapj9B7zpLpgg+Utnw948rv+o1Wrjcirz/4NK
+	 DWXnGZ0TZQkcQ==
+Message-ID: <sashiko-outbox-242465@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 08/10] x86/apic: Support runtime IRQ isolation
+Subject: Re: [RFC PATCH 10/10] net: Keep core-managed IRQ affinity automatic
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kris Pan" <kris.pan@intel.com>
 Cc: linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261130033709.2704805-9-kris.pan@intel.com>
+In-Reply-To: <20261130033709.2704805-11-kris.pan@intel.com>
 References: <20261130033709.2704805-1-kris.pan@intel.com>
- <20261130033709.2704805-9-kris.pan@intel.com>
+ <20261130033709.2704805-11-kris.pan@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 03:41:52 +0000
+Date: Tue, 01 Dec 2026 03:41:53 +0000
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -60,260 +60,139 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] x86/apic: false vector exhaustion warning in
-  activate_reserved()
-- [Medium] iommu/hyperv: IRQCHIP_AFFINITY_PASSTHROUGH on hyperv_ir_chip
-  violates 8-bit APIC ID limit
-- [Medium] iommu/amd: missing IRQCHIP_AFFINITY_PASSTHROUGH on
-  intcapxt_controller
-- [Medium] x86/apic: assign_irq_vector_any_locked() widens mask without
-  retrying unfiltered affinity
-- [Medium] x86/apic: x86_vector_activate() sets move_in_progress without
-  vector cleanup
+- [Medium] net: napi_restore_config() clobbers explicit user IRQ
+  affinity provenance
+- [Medium] net: iavf_napi_poll() aborts polling on queues relocated by
+  irq_set_affinity_auto()
 --
 
-commit dc495b187e21e9e393bad75170473b7c2e9d34d3
+commit 0f2dab218632e320a8692e002bb91de0e36ea073
 Author: Kris Pan <kris.pan@intel.com>
 
-x86/apic: Support runtime IRQ isolation
+net: Keep core-managed IRQ affinity automatic
 
-This commit adds runtime IRQ isolation filtering to initial x86 APIC
-vector allocation in assign_irq_vector_any_locked(), opts lapic_controller
-into IRQCHIP_AFFINITY_FILTERABLE, and marks forwarding IRQ chips above the
-vector domain with IRQCHIP_AFFINITY_PASSTHROUGH.
+This commit switches napi_restore_config() to irq_set_affinity_auto() so
+core-managed NAPI IRQs retain automatic placement provenance across NAPI
+enable cycles, and updates CPU reverse maps in irq_cpu_rmap_notify() and
+netif_napi_irq_notify() from irq_copy_programmed_affinity() when runtime
+IRQ isolation is active.
 
-> diff --git a/arch/x86/kernel/apic/vector.c b/arch/x86/kernel/apic/vector.c
-> index bddc544653999..1848ef920caec 100644
-> --- a/arch/x86/kernel/apic/vector.c
-> +++ b/arch/x86/kernel/apic/vector.c
+> diff --git a/net/core/dev.c b/net/core/dev.c
+> index 88abf8ced9c5f..93a772d09d8b4 100644
+> --- a/net/core/dev.c
+> +++ b/net/core/dev.c
 [ ... ]
-> @@ -284,11 +304,44 @@ static int assign_irq_vector(struct irq_data *irqd,=
- const struct cpumask *dest)
->  	return ret;
->  }
+> @@ -7637,6 +7638,9 @@ netif_napi_irq_notify(struct irq_affinity_notify *n=
+otify,
+>  		container_of(notify, struct napi_struct, notify);
+>  #ifdef CONFIG_RFS_ACCEL
+>  	struct cpu_rmap *rmap =3D napi->dev->rx_cpu_rmap;
+> +	const struct cpumask *prog;
+> +	cpumask_var_t prog_mask;
+> +	bool allocated;
+>  	int err;
+>  #endif
 > =20
-> +/*
-> + * The isolation policy has to be evaluated against the descriptor's leaf
-> + * irq_data.  x86_vector_activate() runs with the vector level's irq_dat=
-a,
-> + * whose parent_data is NULL, so a filterability walk from there would
-> + * only see the vector chip and bypass the FILTERABLE/PASSTHROUGH contra=
-ct
-> + * of the intermediate domains.
-> + */
-> +static struct irq_data *irq_isolation_policy_data(struct irq_data *irqd)
-> +{
-> +	struct irq_desc *desc =3D irq_data_to_desc(irqd);
-> +
-> +	return desc ? &desc->irq_data : irqd;
-> +}
-> +
-> +static const struct cpumask *
-> +irq_isolation_affinity_mask(struct irq_data *data)
-> +{
-> +	const struct cpumask *affmsk =3D irq_data_get_affinity_mask(data);
-> +	struct cpumask *scratch =3D irq_isolation_scratch();
-> +
-> +	if (!scratch || !irq_isolation_active() || !irqd_can_balance(data) ||
-> +	    irqd_affinity_is_managed(data))
-> +		return affmsk;
-> +
-> +	lockdep_assert_held(&vector_lock);
-> +	if (irq_isolation_select_mask(data, affmsk, scratch))
-> +		affmsk =3D scratch;
-> +	return affmsk;
-> +}
-> +
->  static int assign_irq_vector_any_locked(struct irq_data *irqd)
->  {
-> +	struct irq_data *policy =3D irq_isolation_policy_data(irqd);
->  	/* Get the affinity mask - either irq_default_affinity or (user) set */
-> -	const struct cpumask *affmsk =3D irq_data_get_affinity_mask(irqd);
-> +	const struct cpumask *affmsk =3D irq_isolation_affinity_mask(policy);
-
-[Severity: Medium]
-Does activate_reserved() log a false vector space exhaustion warning when
-irq_isolation_select_mask() relocates an auto-placed interrupt off
-runtime-isolated CPUs?
-
-When all online CPUs in irq_data_get_affinity_mask(data) are
-runtime-isolated and irq_affinity_is_auto() is true,
-irq_isolation_select_mask() populates scratch with online housekeeping
-CPUs outside the requested affinity mask without updating
-desc->irq_common_data.affinity.  assign_irq_vector_any_locked() then
-allocates a vector on a housekeeping CPU, and activate_reserved() checks
-the new effective affinity against the unfiltered affinity mask:
-
-arch/x86/kernel/apic/vector.c:activate_reserved() {
-	...
-	if (!cpumask_subset(irq_data_get_effective_affinity_mask(irqd),
-			    irq_data_get_affinity_mask(irqd))) {
-		pr_warn("irq %u: Affinity broken due to vector space exhaustion.\n",
-			irqd->irq);
-	}
-}
-
-[Severity: Medium]
-Can filtering affmsk here leave apicd->move_in_progress set and leak the
-previous vector when a non-reservable interrupt is reactivated?
-
-When free_irq() deactivates an interrupt with !apicd->can_reserve &&
-!apicd->is_managed (such as a PCI MSI without per-vector masking),
-x86_vector_deactivate() keeps apicd->vector assigned on apicd->cpu.  If
-apicd->cpu becomes runtime-isolated while the interrupt is deactivated,
-a later request_irq() calls x86_vector_activate() ->
-assign_irq_vector_any_locked().  Because affmsk now excludes apicd->cpu,
-assign_vector_locked() allocates a new vector on a housekeeping CPU and
-chip_data_update() sets apicd->move_in_progress =3D true and stashes
-apicd->prev_vector without x86_vector_activate() calling
-vector_schedule_cleanup().  Under interrupt remapping (where .irq_ack is
-apic_ack_irq), irq_complete_move() is never called on delivery, so if the
-follow-up affinity setup is skipped (e.g. IRQF_NOBALANCING) or tries to
-move the vector again, prev_vector is leaked and subsequent
-assign_vector_locked() calls fail with -EBUSY.
-
-> +	struct cpumask *scratch =3D irq_isolation_scratch();
->  	int node =3D irq_data_get_node(irqd);
-> +	bool isolate;
+> @@ -7645,7 +7649,23 @@ netif_napi_irq_notify(struct irq_affinity_notify *=
+notify,
 > =20
->  	if (node !=3D NUMA_NO_NODE) {
->  		/* Try the intersection of @affmsk and node mask */
-> @@ -302,13 +355,52 @@ static int assign_irq_vector_any_locked(struct irq_=
-data *irqd)
->  	if (!assign_vector_locked(irqd, vector_searchmask))
->  		return 0;
-> =20
-> +	isolate =3D scratch && irq_isolation_active() &&
-> +		  irq_isolation_can_filter(policy) &&
-> +		  !irqd_affinity_is_managed(policy) && irqd_can_balance(policy);
-> +
-> +	/*
-> +	 * Take a single snapshot of the runtime isolated set for both
-> +	 * fallbacks below.  Reading it twice could observe two different
-> +	 * isolation states, and the scratch buffer is no longer needed by
-> +	 * @affmsk at this point.
-> +	 */
-> +	if (isolate) {
-> +		rcu_read_lock();
-> +		housekeeping_runtime_isolated(scratch);
-> +		rcu_read_unlock();
-> +	}
-> +
-> +	if (node !=3D NUMA_NO_NODE && isolate) {
+>  #ifdef CONFIG_RFS_ACCEL
+>  	if (napi->dev->rx_cpu_rmap_auto) {
+> -		err =3D cpu_rmap_update(rmap, napi->napi_rmap_idx, mask);
 > +		/*
-> +		 * Only runtime-isolated CPUs are excluded here.  Boot-time
-> +		 * isolcpus=3Ddomain CPUs must stay valid fallback targets,
-> +		 * exactly as without runtime isolation.
+> +		 * The notifier reports the requested mask; the reverse map
+> +		 * has to describe the CPUs the chip is asked to use, which
+> +		 * runtime IRQ isolation may have filtered or relocated.
 > +		 */
-> +		cpumask_andnot(vector_searchmask, cpumask_of_node(node),
-> +			       scratch);
-> +		if (!cpumask_empty(vector_searchmask) &&
-> +		    !assign_vector_locked(irqd, vector_searchmask))
-> +			return 0;
-> +	}
-> +
-> +	if (isolate) {
-> +		cpumask_andnot(vector_searchmask, cpu_online_mask, scratch);
-> +		if (!cpumask_empty(vector_searchmask) &&
-> +		    !assign_vector_locked(irqd, vector_searchmask))
-> +			return 0;
-> +	}
-> +
-> +	/*
-> +	 * The filtered targets are exhausted, or isolation does not apply.
-> +	 * Retry the upstream unfiltered targets, but only after the
-> +	 * filtered global set: an isolated CPU in the local node must not
-> +	 * be preferred over a housekeeping CPU elsewhere.
-> +	 */
->  	if (node !=3D NUMA_NO_NODE) {
-> -		/* Try the node mask */
->  		if (!assign_vector_locked(irqd, cpumask_of_node(node)))
->  			return 0;
->  	}
-> -
-> -	/* Try the full online mask */
->  	return assign_vector_locked(irqd, cpu_online_mask);
->  }
+> +		prog =3D mask;
+> +		allocated =3D false;
+> +		/* See irq_cpu_rmap_notify(). */
+> +		if (irq_isolation_active()) {
+> +			allocated =3D alloc_cpumask_var(&prog_mask, GFP_KERNEL);
+> +			if (allocated &&
+> +			    irq_copy_programmed_affinity(napi->irq, prog_mask))
+> +				prog =3D prog_mask;
+> +		}
+> +		err =3D cpu_rmap_update(rmap, napi->napi_rmap_idx, prog);
+> +		if (allocated)
+> +			free_cpumask_var(prog_mask);
+>  		if (err)
+>  			netdev_warn(napi->dev, "RMAP update failed (%d)\n",
+>  				    err);
 
 [Severity: Medium]
-Should assign_irq_vector_any_locked() retry the unfiltered
-irq_data_get_affinity_mask(policy) before widening to CPUs outside the
-requested mask?
+When runtime IRQ isolation relocates an automatic NAPI IRQ to a
+housekeeping CPU, does leaving napi->config->affinity_mask set to the
+unfiltered requested mask break iavf_napi_poll()?
 
-Replacing affmsk with irq_isolation_affinity_mask(policy) loses the
-unfiltered affinity mask.  When a requested affinity mask spans both
-housekeeping and runtime-isolated CPUs and the housekeeping subset is out
-of vectors, the fallback immediately widens to cpumask_of_node(node) \
-scratch and cpu_online_mask \ scratch=E2=80=94even for explicit
-(!irq_affinity_is_auto()) affinity masks and onto boot-time
-isolcpus=3Ddomain CPUs outside the requested mask=E2=80=94instead of fallin=
-g back to
-the requested CPUs.  Even if all non-isolated CPUs are exhausted, the
-final unfiltered fallback only tries cpumask_of_node(node) and
-cpu_online_mask without ever trying the unfiltered requested affinity
-mask.
+iavf opts into core-managed affinity via netif_set_affinity_auto() and
+checks napi->config->affinity_mask in its poll loop to stop polling when
+an IRQ moves to another CPU:
 
-> diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-> index 41ee4ad1dcf82..054046049c7d6 100644
-> --- a/drivers/iommu/amd/iommu.c
-> +++ b/drivers/iommu/amd/iommu.c
-> @@ -4269,6 +4269,7 @@ static struct irq_chip amd_ir_chip =3D {
->  	.irq_set_affinity	=3D amd_ir_set_affinity,
->  	.irq_set_vcpu_affinity	=3D amd_ir_set_vcpu_affinity,
->  	.irq_compose_msi_msg	=3D ir_compose_msi_msg,
-> +	.flags			=3D IRQCHIP_AFFINITY_PASSTHROUGH,
->  };
-
-[Severity: Medium]
-Should intcapxt_controller in drivers/iommu/amd/init.c also be marked with
-IRQCHIP_AFFINITY_PASSTHROUGH?
-
-Like Intel's dmar_msi_controller, intcapxt_controller sits directly above
-x86_vector_domain for AMD-Vi internal Event, PPR, and GA log interrupts
-when x2APIC is enabled, and intcapxt_set_affinity() only forwards the mask
-to its parent.  Without IRQCHIP_AFFINITY_PASSTHROUGH on
-intcapxt_controller, irq_isolation_can_filter() returns false for those
-AMD IOMMU interrupts.
-
-> diff --git a/drivers/iommu/hyperv/hv-irq-remap-x86.c b/drivers/iommu/hype=
-rv/hv-irq-remap-x86.c
-> index 4963c9ce05dc5..2b6a5693e7de7 100644
-> --- a/drivers/iommu/hyperv/hv-irq-remap-x86.c
-> +++ b/drivers/iommu/hyperv/hv-irq-remap-x86.c
-> @@ -58,6 +58,7 @@ static struct irq_chip hyperv_ir_chip =3D {
->  	.name			=3D "HYPERV-IR",
->  	.irq_ack		=3D apic_ack_irq,
->  	.irq_set_affinity	=3D hyperv_ir_set_affinity,
-> +	.flags			=3D IRQCHIP_AFFINITY_PASSTHROUGH,
->  };
-
-[Severity: Medium]
-Does setting IRQCHIP_AFFINITY_PASSTHROUGH on hyperv_ir_chip allow runtime
-isolation to select CPUs outside ioapic_max_cpumask (APIC ID >=3D 256)?
-
-hyperv_ir_chip is used when !x86_init.hyper.msi_ext_dest_id(), where the
-emulated Hyper-V IO-APIC only supports 8-bit destination APIC IDs:
-
-drivers/iommu/hyperv/hv-irq-remap-x86.c:hyperv_ir_set_affinity() {
+drivers/net/ethernet/intel/iavf/iavf_txrx.c:iavf_napi_poll() {
 	...
-	/* Return error If new irq affinity is out of ioapic_max_cpumask. */
-	if (!cpumask_subset(mask, &ioapic_max_cpumask))
-		return -EINVAL;
+	if (!clean_complete) {
+		int cpu_id =3D smp_processor_id();
+
+		/* It is possible that the interrupt affinity has changed but,
+		 * if the cpu is pegged at 100%, polling will never exit while
+		 * traffic continues and the interrupt will be stuck on this
+		 * cpu. We check to make sure affinity is correct before we
+		 * continue to poll, otherwise we must stop polling so the
+		 * interrupt can move to the correct cpu.
+		 */
+		if (!cpumask_test_cpu(cpu_id,
+				      &q_vector->napi.config->affinity_mask)) {
+			/* Tell napi that we are done polling */
+			napi_complete_done(napi, work_done);
+
+			/* Force an interrupt */
+			iavf_force_wb(vsi, q_vector);
+
+			/* Return budget-1 so that polling stops */
+			return budget - 1;
+		}
+	...
 }
 
-When all online CPUs in ioapic_max_cpumask are runtime-isolated (or out of
-vectors) while housekeeping CPUs exist with physical APIC ID >=3D 256,
-assign_irq_vector_any_locked() selects a CPU with dest_apicid > 0xFF
-during x86_vector_activate() without going through
-hyperv_ir_set_affinity().  mp_irqdomain_activate() ->
-__irq_msi_compose_msg() then hits WARN_ON_ONCE(cfg->dest_apicid > 0xFF)
-and writes a truncated 8-bit destination ID into the IO-APIC redirection
-entry, while subsequent irq_do_set_affinity() calls fail with -EINVAL when
-the relocated or widened housekeeping mask contains CPUs outside
-ioapic_max_cpumask.
+Because netif_napi_irq_notify() copies the unfiltered mask into
+napi->config->affinity_mask and only uses irq_copy_programmed_affinity()
+for cpu_rmap_update(), a queue relocated by irq_set_affinity_auto() from
+an isolated CPU to a housekeeping CPU will never find smp_processor_id()
+in napi->config->affinity_mask.  Under sustained load (!clean_complete),
+every poll cycle on the housekeeping CPU aborts after a single budget and
+triggers an immediate hardware interrupt via iavf_force_wb().
+
+> @@ -7796,7 +7816,7 @@ static void napi_restore_config(struct napi_struct =
+*n)
+> =20
+>  	if (n->dev->irq_affinity_auto &&
+>  	    test_bit(NAPI_STATE_HAS_NOTIFIER, &n->state))
+> -		irq_set_affinity(n->irq, &n->config->affinity_mask);
+> +		irq_set_affinity_auto(n->irq, &n->config->affinity_mask);
+
+[Severity: Medium]
+Does calling irq_set_affinity_auto() unconditionally in
+napi_restore_config() overwrite explicit user IRQ pinning across NAPI
+enable cycles?
+
+When an administrator pins a queue IRQ via /proc/irq/N/smp_affinity,
+write_irq_affinity() calls irq_set_affinity(), which clears
+IRQS_AFFINITY_AUTO on desc->istate and notifies netif_napi_irq_notify().
+netif_napi_irq_notify() saves the user mask into
+napi->config->affinity_mask, which is meant to preserve user-configured
+affinity across device resets, without recording that the mask came from
+an explicit user request rather than the initial automatic spread.
+
+On the next napi_enable_locked() (such as link down/up, MTU change, or
+ethtool channel change), napi_restore_config() calls
+irq_set_affinity_auto() with that user mask, which passes
+IRQ_AFFINITY_SET_AUTO to __irq_set_affinity() and re-sets
+IRQS_AFFINITY_AUTO.  Runtime IRQ isolation then treats the explicitly
+pinned IRQ as automatically placed and relocates it to housekeeping CPUs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130033709.2704=
-805-1-kris.pan@intel.com?part=3D8
+805-1-kris.pan@intel.com?part=3D10
