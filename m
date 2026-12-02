@@ -1,66 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222686;
-	b=qEuHQDDNLaGnF4nXjJcPCegAvGEg1N/Q7JuSgTkzhroJet1rdhqGwBbudRuhF5K+tITI
-	 /XiYMQz00o5AKTHrrb3Cweur9485JMQa/jv63Wxut/muNq2k5cO/FTGzlGIYZvSPzsAHs
-	 Gos4EHCtwG2sDVfNxFfC0DcjN/HVn5tt7dvo0z1GtBywuInR1QKziedkS4jzUTCLd2VKC
-	 MqlyrvldzUxoDeiEI5DRUnPt9s4cF96rpLVz3WZ6RSEkBByl+SeuvSMWh0JcOn96DA/p1
-	 WVdNQRJcqXM77oL8Pi1I4saWDnFAd4Oh280ywHkwz/YaCib+3pUuby9CV4lS3bzG7Ow==
+	t=1796230053;
+	b=zev0ArvvMHpooNRp12QTU/DtkwYpPQzIJ2iOz2OfJh2fs1cDhTkkr+eESzf6B9Lt2moG
+	 Xt5bmjLsFIurCO2rX73k1rbPynPq8FSoljv92FvRsf24323KdhJPOZ3kkb2xA9QH2WhKL
+	 zWvyKM98KkuToTq4/Bi3m3HoxHBSDgkwJ0Oo2hOIgSyTHd2Eso399M/98Y09PVFbU2zZ/
+	 2gDQTZkBdVTKQO9T7/06K/Cvd90W87rI+q5nfpZVLEgg2Ybfcfm4Ej7YxWEpyRkKVcXOs
+	 zLWzG9zxmrcuNoFiUoSQRIrCcmv3XL0xXaqf0MklTOAY9XF+L5m65Xw4esNgGT175sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222686;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LxO1XG0fZfH8iAR8eE+zY0yo85vg3cts7MONucPLu/U=;
-	b=gIRZNn1pZeVWnIyXwuVNqScbNynwH9vFQYKrhofYld2WuVUB2xqz+A5UxECiEnRtnkqo
-	 QkuMqG5vsJfTFjSazW4EvX1h4cl4GclTl3sGA7MQ0pTYDG/Mt16Q4qPnx8cw/Hgy2jg5F
-	 G4+VWqNf+YkyyKk17G3R7DryCeqDZ/e0jekUTERhc60goglHDqIQvGCPcfagi7Q/rduZ6
-	 jxIr2TOo1s/Wgs/QIymg5MaBEuSh/xkIyjbgTliT8pchQhJlqqsaRYKW4b1LALf6PIuZZ
-	 wytI+N4nv0VsATgycgZlAyMkwVhyhrFwDLksaE0S5tpy7mVp0PvrQDpYILTosibq38w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230053;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pW3zjbmGXlzeMxGZpDFoTsqL/ZFwduuCstdLh41G944=;
+	b=M2XopBeBvpfB4JN4iEYVITp+93ZU/Q0BYdq9qxGh+bNq2AFdaeHAY4XsW7u25ZrApISl
+	 J5dffzzixt3CiJfogL2IrWGlGsb1iLvv+0dgGIFIYWHzJmwsm+/moCu6GvvV2Sb9bSGex
+	 r6HtNUeB7gEh6/svmfjVGud4c9WV/k3GbZ51PRxxL96oOS7YzGCNgperk97V5vXX8tSaA
+	 KfeO9jqqd8Xhnj+g4bcyZG1n6nrMc+qI1rqd3O8P4sa97StACPHGIe3f5NeKa2uGkybe8
+	 BcD9mPre5EvCX/a4aKEj4G0mhlmjSUHbFJgnvxTdXqoq7X7aoIDuMDurrzL1dMThVSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCOOlA1s;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63062606A322;
-	Wed,  2 Dec 2026 14:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4F760A2603;
+	Wed,  2 Dec 2026 16:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QCOOlA1s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0F61F000C1;
-	Wed,  2 Dec 2026 14:44:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796222685;
-	bh=LxO1XG0fZfH8iAR8eE+zY0yo85vg3cts7MONucPLu/U=;
-	h=From:To:Cc:Subject:Date;
-	b=QCOOlA1sCVtC05XLzvLGh7uLtfo7ewSvFysj1grGtR8vE0addeTXhyxvmeBX8IHzy
-	 vsZ+NgYK28q+cslX7yueoKFR7lLDhezuiMmomjg5gzBcujqEpydqggKydQMAh71uOK
-	 FEq2EQMZkoWlS8EWz6zHKF/L5qY2YfA146yQr9/rTTikly2NiPfqLLnT6AHFYfjCvA
-	 +aqBOhevQ/PKdaSLTx/cPA9G96319EYVogkNrtm/kigq4Ha68Zr3KwwfIBEHsm4v0H
-	 YnsVW7oAj4+/DcYPJR5SFztOc/9NA7OH51XUIFRFAglA1IRK4i948NJ+XWdJ0WopZX
-	 S01Y7LHekacUA==
-From: Hamza Mahfooz <hamza@kernel.org>
-To: linux-hyperv@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Jake Oshins <jakeo@microsoft.com>,
-	linux-pci@vger.kernel.org,
-	Michael Kelley <mhklinux@outlook.com>,
-	Laurence Oberman <loberman@redhat.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	stable@vger.kernel.org,
-	Asher Kariv <askariv@microsoft.com>,
-	Mukesh R <mrathor@linux.microsoft.com>
-Subject: [PATCH v3] PCI: hv: Hardwire PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN to 0
-Date: Wed,  2 Dec 2026 09:43:45 -0500
-Message-ID: <20261202144345.275647-1-hamza@kernel.org>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE7W745C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42A281F0093B;
+	Wed,  2 Dec 2026 16:47:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796230053;
+	bh=pW3zjbmGXlzeMxGZpDFoTsqL/ZFwduuCstdLh41G944=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=sE7W745CVgPwUJstspQs7qODnN50kFcj+rjTLBAUGIDQZIdYhVrbKPqnF+n8nAji4
+	 /xQpEFQMaWPRnqpHh2aXk6c1oID5+qgU86XKV37QsYZtqdu4Z+3yVfG/tBdxpi/hfr
+	 f4u5Yr+bBjy30Bv8tZ5Ochlwv0wjTmZISXJzBLKg=
+Date: Wed, 2 Dec 2026 08:47:30 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>, Juergen Gross <jgross@suse.com>,
+ Stefano Stabellini <sstabellini@kernel.org>, Oleksandr Tyshchenko
+ <oleksandr_tyshchenko@epam.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, Haiyang
+ Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+ <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang
+ <jasowangio@gmail.com>, Eugenio =?UTF-8?B?UMOpcmV6?= <eperezma@redhat.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Jarkko Sakkinen
+ <jarkko@kernel.org>, Dave Hansen <dave.hansen@linux.intel.com>, Thomas
+ Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+ <bp@alien8.de>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Jan Kara
+ <jack@suse.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej
+ =?UTF-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>, Joel Stanley
+ <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen
+ <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, Bjorn
+ Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, Jens Wiklander <jenswi@kernel.org>, Sumit
+ Garg <sumit.garg@kernel.org>, Scott Branden <scott.branden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Richard Cochran
+ <richardcochran@gmail.com>, David Woodhouse <dwmw2@infradead.org>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, xen-devel@lists.xenproject.org,
+ linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ kvm@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ virtualization@lists.linux.dev, linux-sgx@vger.kernel.org,
+ selinux@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-aspeed@lists.ozlabs.org, linux-arm-msm@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, netdev@vger.kernel.org,
+ linux-mm@kvack.org
+Subject: Re: [PATCH v2 06/13] selinuxfs: convert mmap hooks to mmap_prepare
+Message-Id: <20261202084730.7045b3b9b45fa43a89a9d3ca@linux-foundation.org>
+In-Reply-To: <axAEv-44Uw5tOsBE@gremlin>
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+	<20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+	<CAHC9VhSmBBCFSsG8jXm7fKfPEBLY+sSy4mca3-iwMK2H_Niq8w@mail.gmail.com>
+	<axAEv-44Uw5tOsBE@gremlin>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -69,69 +90,46 @@ List-Subscribe: <mailto:linux-hyperv+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hyper-V Discrete Device Assignment (DDA) does not support legacy (INTx)
-interrupts.
+On Wed, 2 Dec 2026 11:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
-reads and forces a zero value, but only for 8 bit reads. If a 16 or 32
-bit read overlaps these fields, they may be returned as a non-zero
-value. Fix this by recognizing such overlap, and forcing the
-PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while retaining
-the adjacent bytes returned by the host/HW.
+> On Tue, Dec 01, 2026 at 10:53:18PM -0500, Paul Moore wrote:
+> > On Tue, Nov 24, 2026 at 9:04 AM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
+> > >
+> > > Move from the deprecated mmap hook to the new mmap_prepare hook for the
+> > > policy and status files.
+> > >
+> > > The policy file only sets VMA flags and operations. The status file remaps
+> > > a single page, so use the PFN remap mmap action to do so.
+> > >
+> > > Acked-by: Paul Moore <paul@paul-moore.com>
+> > > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > > ---
+> > >  security/selinux/selinuxfs.c | 24 +++++++++++-------------
+> > >  1 file changed, 11 insertions(+), 13 deletions(-)
+> >
+> > Similar to the vma_flags_t patch, I didn't see this get picked up so I
+> > just merged it into the selinux/dev branch.  If you are merging this
+> > via another route let me know so I can drop it.
+> 
+> Andrew's taken it, but I guess similar to vma_flags_t stuff he can drop it so
+> you can keep this in your tree?
+> 
+> Andrew?
 
-Cc: stable@vger.kernel.org
-Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for Microsoft Hyper-V VMs")
-Co-developed-by: Asher Kariv <askariv@microsoft.com>
-Signed-off-by: Asher Kariv <askariv@microsoft.com>
-Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-Signed-off-by: Wei Liu <wei.liu@kernel.org>
-Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
----
-v2:
-- Fix a compilation error
-v3:
-- Capitalize "Hardwire" in the subject. (Michael)
-- Add description/comment clarifications. (Michael)
-- Also hardwire PCI_INTERRUPT_LINE to 0 for 16 and 32 bit reads. (Michael)
-- Emulate 16 bit reads of PCI_INTERRUPT_LINE/PCI_INTERRUPT_PIN, and clear
-  the low 16 bits of 32 bit reads instead of writing through a char
-  pointer.
----
- drivers/pci/controller/pci-hyperv.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Yep, I've dropped "selinux: convert VMA flag tests to use vma_flags_t"
+and "selinuxfs: convert mmap hooks to mmap_prepare" "because it was
+merged into selinux/dev".
 
-diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
-index 824cf27e85e6..05a528df7a51 100644
---- a/drivers/pci/controller/pci-hyperv.c
-+++ b/drivers/pci/controller/pci-hyperv.c
-@@ -1213,8 +1213,7 @@ static void _hv_pcifront_read_config(struct hv_pci_dev *hpdev, int where,
- 		   PCI_CAPABILITY_LIST) {
- 		/* ROM BARs are unimplemented */
- 		*val = 0;
--	} else if ((where >= PCI_INTERRUPT_LINE && where + size <= PCI_INTERRUPT_PIN) ||
--		   (where >= PCI_INTERRUPT_PIN && where + size <= PCI_MIN_GNT)) {
-+	} else if (where >= PCI_INTERRUPT_LINE && where + size <= PCI_MIN_GNT) {
- 		/*
- 		 * Interrupt Line and Interrupt PIN are hard-wired to zero
- 		 * because this front-end only supports message-signaled
-@@ -1256,6 +1255,14 @@ static void _hv_pcifront_read_config(struct hv_pci_dev *hpdev, int where,
- 			mb();
- 		}
- 		spin_unlock_irqrestore(&hbus->config_lock, flags);
-+
-+		/*
-+		 * Make sure PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN are
-+		 * hard-wired to 0, since they may be included in a 32 bit
-+		 * read, which is skipped by the above emulation.
-+		 */
-+		if (where == PCI_INTERRUPT_LINE)
-+			*val &= ~0xffff;
- 	} else {
- 		dev_err(dev, "Attempt to read beyond a function's config space.\n");
- 	}
--- 
-2.56.1
+- assumes that the patches weren't dependent on other things in that
+  series
 
+- assumes that Paul doesn't lose the patch ;) Not a very trusting
+  soul, sorry.
+
+Traditionally when this happens I hang on to the mm.git copy until broonie
+says "duplicate!", just to make sure it's safe.  I'll come up with a
+less disruptive way of doing this check-it-didnt-get-lost thing.
