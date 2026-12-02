@@ -1,126 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245587;
-	b=0rK13imv61spX4IxF0g93YDImHcPzIQBcN3pAADz1kliUnB2Utlr9TyL2pKtaeP0BGqW
-	 5BDQPLGHNHh5QFCYHgMlfmsJFPJoM8WJbdXZQMjl9hN03FUsqGxhdHJX4/nof1j/JPgk0
-	 Gy9/QCAiCS8UxwTAOcc8RXYZ31evrgR0SlFRhkRBXIFUVhJsmHfBmag5ke796rikva14k
-	 0QI3PAtbvh320m5ILY9ioHEqGoQFTwTrSV6kRDX0zHUD/SuLo8QIrqKPlOa0D5TaJLuqr
-	 EDdIzbe2P+33IWLcdoZ0v8cDfvD7yimXIbS4N8WgSnRR1HudaJKPc5gZLAfxJL4qvyg==
+	t=1796249628;
+	b=EyrxwCjA+FK0gOpbCb5+lSlAv2HUZ1ddBGv5cGxfCRNlPdcJ/Y5fl7lY5nsG/jr524/0
+	 uRKz5MErzI8bDHEN1cvFRO++XvCSOMbpONwgi4vOCv8cADjUdQLYTMlC8x+Toyl/dsisn
+	 M6jPwQjh0REKUKLmHtt11QHR1EqC8hmU/ohaoSKEtDuGudfSaWaTTV4Ty3kJjAciDsPjk
+	 6HX6O9fYEKnbJbQ7Gwg3KVr28TBqm/lL1nbC0BwV5U4l1Z0SFKFPR6Hso2PyuDx/8H/10
+	 c+Y2biT0VW+GViNQIsY1MLz9aPPMNhfz453r4emDxtG9lg9TxO/bTUx0yNfLj9YT8JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245587;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version;
-	bh=2xu9RaDgLqibyyJAaFEVfMTeLUU11BWPpUnufl5a5xk=;
-	b=KADjN89F6/LDpLRrotIjpKG1xFWMEFr+3SahXf4k4I7pxN7ZzvurhH6jElfQWlCkeexX
-	 t6+r/8uCZEBnSlaSqy9zcruD/8FA2RrwuMcgCGgW0aJ6K2kBO2+gO3ttSXzV/vGcSsAPE
-	 Cj9aEhrS093O4ZOP3SZ/dQAfAsmc2A9rojKkGj2Dc0G33O6L8k/VNuBhKqddkPJqcBoDJ
-	 qCm2D99+R+r8KUUSrtLZ4pXPrG+a5GNu0b632D0BN9qM/wPJUkxhnVPSNSEtyfotvuHTz
-	 uBG9YD9D3yQzPgHwinhvhv+sVugrxDTdhvJOnxKiwP/7AL3nv4nqqeWCS4dNLz1qKvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249628;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YOkPCeUl9sao81LjWHYr2KFvmjytRVarqRZi4eizo6Q=;
+	b=EmewZBw9Nsgv+/QVPavwSYtbvdAExvfiZF+rf7DW3Ovx/B6LaEA55lIPA3uX//UsFHZw
+	 3GYJWlbOxr8OFbXM1THkTMeQyJyX8Iz4XoR0YIFwmPLIQWLxcu9QEyagGxfbbxMjAGP96
+	 Y9PMlD6s1QuY3LX5G9sFLIJiJc3CvqlGRUlMvPAwsc8kgtqhfJ5ZPXYEUofE/Xg2cvE2B
+	 zpw3rXAmuEiRFJwGmnuoBOyGoQjsaI/Pm5QKS09gxcxPb+wPAlPhlxcTUiyoq6+XfQ6oY
+	 Z15macnFQp+TVhBiS+JbqmZza4AC+NSFnsInOpbURfTy0qHwu/uJCt60divwv79+vgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RoxOdmFT;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bZ1PjHga;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AukBH2i1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B649A606A336
-	for <linux-hyperv@vger.kernel.org>; Wed,  2 Dec 2026 21:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B649A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CFE606A322
+	for <linux-hyperv@vger.kernel.org>; Wed,  2 Dec 2026 22:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RoxOdmFT;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bZ1PjHga
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796245585;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2xu9RaDgLqibyyJAaFEVfMTeLUU11BWPpUnufl5a5xk=;
-	b=RoxOdmFTveaSoAiIMmzRFkDGg3MVT0wdJvOblI6HyIZl8nG9SB+joRcySNpzjpmc7cKpIb
-	rncbHgv+WC9vtZ/mqZyC3pE3zdknqKGQdflWWpLukAW7n/+/sAJV2Jdd9T1TJsbhQRWDlF
-	neyQwXb7WHEkqOR/aJ39sOg+4uVKkPw=
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-436-5iLa-QrDM7SH4_9M5MPjsg-1; Wed, 2 Dec 2026 21:06:23 +0000
-X-MC-Unique: 5iLa-QrDM7SH4_9M5MPjsg-1
-X-Mimecast-MFC-AGG-ID: 5iLa-QrDM7SH4_9M5MPjsg_1796245582
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d62b80650so315404561cf.1
-        for <linux-hyperv@vger.kernel.org>; Wed, 02 Dec 2026 13:06:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796245582; x=1796850382; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=2xu9RaDgLqibyyJAaFEVfMTeLUU11BWPpUnufl5a5xk=;
-        b=bZ1PjHgaH6JtGX+phtR83pGVwl05tI2XeBw1iMDb1CfW7Y7yY5zrVe9Qd6eRq2ZKai
-         IoGw7/2J8cuIxXDo0PNc/bnCtnf+O+R245AlquLFf6uxK59xlS35j4IDMh99QG2BePMO
-         qR5lO6aLRTSMjEvhYiJ/fGx41Mg5txwP6AhPqy937jYdMsNzuSyR0TXlL5mqH2W3q/N0
-         pdBjbh8q5TWu3Z2eQTB9RV/JFlIbl8KszSqcjr0NZrGQrJ/W8oCKGHNiQnz4eE8re3e3
-         IsKMAKiHjZ72VIVWB7wMYZTy4WCdgoPuQQQ7FfUBgB1Qx7cwZ5ApWMxMPeCpjIBTU+qo
-         TDRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245582; x=1796850382;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2xu9RaDgLqibyyJAaFEVfMTeLUU11BWPpUnufl5a5xk=;
-        b=nzd33B1w06qYGp4mj52iBkAoPRIdXamvll3eS0XXCGnkWmUKeXVCYUghxJkIvGdBPL
-         NszvcjAy/F/VTzOERGtADx1JHrX5o1cB6AcGD3WIOl+Thi4J9IDP8AL8nzSDOTSqjN5X
-         ZKMuwT6Q70XgF9ARkeVPs0RDE+D97XZL5EvVTb1W919xNSVhyF4lwMKx+t8Dsoj37UN0
-         TnL+SvVJkh0QOUx0YK25TSArEcs7IH6NS/fufBJRAhBA0ODuLvXOMy7cNpHll16prC74
-         pSD8BwsEs3i/zqkWvNzks0USqtIFwQT3STVlqBHkfn4VYnkvo9oGcJcB0/ho4/FyNr2I
-         tIFA==
-X-Forwarded-Encrypted: i=1; AL+hErGAF2hEBxI6tLqG6XDfq2ytGeI1aqwiBpO52wcd7Nlv8VI7USH1olom7J5zFMjo2H7jUp1rwo8L3VHvtD8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/J/0jkshWrbgXbK+MQtPDEoaCZQRwF3u/dzSowG3WTfoZFhZ0E
-	wqiXQE002qAu47RBC1xCFGXgaPbi3Zu3ZX2Tit7XeUKgK6kAMZd1CZTkyRLvVUPMlVpkR896x8g
-	m6O6ayNqf+WCb01K7BddWg5rR3T56gELIwSPOq6EEwOPXWlJO+qyHVOzen4fkaSQmVw==
-X-Gm-Gg: AZFdTZeobVI+4q5Gllqbju2bOKnAI8upNlceQveI3nKxnN2zbJksY1D8+zPBMaSMtiK
-	MszRMrmP6j5hYzDlH7Xm7sW1fsJNOX0/siVryS85jBibl1aJfYb8DUSq10THvcjX9LlAWECTKDX
-	g7rGPNebfoXD4T6EApqhgJzPtR40bQw3HErvENszb0Gon5nWggZlPeXf00EFHw1N7Opq8hZ12uT
-	9azNCEd7qT3HCyDhbc2C6CRlsnl4m/QrPnZT+dMaSavMrPX3mLMCZBPh0TW2zMnSTf2P3bKV2kh
-	bIPN/NLzSy8MbtYKEz8aUBhw/Di8a4Wl2oR6Q9hh7KNTOYUo0QVQn+wXQuqZRd6vxyq+GFZSevC
-	If7EcJRQHaVJdB7np3gOkXiB9zPI9ogo53RK/OGiGz9cS+yYPD831oBvtEOzmRMuN4+z4ae5rfj
-	8fcAuKM/1nWYL9ae9IPTD6A7fvGpYMODS5EJU+v7XRJk07p7GORTaHuqXV+IiEzQB71/p0brk=
-X-Received: by 2002:ac8:5fcf:0:b0:54b:6814:ffd5 with SMTP id d75a77b69052e-55d76a7d8a2mr791072341cf.48.1796245581902;
-        Wed, 02 Dec 2026 13:06:21 -0800 (PST)
-X-Received: by 2002:ac8:5fcf:0:b0:54b:6814:ffd5 with SMTP id d75a77b69052e-55d76a7d8a2mr791071381cf.48.1796245581247;
-        Wed, 02 Dec 2026 13:06:21 -0800 (PST)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55da87b3ba8sm246392021cf.1.2026.12.02.13.06.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:06:20 -0800 (PST)
-Message-ID: <5eb3294725c5b0be0d397aa830baec13341320ca.camel@redhat.com>
-Subject: Re: [PATCH v3] PCI: hv: Hardwire PCI_INTERRUPT_LINE and
- PCI_INTERRUPT_PIN to 0
-From: Laurence Oberman <loberman@redhat.com>
-To: Hamza Mahfooz <hamza@kernel.org>, linux-hyperv@vger.kernel.org
-Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Dexuan Cui <decui@microsoft.com>, Lorenzo Pieralisi
- <lpieralisi@kernel.org>, Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=	
- <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob
- Herring	 <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Jake
- Oshins	 <jakeo@microsoft.com>, linux-pci@vger.kernel.org, Michael Kelley	
- <mhklinux@outlook.com>, stable@vger.kernel.org, Asher Kariv	
- <askariv@microsoft.com>, Mukesh R <mrathor@linux.microsoft.com>, 
-	njavali@marvell.com, GR-QLogic-Storage-Upstream@marvell.com, 
-	linux-scsi@vger.kernel.org
-Date: Wed, 02 Dec 2026 16:06:19 -0500
-In-Reply-To: <20261202144345.275647-1-hamza@kernel.org>
-References: <20261202144345.275647-1-hamza@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AukBH2i1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13FEC1F00896;
+	Wed,  2 Dec 2026 22:13:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796249627;
+	bh=YOkPCeUl9sao81LjWHYr2KFvmjytRVarqRZi4eizo6Q=;
+	h=From:To:Cc:Subject:Date;
+	b=AukBH2i1PYv46aW2C9UlJt16Yr/65DPf9SZJcLyvdM/U9yg5n5tb8qI+/Ikgh6YDp
+	 QVXrZe7VfPDVdHtyYTNSNc5NYvtT9j+J8xBaymj4qIX9TCJMGmfyy+pvxMuMb1ri92
+	 t+9qCpJ4PY7pB2wp6yMiT/vSFJGWoy86eo84Qg1lKiKgWde9lS4gZTppze8v81ssK6
+	 aPohiVZBRkq/mzqOQWOWukqedC9oB9ctTLEn6ue9XnluZu8y0ln8ehfundsjSBbgzQ
+	 FLRWv1p57rHDeUo0V7tryHJoJiQB3xobW0cBpXbzSxB8dOOpf+127Vkf9fP6ymjXSn
+	 odebP9ztCKU7Q==
+From: Hamza Mahfooz <hamza@kernel.org>
+To: linux-hyperv@vger.kernel.org
+Cc: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Muminul Islam <muislam@microsoft.com>,
+	Anatol Belski <anbelski@linux.microsoft.com>,
+	Will Wright <wwright@microsoft.com>,
+	Chris Oo <cho@microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>
+Subject: [PATCH] mshv: add ioctl to get hypervisor system properties
+Date: Wed,  2 Dec 2026 17:13:40 -0500
+Message-ID: <20261202221340.334560-1-hamza@kernel.org>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -130,108 +63,201 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-02 at 09:43 -0500, Hamza Mahfooz wrote:
-> Hyper-V Discrete Device Assignment (DDA) does not support legacy
-> (INTx)
-> interrupts.
->=20
-> The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
-> reads and forces a zero value, but only for 8 bit reads. If a 16 or
-> 32
-> bit read overlaps these fields, they may be returned as a non-zero
-> value. Fix this by recognizing such overlap, and forcing the
-> PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while
-> retaining
-> the adjacent bytes returned by the host/HW.
->=20
-> Cc: stable@vger.kernel.org
-> Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for
-> Microsoft Hyper-V VMs")
-> Co-developed-by: Asher Kariv <askariv@microsoft.com>
-> Signed-off-by: Asher Kariv <askariv@microsoft.com>
-> Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-> Signed-off-by: Wei Liu <wei.liu@kernel.org>
-> Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
-> ---
-> v2:
-> - Fix a compilation error
-> v3:
-> - Capitalize "Hardwire" in the subject. (Michael)
-> - Add description/comment clarifications. (Michael)
-> - Also hardwire PCI_INTERRUPT_LINE to 0 for 16 and 32 bit reads.
-> (Michael)
-> - Emulate 16 bit reads of PCI_INTERRUPT_LINE/PCI_INTERRUPT_PIN, and
-> clear
-> =C2=A0 the low 16 bits of 32 bit reads instead of writing through a char
-> =C2=A0 pointer.
-> ---
-> =C2=A0drivers/pci/controller/pci-hyperv.c | 11 +++++++++--
-> =C2=A01 file changed, 9 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/pci/controller/pci-hyperv.c
-> b/drivers/pci/controller/pci-hyperv.c
-> index 824cf27e85e6..05a528df7a51 100644
-> --- a/drivers/pci/controller/pci-hyperv.c
-> +++ b/drivers/pci/controller/pci-hyperv.c
-> @@ -1213,8 +1213,7 @@ static void _hv_pcifront_read_config(struct
-> hv_pci_dev *hpdev, int where,
-> =C2=A0		=C2=A0=C2=A0 PCI_CAPABILITY_LIST) {
-> =C2=A0		/* ROM BARs are unimplemented */
-> =C2=A0		*val =3D 0;
-> -	} else if ((where >=3D PCI_INTERRUPT_LINE && where + size <=3D
-> PCI_INTERRUPT_PIN) ||
-> -		=C2=A0=C2=A0 (where >=3D PCI_INTERRUPT_PIN && where + size <=3D
-> PCI_MIN_GNT)) {
-> +	} else if (where >=3D PCI_INTERRUPT_LINE && where + size <=3D
-> PCI_MIN_GNT) {
-> =C2=A0		/*
-> =C2=A0		 * Interrupt Line and Interrupt PIN are hard-wired
-> to zero
-> =C2=A0		 * because this front-end only supports message-
-> signaled
-> @@ -1256,6 +1255,14 @@ static void _hv_pcifront_read_config(struct
-> hv_pci_dev *hpdev, int where,
-> =C2=A0			mb();
-> =C2=A0		}
-> =C2=A0		spin_unlock_irqrestore(&hbus->config_lock, flags);
-> +
-> +		/*
-> +		 * Make sure PCI_INTERRUPT_LINE and
-> PCI_INTERRUPT_PIN are
-> +		 * hard-wired to 0, since they may be included in a
-> 32 bit
-> +		 * read, which is skipped by the above emulation.
-> +		 */
-> +		if (where =3D=3D PCI_INTERRUPT_LINE)
-> +			*val &=3D ~0xffff;
-> =C2=A0	} else {
-> =C2=A0		dev_err(dev, "Attempt to read beyond a function's
-> config space.\n");
-> =C2=A0	}
-Hi Hamza,
+VMMs need to know about some of the host capabilities before deciding
+how to configure their guests. For instance, before creating SEV-SNP
+isolated partitions, a VMM has to know whether the hypervisor supports
+them, which the hypervisor reports through the SNP status dynamic
+processor feature system property. However, there is currently no way
+for userspace to get hypervisor system properties. So, VMMs have to
+have to resort to probing (e.g. by trying to create an SEV-SNP
+partition).
 
-No objection to this change.
+So, add an MSHV_GET_SYSTEM_PROPERTY ioctl to /dev/mshv, which issues
+HVCALL_GET_SYSTEM_PROPERTY on behalf of the VMM and returns the value of
+the requested property. To avoid leaking any sensitive data, only allow
+the properties that have been audited to be safe to expose. For now,
+only expose the SEV-SNP status and the maximum number of encrypted
+partitions on x86 (which is what a VMM needs to determine whether it can
+create SEV-SNP partitions).
 
-For the record, it affects qla2xxx under DDA. The driver uses
-PCI_INTERRUPT_PIN to identify the physical port of a multi-port HBA,
-which selects that port's NVRAM and WWPN. With the pin reading 0 and
-every function presented as function 0, all ports get port 0's WWPN.
-I described this earlier in [1].
+Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+---
+ drivers/hv/mshv_root.h         |  1 +
+ drivers/hv/mshv_root_hv_call.c | 29 ++++++++++++++++++++
+ drivers/hv/mshv_root_main.c    | 50 ++++++++++++++++++++++++++++++++++
+ include/hyperv/hvhdk_mini.h    |  1 +
+ include/uapi/linux/mshv.h      | 22 +++++++++++++++
+ 5 files changed, 103 insertions(+)
 
-Nilesh (Marvell, Cc'd) has a qla2xxx fix that reads the physical port
-from the ISP control/status register in the HBA's MMIO space instead of
-from PCI config space, so it is not affected by this patch. I tested it
-today on an ISP2281 with the DDA conditions simulated (pin and function
-forced to 0): with the fix each port gets its own WWPN; without it both
-ports report port 0's WWPN and the second port never comes up on the
-fabric. Nilesh will post it to linux-scsi.
+diff --git a/drivers/hv/mshv_root.h b/drivers/hv/mshv_root.h
+index 1f086dcb7aa1..069717b38745 100644
+--- a/drivers/hv/mshv_root.h
++++ b/drivers/hv/mshv_root.h
+@@ -333,6 +333,7 @@ int hv_call_modify_spa_host_access(u64 partition_id, struct page **pages,
+ 				   u32 flags, u8 acquire);
+ int hv_call_get_partition_property_ex(u64 partition_id, u64 property_code, u64 arg,
+ 				      void *property_value, size_t property_value_sz);
++int hv_call_get_system_property(u32 property_id, u64 arg, u64 *value);
+ 
+ #if IS_ENABLED(CONFIG_DEBUG_FS)
+ int __init mshv_debugfs_init(void);
+diff --git a/drivers/hv/mshv_root_hv_call.c b/drivers/hv/mshv_root_hv_call.c
+index b8d199f95299..4eab4095a341 100644
+--- a/drivers/hv/mshv_root_hv_call.c
++++ b/drivers/hv/mshv_root_hv_call.c
+@@ -680,6 +680,35 @@ int hv_call_get_partition_property_ex(u64 partition_id, u64 property_code,
+ 	return 0;
+ }
+ 
++int hv_call_get_system_property(u32 property_id, u64 arg, u64 *value)
++{
++	struct hv_output_get_system_property *output;
++	struct hv_input_get_system_property *input;
++	unsigned long flags;
++	u64 status;
++
++	local_irq_save(flags);
++	input = *this_cpu_ptr(hyperv_pcpu_input_arg);
++	output = *this_cpu_ptr(hyperv_pcpu_output_arg);
++
++	memset(input, 0, sizeof(*input));
++	memset(output, 0, sizeof(*output));
++	input->property_id = property_id;
++	input->as_uint64 = arg;
++	status = hv_do_hypercall(HVCALL_GET_SYSTEM_PROPERTY, input, output);
++
++	if (!hv_result_success(status)) {
++		local_irq_restore(flags);
++		hv_status_debug(status, "\n");
++		return hv_result_to_errno(status);
++	}
++
++	*value = output->as_uint64;
++	local_irq_restore(flags);
++
++	return 0;
++}
++
+ int
+ hv_call_clear_virtual_interrupt(u64 partition_id)
+ {
+diff --git a/drivers/hv/mshv_root_main.c b/drivers/hv/mshv_root_main.c
+index cc2cfce2aefd..db143463e6ea 100644
+--- a/drivers/hv/mshv_root_main.c
++++ b/drivers/hv/mshv_root_main.c
+@@ -2126,6 +2126,54 @@ mshv_ioctl_create_partition(void __user *user_arg, struct device *module_dev)
+ 	return ret;
+ }
+ 
++/*
++ * Only allow the VMM to get system properties that are safe to expose to it.
++ * Some system properties reveal hypervisor internals, e.g. physical addresses,
++ * so carefully audit a property before adding it here. Also, the value of the
++ * property must fit in a u64.
++ */
++static bool mshv_system_property_allowed(u32 property_id, u64 arg)
++{
++	switch (property_id) {
++	case HV_DYNAMIC_PROCESSOR_FEATURE_PROPERTY:
++		/* Dynamic processor features are only defined on x86 */
++		if (!IS_ENABLED(CONFIG_X86_64))
++			break;
++
++		switch (arg) {
++		case HV_X64_DYNAMIC_PROCESSOR_FEATURE_MAX_ENCRYPTED_PARTITIONS:
++		case HV_X64_DYNAMIC_PROCESSOR_FEATURE_SNP_STATUS:
++			return true;
++		}
++		break;
++	}
++
++	return false;
++}
++
++static long mshv_ioctl_get_system_property(void __user *user_args)
++{
++	struct mshv_system_property args;
++	int ret;
++
++	if (copy_from_user(&args, user_args, sizeof(args)))
++		return -EFAULT;
++
++	if (args.rsvd ||
++	    !mshv_system_property_allowed(args.property_id, args.arg))
++		return -EINVAL;
++
++	ret = hv_call_get_system_property(args.property_id, args.arg,
++					  &args.value);
++	if (ret)
++		return ret;
++
++	if (copy_to_user(user_args, &args, sizeof(args)))
++		return -EFAULT;
++
++	return 0;
++}
++
+ static long mshv_dev_ioctl(struct file *filp, unsigned int ioctl,
+ 			   unsigned long arg)
+ {
+@@ -2135,6 +2183,8 @@ static long mshv_dev_ioctl(struct file *filp, unsigned int ioctl,
+ 	case MSHV_CREATE_PARTITION:
+ 		return mshv_ioctl_create_partition((void __user *)arg,
+ 						misc->this_device);
++	case MSHV_GET_SYSTEM_PROPERTY:
++		return mshv_ioctl_get_system_property((void __user *)arg);
+ 	case MSHV_ROOT_HVCALL:
+ 		return mshv_ioctl_passthru_hvcall(NULL, false,
+ 					(void __user *)arg);
+diff --git a/include/hyperv/hvhdk_mini.h b/include/hyperv/hvhdk_mini.h
+index 57b70efe60d4..8dfd68cdcb4f 100644
+--- a/include/hyperv/hvhdk_mini.h
++++ b/include/hyperv/hvhdk_mini.h
+@@ -197,6 +197,7 @@ struct hv_input_get_system_property {
+ 
+ struct hv_output_get_system_property {
+ 	union {
++		u64 as_uint64;
+ 		u32 scheduler_type; /* enum hv_scheduler_type */
+ #if IS_ENABLED(CONFIG_X86)
+ 		u64 hv_processor_feature_value;
+diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
+index 32ff92b6342b..b91a406e2dce 100644
+--- a/include/uapi/linux/mshv.h
++++ b/include/uapi/linux/mshv.h
+@@ -88,8 +88,30 @@ struct mshv_create_partition_v2 {
+ #endif
+ } __packed;
+ 
++/**
++ * struct mshv_system_property - arguments for MSHV_GET_SYSTEM_PROPERTY
++ * @property_id: Hypervisor system property to get (enum hv_system_property).
++ * @rsvd: MBZ.
++ * @arg: Property-specific argument, e.g. the processor feature to get
++ *	 (enum hv_dynamic_processor_feature_property) for
++ *	 HV_DYNAMIC_PROCESSOR_FEATURE_PROPERTY. MBZ if the property doesn't take
++ *	 an argument.
++ * @value: out: Value of the property, as reported by the hypervisor.
++ *
++ * Only the system properties that are safe to expose to the VMM can be
++ * queried, e.g. the SEV-SNP status on x86_64. -EINVAL is returned for any
++ * other property.
++ */
++struct mshv_system_property {
++	__u32 property_id;
++	__u32 rsvd;
++	__u64 arg;
++	__u64 value;
++};
++
+ /* /dev/mshv */
+ #define MSHV_CREATE_PARTITION	_IOW(MSHV_IOCTL, 0x00, struct mshv_create_partition)
++#define MSHV_GET_SYSTEM_PROPERTY	_IOWR(MSHV_IOCTL, 0x01, struct mshv_system_property)
+ 
+ /*
+  ************************
+-- 
+2.56.1
 
-Since this patch is tagged for stable, the qla2xxx fix should go to
-stable as well. Otherwise multi-port QLogic HBAs in DDA guests on
-stable kernels will end up with duplicate WWPNs.
-
-[1] https://lore.kernel.org/linux-hyperv/<your RFC message-id>/
-
-Thanks,
-Laurence
