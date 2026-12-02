@@ -1,63 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150543;
-	b=ddSyDMi1s+/gN/yGm23GUksCQrtaGYR3NKxFuKyYlzT2OUXaC8D1/F6Y5uYxGY08V3yz
-	 PYZyq59M7sPwH3AkmVb5EWHEkAC5fH9a137lskF5pb0mM6kBOUXoYREsFFTfY08/Pq6ye
-	 te3o2hDSMHIq+Rf3mqUjqr51NOtGNfNK736r0Klelbyo3i6JmhCXmoWvZzdArRXPAC4su
-	 LLkcFitwY20q3jgsLN8iitFnC6aeiQ4ybtcM4xwXJhPzjEW/ktqRPZc7SL0VN//qLsZyN
-	 Iv1rFV/ScTzaNkpL1gDBZPoJyEvIrNZVQCaT8RUWoAOcd0ezFS+E8dWhN7/cGwus0Tg==
+	t=1796180775;
+	b=JECvb63FB88G3eXpMyhohyH2HE7LfkWhrKzOWDKxSgYOimXOfO6XR6diuAvUTziMGCHb
+	 9BsyJeduikl3aXh854hR3JnicNe8Rp5wO2iou446jBQvmSfi+76NPac07SD/4XIhsw+PR
+	 v2tYzY4DpUT3zUVCpnaTOoCpWs8N4avbBXAAd2a3fSYQukkvtP5mnJYnhfM68E4jYj3Pg
+	 oM1qJpmId77/JjjQE1eU4VhzfuCgfOpLnlIjLNFSadpL9PkJgYRhx3g80Ov/kK2fpNg1K
+	 fL5dufLPC7vsn6h6O+gG8Ex8Y0uf9aGHhflWScgJxdQ9a2rmMV2izQEn/ZLCj6r6h5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150543;
-	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lMSBaA6FkSdZnQweL/0aYlH0luyWMTmzxRdHIGjJEUQ=;
-	b=wYYpYDzGvqAnBxsv1tL8bx5szlBiVaG7P+RUhqwkSO2xPOdJEdZmBmU5djGc5536cdd1
-	 nwKPzora7EB05Yl8sHtzCifCvpv/vs1t9wrHzvA10elFZ7h4/rkOCdLW4H5jMa/UhdOc1
-	 uhT47aNOLTYX6poQrs0nAD7UF6WZZyrqfcRmlQhh/D/k+xxsb7BKGxHkracLfHfu+O6Sg
-	 7lqYsmYp+s1kx8RcH7pg2Nt+jBem8Dg20qKc2WWgEhL7ytEPnQZzMx60cxfT1KmH3shwK
-	 xxmt4/z4sJfOtlmjjKdEfyfqMn2pO7M0GIvrP8SqWxwhPrtOVmVOEKz4qvymNdfZdyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180775;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=yoXkvewR6wF3wWk00FH5I99N1F3vP1+dgla+YRagYr8=;
+	b=mbhYRyBP6B+Rp84vzt6Hk8egKekYO4o/myzxoX3D/c6LHIoafGrNWwgav7J4FjGfF01Q
+	 A5ixEqFoGDWwNMpX3QWXE2b9ADTCjy//gctP70Vn/02SE+hfnvUBigDWxAZLxAAK/ZieE
+	 E6ZLX0vUa+7JQSRIE3HbI64+ySoIjQiL1mNhUW8CT+CVMSEgWAd5+04oGPjCCFCnkzHCO
+	 MB9i9cVtHBM/uMIHJEHP7paSpRl45729RNjJOSugbbcG1TSUojKq4Yo1pfQOo9ve8brdV
+	 7G4AuaBMxp3+3zBDr/yK479Lvwg01qqrIfFbD65f77KhKlWwg2+NigfYW4qUdofnwjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyBAzp+q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AABYhDtR;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2546606A31A;
-	Tue,  1 Dec 2026 18:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA08606A329
+	for <linux-hyperv@vger.kernel.org>; Wed,  2 Dec 2026 03:06:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA08606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyBAzp+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ABC31F00893;
-	Tue,  1 Dec 2026 18:42:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796150542;
-	bh=lMSBaA6FkSdZnQweL/0aYlH0luyWMTmzxRdHIGjJEUQ=;
-	h=Date:From:To:Subject:References:In-Reply-To;
-	b=IyBAzp+q7/i68y0bJ1ZaPecwr7skyH3bYq2nbUpfAwyH0uxwtf9NCVyf91H+fLXj2
-	 yMWLuLZ9zdLYbhX222aFkLxCEFzKXSq5RH//0p+mklTi4jZdJS3t78Q+rd52d4vXyg
-	 W9QC+JSLkvthjzdHkva1jOqqKlzYw91gYWBw8EnBhX9MY8g1n/qvCDY5jfwTGSZlDW
-	 JDHgKpcx2jG80IGFW7SCCG5k4+0DRS+gyNB0b/d8HSVUqObTFDexMkpyTdi6E9E/et
-	 jIQfzYHfPFgVz82YcGfh7bzZFNm33OZUozbpdcIobzvPdbIoEn5JsIZhsIVsvk5Q6U
-	 4lCWIOjFDtloA==
-Date: Tue, 1 Dec 2026 13:42:20 -0500
-From: Hamza Mahfooz <hamza@kernel.org>
-To: Joe Damato <joe@dama.to>,
-	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>,
-	netdev@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Wei Hu <weh@microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, linux-hyperv@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
-Message-ID: <aw8VDAr3BotJogKN@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
- <aw8FgmiM7MUFcwSt@devvm20253.cco0.facebook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AABYhDtR
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so7410833f8f.3
+        for <linux-hyperv@vger.kernel.org>; Tue, 01 Dec 2026 19:06:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796180773; x=1796785573; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yoXkvewR6wF3wWk00FH5I99N1F3vP1+dgla+YRagYr8=;
+        b=AABYhDtRGHurJ72WUSHAqYVyXcnOzvdkHsKZlDW6WhjZsMV3rZDHBbE06rbFBMMFnw
+         mDRBKfFKw/Dcjrm7vuiJa0JxIsYCdvFEcY/0l06b2+zpeP9Eex58izyFDykiqTuSD3fN
+         t4k8/caOXKwwIQjpdoB0Azz318um38mgKdodJFEM7BSAxs08R6KTfcmnHbHq78popn1B
+         b4UpKgTp8dQeWCaZIbAFap0ImmydQR2mxrdKACL6XljaBqF5C4mdHCWU5AH/M+zpsnwp
+         QmTYQGP14G/jgIBMF8ApbJt0MsvAY+LHToJ/8sMIsE1XdQXMrzQTgGIQ/7sABYwWAafh
+         qcrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796180773; x=1796785573;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yoXkvewR6wF3wWk00FH5I99N1F3vP1+dgla+YRagYr8=;
+        b=uvpx36CrsdyCZu/m6bXNZbxMGfbZNEGuGJKCe4QEvRyGMo2nW/CfG/dduZb681QDGu
+         D0QtpgR4vLCXJIhhyGbIDGuYvVm8rrdesJqoEoG0D/o1ukN2Cmd1MKv92Yt7JKospjKN
+         haBsMs495aEbJZ+NgxvkXBPtEK7lDqY3ln2wZEgDgv1b0+HiAdJlyB+Fb2BZXDz6UWgE
+         i4KE1Wlp/JJWFGsV1F1JGE56QjXVpsnDpLLV8MvbEQqIkVsHoUgbPhE+gKMCF7HGk+Tu
+         lHJeeUBdUKyM+3P8Y5WW2N5W5cIIdi087X7BKcPdWeVYMxAeSnQ/6svbHoDNQhUW7E/H
+         KbGQ==
+X-Gm-Message-State: APuU4Z/AxX4nvVugBjkOp88fdJWYqveHh5v/L+zELqssJb9OxyH+oRCr
+	mlRep333DqY8BwF2luyxDMyvKz9eLKp/JeDCi+Zr3la4YGUlKGpacmIJ
+X-Gm-Gg: AZFdTZeSBiuCsRxRQVHPyLaerdmHdSbj+YQh5ZMB6KVosbSCvBSCkDpN1juHEj3ij0S
+	vWbh3ZFMflzF+nNsdwJhys3WTBGfUYyH+PBQXs689gHxxpHMkZnBlHfHa4q6tkYrSDeCvqxZRME
+	w7mrUmYMEE5JB2hLq2Any57oqmKqPI2vGw7b3LSVv8ksA0bsQMk9qwjzWClw9LsdXNe1PLEjScg
+	lhUwN5aSRhC/K4ZIYI3ioFIBosc9fzvo4M2Ju08QFTsLolFcb/BXoy6I5RiCZTBERLU9J23F6MX
+	/gX7clY2KCxcy1ocmnYqJDbPuCIwiKX+3BxDAGwSDHOWGwqAPR92v6SySdwoU2hKVj7assQyBbn
+	ccIk+s0y24CDYxCCgxjf/krH+x/R31ViUB7QdCoa6LelsVSVJRBIyBRwWdJkbBFyKTLaBPUMEZi
+	/E7+wsBzs/CgRCabCirLC+ka1yYMef68u5ZX3S99uYtJoR8KzsaCrNvQqaC8uDxbu3OdRwocOwb
+	I6cAO5nuU0uvQTzDiUrv6i9TGf5L9C+n1JPTd059+9NQPEg4VYdvEebvcpRMfSrZZOzgdSF+4ay
+	JpcgJk3v4ci1tgQfxsLQwdDeBDNQzNGezg==
+X-Received: by 2002:a05:6000:1846:b0:4af:e519:ccce with SMTP id ffacd0b85a97d-4afe519cec9mr78142198f8f.6.1796180772930;
+        Tue, 01 Dec 2026 19:06:12 -0800 (PST)
+Received: from thinkpad.lan ([2a06:c701:4778:ae00:cad7:ef74:b09d:969d])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm72369586f8f.30.2026.12.01.19.06.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:06:11 -0800 (PST)
+From: Avi Weiss <thnkslprpt@gmail.com>
+To: netdev@vger.kernel.org
+Cc: linux-hyperv@vger.kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	Avi Weiss <thnkslprpt@gmail.com>
+Subject: [PATCH net] net: mana: Handle CPU-less NUMA nodes when assigning IRQ affinity
+Date: Wed,  2 Dec 2026 05:06:00 +0200
+Message-ID: <20261202030600.416477-1-thnkslprpt@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -67,87 +100,49 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw8FgmiM7MUFcwSt@devvm20253.cco0.facebook.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:36:02AM -0800, Joe Damato wrote:
-> On Mon, Nov 30, 2026 at 06:14:09PM -0500, Hamza Mahfooz wrote:
-> > The hardware segments both TCP and UDP. In LSO mode it takes the L4
-> > protocol from the parsed header, rewrites the IP total/payload length,
-> > the IPv4 ID and the UDP length of each segment, and computes the L4
-> > checksum from scratch. However, it reports a non-fatal error if neither
-> > the TCP nor the UDP checksum offload bit is set in the TX OOB.
-> > 
-> > Advertise NETIF_F_GSO_UDP_L4 and, for SKB_GSO_UDP_L4 skbs, set
-> > comp_udp_csum instead of comp_tcp_csum and seed the UDP checksum
-> > rather than the TCP one. Everything else, including the header size
-> > calculation in mana_get_gso_hs(), is shared with TSO.
-> > 
-> > Advertise this change to the PF with the new driver capability flag
-> > GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD.
-> > 
-> > Tested between two Azure Standard_E372is_v7 VMs on different hosts,
-> > where the MANA device is the VM's only network interface. The changes
-> > below are relative to the same kernel with tx-udp-segmentation turned
-> > off.
-> > 
-> > udpgso_bench_tx, one sender pinned to a CPU, 61600 byte sends split
-> > into 1400 byte segments, median of three 10 second runs:
-> > 
-> >                  throughput  CPU per byte
-> >   IPv4                +307%          -84%
-> >   IPv6                +348%          -84%
-> >   IPv4 zerocopy       +498%          -80%
-> >   IPv6 zerocopy       +190%          -79%
-> > 
-> > CPU is the user plus system time of the sending process. With USO a
-> > single sender is no longer CPU bound. Its throughput varied widely,
-> > both within and between runs, but its CPU time per byte did not.
-> > 
-> > With 8 IPv4 senders, each on its own core, the total throughput went
-> > up by 432% while the senders' CPU usage went down by 51%. With the
-> > default 212992 byte send buffer, a socket can only have about three
-> > such sends in flight, so the rate also depends on TX completion
-> > latency. With net.core.wmem_default raised to 4 MiB, 8, 16 and 32
-> > senders all came close to the VMs' network limit, with 604% to 656%
-> > more throughput than software GSO.
-> > 
-> > Uploads with msquic's secnetperf (which uses UDP_SEGMENT):
-> > 
-> >                  throughput  CPU per byte
-> >   1 connection         +39%          -48%
-> >   8 connections       +104%          -56%
-> > 
-> > IPv6 results were similar. Sending without GSO is unaffected.
-> > 
-> > NOTE: netvsc does not advertise NETIF_F_GSO_UDP_L4. On VMs with
-> > accelerated networking, where traffic goes through the netvsc device
-> > and is then passed to the VF, UDP GSO packets are therefore still
-> > segmented in software until netvsc supports USO as well. Where the
-> > MANA device is the VM's network interface, as in the tests above,
-> > this patch is enough.
-> > 
-> > Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-> > ---
-> >  drivers/net/ethernet/microsoft/mana/mana_en.c | 26 ++++++++++++-------
-> >  include/net/mana/gdma.h                       |  6 ++++-
-> >  2 files changed, 22 insertions(+), 10 deletions(-)
-> >
-> 
-> Did you run uso.py from the selftests? Asking because it wasn't mentioned and
-> it might be worth running if you already have the test environment setup. You
-> might want to run it from the latest net-next because I recently added small
-> MSS size tests.
-> 
+mana_irq_setup_numa_aware() uses the device NUMA node as the starting
+point for for_each_numa_hop_mask(). The scheduler only builds hop
+masks for nodes containing CPUs. If the device is associated with
+a memory-only node, the first mask is NULL, so the loop assigns no
+IRQ affinities and the function still returns success.
 
-I reran uso.py on the current HEAD of net-next FWIW and it's passing all
-8/8 test cases.
+For such a node, use numa_nearest_node() to select the closest node
+with CPUs before iterating the hop masks. Leave CPU-bearing nodes,
+NUMA_NO_NODE, and invalid node values on their existing paths.
 
-Hamza
+Fixes: 8afefc361209 ("net: mana: Assigning IRQ affinity on HT cores")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+---
+ drivers/net/ethernet/microsoft/mana/gdma_pci.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-> Other than the nit above about running the selftests, I spent a bit of time
-> reading the patch and it looks vaguely right to me with the caveat that I am
-> not super familiar with this driver, but:
-> 
-> Reviewed-by: Joe Damato <joe@dama.to>
+diff --git a/drivers/net/ethernet/microsoft/mana/gdma_pci.c b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
+index edfadfd89829..887e5db6d461 100644
+--- a/drivers/net/ethernet/microsoft/mana/gdma_pci.c
++++ b/drivers/net/ethernet/microsoft/mana/gdma_pci.c
+@@ -8,6 +8,7 @@
+ #include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/msi.h>
++#include <linux/numa.h>
+ #include <linux/pci.h>
+ #include <linux/slab.h>
+ #include <linux/topology.h>
+@@ -308,6 +309,12 @@ static int mana_irq_setup_numa_aware(unsigned int *irqs, unsigned int len,
+ 	if (!alloc_cpumask_var(&cpus, GFP_KERNEL))
+ 		return -ENOMEM;
+ 
++#ifdef CONFIG_NUMA
++	if (node >= 0 && node < MAX_NUMNODES && node_online(node) &&
++	    !node_state(node, N_CPU))
++		node = numa_nearest_node(node, N_CPU);
++#endif
++
+ 	rcu_read_lock();
+ 	for_each_numa_hop_mask(next, node) {
+ 		weight = cpumask_weight_andnot(next, prev);
+-- 
+2.53.0
+
