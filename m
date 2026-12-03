@@ -1,69 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297458;
-	b=PDk7/kETyRyufNhH3Sff7zc4yS/6gaSwB1fNJAT2Uq53enWI2SWkoQlzngzT/DdBr0ff
-	 zGxYiJhREAz6298UI7TeD8uMcGNSaeCHkBSWD6rkP0kGcl2XTrI1OztBH2/fcCYTA7ZMT
-	 OHOwgD4PYmotOZqSep4Nqq0vIaFp+agRUFymbD3uFAysE1opEehCpKuqQLayJ3vXKwSV9
-	 rPemsL5g7DeB3b5AXzQ1q7sbnVynMnDUu30uFYKcpzhM27Gi19bFJArPXKdVj+g53Z+71
-	 VqJZgS2BZrYApiyJ2fpBvFcddYn6dSSA8vC4yjBUQXMDrLsjETJTHl1cIGhWil/p/Ig==
+	t=1796315592;
+	b=nsTaHqZB+TiCKWnzPCUAETPf9lwE4vGvNN/wIxFA1e8KJam2U5WPN1ZRgkHz06TU7QWU
+	 bLXl/E0AeUGRWM76xv3ay1vy0QnSMG9w8IbFYnyqxxjsm7B0+2KIpyIvuDHHNmzfopVdd
+	 h8PfDBUQT+1tcEMlW5LPOaw4DKYp9hXl0Kb0uhSpHjmFYbUrGpGuk6FZntKOyZZ7Wegjx
+	 +zgkQ2wSSdbmtizYvjPdJbqcU6LZMCQ9nJ5DLHeMhgENq0idvrFp60c4WYxyl2zTIX3jE
+	 uEliETr4QdcCA//eLtFNh7bc8q1vARzxyrnKfNtv5ngoG7d8U0VrdCYC45fqXRqF5Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297458;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=avBZn3TqqHDZ16q1FjihpbJpqasOa896CRPOqxMB6/Y=;
-	b=3dzpqNh14a/ivc0KY73bPbg2BcjA3ky//UrKBHbLXQuE982hizHnKcdcqme6DdQ240ci
-	 SeS+yYwtSatgQa24o8GjuCoC+XMjl4sX5KSCUJ3Omsyjfthp7+41NmGFYqPnvDizVl8yS
-	 ChaefCC0IBGwI0qNE0Xg6lBGiqeIov4rRRh2z+rYj60F5UPSv9TbGpqf8fGSaFpln462s
-	 gNmsp62vjMCpTMyoJECKmU4SZG9Ql+Uqyq6DLyhYUzj8umNObiVq3+HqnORlTfT+Gqk9n
-	 SSfPmUMWgjdnCSDgSUR5P462oM4PFG/KM2GZoQu9iP/lw2hAnFURtPrqb01nMCux+hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315592;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=o1+uvADwOJYPvJf0h74q6/kSK0kg0dmdrTu02IKfuOQ=;
+	b=xP2Enc2OwKbumfMrP+H91AhDQ0MQpJt+h9D5TrCs7iWhXrw4OiQKECHmHkgV0/jGok81
+	 pwNNpmtjR0VzLIp8wwxe55F+L0pO9+KVjaWvFO9bsZ7i5Q7WKVZ15kGkKG35pm9060HpV
+	 2360oT9Zl/8zW8izZgqNGyoH5BJgVJLfhVV6ylwbttkcQEMhwJGysmYHK8iryVqDszMKQ
+	 ukINvYWcQGfK7miwNko4FwxI+l600V1cRNAtI7PQJmaq29KBIa5jkl9xW6CJKR1RaVedf
+	 cJOAi9IVa8xwqiP2LPouFtR852mIqvjjkOmZ0decECeBRgXkr4VDCb2XzNB7fKXyJCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=EzPa6wcl;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39E38606A32C;
-	Thu,  3 Dec 2026 11:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E38606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=HLMKzbQx;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D08DA606A32C;
+	Thu,  3 Dec 2026 16:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D08DA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=EzPa6wcl
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 7CEB720B7166; Thu,  3 Dec 2026 03:30:56 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7CEB720B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796297456;
-	bh=avBZn3TqqHDZ16q1FjihpbJpqasOa896CRPOqxMB6/Y=;
-	h=From:To:Cc:Subject:Date:From;
-	b=EzPa6wclPxTlqWW5NA+NDZSWRJMnpoyTj4kEEna1qBA2XV92l2ydRiRpC07twRKyS
-	 z4bEwWHBUp3a5DGNqXinS5qfnyzHi8jXmbb4/e7JIA2Z8dAjPnWmmbafFQlmMacudk
-	 KXOfpMHlONxZy47+c/7dCppHaPbFHeKmHwyvmnjc=
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: netdev@vger.kernel.org
-Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
-	linux-hyperv@vger.kernel.org,
-	bpf@vger.kernel.org,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Long Li <longli@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>
-Subject: [PATCH net-next] net: mana: add XDP RX hash metadata
-Date: Thu,  3 Dec 2026 03:30:54 -0800
-Message-ID: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=HLMKzbQx
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9k3-00192E-3y; Thu, 03 Dec 2026 17:33:07 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Cc:To:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Message-Id:Date:Subject:From; bh=o1+uvADwOJYPvJf0h74q6/kSK0kg0dmdrTu02IKfuOQ=
+	; b=HLMKzbQx80oaVskSyL+OsoxQzChvnGCe1XLZxmnOuuG+vp0K4N1f7sQB81rF/5YdP/kRHNQty
+	byu2yOPedJ72UUtOdAlSxS0hStIaB2Z/YW6rpQRBU1vJT+p+IlweoXMzAR6/5ExS0IosxSLkwDqRy
+	2nVA87+Zf+vp2bFD1A7SEOTLgXXpfc1fO5wvxDRpySqoabCYV2pqH6xQW29155WkAj7LruXDcLmww
+	YUW08NEHlm25Nf3WT5PjoLq7wcRR6eipSQWrJQKz1f2Y19EoedESdBg1FDkjsHBEQWB1TJNK0FgGm
+	svUpYy96StNdeHuY1Lg7qoHVhS4SsLw+/SAL7g==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xZ9jx-0005S6-8N; Thu, 03 Dec 2026 17:33:01 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xZ9jc-000rIn-3Y;
+	Thu, 03 Dec 2026 17:32:40 +0100
+From: Michal Luczaj <mhal@rbox.co>
+Subject: [PATCH net-next RFC 0/5] vsock: constify transports
+Date: Thu, 03 Dec 2026 17:32:16 +0100
+Message-Id: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -73,157 +67,78 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQrCMBAAv1L27EITaRCvgg/wKh7SuNFF2JTdU
+ Cqlf2/0OAwzKxgpk8G5W0FpZuMiDdyhg/SO8iLkZ2PwvQ+9cwFnK+mDqYhVzl+sGsWmotXQhXz
+ MA/nTGEdo/aSUefm/7yBUUWipP3G7XuCxbTuykVGDfAAAAA==
+X-Change-ID: 20260116-vsock-constify-transports-16f3f5e28bab
+To: Stefan Hajnoczi <stefanha@redhat.com>, 
+ Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
+ =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>, 
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ Bryan Tan <bryan-bt.tan@broadcom.com>, 
+ Vishnu Dasa <vishnu.dasa@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Dexuan Cui <decui@microsoft.com>
+Cc: virtualization@lists.linux.dev, kvm@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hyperv@vger.kernel.org, Michal Luczaj <mhal@rbox.co>
+X-Mailer: b4 0.15.2
 
-XDP programs attached to a MANA netdevice currently cannot access the
-receive RSS hash or its protocol type. They must either recompute the
-hash or operate without metadata that the hardware has already
-provided.
+Hardening in the spirit of commit 56130915bbe3 ("VSOCK: constify
+vsock_transport structure"), which constified the only vsock transport of
+its time, but then effectively got reverted in commit c0cfa2d8a788 ("vsock:
+add multi-transports support").
 
-Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
-programs can use the same receive-hash information as the skb path.
-Keep the hash value packet-local for coalesced receive completions, and
-decode the NDIS hash-type bitmask with protocol-specific L4 types
-taking precedence over L3-only types. Return -ENODATA when no
-recognized hash type is present.
+virtio_transport structs are immutable, move them to RO memory. No
+functional change. Value added: less .data, fewer options to take over
+function pointers [1].
 
-Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+File sizes are essentially unchanged (deltas -8 to +64 bytes, <= +0.01%).
+Sizes of .text and .bss are unchanged, only movement being few hundred
+bytes of the transport structs relocating from .data to .rodata:
+
+                                      .rodata  .data
+vsock.ko                              0        0
+vsock_loopback.ko                     +384     -384
+vmw_vsock_virtio_transport.ko         +384     -384
+vmw_vsock_virtio_transport_common.ko  0        0
+vmw_vsock_vmci_transport.ko           +352     -352
+hv_sock.ko                            +352     -352
+vhost_vsock.ko                        +384     -384
+
+[1] https://www.kernel.org/doc/html/v7.4-rc5/security/self-protection.html#function-pointers-and-sensitive-variables-must-not-be-writable
+
 ---
- .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
- drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
- include/net/mana/mana.h                       |  7 +++
- 3 files changed, 63 insertions(+), 3 deletions(-)
+Michal Luczaj (5):
+      vsock/virtio: constify loopback_transport
+      vsock/virtio: constify virtio_transport
+      vsock/virtio: constify vhost_transport
+      vsock/vmci: constify vmci_transport
+      vsock/hyperv: constify hvs_transport
 
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-index 494267b30..5aec18b19 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-@@ -10,6 +10,54 @@
- 
- #include <net/mana/mana.h>
- 
-+static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-+{
-+	if (hash_type & NDIS_HASH_TCP_IPV4)
-+		return XDP_RSS_TYPE_L4_IPV4_TCP;
-+	if (hash_type & NDIS_HASH_UDP_IPV4)
-+		return XDP_RSS_TYPE_L4_IPV4_UDP;
-+	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
-+		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
-+	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
-+		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
-+	if (hash_type & NDIS_HASH_TCP_IPV6)
-+		return XDP_RSS_TYPE_L4_IPV6_TCP;
-+	if (hash_type & NDIS_HASH_UDP_IPV6)
-+		return XDP_RSS_TYPE_L4_IPV6_UDP;
-+	if (hash_type & NDIS_HASH_IPV4)
-+		return XDP_RSS_TYPE_L3_IPV4;
-+	if (hash_type & NDIS_HASH_IPV6)
-+		return XDP_RSS_TYPE_L3_IPV6;
-+	if (hash_type & NDIS_HASH_IPV6_EX)
-+		return XDP_RSS_TYPE_L3_IPV6_EX;
-+
-+	return XDP_RSS_TYPE_NONE;
-+}
-+
-+static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
-+			    enum xdp_rss_hash_type *rss_type)
-+{
-+	const struct mana_xdp_buff *mxdp = (const void *)ctx;
-+	enum xdp_rss_hash_type hash_type;
-+
-+	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
-+	    !mxdp->cqe->rx_hashtype)
-+		return -ENODATA;
-+
-+	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
-+	if (hash_type == XDP_RSS_TYPE_NONE)
-+		return -ENODATA;
-+
-+	*hash = mxdp->pkt_hash;
-+	*rss_type = hash_type;
-+
-+	return 0;
-+}
-+
-+const struct xdp_metadata_ops mana_xdp_metadata_ops = {
-+	.xmo_rx_hash		= mana_xdp_rx_hash,
-+};
-+
- void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
- {
- 	u16 txq_idx = skb_get_queue_mapping(skb);
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3..6bfc3cff1 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
- 	struct net_device *ndev = rxq->ndev;
- 	u16 rxq_idx = rxq->rxq_idx;
- 	struct napi_struct *napi;
--	struct xdp_buff xdp = {};
-+	struct mana_xdp_buff mxdp = {
-+		.cqe = cqe,
-+		.pkt_hash = pkt_hash,
-+	};
-+	struct xdp_buff *xdp = &mxdp.xdp;
- 	struct sk_buff *skb;
- 	u32 act;
- 
-@@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
- 		return;
- 	}
- 
--	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
-+	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
- 
- 	if (act == XDP_REDIRECT && !rxq->xdp_rc)
- 		return;
-@@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
- 	if (act != XDP_PASS && act != XDP_TX)
- 		goto drop_xdp;
- 
--	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
-+	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
- 
- 	if (!skb)
- 		goto drop;
-@@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
- 
- 	ndev->netdev_ops = &mana_devops;
- 	ndev->ethtool_ops = &mana_ethtool_ops;
-+	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
- 	ndev->mtu = ETH_DATA_LEN;
- 	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
- 	ndev->min_mtu = ETH_MIN_MTU;
-diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-index 84afc4199..1085266e3 100644
---- a/include/net/mana/mana.h
-+++ b/include/net/mana/mana.h
-@@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
- 	u32 rx_wqe_offset;
- }; /* HW DATA */
- 
-+struct mana_xdp_buff {
-+	struct xdp_buff xdp;
-+	const struct mana_rxcomp_oob *cqe;
-+	u32 pkt_hash;
-+};
-+
- struct mana_tx_comp_oob {
- 	struct mana_cqe_header cqe_hdr;
- 
-@@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
- void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
- 
- extern const struct ethtool_ops mana_ethtool_ops;
-+extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
- extern struct dentry *mana_debugfs_root;
- 
- /* A CQ can be created not associated with any EQ */
-
+ drivers/vhost/vsock.c                   | 2 +-
+ include/linux/virtio_vsock.h            | 2 +-
+ include/net/af_vsock.h                  | 2 +-
+ net/vmw_vsock/af_vsock.c                | 2 +-
+ net/vmw_vsock/hyperv_transport.c        | 2 +-
+ net/vmw_vsock/virtio_transport.c        | 4 ++--
+ net/vmw_vsock/virtio_transport_common.c | 4 ++--
+ net/vmw_vsock/vmci_transport.c          | 4 ++--
+ net/vmw_vsock/vsock_loopback.c          | 2 +-
+ 9 files changed, 12 insertions(+), 12 deletions(-)
+---
 base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
--- 
-2.43.0
+change-id: 20260116-vsock-constify-transports-16f3f5e28bab
+
+Best regards,
+--  
+Michal Luczaj <mhal@rbox.co>
 
