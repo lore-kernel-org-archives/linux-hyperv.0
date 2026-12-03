@@ -1,68 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297072;
-	b=OVCt+UjKYXLjSsENjP340jW2+DvP8t72QUbvGHWgI0VxZOw1gM9UQGwv3xgPMpgCJcQa
-	 /y4InDFr3PL/u/3LQVcXb0+tlZdI6+Y+ILhQnQkrwir+tzmjZiO3OOwqBZAh7Dzn+7UdQ
-	 qTA27Iu1M2vxT2/YRa7jYtk8I7l6VySgq7RN+/409H8aM33FCrCH8UtV3pHRCGL/JFBWC
-	 rEZEYAHb4ei9Zh8nZWjX7I/lNY/7dcC6bRk1jOHaGw58TzIibDebt3dTWy2G/p2pTGgbE
-	 6ncUQnP1kvgMwt9zmj0IjAxFNH0F2KJBP1sOI79f9O9YwFuSWcY3lvfs2auuWTcxJuA==
+	t=1796297458;
+	b=PDk7/kETyRyufNhH3Sff7zc4yS/6gaSwB1fNJAT2Uq53enWI2SWkoQlzngzT/DdBr0ff
+	 zGxYiJhREAz6298UI7TeD8uMcGNSaeCHkBSWD6rkP0kGcl2XTrI1OztBH2/fcCYTA7ZMT
+	 OHOwgD4PYmotOZqSep4Nqq0vIaFp+agRUFymbD3uFAysE1opEehCpKuqQLayJ3vXKwSV9
+	 rPemsL5g7DeB3b5AXzQ1q7sbnVynMnDUu30uFYKcpzhM27Gi19bFJArPXKdVj+g53Z+71
+	 VqJZgS2BZrYApiyJ2fpBvFcddYn6dSSA8vC4yjBUQXMDrLsjETJTHl1cIGhWil/p/Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297458;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=hP68g/uNjm3f7/cTAGinWFsNc5tsiKUU8axM8QSBOVc=;
-	b=eMsR2Gj4oNTg+WmYgZqzPHFoxSveROLLXjTtEGSRlmNnpJCTH9sAZQXiYs9uhmw7d49c
-	 tIb5CbXjU1GuAJbAxcuIV4ozH+f3gM+oJKFKmOsEbr5J/WFA9Xvfr8dQckra2+KhbXhyt
-	 j1CkLHH7VCR6WvY3YOT2SklzzxArOysk/IK6XwUtZmgq8AhEbFU71EHEnapdUpfrDaXxN
-	 Itv4entc4p7rgqQliWMPk3GnZ6+wur6uv+3/OoE9Wxn7dteMlOEyg1BQqOZ62kUEj4XSe
-	 bKJri8jWdZ1rLGDDGNJ1vtsA49Y/UcaMphf3yTjJgB8F3dwVKdcfR9ScVETCSJ6zLoA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=avBZn3TqqHDZ16q1FjihpbJpqasOa896CRPOqxMB6/Y=;
+	b=3dzpqNh14a/ivc0KY73bPbg2BcjA3ky//UrKBHbLXQuE982hizHnKcdcqme6DdQ240ci
+	 SeS+yYwtSatgQa24o8GjuCoC+XMjl4sX5KSCUJ3Omsyjfthp7+41NmGFYqPnvDizVl8yS
+	 ChaefCC0IBGwI0qNE0Xg6lBGiqeIov4rRRh2z+rYj60F5UPSv9TbGpqf8fGSaFpln462s
+	 gNmsp62vjMCpTMyoJECKmU4SZG9Ql+Uqyq6DLyhYUzj8umNObiVq3+HqnORlTfT+Gqk9n
+	 SSfPmUMWgjdnCSDgSUR5P462oM4PFG/KM2GZoQu9iP/lw2hAnFURtPrqb01nMCux+hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=IrFR8pjA;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=EzPa6wcl;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3A829606A322;
-	Thu,  3 Dec 2026 11:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A829606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39E38606A32C;
+	Thu,  3 Dec 2026 11:30:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E38606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=IrFR8pjA
-Received: from CPC-namja-026ON.localdomain (unknown [4.213.232.21])
-	by linux.microsoft.com (Postfix) with ESMTPSA id ADC0A20B7167;
-	Thu,  3 Dec 2026 03:24:25 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com ADC0A20B7167
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=EzPa6wcl
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id 7CEB720B7166; Thu,  3 Dec 2026 03:30:56 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7CEB720B7166
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796297069;
-	bh=hP68g/uNjm3f7/cTAGinWFsNc5tsiKUU8axM8QSBOVc=;
+	s=default; t=1796297456;
+	bh=avBZn3TqqHDZ16q1FjihpbJpqasOa896CRPOqxMB6/Y=;
 	h=From:To:Cc:Subject:Date:From;
-	b=IrFR8pjAttCA8MpX796w8uF5nO/7UnuSC+q6L3pa9jaI24Z8DC2L4lxOXngOD02Mz
-	 2Ym5ZOxnfwNCxTesh9oLcS+JbZk306SRtdR/wGwOM9SKu51rP1ulA2wlbGcryyWWel
-	 K8xQ+9WFwUiQAB/7/L1rYoSM3dend7uwfNWb+Uvw=
-From: Naman Jain <namjain@linux.microsoft.com>
-To: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	corbet@lwn.net
-Cc: skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	namjain@linux.microsoft.com,
-	mhklinux@outlook.com,
-	romank@linux.microsoft.com,
-	skinsburskii@linux.microsoft.com,
-	muislam@microsoft.com,
-	anbelski@linux.microsoft.com,
+	b=EzPa6wclPxTlqWW5NA+NDZSWRJMnpoyTj4kEEna1qBA2XV92l2ydRiRpC07twRKyS
+	 z4bEwWHBUp3a5DGNqXinS5qfnyzHi8jXmbb4/e7JIA2Z8dAjPnWmmbafFQlmMacudk
+	 KXOfpMHlONxZy47+c/7dCppHaPbFHeKmHwyvmnjc=
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: netdev@vger.kernel.org
+Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
 	linux-hyperv@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hargar@linux.microsoft.com,
-	ssengar@linux.microsoft.com
-Subject: [PATCH v3] mshv_vtl: Add a per-CPU transition statistics ioctl
-Date: Thu,  3 Dec 2026 11:24:22 +0000
-Message-ID: <20261203112422.52576-1-namjain@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
+	bpf@vger.kernel.org,
+	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Subject: [PATCH net-next] net: mana: add XDP RX hash metadata
+Date: Thu,  3 Dec 2026 03:30:54 -0800
+Message-ID: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -74,383 +75,155 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The VTL driver does not expose per-CPU transition counts or timing.
-This information is important to track number of VTL transitions based
-on the use-case, debug issues where a VP gets stuck in VTL2 etc.
-It is needed in production, where debugfs and tracing are not enabled.
-Add MSHV_GET_VTL_STATS IOCTL so userspace can query them and print this
-information periodically or on error handling paths. Report switch
-counts in each direction, the latest timestamps, and total and maximum
-interval durations. Include the last observed state so userspace
-can calculate the age of an unfinished interval. These are elapsed times,
-not exclusive CPU execution times.
+XDP programs attached to a MANA netdevice currently cannot access the
+receive RSS hash or its protocol type. They must either recompute the
+hash or operate without metadata that the hardware has already
+provided.
 
-Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl. Include a
-flags field and reserved space so the interface can be extended later.
+Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
+programs can use the same receive-hash information as the skb path.
+Keep the hash value packet-local for coalesced receive completions, and
+decode the NDIS hash-type bitmask with protocol-specific L4 types
+taking precedence over L3-only types. Return -ENODATA when no
+recognized hash type is present.
 
-Use ioctl number 0x46 and capability 0x5 to avoid numbers already used
-by out-of-tree OpenHCL interfaces.
-
-While at it, remove the unused num_vtl0_transitions counter.
-Add documentation in a generic VTL interface file. Documentation for
-existing ioctls is outside the scope of this patch.
-
-Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
+Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
 ---
-Changes since v2:
-https://lore.kernel.org/all/20261203054302.3544702-1-namjain@linux.microsoft.com/
-Address Sashiko AI review -
-- Use per-CPU sequence counters so readers do not block transition updates.
-- Cacheline-align the per-CPU statistics with DEFINE_PER_CPU_SHARED_ALIGNED().
-- Remove the contention-related EAGAIN error and update the documentation.
-Other changes:
-- Add MSHV_CAP_VTL_STATS so userspace can detect the ioctl.
-- Add a flags field and reserved space so the struct can be extended.
-- Rename the count and timestamp fields to state the switch direction.
+ .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
+ include/net/mana/mana.h                       |  7 +++
+ 3 files changed, 63 insertions(+), 3 deletions(-)
 
-Changes since v1:
-https://lore.kernel.org/all/20261117081211.2063781-1-namjain@linux.microsoft.com/
-Address Hardik's review comments -
-- Rename the per-CPU variable to mshv_vtl_cpu_stats.
-- Change the ioctl number from 0x41 to 0x46 to avoid existing OpenHCL
-  allocations, and explain the choice in the commit message.
-
- Documentation/virt/hyperv/index.rst    |   1 +
- Documentation/virt/hyperv/mshv-vtl.rst | 106 +++++++++++++++++++++++++
- drivers/hv/mshv_vtl_main.c             |  77 +++++++++++++++++-
- include/uapi/linux/mshv.h              |  43 ++++++++++
- 4 files changed, 225 insertions(+), 2 deletions(-)
- create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
-
-diff --git a/Documentation/virt/hyperv/index.rst b/Documentation/virt/hyperv/index.rst
-index c84c40fd61c91..9fcff8c0f7db8 100644
---- a/Documentation/virt/hyperv/index.rst
-+++ b/Documentation/virt/hyperv/index.rst
-@@ -13,3 +13,4 @@ Hyper-V Enlightenments
-    vpci
-    hibernation
-    coco
-+   mshv-vtl
-diff --git a/Documentation/virt/hyperv/mshv-vtl.rst b/Documentation/virt/hyperv/mshv-vtl.rst
-new file mode 100644
-index 0000000000000..d28bc08686c81
---- /dev/null
-+++ b/Documentation/virt/hyperv/mshv-vtl.rst
-@@ -0,0 +1,106 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+MSHV VTL userspace interface
-+============================
-+
-+The MSHV VTL driver allows a userspace VMM running in VTL2 to manage
-+and run a lower VTL.
-+
-+The ioctls described below operate on a VTL file descriptor returned
-+by ``MSHV_CREATE_VTL``.
-+
-+MSHV_GET_VTL_STATS
-+------------------
-+
-+Return a snapshot of transition counts and timing for one Linux CPU.
-+
-+Set the ``cpu`` field in ``struct mshv_vtl_stats`` and set ``flags`` to
-+zero before calling the ioctl. All other fields are output; ``pad`` and
-+``reserved`` are returned as zero. Possible CPUs are accepted even when
-+offline. Statistics are shared across VTL file descriptors and accumulate
-+for the lifetime of the loaded driver.
-+
-+Userspace can check for this ioctl by calling ``MSHV_CHECK_EXTENSION``
-+with ``MSHV_CAP_VTL_STATS`` on ``/dev/mshv``. It returns 1 when the ioctl
-+is supported.
-+
-+.. kernel-doc:: include/uapi/linux/mshv.h
-+   :identifiers: mshv_vtl_stats
-+
-+Accounting
-+~~~~~~~~~~
-+
-+Each switch from VTL2 to the lower VTL increments ``to_lower_vtl_count``,
-+and each switch back to VTL2 increments ``to_vtl2_count``. Every switch in
-+an in-kernel re-entry loop is counted separately. Work or cancellation before a switch does not
-+add a transition.
-+
-+All timestamps and durations use CLOCK_MONOTONIC nanoseconds.
-+
-+* Lower-VTL intervals run from a switch to the lower VTL to the next
-+  switch back to VTL2.
-+* VTL2 intervals run from a switch back to VTL2 to the next switch to
-+  the lower VTL.
-+* Totals and maxima include completed intervals only.
-+* The initial VTL2 interval before the first switch is not measured.
-+
-+The statistics work without tracing. They measure elapsed time,
-+including switch overhead and descheduling, not exclusive CPU
-+execution time. Only switches made through this driver's x86-64 Hyper-V
-+return path are measured. Intervals are not split by target VTL.
-+
-+There is no reset, histogram, or transition-history buffer. Accounting
-+adds two clock reads and short per-CPU critical sections to each switch.
-+
-+Current interval
-+~~~~~~~~~~~~~~~~
-+
-+The ``state`` field reports the last observed software state:
-+
-+* UNKNOWN: No switch has been recorded. Do not calculate an interval age.
-+* VTL2: Use ``snapshot_ns - last_to_vtl2_ns``.
-+* LOWER_VTL: Use ``snapshot_ns - last_to_lower_vtl_ns``.
-+
-+Counts, durations, and transition timestamps are zero before the first
-+switch. The state does not prove that the CPU is currently executing in
-+that VTL. An offline CPU retains its last recorded statistics.
-+
-+Errors
-+~~~~~~
-+
-+* ``EINVAL``: The CPU number is outside the possible CPU set, or
-+  ``flags`` is not zero.
-+* ``EFAULT``: The userspace buffer could not be accessed.
-+
-+Reading another CPU's statistics does not send an IPI to that CPU.
-+Readers retry if an update overlaps the snapshot; they do not hold a lock
-+that blocks the transition path.
-+
-+Example
-+~~~~~~~
-+
-+Using an existing VTL file descriptor::
-+
-+    struct mshv_vtl_stats stats = { .cpu = 0 };
-+
-+    if (ioctl(vtl_fd, MSHV_GET_VTL_STATS, &stats) == -1) {
-+        perror("MSHV_GET_VTL_STATS");
-+        return -1;
-+    }
-+
-+    printf("cpu=%u state=%u\n"
-+           "to_lower_vtl_count=%llu to_vtl2_count=%llu\n"
-+           "last_to_lower_vtl_ns=%llu last_to_vtl2_ns=%llu\n"
-+           "lower_vtl_total_ns=%llu lower_vtl_max_ns=%llu\n"
-+           "vtl2_total_ns=%llu vtl2_max_ns=%llu\n"
-+           "snapshot_ns=%llu\n",
-+           stats.cpu, stats.state,
-+           (unsigned long long)stats.to_lower_vtl_count,
-+           (unsigned long long)stats.to_vtl2_count,
-+           (unsigned long long)stats.last_to_lower_vtl_ns,
-+           (unsigned long long)stats.last_to_vtl2_ns,
-+           (unsigned long long)stats.lower_vtl_total_ns,
-+           (unsigned long long)stats.lower_vtl_max_ns,
-+           (unsigned long long)stats.vtl2_total_ns,
-+           (unsigned long long)stats.vtl2_max_ns,
-+           (unsigned long long)stats.snapshot_ns);
-diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
-index 8e374c02128f3..4cbb17a2a6402 100644
---- a/drivers/hv/mshv_vtl_main.c
-+++ b/drivers/hv/mshv_vtl_main.c
-@@ -19,6 +19,8 @@
- #include <linux/poll.h>
- #include <linux/rcupdate.h>
- #include <linux/file.h>
-+#include <linux/seqlock.h>
-+#include <linux/timekeeping.h>
- #include <linux/vmalloc.h>
- #include <asm/debugreg.h>
- #include <asm/mshyperv.h>
-@@ -102,7 +104,16 @@ static union hv_register_vsm_page_offsets mshv_vsm_page_offsets;
- static union hv_register_vsm_capabilities mshv_vsm_capabilities;
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+index 494267b30..5aec18b19 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+@@ -10,6 +10,54 @@
  
- static DEFINE_PER_CPU(struct mshv_vtl_poll_file, mshv_vtl_poll_file);
--static DEFINE_PER_CPU(unsigned long long, num_vtl0_transitions);
-+
-+struct mshv_vtl_cpu_stats {
-+	seqcount_t seq;
-+	struct mshv_vtl_stats stats;
-+};
-+
-+static DEFINE_PER_CPU_SHARED_ALIGNED(struct mshv_vtl_cpu_stats, mshv_vtl_cpu_stats) = {
-+	.seq = SEQCNT_ZERO(mshv_vtl_cpu_stats.seq),
-+};
-+
- static DEFINE_PER_CPU(struct mshv_vtl_per_cpu, mshv_vtl_per_cpu);
+ #include <net/mana/mana.h>
  
- static const union hv_input_vtl input_vtl_zero;
-@@ -158,6 +169,8 @@ mshv_ioctl_check_extension(void __user *user_arg)
- 		return mshv_vsm_capabilities.return_action_available;
- 	case MSHV_CAP_DR6_SHARED:
- 		return mshv_vsm_capabilities.dr6_shared;
-+	case MSHV_CAP_VTL_STATS:
-+		return 1;
- 	}
- 
- 	return -EOPNOTSUPP;
-@@ -649,6 +662,37 @@ static int mshv_vtl_get_set_reg(struct hv_register_assoc *regs, bool set)
- 	return 1;
- }
- 
-+static void mshv_vtl_record_transition(bool to_lower_vtl)
++static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
 +{
-+	struct mshv_vtl_cpu_stats *cpu_stats = this_cpu_ptr(&mshv_vtl_cpu_stats);
-+	struct mshv_vtl_stats *stats = &cpu_stats->stats;
-+	u64 now, elapsed;
++	if (hash_type & NDIS_HASH_TCP_IPV4)
++		return XDP_RSS_TYPE_L4_IPV4_TCP;
++	if (hash_type & NDIS_HASH_UDP_IPV4)
++		return XDP_RSS_TYPE_L4_IPV4_UDP;
++	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
++		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
++	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
++		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
++	if (hash_type & NDIS_HASH_TCP_IPV6)
++		return XDP_RSS_TYPE_L4_IPV6_TCP;
++	if (hash_type & NDIS_HASH_UDP_IPV6)
++		return XDP_RSS_TYPE_L4_IPV6_UDP;
++	if (hash_type & NDIS_HASH_IPV4)
++		return XDP_RSS_TYPE_L3_IPV4;
++	if (hash_type & NDIS_HASH_IPV6)
++		return XDP_RSS_TYPE_L3_IPV6;
++	if (hash_type & NDIS_HASH_IPV6_EX)
++		return XDP_RSS_TYPE_L3_IPV6_EX;
 +
-+	/* Only the local CPU writes, with preemption and interrupts disabled. */
-+	now = ktime_get_ns();
-+	write_seqcount_begin(&cpu_stats->seq);
-+
-+	if (to_lower_vtl) {
-+		if (stats->state == MSHV_VTL_STATS_STATE_VTL2) {
-+			elapsed = now - stats->last_to_vtl2_ns;
-+			stats->vtl2_total_ns += elapsed;
-+			stats->vtl2_max_ns = max(stats->vtl2_max_ns, elapsed);
-+		}
-+		stats->to_lower_vtl_count++;
-+		stats->last_to_lower_vtl_ns = now;
-+		stats->state = MSHV_VTL_STATS_STATE_LOWER_VTL;
-+	} else {
-+		elapsed = now - stats->last_to_lower_vtl_ns;
-+		stats->lower_vtl_total_ns += elapsed;
-+		stats->lower_vtl_max_ns = max(stats->lower_vtl_max_ns, elapsed);
-+		stats->to_vtl2_count++;
-+		stats->last_to_vtl2_ns = now;
-+		stats->state = MSHV_VTL_STATS_STATE_VTL2;
-+	}
-+
-+	write_seqcount_end(&cpu_stats->seq);
++	return XDP_RSS_TYPE_NONE;
 +}
 +
- static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
- {
- 	struct hv_vp_assist_page *hvp;
-@@ -672,7 +716,9 @@ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
- 		       min_t(u32, offset, sizeof(hvp->vtl_ret_actions)));
- 	}
- 
-+	mshv_vtl_record_transition(true);
- 	mshv_vtl_return_call(vtl0);
-+	mshv_vtl_record_transition(false);
- }
- 
- static bool mshv_vtl_process_intercept(void)
-@@ -725,7 +771,6 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
- 		local_irq_restore(irq_flags);
- 
- 		hvp = hv_vp_assist_page[smp_processor_id()];
--		this_cpu_inc(num_vtl0_transitions);
- 		switch (hvp->vtl_entry_reason) {
- 		case MSHV_ENTRY_REASON_INTERRUPT:
- 			if (!mshv_vsm_capabilities.intercept_page_available &&
-@@ -807,6 +852,31 @@ mshv_vtl_ioctl_set_regs(void __user *user_args)
- 	return ret;
- }
- 
-+static long mshv_vtl_ioctl_get_stats(struct mshv_vtl_stats __user *user_stats)
++static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
++			    enum xdp_rss_hash_type *rss_type)
 +{
-+	struct mshv_vtl_cpu_stats *cpu_stats;
-+	struct mshv_vtl_stats stats;
-+	unsigned int seq;
-+	u32 cpu, flags;
++	const struct mana_xdp_buff *mxdp = (const void *)ctx;
++	enum xdp_rss_hash_type hash_type;
 +
-+	if (get_user(cpu, &user_stats->cpu) ||
-+	    get_user(flags, &user_stats->flags))
-+		return -EFAULT;
-+	if (flags || cpu >= nr_cpu_ids || !cpu_possible(cpu))
-+		return -EINVAL;
++	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
++	    !mxdp->cqe->rx_hashtype)
++		return -ENODATA;
 +
-+	cpu_stats = per_cpu_ptr(&mshv_vtl_cpu_stats, cpu);
-+	do {
-+		seq = read_seqcount_begin(&cpu_stats->seq);
-+		stats = cpu_stats->stats;
-+		stats.snapshot_ns = ktime_get_ns();
-+	} while (read_seqcount_retry(&cpu_stats->seq, seq));
-+	stats.cpu = cpu;
-+	stats.flags = flags;
++	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
++	if (hash_type == XDP_RSS_TYPE_NONE)
++		return -ENODATA;
 +
-+	return copy_to_user(user_stats, &stats, sizeof(stats)) ? -EFAULT : 0;
++	*hash = mxdp->pkt_hash;
++	*rss_type = hash_type;
++
++	return 0;
 +}
 +
- static long
- mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
- {
-@@ -826,6 +896,9 @@ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
- 	case MSHV_RETURN_TO_LOWER_VTL:
- 		ret = mshv_vtl_ioctl_return_to_lower_vtl();
- 		break;
-+	case MSHV_GET_VTL_STATS:
-+		ret = mshv_vtl_ioctl_get_stats((void __user *)arg);
-+		break;
- 	case MSHV_ADD_VTL0_MEMORY:
- 		ret = mshv_vtl_ioctl_add_vtl0_mem(vtl, (void __user *)arg);
- 		break;
-diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
-index 32ff92b6342b2..ae3167b93d256 100644
---- a/include/uapi/linux/mshv.h
-+++ b/include/uapi/linux/mshv.h
-@@ -330,6 +330,7 @@ struct mshv_get_set_vp_state {
- #define MSHV_CAP_REGISTER_PAGE          0x1
- #define MSHV_CAP_VTL_RETURN_ACTION      0x2
- #define MSHV_CAP_DR6_SHARED             0x3
-+#define MSHV_CAP_VTL_STATS              0x5
- #define MSHV_MAX_RUN_MSG_SIZE                256
- 
- struct mshv_vp_registers {
-@@ -365,6 +366,47 @@ struct mshv_vtl_set_poll_file {
- 	__u32 fd;
- };
- 
-+#define MSHV_VTL_STATS_STATE_UNKNOWN	0
-+#define MSHV_VTL_STATS_STATE_VTL2		1
-+#define MSHV_VTL_STATS_STATE_LOWER_VTL	2
-+
-+/**
-+ * struct mshv_vtl_stats - arguments for MSHV_GET_VTL_STATS
-+ * @cpu: Input Linux CPU number.
-+ * @flags: Input flags; must be zero.
-+ * @state: Last observed MSHV_VTL_STATS_STATE_* software state.
-+ * @pad: Reserved; returned as zero.
-+ * @to_lower_vtl_count: Number of switches from VTL2 to the lower VTL.
-+ * @to_vtl2_count: Number of switches back to VTL2.
-+ * @last_to_lower_vtl_ns: CLOCK_MONOTONIC time of the last lower-VTL switch.
-+ * @last_to_vtl2_ns: CLOCK_MONOTONIC time of the last switch back to VTL2.
-+ * @lower_vtl_total_ns: Total time of completed intervals in the lower VTL.
-+ * @lower_vtl_max_ns: Longest completed interval in the lower VTL.
-+ * @vtl2_total_ns: Total time of completed intervals in VTL2.
-+ * @vtl2_max_ns: Longest completed interval in VTL2.
-+ * @snapshot_ns: CLOCK_MONOTONIC timestamp of this snapshot.
-+ * @reserved: Reserved for future fields; returned as zero.
-+ *
-+ * All fields other than @cpu and @flags are output.
-+ * Durations are elapsed nanoseconds, not exclusive CPU execution time.
-+ */
-+struct mshv_vtl_stats {
-+	__u32 cpu;
-+	__u32 flags;
-+	__u32 state;
-+	__u32 pad;
-+	__u64 to_lower_vtl_count;
-+	__u64 to_vtl2_count;
-+	__u64 last_to_lower_vtl_ns;
-+	__u64 last_to_vtl2_ns;
-+	__u64 lower_vtl_total_ns;
-+	__u64 lower_vtl_max_ns;
-+	__u64 vtl2_total_ns;
-+	__u64 vtl2_max_ns;
-+	__u64 snapshot_ns;
-+	__u64 reserved[4];
++const struct xdp_metadata_ops mana_xdp_metadata_ops = {
++	.xmo_rx_hash		= mana_xdp_rx_hash,
 +};
 +
- struct mshv_vtl_hvcall_setup {
- 	__u64 bitmap_array_size; /* stores number of bytes */
- 	__u64 allow_bitmap_ptr;
-@@ -392,6 +434,7 @@ struct mshv_sint_mask {
- #define MSHV_ADD_VTL0_MEMORY	_IOW(MSHV_IOCTL, 0x21, struct mshv_vtl_ram_disposition)
- #define MSHV_SET_POLL_FILE		_IOW(MSHV_IOCTL, 0x25, struct mshv_vtl_set_poll_file)
- #define MSHV_RETURN_TO_LOWER_VTL	_IO(MSHV_IOCTL, 0x27)
-+#define MSHV_GET_VTL_STATS	_IOWR(MSHV_IOCTL, 0x46, struct mshv_vtl_stats)
- #define MSHV_GET_VP_REGISTERS		_IOWR(MSHV_IOCTL, 0x05, struct mshv_vp_registers)
- #define MSHV_SET_VP_REGISTERS		_IOW(MSHV_IOCTL, 0x06, struct mshv_vp_registers)
+ void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
+ {
+ 	u16 txq_idx = skb_get_queue_mapping(skb);
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3..6bfc3cff1 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+ 	struct net_device *ndev = rxq->ndev;
+ 	u16 rxq_idx = rxq->rxq_idx;
+ 	struct napi_struct *napi;
+-	struct xdp_buff xdp = {};
++	struct mana_xdp_buff mxdp = {
++		.cqe = cqe,
++		.pkt_hash = pkt_hash,
++	};
++	struct xdp_buff *xdp = &mxdp.xdp;
+ 	struct sk_buff *skb;
+ 	u32 act;
  
+@@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+ 		return;
+ 	}
+ 
+-	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
++	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
+ 
+ 	if (act == XDP_REDIRECT && !rxq->xdp_rc)
+ 		return;
+@@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+ 	if (act != XDP_PASS && act != XDP_TX)
+ 		goto drop_xdp;
+ 
+-	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
++	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
+ 
+ 	if (!skb)
+ 		goto drop;
+@@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+ 
+ 	ndev->netdev_ops = &mana_devops;
+ 	ndev->ethtool_ops = &mana_ethtool_ops;
++	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
+ 	ndev->mtu = ETH_DATA_LEN;
+ 	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+ 	ndev->min_mtu = ETH_MIN_MTU;
+diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+index 84afc4199..1085266e3 100644
+--- a/include/net/mana/mana.h
++++ b/include/net/mana/mana.h
+@@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
+ 	u32 rx_wqe_offset;
+ }; /* HW DATA */
+ 
++struct mana_xdp_buff {
++	struct xdp_buff xdp;
++	const struct mana_rxcomp_oob *cqe;
++	u32 pkt_hash;
++};
++
+ struct mana_tx_comp_oob {
+ 	struct mana_cqe_header cqe_hdr;
+ 
+@@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
+ void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
+ 
+ extern const struct ethtool_ops mana_ethtool_ops;
++extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
+ extern struct dentry *mana_debugfs_root;
+ 
+ /* A CQ can be created not associated with any EQ */
 
-base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
 -- 
 2.43.0
 
