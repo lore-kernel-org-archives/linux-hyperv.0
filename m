@@ -1,95 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401155;
-	b=Yf5IwQ1VIjNreMHn2jubI18WfaWOUuUxHB+woQcrfEsAkFaHzgt6jYmuYZN90357poAb
-	 ExAQ90Yr4ucsfdXe5Gwstjcmxxk3K7gzeO8Sn4NkwO3oKeB0ve8I0RV3A4/oyMhbWeBsV
-	 w+Izz93hPp3TRskK5b76dc8DS4r97fygmgignXjjMi8niSdn79RTaVbR7s+Xg+xE0A4i6
-	 EkXGMgrFozm8FkGzCH44zeRM97bVc9STMv/mfOPe55WKponASJEXHGRqtlKmO8lyssvMr
-	 GsjKzeGu8LUuhiCGNsFN2GKurjWV70wf67Rzejcydhds61aRqQzozq9PXFnuyZwWv7Q==
+	t=1796406030;
+	b=vRbKhbTvbVEt/de+L+O71RM7vi0NRxuPvEF4pbp2bS1zEbAYe2JxwJZxL41WnK6nHhK2
+	 CrUsHmFrr6r5LZTw9Pced0rNi4275j9RGJitJL+bUWhQwe5JIqN0xkwIi9q27aFgSm6tq
+	 HEVJwkh2drmRSqmOLlO4WfRyknWIhXLZowkEkTIeST+SdTgWIR1z9bQxbKMg/XujGkl3G
+	 sFiowzg/4XcgtXMTdLy1/GLYmexfwYJ2XTwknzNYA12xsyIDByYDSlLuHaAENChQIAT0V
+	 F4lTvPsVjN7qheqFmu/jLHjEvEQwH1IvUdlbQe0CNY2NZ+dEYvBJ8b4FlKdWpJUtIEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401155;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=jfoCLPLTjWHZJsBz/VsHgqAw7VZR9whW0MDoFQ6XPk8=;
-	b=VpmjKN5wLa04wyWcopXnNIZuxYFB4cIDFWBUUGJpUFsoPyCkFlJhoLxIEmj013KES7fs
-	 ccxOEMnEO2TPzAwwcmqWgVjVIrE8hTFVx4cZC62R9hbVanutC/265AB65Od3w1EA/BzUS
-	 jCqFMj3q1Cjt1aVGGLBAsCI50AetKkVaKmUTvtvcg7SUMmJ3jigWy6eKIlR3H1/Comorc
-	 eXpQYyZSFKGBmth8QLxrmeXdJhZL2ELMHK4VBaQAxpiqZ0D+Abn2LRqywNoKDrvBmIRQP
-	 czYo7hwJ2Aqx0T+U29ZTnPl0lh4Aqfeh6e2bSLZUljQf/CxwX9dmQSiq7TzrZuuGsBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406030;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
+	b=oDRRSgnJPgeS9CrC38iT1bgMyUbPQbEMhlxNKrH+YAd4DGkaNrOl+zWKZv/aHAD3s0DR
+	 0wh7FHnC7oKrA+F3uQ6PRHVB2s12oExCBPxBrJtYBdBs2XMbLM1dZD5Eic8nDorL/uzP1
+	 2LreMa40LPlE805+LzLMcYB6OW8jnbTNGlaDkQJBcu6nXD+gPZg2ZtiiHWxtnp0pEdHda
+	 WN7ljWAnCBOB2YFO2Fj+c0X0ofnKzm+Z6tCPN9TsExeO8Fm5h1+xbV2d6+v/WteR9LC3e
+	 mvksLVJmPEkJRPqBwo0RVWwU9r4LjmJJI/h2kUr35/c2BIBWw66xbObzjFET6gFrqcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=UncU7WwY;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00FFD606A33B;
-	Fri,  4 Dec 2026 16:19:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00FFD606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F164606A330;
+	Fri,  4 Dec 2026 17:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=UncU7WwY
-Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4FVPSa3547064;
-	Fri, 4 Dec 2026 08:18:56 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=jfoCLPLTjWH
-	ZJsBz/VsHgqAw7VZR9whW0MDoFQ6XPk8=; b=UncU7WwYZ+flT+h2uy2eH6mDHE6
-	izJY03dLtKWF/Zrqri8qt9LBoQBR9Y69UKxhlrz11RoLLuQOA3CXUYrzd8E5Qsot
-	BTQ59ARtxkM5GcAVBPaAIbTVBC08m+7RRTbff5d2jSNbE10p8VIwP9+AMWLiZHLQ
-	Rd6P/yO9nBGQWBF28e91nHel8dJQqEC6IAclU8z9dP1YCmzFo5AIh0V76iOs8fe1
-	TSfAE/hV//d943KmyfTkmp+rlhLqCcOvXajJaPdFbmEBJFHvP79Rwz9GcA3iHEMP
-	FOeejyAikYhOE3Zvtqlr4AzobyeFbf3aWPJi3bVP9sHkTLOSQXTVm2UPvgA==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jbq7fueth-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Fri, 04 Dec 2026 08:18:55 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Fri, 4 Dec
- 2026 16:18:55 +0000
-Date: Fri, 4 Dec 2026 08:18:49 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: Michal Luczaj <mhal@rbox.co>
-CC: Stefan Hajnoczi <stefanha@redhat.com>,
-        Stefano Garzarella
-	<sgarzare@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Eugenio =?iso-8859-1?Q?P=E9rez?=
-	<eperezma@redhat.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        "David S.
- Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        Bryan Tan
-	<bryan-bt.tan@broadcom.com>,
-        Vishnu Dasa <vishnu.dasa@broadcom.com>,
-        Broadcom
- internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-        Haiyang
- Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
-        Dexuan Cui
-	<decui@microsoft.com>, <virtualization@lists.linux.dev>,
-        <kvm@vger.kernel.org>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-hyperv@vger.kernel.org>
-Subject: Re: [PATCH net-next RFC 0/5] vsock: constify transports
-Message-ID: <axLn6cRuGGSMBisR@devvm29614.prn0.facebook.com>
-References: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErhZoaEK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5116F1F0093B;
+	Fri,  4 Dec 2026 17:40:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796406030;
+	bh=SXNcbZMp9MD04ILVCsQ7clPuLpPfuY/E2nsSN3qaiRE=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=ErhZoaEKkLX9qkguRbwWpQt8koNah6ZaSmmFchyasrXEZ8dRtyAj282cFmpup8IUY
+	 G841RsPA5V9rdr/4FapGa1gbMADlQQSYbXMvVOClm47KDkzOIQfskzraklycchoeV9
+	 7qVJXtq4qP5CvZ2BE3Y4f8G1nkG3rM6UwljESmuc8WbdL9x8V4L6gBiunj9Aq6/gKU
+	 DeX3jHBBxolzr+Z6GaBDUCEBDM8LKUwZneocsnT8tLg3CYh2g81gkaXBEchmQhtjg9
+	 sL9qZWE7b0UImYrkHlw81P9jGHQP2gDsfIVvz10qk+uVoiz8PwaT02gutgYPxPKsbe
+	 c12A3oehcgwOA==
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -98,68 +48,148 @@ List-Subscribe: <mailto:linux-hyperv+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261203-vsock-constify-transports-v1-0-ed0c08ca9e0c@rbox.co>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NCBTYWx0ZWRfX4L8tDnAKmlq0
- 02KRTB9hZtWjDKGDcJ5EVvC6yx+0+tTfKolM+2UUJcqqZx8+XJyD9vfrHkntTFJfoB4FxJswJt2
- 3Ef4OWz/2aHEJ7EuGT73yq2BBphDkWw=
-X-Proofpoint-GUID: -fNg0SdNjm0oaphv5u0Oi1i8L3_MjtgJ
-X-Proofpoint-ORIG-GUID: -fNg0SdNjm0oaphv5u0Oi1i8L3_MjtgJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NCBTYWx0ZWRfXxzsV1myxXyKM
- gzUs7ltvE7lSstqzAZyyvtS/mGZle4G51+K67NkIANqVbbtFODh7rJGp6a5Qjo/FQGzofqvE837
- xWoRB8E1ZdmY4m3lVyLXp8gIN3OJNexv7WAZKiFigwrpcj5m1DXcu9s85uVL0teji/dvdnk0JWF
- HCcOHL78Gvj8p0n8I6Nj/vO2/c1fKqGj6s1XpSBd32XzuPgQ3IXHGfvj0Tg0oC8sKUEJXhfd8y0
- P1F9CcBU8CsivRpuEoI+HidKxdI5R2ZGpu09M10LRRPVWLYzHWvzPpLYx/SCJXWKm92Y7eGzTxe
- +0yFZfC64rWDbw5C7SVU45w7z/oGmGDX8/k2N5O7UFO0xhby0GgGtd8epfzwPRK/pkZXXGqqxOy
- n5xZYM3wKH6D8PPkRGlGiYRpABAUq7sWlvLuhfFGG14X5sI+Y9ytanWtbZkiT21PMnNRMAISjYq
- Vld+BQVKbubH/X9debw==
-X-Authority-Analysis: v=2.4 cv=K5K3jCWI c=1 sm=1 tr=0 ts=6b12e7ef cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=4h92JMTCafKA-fb_NiOh:22 a=VwQbUJbxAAAA:8
- a=IipcjaVp8fvDmpN7SkwA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 18:40:13 +0100
+Message-Id: <DNC4S9XJ6BSH.29EIQCPI9PCEY@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH v3 00/11] driver core: Disable driver overriding by
+ default
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Bjorn Helgaas"
+ <bhelgaas@google.com>, "Alex Williamson" <alex@shazbot.org>, "Stephen Boyd"
+ <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>, "Jerome
+ Brunet" <jbrunet+clk@baylibre.com>, "Srinivas Kandagatla"
+ <srini@kernel.org>, "Liam Girdwood" <lgirdwood@gmail.com>, "Mark Brown"
+ <broonie@kernel.org>, "Jaroslav Kysela" <perex@perex.cz>, "Takashi Iwai"
+ <tiwai@suse.com>, "Gary Guo" <gary@garyguo.net>, "Jonathan Corbet"
+ <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>, "Randy Dunlap"
+ <rdunlap@infradead.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Johan
+ Hovold" <johan@kernel.org>, "Michael Kelley" <mhklinux@outlook.com>,
+ <linux-doc@vger.kernel.org>, <driver-core@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-spi@vger.kernel.org>, "Bjorn Andersson" <andersson@kernel.org>,
+ "Mathieu Poirier" <mathieu.poirier@linaro.org>,
+ <linux-remoteproc@vger.kernel.org>, "Eric Farman" <farman@linux.ibm.com>,
+ "Matthew Rosato" <mjrosato@linux.ibm.com>, "Halil Pasic"
+ <pasic@linux.ibm.com>, "Vineeth Vijayan" <vneethv@linux.ibm.com>, "Peter
+ Oberparleiter" <oberpar@linux.ibm.com>, "Heiko Carstens"
+ <hca@linux.ibm.com>, "Vasily Gorbik" <gor@linux.ibm.com>, "Alexander
+ Gordeev" <agordeev@linux.ibm.com>, "Christian Borntraeger"
+ <borntraeger@linux.ibm.com>, "Sven Schnelle" <svens@linux.ibm.com>, "Tony
+ Krowiak" <akrowiak@linux.ibm.com>, "Jason Herne" <jjherne@linux.ibm.com>,
+ "Harald Freudenberger" <freude@linux.ibm.com>, "Holger Dengler"
+ <dengler@linux.ibm.com>, <linux-s390@vger.kernel.org>,
+ <kvm@vger.kernel.org>, <linux-pci@vger.kernel.org>, "Nipun Gupta"
+ <nipun.gupta@amd.com>, "Nikhil Agarwal" <nikhil.agarwal@amd.com>, "Ioana
+ Ciornei" <ioana.ciornei@nxp.com>, "Longfang Liu" <liulongfang@huawei.com>,
+ "Jason Gunthorpe" <jgg@ziepe.ca>, "Yishai Hadas" <yishaih@nvidia.com>,
+ "Shameer Kolothum" <skolothumtho@nvidia.com>, "Kevin Tian"
+ <kevin.tian@intel.com>, "Julian Ruess" <julianr@linux.ibm.com>, "Ankit
+ Agrawal" <ankita@nvidia.com>, "Brett Creeley" <brett.creeley@amd.com>,
+ "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>,
+ =?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>, "Eric
+ Auger" <eric.auger@redhat.com>, "Mostafa Saleh" <smostafa@google.com>,
+ "Pranjal Shrivastava" <praan@google.com>, "Simon Song"
+ <xinmengs@nvidia.com>, <qat-linux@intel.com>,
+ <virtualization@lists.linux.dev>, <intel-xe@lists.freedesktop.org>,
+ "Haiyang Zhang" <haiyangz@microsoft.com>, "Wei Liu" <wei.liu@kernel.org>,
+ "Dexuan Cui" <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ <linux-hyperv@vger.kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
+ "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
+ <festevam@gmail.com>, <linux-clk@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-arm-msm@vger.kernel.org>,
+ <linux-sound@vger.kernel.org>, "Sylwester Nawrocki"
+ <s.nawrocki@samsung.com>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+References: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+In-Reply-To: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
 
-On Thu, Dec 03, 2026 at 05:32:16PM +0100, Michal Luczaj wrote:
-> Hardening in the spirit of commit 56130915bbe3 ("VSOCK: constify
-> vsock_transport structure"), which constified the only vsock transport of
-> its time, but then effectively got reverted in commit c0cfa2d8a788 ("vsock:
-> add multi-transports support").
-> 
-> virtio_transport structs are immutable, move them to RO memory. No
-> functional change. Value added: less .data, fewer options to take over
-> function pointers [1].
-> 
-> File sizes are essentially unchanged (deltas -8 to +64 bytes, <= +0.01%).
-> Sizes of .text and .bss are unchanged, only movement being few hundred
-> bytes of the transport structs relocating from .data to .rodata:
-> 
->                                       .rodata  .data
-> vsock.ko                              0        0
-> vsock_loopback.ko                     +384     -384
-> vmw_vsock_virtio_transport.ko         +384     -384
-> vmw_vsock_virtio_transport_common.ko  0        0
-> vmw_vsock_vmci_transport.ko           +352     -352
-> hv_sock.ko                            +352     -352
-> vhost_vsock.ko                        +384     -384
-> 
-> [1] https://www.kernel.org/doc/html/v7.4-rc5/security/self-protection.html#function-pointers-and-sensitive-variables-must-not-be-writable
-> 
+On Fri Dec 4, 2026 at 11:47 AM CET, Uwe Kleine-K=C3=B6nig wrote:
+> Danilo Krummrich wrote that he expects a stable branch won't be needed
+> and just taking the whole patch set via driver-core should be fine. I'd
+> give him the responsibility to judge if the patches without maintainer
+> feedback should be picked, too. If you're such a maintainer, an ack
+> would be helpful for sure. That would be:
 
-[...]
+On this point, I think it makes sense to provide some general context.
 
-> 
-> Best regards,
-> --  
-> Michal Luczaj <mhal@rbox.co>
-> 
+For a treewide series that is a consequence of a subsystem API change, and =
+given
+that the changes are sufficiently trivial or purely mechanical, it should
+usually be fine if not all of the patches have explicit ACKs (and as always=
+ this
+is also a case by case consideration).
 
-Thanks for following up on this. All LGTM. Sorry for letting it slip
-through the cracks in my series.
+In my opinion it is more important to make sure the underlying change (whic=
+h is
+often the more interesting one) has enough visibility to the other affected
+subsystems and drivers and that people have enough time to have the chance =
+to
+chime in.
 
-Best,
-Bobby
+IOW, the interesting part is not necessarily the one that touches another
+subsystem's files. This patch series is a great example of this: It is the =
+first
+patch of the series which touches driver-core code that is a change for eve=
+ry
+bus that uses the driver-core's driver_override feature, whereas the other =
+10
+patches are purely mechanical to preserve the existing behavior in some pla=
+ces.
+
+That said, I do of course prefer to gather as many explicit ACKs as possibl=
+e and
+I usually send a few reminders before picking up treewide series (which the
+driver-core has regularly).
+
+(For this series, you already did this in your cover letters; thanks for do=
+ing
+this!)
+
+With regards to routing, my experience has been that (most) people consider=
+ it
+unnecessary noise to have to pick up trivial or mechanical changes that
+originate from another subsystem changing its API (contract).
+
+When I generalized the subsystem-specific driver_override implementations i=
+n the
+driver core, I offered to route the conversions through the corresponding
+subsystem trees, since some were not entirely trivial.
+
+I remember that Linus questioned whether splitting them across those trees =
+had
+any advantage, given that they were adaptations to a driver-core interface
+change, and indeed, nobody seemed interested in picking them up themselves.
+
+> - patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+>   Bjorn Helgaas <bhelgaas@google.com>
+>
+> - patch #7: vfio: Allow untainted use of driver_override
+>   Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+>   given he is the author of the patch)
+>
+> - patch #8: uio: Allow untainted use of driver_override
+>   Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+>
+> - patch #9: clk: imx: scu: Allow untainted use of driver_override
+>   Stephen Boyd <sboyd@kernel.org>
+>   Brian Masney <bmasney+clk@redhat.com>
+>   Jerome Brunet <jbrunet+clk@baylibre.com>
+>
+> - patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_overri=
+de
+>   Srinivas Kandagatla <srini@kernel.org>
+>
+> - patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+>   Liam Girdwood <lgirdwood@gmail.com>
+>   Mark Brown <broonie@kernel.org>
+>   Jaroslav Kysela <perex@perex.cz> (?)
+>   Takashi Iwai <tiwai@suse.com> (?)
+
+I'll pick this up soon and give it a few more days in driver-core-testing w=
+ith
+ACKs (and of course objections) still welcome.
+
+Thanks,
+Danilo
