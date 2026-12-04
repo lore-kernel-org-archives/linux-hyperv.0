@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353132;
-	b=DKX0ERMWj7Ia30PJolRcivUiwuAmI7+sv55xJvKEKwMHdrRrlESU2dj5YF2IN+eXnOOS
-	 WgY+1zJtPDa2T6XF7JOyLhj/+e3I44tk9B4DgBpPdmLFbS3/0kxwrtUG8FUcO8Uo+xPZ/
-	 D5Dsnb8WPkIVmVDM7SWA6lNIfsmHJTAfhRjlBemUZpswiAyapRM+CyVAfdsuI3abH6q7T
-	 5vMTqV+PscDx+x+3HBh55Dj8kvo0HzkRlZdpN3fveiIGH8aNz6uVaT/VsO3WIsQMMPCx4
-	 /lKQS4T/L49r5dF6svxeP861NxORlmGVnytMbCY73CEt7GokkPi/oCs0FKdashtA76w==
+	t=1796354019;
+	b=Ch9+FDYWalGfIyQg7HLp4GhAAZL695Hz4BG36uHfDCPp5EUNZmWQgUBlK3jMVtdlYxY7
+	 5retJQB/QRJfeP7QIUV3hODKn5a20YYJ2BRMRS4SIjRCzNlONde8f/kORd3ap9GUQcuw/
+	 hEtwUuBA7g0DtSwKFQj51a49nv9WYePe2gIlMvN4Ch3paomGunzLIoqPdN2q0UmhWVw44
+	 Mqlgu2W84zxhUHA9/OGalxj3HYW6EPb6jqNIBpenRg7ZkKxmQ7fbMDIPbMmV4rsYBFFaN
+	 vjr70Q0RSB3AZUiACYTx6tUOJYsHteEUmuNcF1w2OdwzU17FBPW0TL028l6q3R3n4gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353132;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=bzRMzY3VRLnQmvLb1DQhe/aT7+0ei1Z6bvOzv4UGkRc=;
-	b=zkBHPCvmqltUH8bNccp4rPmcrmoBSwe0DC/re8oB6+zOH4teR1/AruVWoIGjDk+DO5qL
-	 TI7tpgTv0YI8XFMYnCNySsfp6pngbKpFv0q9VkTJgsRa85aXm+aAYwgmz/G7gxsYGsubY
-	 EWV7Uqoaq9wQBid1RTOk/H+bsPyZMtSf58NU2WkC2DZRsQHIKKM7/vF/c2rUW0e0LUKwR
-	 vgVIWiyYci8w1n2pC9UsZjpgo8OM62TfnHDk1tqo5gLRVUNSEfN9LEMWoQDAfFPOANQ2P
-	 HOnF8n7JeisWI/lTJetMh3upU6LzN0rpBpJq3g1YDUxwfk/P9vHFT43987PgxUUjsNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354019;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=kHHT4uk3hV1Pu7Atht7iqn0MpKg3rQfc7AfK9CgoT6A=;
+	b=MjVdKNvHctlZli9h5Z+VJs+R29rrk/JE6as3viPGxyKecBeyQdKYFRM/eSJHNB2PNP1g
+	 F47NXNeEJLEdUSrhn2sa/12DPCibTBtLSDFL324l4TzaJ7XeY1LA2WpF/pWSgM3b/YKkO
+	 K2dytLgtjDA60bSLGgMka+CHTPfNIFpg0W1CAMRv+9yZ8ZFanha/DTteukKUluCYuxnQj
+	 ju+DcyWupqKrpVOF0nbJDYW17qKVm3k4lgdsByI2jd01KR7zlXYd0LGW5a4pR5XI8qgCp
+	 UyACfMmA1BS5ER/Tnq0sC40wgkL20mPBbmLcDuWhR9iytuyfczMy+4uN4QJSCWcQTow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=aFzBdOPW;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42C96606A69D;
-	Fri,  4 Dec 2026 02:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42C96606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjk1SbOv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6973606A32D
+	for <linux-hyperv@vger.kernel.org>; Fri,  4 Dec 2026 03:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=aFzBdOPW
-Received: from mrdev.corp.microsoft.com (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
-	by linux.microsoft.com (Postfix) with ESMTPSA id E1D4720B7169;
-	Thu,  3 Dec 2026 18:58:48 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E1D4720B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796353129;
-	bh=bzRMzY3VRLnQmvLb1DQhe/aT7+0ei1Z6bvOzv4UGkRc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=aFzBdOPWwy9EJyM7hC5QiGwXNNmmCsGRKU6V2sA2AEMZZk7IvLUGBNSrElfVjdSXu
-	 a6T1rab0+uaKwqxrAMj1Uk15XjCxDEXLFC2CYANGGJNY0KJfqteqJmUAjpLwV4pOvy
-	 hHMlz8TE+YXsr3kn/yfQbGRzVx/fMoB5N2TYEVyo=
-From: Mukesh R <mrathor@linux.microsoft.com>
-To: linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	mhkelley58@gmail.com,
-	kameroncarr@linux.microsoft.com
-Subject: [PATCH 3/3] x86/hyperv: Handle hypercall timeouts on hw confidential VMs
-Date: Thu,  3 Dec 2026 18:58:36 -0800
-Message-ID: <20261204025836.3855312-4-mrathor@linux.microsoft.com>
-X-Mailer: git-send-email 2.51.2.vfs.0.1
-In-Reply-To: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjk1SbOv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717571F000C2;
+	Fri,  4 Dec 2026 03:13:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796354019;
+	bh=kHHT4uk3hV1Pu7Atht7iqn0MpKg3rQfc7AfK9CgoT6A=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=bjk1SbOvPfLzuR1ag4oo9hileWF3mi+QijSamWkjP9lHpNcgu9Fq816D+SpMMtX3L
+	 NiNNbPi/jhkMRWrsUvFqV7ACJF87qZnTf9hx1P/Q8TtaboGriQvNFOjFe+5mVke2VO
+	 Ss+sah+SZZ5SW79xbVszXSrksJa9IpzGEun8As8Wm+xM9RJD9LpZSTwC+6ZqfrY1by
+	 qNGNJEcsem24sobWXKlJyxj0s0zYG7j2JWPlzjAb+hncHFsqg/A0z4d0lyVviOul9k
+	 5+ULubx1MnMW93UmK4GeFKda2zg413jQjqcyB2hZr+1Z6dLRNbuetVMeGtXUCm5yr/
+	 KsQnhkxkw8+Tw==
+Message-ID: <sashiko-outbox-249026@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/3] Drivers: hv: Create REP_COUNT define
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mukesh R" <mrathor@linux.microsoft.com>, linux-hyperv@vger.kernel.org
+In-Reply-To: <20261204025836.3855312-3-mrathor@linux.microsoft.com>
 References: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
+ <20261204025836.3855312-3-mrathor@linux.microsoft.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 03:13:38 +0000
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -63,137 +58,39 @@ List-Subscribe: <mailto:linux-hyperv+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Hyperv when running on hw enabled confidential computing like TDX/SNP,
-any hypercall can return with a timeout. In that case the hypercall must
-be re-issued. If it is a repeat hypercall, then the caller is expected
-to adjust the repeat start index in the input control parameter. Note,
-this does not apply when running with paravisors. A paravisor will never
-return with timeouts.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] hv: commit message misstates REP_COUNT macro additions and usage
+--
 
-Easiest is to modify the bottom most leaf function to handle the
-timeouts with special handling for repeat hypercalls.
+commit d129b966732e944a64145e4d392d66acc76d0cf3
+Author: Mukesh R <mrathor@linux.microsoft.com>
 
-Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
----
- arch/x86/hyperv/ivm.c          | 52 +++++++++++++++++++++++++++-------
- include/asm-generic/mshyperv.h | 12 ++++++++
- 2 files changed, 53 insertions(+), 11 deletions(-)
+Drivers: hv: Create REP_COUNT define
 
-diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
-index 87857b2b2fdb..0cbfaf53d28c 100644
---- a/arch/x86/hyperv/ivm.c
-+++ b/arch/x86/hyperv/ivm.c
-@@ -365,7 +365,7 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
- 	do {
- 		ret = hv_do_hypercall(HVCALL_START_VP,
- 				      start_vp_input, NULL);
--	} while (hv_result(ret) == HV_STATUS_TIMEOUT && retry--);
-+	} while (hv_result_timeout(ret) && retry--);
- 
- 	local_irq_restore(flags);
- 
-@@ -389,12 +389,26 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
- u64 hv_snp_hypercall(u64 control, u64 param1, u64 param2)
- {
- 	u64 hv_status;
-+	bool rep_hcall = !!hv_repcount(control);
- 
--	register u64 __r8 asm("r8") = param2;
--	asm volatile("vmmcall"
--		     : "=a" (hv_status),
--		       "+c" (control), "+d" (param1), "+r" (__r8)
--		     : : "cc", "memory", "r9", "r10", "r11");
-+	for (;;) {
-+		register u64 __r8 asm("r8") = param2;
-+		asm volatile("vmmcall"
-+			     : "=a" (hv_status),
-+			       "+c" (control), "+d" (param1), "+r" (__r8)
-+			     : : "cc", "memory", "r9", "r10", "r11");
-+
-+		if (!hv_result_timeout(hv_status))
-+			break;
-+
-+		if (rep_hcall) {
-+			u16 rep_comp = hv_repcomp(hv_status);
-+
-+			control &= ~HV_HYPERCALL_REP_START_MASK;
-+			control |=
-+				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
-+		}
-+	}
- 
- 	return hv_status;
- }
-@@ -438,15 +452,31 @@ static void hv_tdx_msr_read(u64 msr, u64 *val)
- 
- u64 hv_tdx_hypercall(u64 control, u64 param1, u64 param2)
- {
-+	u64 hv_status;
-+	bool rep_hcall = !!hv_repcount(control);
- 	struct tdx_module_args args = { };
- 
--	args.r10 = control;
--	args.rdx = param1;
--	args.r8  = param2;
-+	for (;;) {
-+		args.r10 = control;
-+		args.rdx = param1;
-+		args.r8  = param2;
- 
--	(void)__tdx_hypercall(&args);
-+		(void)__tdx_hypercall(&args);
-+		hv_status = args.r11;
- 
--	return args.r11;
-+		if (!hv_result_timeout(hv_status))
-+			break;
-+
-+		if (rep_hcall) {
-+			u16 rep_comp = hv_repcomp(hv_status);
-+
-+			control &= ~HV_HYPERCALL_REP_START_MASK;
-+			control |=
-+				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
-+		}
-+	}
-+
-+	return hv_status;
- }
- 
- #else
-diff --git a/include/asm-generic/mshyperv.h b/include/asm-generic/mshyperv.h
-index 9d4b4d1cdac3..c59d8464ea77 100644
---- a/include/asm-generic/mshyperv.h
-+++ b/include/asm-generic/mshyperv.h
-@@ -122,6 +122,11 @@ static inline bool hv_result_success(u64 status)
- 	return hv_result(status) == HV_STATUS_SUCCESS;
- }
- 
-+static inline bool hv_result_timeout(u64 status)
-+{
-+	return hv_result(status) == HV_STATUS_TIMEOUT;
-+}
-+
- static inline unsigned int hv_repcomp(u64 status)
- {
- 	/* Bits [43:32] of status have 'Reps completed' data. */
-@@ -129,6 +134,13 @@ static inline unsigned int hv_repcomp(u64 status)
- 			 HV_HYPERCALL_REP_COMP_OFFSET;
- }
- 
-+static inline unsigned int hv_repcount(u64 control)
-+{
-+	/* Bits [43:32] of input control have 'Reps count' data. */
-+	return (control & HV_HYPERCALL_REP_COUNT_MASK) >>
-+					HV_HYPERCALL_REP_COUNT_OFFSET;
-+}
-+
- /*
-  * Rep hypercalls. Callers of this functions are supposed to ensure that
-  * rep_count, varhead_size, and rep_start comply with Hyper-V hypercall
--- 
-2.51.2.vfs.0.1
+This commit adds HV_HYPERCALL_REP_COUNT_OFFSET and
+HV_HYPERCALL_REP_COUNT_MASK for Hyper-V repeat hypercall inputs and
+updates kvm_hv_hypercall() and hv_do_rep_hypercall_ex() to use
+HV_HYPERCALL_REP_COUNT_OFFSET.
 
+> count is part of the input struct at same bits. However, the same
+> COMP_MASK is used to set it. This maybe confusing for anyone reading
+> the code. Add HV_HYPERCALL_REP_COUNT_MASK and use it for counts
+> instead of REP_COMP.
+
+[Severity: Low]
+Does the commit message accurately describe the macros added and updated
+here?
+
+hv_do_rep_hypercall_ex() and kvm_hv_hypercall() previously used
+HV_HYPERCALL_REP_COMP_OFFSET, not HV_HYPERCALL_REP_COMP_MASK (which is
+only used for output status in hv_repcomp()).
+
+This patch adds both HV_HYPERCALL_REP_COUNT_OFFSET and
+HV_HYPERCALL_REP_COUNT_MASK, and updates those two call sites to use
+HV_HYPERCALL_REP_COUNT_OFFSET rather than HV_HYPERCALL_REP_COUNT_MASK.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204025836.3855=
+312-1-mrathor@linux.microsoft.com?part=3D2
