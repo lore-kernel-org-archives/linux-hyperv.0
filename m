@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416847;
-	b=P39B3pL1SZz2VmtfC/8sHuUYWjzJ3MpdLF23kJnkaIeJaZ5R1eRylh4rbckVG9C9Fs9J
-	 pA66KvXyxqMe1vuu+2DnWgyiv8EPhfrLNlAF+Y9yt2Ctvhu45vejTWlEp6ANLnWPPNz4F
-	 gAAYClCpIL4WPgfuXSeojkhCO04Y4TDVGyMTQBh7d88BbDly5mWQsEhxxDJVsxkDnQsbF
-	 lRwMJA2gjQwx/bQ21HkLNUfxctPNQyou55T7mJG+Hd7jZ7HO8Qyor4LvXtApPq/IyELD3
-	 hPQImVWPcFF2CGiGAayYfnr7Fu9wbik4gBx6uhdYZ5v6cNo2ZAKqRh/O800M0STTMoQ==
+	t=1796425961;
+	b=ZnCLZ5jU+vzNc/0iWjPT08CGLDl4sf5o/p+fgzeEgYyR/KdLPikNgZo+got4cRhXCZjF
+	 hgCWmZlsx0b6bcZeyuP6Mg+TNBs3UYYiuFXk476IKiVmcRuiv7jYGA7Rws+002PuGkT+d
+	 lrjrDgVOeyb9VWiL6xsBp1p9n4i+R5jleoLbKbeuC5xIYjrCL55kloS97xED+VnFmGDft
+	 6C/t9gkbTOpxBJoPQuvKt3EIiiuYMK36QPPztcqn69JlWV/t+Ewr+XdeIwfhkpgC4UDLV
+	 DM+TFQQW/ZX/qacpFPq4IG/49jFTIYGugzOLtKAfYd1TraHDjPa9edAcpkqMevQoXaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416847;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=BBLJlOaaj8TQ+9+OEBQZBE8b0MZf5DZ5xc4fGZ2uh58=;
-	b=ypX2MGjQfPploZwjiH+5BPqHem7s5IRCn9h3RFrBj6dCn55PoxtddVuV7kEV3M9ebmRf
-	 k228uOFGpUct3aNhcbM3C0JYqNr5DcEjL7xhjqK2wJKEoSTULULbflKdmS9DAoe0939Yf
-	 W996KJMx716JpOtOYmq5v2RwbPRWHWChIAA5RvxWX7pvU4Rfm1z4wBsCejH+yvCBLxIw/
-	 V7Fnq/Ik32kI+9nq2yRuA8/cXfAEpcjRxEo+4vsN4Z3rtha32cRcunjDdVtM28KBP5FJr
-	 ssnnloOLEiP2Q2ZsZAMZjC7eXuHcBjJPSqBkJDN3uC8XHeZHoFxnrKeLOnLae70u5bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425961;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Patchwork-Hint:Organization;
+	bh=FXAVSUUMPn2QIYseUfalE/Q7Gb+d8RpvlGzXp9VhnAk=;
+	b=T34kQea4hmO0ZCT6zmH9bfb6G4k76DcHTBQGRIGNsVyH/k6rm4M6SNjIS7aSCFDSH/2v
+	 axxDDggsJtpqELIYRXYBny+zoRg3+5mRhDPtDNdR25+EVMPpEIKUbFvtDlr9P4jjkYcRf
+	 Zwxr9UdAO7tvRjHwM5cyBbK0vc2Lr6Q3n7cSNuIjmIoNxGeNennV+gCenBgfmCym+yk6y
+	 2nCT7pxssbnf+zDOevGzP4BycO4YRLQXiOn5g2X3USWXSQR7c7a07r+rXMK9YeT5wQ9HK
+	 PV4jPc0W1xTPKScljLzAoO9NXesfu8VrhGTsoC9wrQji+e+JCkEQNMT4D7frVNYfDhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mnLg+kpu;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 83C9E606A322;
-	Fri,  4 Dec 2026 20:40:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C9E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="WO/jOls1";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 891DA606A32C;
+	Fri,  4 Dec 2026 23:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 891DA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mnLg+kpu
-Received: from [192.168.1.70] (unknown [103.172.5.150])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 2BE2420B7178;
-	Fri,  4 Dec 2026 12:40:40 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2BE2420B7178
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796416845;
-	bh=BBLJlOaaj8TQ+9+OEBQZBE8b0MZf5DZ5xc4fGZ2uh58=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=mnLg+kpuVgBW0rkuwiwQXbfXFpE3kJQAl8PKXTtjGPMr10jpXe3vEILpMpxVK4uMW
-	 sFf7CB92Ol4Wd8UEYI2+LHbTw8XXRxDhXbgsxFHeiTWzb16eEUVeJirozKwuX2dWPH
-	 c8KnSPg9c9we+HM3j9+NnrTICDXc1aDak0jObNls=
-Message-ID: <f8fc8b16-45bf-4476-aed7-bba3535f84c1@linux.microsoft.com>
-Date: Sat, 5 Dec 2026 02:10:37 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WO/jOls1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796425961; x=1827961961;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=FXAVSUUMPn2QIYseUfalE/Q7Gb+d8RpvlGzXp9VhnAk=;
+  b=WO/jOls136JIRXwilewzksHmOtShkLP/F+2t/oA0KLFEEOdCLYbIZct7
+   ge00u2b2AZTy8tzuDLg5XQ+GAVxyfk7XG/1df91L+V9NZydFyEX6Kd2NH
+   Z35jcXPwgYkeqBHTBKyvpxxmSKRW5UDR5jX9n9+xY/Q1jPMUBqng4nvpD
+   VX8Bz1FxMbTVt1QUZ5CWmNIVR5MlHxnT4v0nG3X6nqjXPh8HeHWl0c8Zs
+   nVNGLXjATFXoum2AXd8yp4YGk9DYKsQaxg6vehbFzaBMSq/Y4Wc/0jLdE
+   ZQ20fG7kX1+kXlY85+plCgiq5BIh/WIR0S89WBNr6AltZgsg/5vhiXRgE
+   A==;
+X-CSE-ConnectionGUID: rvTFG8XCTwq0CIq59bbeWg==
+X-CSE-MsgGUID: B00XT1IuQmCZWOP6HJMuqw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5428424"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="5428424"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 15:12:40 -0800
+X-CSE-ConnectionGUID: ncQA5seXROOAphdbiNIa/g==
+X-CSE-MsgGUID: 0+owvK/yRp6XB8exo6BO0g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="14520857"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.245.100])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 15:12:32 -0800
+Date: Sat, 5 Dec 2026 01:12:29 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: mripard@kernel.org, maarten.lankhorst@linux.intel.com,
+	airlied@redhat.com, airlied@gmail.com, simona@ffwll.ch,
+	admin@kodeit.net, gargaditya08@proton.me, paul@crapouillou.net,
+	jani.nikula@linux.intel.com, mhklkml@zohomail.com,
+	zack.rusin@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
+	harry.wentland@amd.com, sunpeng.li@amd.com, siqueira@igalia.com,
+	alexander.deucher@amd.com, rodrigo.vivi@intel.com,
+	joonas.lahtinen@linux.intel.com, tursulin@ursulin.net,
+	javierm@redhat.com, dmitry.osipenko@collabora.com,
+	gurchetansingh@chromium.org, olvaffe@gmail.com,
+	dri-devel@lists.freedesktop.org, linux-hyperv@vger.kernel.org,
+	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+	linux-mips@vger.kernel.org, virtualization@lists.linux.dev,
+	amd-gfx@lists.freedesktop.org
+Subject: Re: [PATCH v5 07/15] drm/damage-helper: Do not alter damage clips on
+ modeset, but ignore them
+Message-ID: <axNGjVDqcPbrEbxf@intel.com>
+References: <20260610152505.260172-1-tzimmermann@suse.de>
+ <20260610152505.260172-8-tzimmermann@suse.de>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -53,212 +93,126 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-To: netdev-bot+sashiko@kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
-References: <20261203071129.396360-1-gargaditya@linux.microsoft.com>
- <179637046957.3146.6988724081260927365@kernel.org>
-Content-Language: en-US
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-In-Reply-To: <179637046957.3146.6988724081260927365@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20260610152505.260172-8-tzimmermann@suse.de>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 
-On 04-12-2026 13:17, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+On Wed, Jun 10, 2026 at 05:18:23PM +0200, Thomas Zimmermann wrote:
+> User space supplies rectangles for damage clipping in a plane property.
+> For full mode sets, drivers still require a full plane update. In this
+> case, leave the information as-is and set the ignore_damage_clips flag
+> instead. The damage iterator will later ignore any damage information.
 > 
-> Critical: 0 Â· High: 0 Â· Medium: 2 Â· Low: 0
+> Leaving the damage information as-is might be helpful to drivers that
+> benefit from this information even on full modesets (e.g., for cache
+> management). It will also help with consolidating the damage-handling
+> logic.
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> Also add a new unit test that evaluates the ignore_damage_clips flag. It
+> sets two damage clips plus the flag and tests if the reported damage
+> covers the entire framebuffer.
 > 
-> - [Medium] When netvsc_attach() hits its multi-queue error fallback, it
->    zeroes the only cached copy of the RSS Toeplitz key.
-> - [Medium] If rndis_set_subchannel() succeeds and only the new
->    rndis_filter_set_rss_param() call fails, netvsc_attach() zeroesâ€¦
+> v5:
+> - clear ignore_damage_clips in a separate patch (Javier)
+> v4:
+> - slightly reword the commit description
 > 
-> --
+> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+> Acked-by: Zack Rusin <zack.rusin@broadcom.com>
+> ---
+>  drivers/gpu/drm/drm_damage_helper.c           |  6 ++--
+>  .../gpu/drm/tests/drm_damage_helper_test.c    | 28 +++++++++++++++++++
+>  2 files changed, 30 insertions(+), 4 deletions(-)
 > 
-> net: hv_netvsc: Preserve RSS indirection table across device recreation
-> 
-> This patch saves a user-configured RSS indirection table in
-> netvsc_device_info before the RNDIS device is recreated. The table is
-> restored after subchannel negotiation if it is still valid. Otherwise
-> defaults are used and the loss is reported with ethtool_rxfh_indir_lost().
-> On subchannel or RSS programming failure in netvsc_attach(), the patch
-> also clears the cached table and key.
-> 
-> Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
-> 
->> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
->> index 1d43c73fd73f1..4df17d7baa30c 100644
->> --- a/drivers/net/hyperv/netvsc_drv.c
->> +++ b/drivers/net/hyperv/netvsc_drv.c
-> 
-> [ ... ]
-> 
->> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->>   		if (ret) {
->>   			nvdev->max_chn = 1;
->>   			nvdev->num_chn = 1;
->> +		} else {
->> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
->> +		}
->> +
->> +		if (ret) {
->> +			netdev_err(ndev,
->> +				   "unable to restore RSS parameters (ret %d).\n",
->> +				   ret);
->> +			/* Do not report the saved parameters as restored. */
->> +			memset(ndev_ctx->rx_table, 0,
->> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
-> 
-> [Severity: Medium]
-> 
-> Suppose rndis_set_subchannel() succeeds and only the new
-> rndis_filter_set_rss_param() call fails. This memset then zeroes rx_table,
-> but nvdev->num_chn is still greater than 1, and rndis_set_subchannel() has
-> already set the real rx queue count to num_chn. Is an all-zero table the
-> intended state for a multi-queue device here?
-> 
-> If the table was user-configured, the check further down calls
-> ethtool_rxfh_indir_lost(). That clears rss_indir_user_size, so the ethtool
-> core treats the device as using the default table. The driver, however,
-> holds all zeros, not ethtool_rxfh_indir_default(i, num_chn). The same
-> all-zero table is left behind when no custom table was configured.
-> 
-> A later key-only update such as "ethtool -X ethX hkey ..." reaches
-> netvsc_set_rxfh() with rxfh->indir == NULL. It leaves rx_table untouched
-> and programs it to the host:
-> 
-> drivers/net/hyperv/netvsc_drv.c:netvsc_set_rxfh() {
->      ...
-> 	rndis_dev = ndev->extension;
-> 	if (rxfh->indir) {
-> 	    ...
-> 	}
->      ...
-> 	return rndis_filter_set_rss_param(rndis_dev, key);
-> }
-> 
-> rndis_set_rss_param_msg() then copies ndc->rx_table straight into the
-> request:
-> 
-> 	for (i = 0; i < ndc->rx_table_sz; i++)
-> 		itab[i] = ndc->rx_table[i];
-> 
-> Wouldn't that enable RSS with every entry pointing at queue 0? ethtool -x
-> would also show an all-zero table on a multi-queue device that the core
-> reports as unconfigured.
-> 
-> Before this patch, rndis_set_subchannel() ignored set_rss_param failures
-> here and rx_table kept valid entries. An all-zero table matches the
-> num_chn == 1 case on the out: path of rndis_filter_device_add(), but this
-> branch keeps the subchannels.
-> 
-> When only RSS programming failed, should rx_table be filled with defaults
-> for num_chn instead?
->
+> diff --git a/drivers/gpu/drm/drm_damage_helper.c b/drivers/gpu/drm/drm_damage_helper.c
+> index 74a7f4252ecf..945fac8dc27b 100644
+> --- a/drivers/gpu/drm/drm_damage_helper.c
+> +++ b/drivers/gpu/drm/drm_damage_helper.c
+> @@ -78,10 +78,8 @@ void drm_atomic_helper_check_plane_damage(struct drm_atomic_commit *state,
+>  		if (WARN_ON(!crtc_state))
+>  			return;
+>  
+> -		if (drm_atomic_crtc_needs_modeset(crtc_state)) {
+> -			drm_property_blob_put(plane_state->fb_damage_clips);
+> -			plane_state->fb_damage_clips = NULL;
+> -		}
+> +		if (drm_atomic_crtc_needs_modeset(crtc_state))
+> +			plane_state->ignore_damage_clips = true;
 
-The caches are cleared deliberately. Once RSS restoration fails,
-retaining the saved values would misleadingly report them as restored.
+OK, so this part I like in that it stops clobbering the uapi state.
 
-Substituting defaults would be no more accurate and could suppress
-matching netlink retries before they reach the driver.
+However what I was suggesting earlier that you could take this further
+and just store the final merged damage into plane_state, at
+which point drivers could just stop calling the merge() function
+themselves. But maybe there's some reason that doesn't work for some
+driver. Shrug.
 
-The failure is logged. Recovery under this policy requires explicitly
-configuring both the key and table again.
+Regardless this one is
+Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
 
+But for i915/xe I think we'll want to just hand roll it all. The
+uapi damage is just a very early starting point for us, after which
+the path forks into two completely separate directions (FBC vs. PSR),
+each of which operate in various different hardware coordinate spaces.
+Or that's my plan anyway, the current state of the code is not great.
 
->> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-> 
-> [Severity: Medium]
-> 
-> This memset runs on both the subchannel failure path and the RSS
-> programming failure path, whether or not netif_is_rxfh_configured() is
-> true. Is it safe to clear rdev->rss_key here, when the same cache is the
-> source for later host programming?
-> 
-> On the next recreation (MTU change, ethtool -L, ringparam change or
-> suspend/resume), netvsc_devinfo_get() copies the zeroed key into dev_info:
-> 
-> 	memcpy(dev_info->rss_key, nvdev->extension->rss_key,
-> 	       NETVSC_HASH_KEYLEN);
-> 
-> The new memcpy in rndis_filter_device_add() carries that key into the new
-> rndis_device:
-> 
-> 	memcpy(rndis_device->rss_key, device_info->rss_key,
-> 	       NETVSC_HASH_KEYLEN);
-> 
-> netvsc_attach() then calls rndis_filter_set_rss_param(nvdev->extension,
-> dev_info->rss_key). rndis_set_rss_param_msg() copies the 40 zero bytes into
-> the Toeplitz OID_GEN_RECEIVE_SCALE_PARAMETERS request:
-> 
-> 	memcpy(keyp, rss_key, NETVSC_HASH_KEYLEN);
-> 
-> A table-only retry such as "ethtool -X ethX equal N" without hkey takes
-> this fallback in netvsc_set_rxfh(), so it also programs the zero key:
-> 
-> 	if (!key) {
-> 		if (!rxfh->indir)
-> 			return 0;
-> 
-> 		key = rndis_dev->rss_key;
-> 	}
-> 
-> A Toeplitz hash with an all-zero key is 0 for every input. If the host
-> accepts the key, wouldn't every flow land on rx_table[0]? That is the
-> all-RX-on-queue-0 symptom this patch is meant to fix. If the host rejects
-> the key, RSS programming would fail on every recreation and the device
-> would stay single-queue.
-> 
-> rndis_set_rss_param_msg() refreshes rdev->rss_key only when the host
-> reports success. netvsc_hash_key is used only on the probe path, where
-> dev_info is NULL. So nothing seems to restore a valid key unless the user
-> supplies an explicit hkey.
+>  	}
+>  }
+>  EXPORT_SYMBOL(drm_atomic_helper_check_plane_damage);
+> diff --git a/drivers/gpu/drm/tests/drm_damage_helper_test.c b/drivers/gpu/drm/tests/drm_damage_helper_test.c
+> index 0df2e1a54b0d..64f038a62ffe 100644
+> --- a/drivers/gpu/drm/tests/drm_damage_helper_test.c
+> +++ b/drivers/gpu/drm/tests/drm_damage_helper_test.c
+> @@ -603,6 +603,33 @@ static void drm_test_damage_iter_damage_not_visible(struct kunit *test)
+>  	KUNIT_EXPECT_EQ_MSG(test, num_hits, 0, "Should not return any damage.");
+>  }
+>  
+> +static void drm_test_damage_iter_damage_ignore(struct kunit *test)
+> +{
+> +	struct drm_damage_mock *mock = test->priv;
+> +	struct drm_atomic_helper_damage_iter iter;
+> +	struct drm_property_blob damage_blob;
+> +	struct drm_mode_rect damage[2];
+> +	struct drm_rect clip;
+> +	u32 num_hits = 0;
+> +
+> +	set_plane_src(&mock->old_state, 0, 0, 1024 << 16, 768 << 16);
+> +	set_plane_src(&mock->state, 0, 0, 1024 << 16, 768 << 16);
+> +	/* 2 damage clips, but ignore them. */
+> +	set_damage_clip(&damage[0], 20, 30, 200, 180);
+> +	set_damage_clip(&damage[1], 240, 200, 280, 250);
+> +	set_damage_blob(&damage_blob, &damage[0], sizeof(damage));
+> +	set_plane_damage(&mock->state, &damage_blob);
+> +	mock->state.ignore_damage_clips = true;
+> +	drm_atomic_helper_damage_iter_init(&iter, &mock->old_state, &mock->state);
+> +	drm_atomic_for_each_plane_damage(&iter, &clip) {
+> +		if (num_hits == 0)
+> +			check_damage_clip(test, &clip, 0, 0, 1024, 768);
+> +		num_hits++;
+> +	}
+> +
+> +	KUNIT_EXPECT_EQ_MSG(test, num_hits, 1, "Should return full-framebuffer damage.");
+> +}
+> +
+>  static struct kunit_case drm_damage_helper_tests[] = {
+>  	KUNIT_CASE(drm_test_damage_iter_no_damage),
+>  	KUNIT_CASE(drm_test_damage_iter_no_damage_fractional_src),
+> @@ -625,6 +652,7 @@ static struct kunit_case drm_damage_helper_tests[] = {
+>  	KUNIT_CASE(drm_test_damage_iter_damage_one_outside),
+>  	KUNIT_CASE(drm_test_damage_iter_damage_src_moved),
+>  	KUNIT_CASE(drm_test_damage_iter_damage_not_visible),
+> +	KUNIT_CASE(drm_test_damage_iter_damage_ignore),
+>  	{ }
+>  };
+>  
+> -- 
+> 2.54.0
 
-The same reasoning applies to the key as explained above: the failed
-request does not tell us whether the host accepted either parameter.
-Yes, a table-only update or a later recreation can reuse the zero key;
-recovery under this policy requires explicitly reconfiguring both
-parameters, as noted above.
-
-> 
-> The commit message says:
-> 
->      Preserve the cached RSS key and zero table entries on single-queue error
->      fallbacks.
-> 
-> The out: single-queue fallback in rndis_filter_device_add() keeps the key.
-> The single-queue fallback here, after a subchannel failure, clears it.
-> Should these two paths behave the same way?
-> 
-
-Agreed, these single-channel fallback paths should behave consistently.
-I will clear the cached RSS hash key in both paths in v3, alongside the
-zeroed indirection table.
-
-After device teardown and reinitialization, the driver cannot assume
-that the host retained the previous key. Preserving it in the cache
-could also cause a same-key netlink request to be treated as a no-op
-without programming the host.
-
->> +			rss_failed = true;
->>   		}
->>   	}
-> 
-> [ ... ]
-> 
-
-pw-bot: cr
+-- 
+Ville Syrjälä
+Intel
