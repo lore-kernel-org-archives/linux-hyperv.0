@@ -1,47 +1,167 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381261;
-	b=gBCPVDRa8mfsyv5z2vK3KY0Zbuwcx0RnQoqVJ/ZY1A4L/2Az0UFDH1z9Gzc4mWIJ/npw
-	 Vhpxw2mMm3NGOO2wBk5GxrqbzU7YzOELByioLXMMTqKBL0u1ewoRD43AGUbboYMxtuusd
-	 DzuMr8uhVHXCV018O5Tpt2ge6EkOZ9Ef+7CAWiQefrXp9QJdu5VYNWcx1bYC1jHVCAzpS
-	 B9e9nBavKuxdTQsxW2equ6iRyu65n8zKdA/e5cVj7ZoSv/HwJ73acaJI0QW0fOSYOmRYm
-	 n/yum9MK5EDCou8P/z1HtxBd2osVhrHExouFSnCze/j9EN+Als9vK0Fvp8gDzaHf0hA==
+	t=1796381272;
+	b=UgFZZndkMSjZRnw/Il+cXiNDuxQY5Oc3A437ftS19DH0JdW0bTyS8bO5m2k2E2Mvho2P
+	 jiaiFic550y2Fu6ToabLixdVmADTK1X+d1iyXR+RM/jhGAkCkoJAOZolYu8lth1nLYhsd
+	 TYGOdpoN7b9H7FzrHSt9s5uA0E8xtTbbQRzQhK7P2rPZhuRjGBN0CrbzgnULFYbSvpjcM
+	 +MJ6Xpt66lHqHEMRXDcYMjKyOENzLAKA05Mh4/18SN9kQoasgsHRuZ2M0UdHBElZduZSe
+	 QK8sPnU5eG8klytpCtY9rK+rFPFOjYsMoqiNVyif+I9I5NNPCND1BqsV/5AKHD4lrVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381261;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pWOW7ee0ymGG0cJjrYXinmUbtZq8wvvntPTUud+wCOI=;
-	b=HwkMFKaQONedBQm3HHrT3ARDa3eTtMFsWdB6p1+i44dnFOQHLik7uJ8ux7hdEEAJJvD5
-	 s3oKgjBkJEdBfWQoKC5bFtvE+1ho+/WdPK2VM/mNR0SQ4ZLgMyjz2VAXEcyTz+ceTi7O7
-	 PFknnEeuZM+DQ92xVif4MUSk1Wqg1dHSDxEq4ghTpnTZGbLZK7lxdzyDA/ObItwI0SdkM
-	 Zptq6fozg7m0+u8qoZHeXPlxXo9s1NHE13hA/KvGX0bMn2IyrllP9k0N7n8pHPB0apGBE
-	 cytXMzEuid6foqGo07Z8zowWVgckizmxOsc17r89d2bG6KUCfkhcKe3jVkGpGs5m3sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+	b=OuwAheZOyYmZRRU3B55W3h2jETs0LU2NQ+kb3ajAX6iFrDurpVOULamzzPlcSY2UfgRA
+	 MS800L6fW/v0nIMH2Dzc7/TIOBucHiATtp5XuXDBLg8oJbHFJDOqBLv9HNsaLmE0mRaS1
+	 ou81O+OwZxi6Z4QFHEOAk+IpOzVf7TN9o2uDhH29NG+jD8/XvzoQu6FzPLPPgzAcwP6JA
+	 HxfataXdMiASGuPFSFKtj2DT8uv1Gey65F+wxeIY+eNw01FiIc9riNxSIb2uCLzpI4Tny
+	 GPFXiS1tc7knJvLZZ4R//eLRbE2ISjCC8vbKPnXLm0urxx12W+9EZ5+yIYm66wVkSkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9ocCHYp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D488606A337;
-	Fri,  4 Dec 2026 10:47:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3832606A68D
+	for <linux-hyperv@vger.kernel.org>; Fri,  4 Dec 2026 10:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3832606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9ocCHYp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4C71F000CE;
-	Fri,  4 Dec 2026 10:47:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381261;
-	bh=pWOW7ee0ymGG0cJjrYXinmUbtZq8wvvntPTUud+wCOI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=V9ocCHYptXEyuFNNwaskRJ+9yAGZGmxbS1hu6qcc0VzDv4uKSVlGl8YxXDHDRYCOG
-	 NmVHgK4aJTiKDYaehC2JsvcFLZqC5Z3OUsrXTfS2KySeptZHDH8Qo3C3zYYSVnrcbX
-	 katikzx0RYEG2YFPmnCig7fqbSHXe076J8fKnXc04lgT7rKYy3oecegkibq6b8BJ/7
-	 Ign93ora+T2qgL4XrxVjGTgZpS9Ft9yT6pjGv5iFnbRmvXU0eReyUeKFVB68sTVxnU
-	 Ydj8Tv8wBtUJkOMZ96FdXQy4vQpat1Wgaj1Mmaw1co9Z5j0AQIuVgO1tsJaSk8TmY4
-	 E8Gcv9nxDWmxw==
-Message-ID: <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
-Date: Fri, 4 Dec 2026 11:47:35 +0100
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JGeWTBTf
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c84abcb549so630172f8f.1
+        for <linux-hyperv@vger.kernel.org>; Fri, 04 Dec 2026 02:47:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796381270; x=1796986070; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=JGeWTBTfu3LFOEvNJzVqs+cF30lzlt8D6O4uBJ/HAaK/Tu9QPpi9C/7Q3Iymz/rZ+g
+         g/ywmGlP+5dNjRQN8D0qlF+3kk9oQ89mmOcQBBYk+bycj7LBu/49e15XXPswuOg0Q7kU
+         xDZMJsVQOcaTV/dSfkUKzSEZVdq9id82wV14PFB7Yv00QxPHCD+sK6pWJGUdB0thD9AU
+         Rd4+7seEN7ab95qbr4MgFZ0n9/Pgk+wI2lK2sDGvNdroPPwy6TE8Rhi0EYptC0qt0i40
+         eGqxwSlmsOnz99tKhoel7cHw6ZV4d4+p6Q6AMdPXQ4AaJIWZWj8W04m3nWrB12xibDIP
+         Wh3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381270; x=1796986070;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qchowmzWSPekYXG2JQMKSDmzr7evSo2cDb0W1spiSPg=;
+        b=0bWKQd6I5yirG+mctPJ0c7iwSz4Ll/1fAoG7kWwIqAKoGZD+Bt94h/fFjqerQBFY7+
+         QwgKkbPD/BWTCAQmUtDDhlORUs0gQGGSWd4vp2f5VnauMYj4NrIegO+pND/DCpPT306W
+         Q9IbC/eoFB4SBRD3qfPwf7xdHzp+yZOA1+MsHvzFki6rJ+Tk7BoM7Mql7f0W2/jqsXkj
+         azEo2B+RNMUbPwrw7YkO9JIg2DR+K1DnokpDzPmN6LaE+hr/tbbGVakSqZDY0GatGOiE
+         hcQqEKTy76vbUbpZGDhmAbePnMHEtmcLxr1V+TfIaTsEl7Y0O7FFI1VfWQ4BmOOH+K2h
+         lRAw==
+X-Forwarded-Encrypted: i=1; AL+hErGC9xSDZ8vWCRZ/PowjgnGh6yYYrRZ85yo/8E6pgTwU/37D549fl85BewTRC7SwGkn6PzKMJvSASKeC8ho=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/rlhuKNoQptu4wGi4DIrNXcxHXwhWJJPulaIlkLkWUXjjPHJE
+	8qCGOPSuybdBEBVJHidl+OT6NAPKFNdQQsXC6HDbC6JQBJy4f/F9vn1nIX6J6aNIV8c=
+X-Gm-Gg: AZFdTZfuoHfa0npwvdKytH9OAWnWIzRo+gjjyUCKYqYywn/H5Tpb0VMo5sT43vfWGp3
+	WUmp2Fak0jXGetIHB/26700+ow/ReKBt8q+Siayz34SBy7ViQX8vIg7QqVYdK1ORqK1HOCgN0eC
+	ebIkKw3QaEkVSB3aj7Vp4Wdutdh9H7gdD9V8yrWbym1O9RP6HkyMUxyQdE7NiLDw60YxTHAblAS
+	plPYRAWd7hPht3rZY96LwvNv/Xn06rwQxWE40HqUk97mBGiSgBTSdudYIQmVzTJJre91xg2/N0S
+	t5K4ELYxPwBPSJ0gyA/eltIcKBZyVYfbMlZjDTSOO9uTVIoHqY6iv9mlbSuPU5y4zb8HME+Bnk+
+	PFwuBRI/QMEPkW25tVMlbupR1wNxYrAGDikQudZtoWHJl0zG27LeljpwQdqp3vIVGuUcDvkoP74
+	mL1EMxTjFPvScVkC+mOXFj0bXzhmxm6TK78kgINuYRpVshFb/Ddbp2uF+2g8k4Zm3Uk3OzkKffd
+	VTsXNvS5DNzJRjpRXcFWrMttp9IRaCYqHrRzhp5VOfImljAyTP9naqzAhzM+vmExqJVaRor8R8+
+	e7W+uN1MTOE25giHkvi+iwdM+AQIjo5NVfb8vQw4cQVInoMbcyxmaI0aMWj1C2BbhfauX0IDFh2
+	AA1BFiqmsv9CdnYKT
+X-Received: by 2002:a05:600c:3543:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bbeb8bd0cdmr29810665e9.27.1796381270223;
+        Fri, 04 Dec 2026 02:47:50 -0800 (PST)
+Received: from localhost (p200300f65f125a08416a865ccfdfa883.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:416a:865c:cfdf:a883])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bbe0030c6fsm161027025e9.2.2026.12.04.02.47.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:47:49 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Alex Williamson <alex@shazbot.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Gary Guo <gary@garyguo.net>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	linux-doc@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-spi@vger.kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>,
+	linux-remoteproc@vger.kernel.org,
+	Eric Farman <farman@linux.ibm.com>,
+	Matthew Rosato <mjrosato@linux.ibm.com>,
+	Halil Pasic <pasic@linux.ibm.com>,
+	Vineeth Vijayan <vneethv@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Tony Krowiak <akrowiak@linux.ibm.com>,
+	Jason Herne <jjherne@linux.ibm.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	linux-s390@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Ioana Ciornei <ioana.ciornei@nxp.com>,
+	Longfang Liu <liulongfang@huawei.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Yishai Hadas <yishaih@nvidia.com>,
+	Shameer Kolothum <skolothumtho@nvidia.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Julian Ruess <julianr@linux.ibm.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	=?utf-8?q?Micha=C5=82_Winiarski?= <michal.winiarski@intel.com>,
+	Eric Auger <eric.auger@redhat.com>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Simon Song <xinmengs@nvidia.com>,
+	qat-linux@intel.com,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	linux-hyperv@vger.kernel.org,
+	Abel Vesa <abelvesa@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	linux-clk@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>
+Subject: [PATCH v3 00/11] driver core: Disable driver overriding by default
+Date: Fri,  4 Dec 2026 11:47:18 +0100
+Message-ID: <cover.1796376468.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -51,188 +171,138 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
-To: Shradha Gupta <shradhagupta@linux.microsoft.com>, netdev@vger.kernel.org
-Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org,
- "K . Y . Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>
-References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5845; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=mSUwsHvk2u1tJS27kNQtvYwzwwFTooCcu/2NkCLXvhQ=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrEpo2vSulTT6uvAyyLtkTkoZyYdpGbpSoZg3Zp wRrnaWuVI6JATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxKaNgAKCRCPgPtYfRL+ TidDCAChxb8s0BfLmRTSfuKAJO1OErZKC0AVjWY1mcE1PjVnPiuHTNP+Y7QU+lTiPwLZd68L7vD 1gVNO92UM2lBe5O7eAV+cZAr9YutFTC8r0HBeo+4n5R2E9vXIktNeziPpA/XoRmkpBmp3rUC9vV 7WJBb6j4g2Z0HEsvYi/mMkSbRMC0LolDZC97ubEcWo15im/KreqnPOy6bAh1KBEbXDDpdK8abjU 1RSBs2RZoNJ5qlGVwxCd4gJG05Ur9f2XdFwXr57x4ipisiadGE7zOwMvsWxnZ6gDv+rSnFrgL8y uGMrUEoz2x2+gsBV44wNT0WlgwTSDtriOC4HwGyVg3GqFBmn
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+here comes v3 of this series, compared to v2[1] the following things
+changed:
+
+ - reshuffled the series to have patches which I consider adequately
+   acked by maintainers to be picked up (that is patch #2 (spi) for
+   sure, I'd say #3-#5 (remoteproc, s390/*) are fine, too).
+
+ - Added a patch by Peter Oberparleiter that was created in reply to
+   v2's patch #4
+
+ - Dropped a =1 in patch #1's commit log that I failed to adapt for the
+   changed parameter usage, thanks to Michael Kelley.
+
+As before this series closes the possibility for root-triggered oopses
+which happen for many drivers when bound to devices they don't match to
+without the driver_override mechanism. With this series drivers must
+explicitly allow matching devices using driver_override. If a driver is
+missed, this can be easily addressed by setting the new driver flag (as
+done in patches #2 and later) and for end-users there is a kernel
+parameter that can be set without source changes to restore the current
+behaviour (with a taint however).
+
+Danilo Krummrich wrote that he expects a stable branch won't be needed
+and just taking the whole patch set via driver-core should be fine. I'd
+give him the responsibility to judge if the patches without maintainer
+feedback should be picked, too. If you're such a maintainer, an ack
+would be helpful for sure. That would be:
+
+- patch #6: PCI: Allow untainted driver_override for PCI stub drivers
+  Bjorn Helgaas <bhelgaas@google.com>
+
+- patch #7: vfio: Allow untainted use of driver_override
+  Alex Williamson <alex@shazbot.org> (I assume that one is fine, too,
+  given he is the author of the patch)
+
+- patch #8: uio: Allow untainted use of driver_override
+  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+- patch #9: clk: imx: scu: Allow untainted use of driver_override
+  Stephen Boyd <sboyd@kernel.org>
+  Brian Masney <bmasney+clk@redhat.com>
+  Jerome Brunet <jbrunet+clk@baylibre.com>
+
+- patch #10: slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  Srinivas Kandagatla <srini@kernel.org>
+
+- patch #11: ASoC: samsung: i2s: Allow untainted use of driver_override
+  Liam Girdwood <lgirdwood@gmail.com>
+  Mark Brown <broonie@kernel.org>
+  Jaroslav Kysela <perex@perex.cz> (?)
+  Takashi Iwai <tiwai@suse.com> (?)
+  
+Gary Guo mentioned an alternative for some busses in
+https://lore.kernel.org/lkml/DN4RPY231N71.1XDIB9HKGBU0O@garyguo.net . I
+didn't check/understood his proposal in detail, but I think for all the
+busses that don't have their own override management the approach from
+this patch set is the way to go. For the busses mentioned by Gary (CDX,
+PCI, s390/css, s390/ap, spi, and vdpa) the special handling can be
+discussed separately. 
+@Gary: Please speak up if I misjudged that and this series needs
+adaption.
+
+Best regards
+Uwe
+
+[1] https:/lore.kernel.org/lkml/cover.1795171088.git.u.kleine-koenig@baylibre.com
 
 
+Alex Williamson (3):
+  s390/vfio: Allow untainted use of driver_override
+  PCI: Allow untainted driver_override for PCI stub drivers
+  vfio: Allow untainted use of driver_override
 
-On 12/3/26 12:30, Shradha Gupta wrote:
-> XDP programs attached to a MANA netdevice currently cannot access the
-> receive RSS hash or its protocol type. They must either recompute the
-> hash or operate without metadata that the hardware has already
-> provided.
-> 
-> Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
-> programs can use the same receive-hash information as the skb path.
-> Keep the hash value packet-local for coalesced receive completions, and
-> decode the NDIS hash-type bitmask with protocol-specific L4 types
-> taking precedence over L3-only types. Return -ENODATA when no
-> recognized hash type is present.
-> 
-> Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-> Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
-> ---
->   .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
->   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
->   include/net/mana/mana.h                       |  7 +++
->   3 files changed, 63 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> index 494267b30..5aec18b19 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> @@ -10,6 +10,54 @@
->   
->   #include <net/mana/mana.h>
->   
-> +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-> +{
-> +	if (hash_type & NDIS_HASH_TCP_IPV4)
-> +		return XDP_RSS_TYPE_L4_IPV4_TCP;
-> +	if (hash_type & NDIS_HASH_UDP_IPV4)
-> +		return XDP_RSS_TYPE_L4_IPV4_UDP;
-> +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
-> +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
-> +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
-> +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
-> +	if (hash_type & NDIS_HASH_TCP_IPV6)
-> +		return XDP_RSS_TYPE_L4_IPV6_TCP;
-> +	if (hash_type & NDIS_HASH_UDP_IPV6)
-> +		return XDP_RSS_TYPE_L4_IPV6_UDP;
-> +	if (hash_type & NDIS_HASH_IPV4)
-> +		return XDP_RSS_TYPE_L3_IPV4;
-> +	if (hash_type & NDIS_HASH_IPV6)
-> +		return XDP_RSS_TYPE_L3_IPV6;
-> +	if (hash_type & NDIS_HASH_IPV6_EX)
-> +		return XDP_RSS_TYPE_L3_IPV6_EX;
+Peter Oberparleiter (1):
+  s390/cio: Allow untainted use of driver_override
 
-Why does NDIS_HASH_IPV6 take precedence over NDIS_HASH_IPV6_EX?
+Uwe Kleine-König (7):
+  driver core: Disable driver overriding by default
+  spi: spidev: Allow untainted use of driver_override
+  remoteproc: Allow untainted use of driver_override
+  uio: Allow untainted use of driver_override
+  clk: imx: scu: Allow untainted use of driver_override
+  slimbus: qcom-ngd-ctrl: Allow untainted use of driver_override
+  ASoC: samsung: i2s: Allow untainted use of driver_override
 
-Especially when above NDIS_HASH_TCP_IPV6_EX takes precedence over 
-NDIS_HASH_TCP_IPV6.
+ .../admin-guide/kernel-parameters.txt         |  6 +++
+ Documentation/admin-guide/tainted-kernels.rst | 54 ++++++++++---------
+ drivers/base/bus.c                            | 51 ++++++++++++++++++
+ drivers/clk/imx/clk-scu.c                     |  1 +
+ drivers/pci/pci-pf-stub.c                     |  1 +
+ drivers/pci/pci-stub.c                        |  1 +
+ drivers/rpmsg/rpmsg_ctrl.c                    |  1 +
+ drivers/rpmsg/rpmsg_ns.c                      |  5 +-
+ drivers/s390/cio/device.c                     |  1 +
+ drivers/s390/cio/vfio_ccw_drv.c               |  1 +
+ drivers/s390/crypto/vfio_ap_drv.c             |  1 +
+ drivers/slimbus/qcom-ngd-ctrl.c               |  1 +
+ drivers/spi/spidev.c                          |  1 +
+ drivers/uio/uio_dmem_genirq.c                 |  1 +
+ drivers/uio/uio_hv_generic.c                  |  1 +
+ drivers/uio/uio_pci_generic.c                 |  1 +
+ drivers/uio/uio_pdrv_genirq.c                 |  1 +
+ drivers/vfio/cdx/main.c                       |  1 +
+ drivers/vfio/fsl-mc/vfio_fsl_mc.c             |  1 +
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  3 +-
+ drivers/vfio/pci/ism/main.c                   |  3 +-
+ drivers/vfio/pci/mlx5/main.c                  |  3 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  3 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  3 +-
+ drivers/vfio/pci/qat/main.c                   |  3 +-
+ drivers/vfio/pci/vfio_pci.c                   |  3 +-
+ drivers/vfio/pci/virtio/main.c                |  3 +-
+ drivers/vfio/pci/xe/main.c                    |  3 +-
+ drivers/vfio/platform/vfio_amba.c             |  1 +
+ drivers/vfio/platform/vfio_platform.c         |  1 +
+ include/linux/device.h                        | 19 +------
+ include/linux/device/driver.h                 |  2 +
+ include/linux/panic.h                         |  3 +-
+ include/trace/events/module.h                 |  3 +-
+ kernel/panic.c                                |  3 +-
+ sound/soc/samsung/i2s.c                       |  1 +
+ tools/debugging/kernel-chktaint               |  9 ++++
+ 37 files changed, 145 insertions(+), 55 deletions(-)
 
-Other drivers have a lookup table to avoid this kind of if-statements,
-but I assume you have some good reason for not doing a lookup table(?)
 
---Jesper
-
-> +
-> +	return XDP_RSS_TYPE_NONE;
-> +}
-> +
-> +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
-> +			    enum xdp_rss_hash_type *rss_type)
-> +{
-> +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
-> +	enum xdp_rss_hash_type hash_type;
-> +
-> +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
-> +	    !mxdp->cqe->rx_hashtype)
-> +		return -ENODATA;
-> +
-> +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
-> +	if (hash_type == XDP_RSS_TYPE_NONE)
-> +		return -ENODATA;
-> +
-> +	*hash = mxdp->pkt_hash;
-> +	*rss_type = hash_type;
-> +
-> +	return 0;
-> +}
-> +
-> +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
-> +	.xmo_rx_hash		= mana_xdp_rx_hash,
-> +};
-> +
->   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
->   {
->   	u16 txq_idx = skb_get_queue_mapping(skb);
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 95bf153c3..6bfc3cff1 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   	struct net_device *ndev = rxq->ndev;
->   	u16 rxq_idx = rxq->rxq_idx;
->   	struct napi_struct *napi;
-> -	struct xdp_buff xdp = {};
-> +	struct mana_xdp_buff mxdp = {
-> +		.cqe = cqe,
-> +		.pkt_hash = pkt_hash,
-> +	};
-> +	struct xdp_buff *xdp = &mxdp.xdp;
->   	struct sk_buff *skb;
->   	u32 act;
->   
-> @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   		return;
->   	}
->   
-> -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
-> +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
->   
->   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
->   		return;
-> @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
->   	if (act != XDP_PASS && act != XDP_TX)
->   		goto drop_xdp;
->   
-> -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
-> +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
->   
->   	if (!skb)
->   		goto drop;
-> @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
->   
->   	ndev->netdev_ops = &mana_devops;
->   	ndev->ethtool_ops = &mana_ethtool_ops;
-> +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
->   	ndev->mtu = ETH_DATA_LEN;
->   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
->   	ndev->min_mtu = ETH_MIN_MTU;
-> diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-> index 84afc4199..1085266e3 100644
-> --- a/include/net/mana/mana.h
-> +++ b/include/net/mana/mana.h
-> @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
->   	u32 rx_wqe_offset;
->   }; /* HW DATA */
->   
-> +struct mana_xdp_buff {
-> +	struct xdp_buff xdp;
-> +	const struct mana_rxcomp_oob *cqe;
-> +	u32 pkt_hash;
-> +};
-> +
->   struct mana_tx_comp_oob {
->   	struct mana_cqe_header cqe_hdr;
->   
-> @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
->   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
->   
->   extern const struct ethtool_ops mana_ethtool_ops;
-> +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
->   extern struct dentry *mana_debugfs_root;
->   
->   /* A CQ can be created not associated with any EQ */
-> 
-> base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
-
+base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+-- 
+2.47.3
