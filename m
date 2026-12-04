@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796353129;
-	b=pNdqXm3HTvfNoEZxuG1U3frfrorjXi3QyF9MAzuRXDaYKm1NCbwISbEfHQJUz0OX9SOD
-	 O2dF/CnhRrsFGBu3mI5fxXF0nnwbZ3kqt/FjpZz3+hp1gq/HOpjfAxIEfAYsebQ3gXnty
-	 CBYCckXeXSqbnEO/WHKPGBfMNRiJixVbX+5SuWY1Caaajxw6UXrb/JbU1+6ChnWE/zQKv
-	 15Ek2TlrPrDRijCeW+OAb+whSujEfJkivzww13ggz1fSwwXA0ioSkxH5xOgLKHLQZgrqQ
-	 uBN0wXEYykU7IXxiJNshYr/Ny4w/vUBZ55be+E1knpDfnmgpf9F3mbNfTJGMOoFdS6Q==
+	t=1796353130;
+	b=yJ6mh6oLIU9zq5txIZd2j6SjPzKisxRQ4k9yIjoYOESvvb1F6y4gPtHJ82ZHtuhRQoqa
+	 hyGz1auBNrtXBGXaLyzTib89mQT+M9zrg6ocL3iLWB08DUOneU2+6vlBL8XWI1rnVBDMo
+	 jkuuTJNmKyXMvTYiQX9RwnvceZkd7ZMfhFHt90PHq8LAtYJHDiyUmEm7VYlO5XAwIjeKb
+	 L5jAnUvpehoHRYOEIUVv16Dabjr1FryxanrLBSgsFlsk5oUf1YtX4AmHGQcp4ZMjJwy2a
+	 Rvvsg7EIMcHwg22uXfA7J36wKnsOmP07kc6Civ8/xcsBg1aML8HUzVstOesqLwwRxLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796353129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796353130;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=pouGSFJ2AfCvi1Vjnyc1N0z7L3acKFEFhIiicha4FT8=;
-	b=FyuNQiFWDt8twLMNOiiAlfEccZhDIe0R0A911X1p39Y2KK73RVrRzPodzoiWMGCyrmo1
-	 mHi+TM7nQm4k6wih1OOpT18z4h6w9EETGwiiPnGqix4E5LeMK24fc0vUM7ByyKc18Igwg
-	 mNLv0MJ4QFCYEAg1MLbQ8YuL/+8lf8T9KnoWc26liQOS41QvwrmAtX24GsUFwGkKPNbsE
-	 dCv8fd4hlUnMHg4T8kjKN2JEPoIzskk0qZsAfr98TKq+CKGDlni8SNf6qzMdQDkDHrh/9
-	 wnVkNOgplagyaoS5vvqoc4a+AZrYDkkSV4E58LF+xjFOGU8KVNVzvaqAMzNZBg4RKqQ==
+	bh=WDVv6io2Fl6hPgW96o2Th/e+SqQJwmmgbDMll8hDvYs=;
+	b=5Wu588tBrB7GUOadkX/h1GN5Fag7xtdx8ficMfRfSCUwCHCBLG/bKSKPdRbp5H2hAwKr
+	 XpZDgDqvx2TGX524DrZAmKLgBMAsEE1ysJg8572g1HZf9u0Cne+IHgDjtf8DZEUp7VDjh
+	 ynRvl9ABHo/awBuEZYjpzDzb4bklIQrJzlGbHGaF6oyGHNjPMYgHxvCnuEq98biKjd8nD
+	 +w3f3fYbRhnC3Mbm4CsfG5nTSsIY6e8GdaX3JZ7uXqpG4r7GmeUjlWwfLiZttHWGL/cjc
+	 MQgqwgck+TYPwkRZWWmGgLOHzij7hvTDJSBbdWq/FQtNXURflxTqI8mVvqbT/LqLW5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="W/OWWVo/";
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UqtXsPAX;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7D07B606A32C;
-	Fri,  4 Dec 2026 02:58:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D07B606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 96940606A685;
+	Fri,  4 Dec 2026 02:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96940606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=W/OWWVo/
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UqtXsPAX
 Received: from mrdev.corp.microsoft.com (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 3CF7B20B7168;
+	by linux.microsoft.com (Postfix) with ESMTPSA id D60F520B7167;
 	Thu,  3 Dec 2026 18:58:47 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3CF7B20B7168
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D60F520B7167
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796353127;
-	bh=pouGSFJ2AfCvi1Vjnyc1N0z7L3acKFEFhIiicha4FT8=;
+	s=default; t=1796353128;
+	bh=WDVv6io2Fl6hPgW96o2Th/e+SqQJwmmgbDMll8hDvYs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=W/OWWVo/KJk92SpCV0caNBGUnhaRAExdbFNLfBYnahmOECW0m5TYeIjS7ybKJ9YRi
-	 Kvogtr7ChXL6+ZIRSDJcq7+J7pPy+0o7VLzdrhHIgi5bWKiVAsYdibopQYzaENmtsP
-	 /bBBAVRCb34gq9WKamPG4Dt/v7AylyLucQXn+UaQ=
+	b=UqtXsPAXWMpYfWCuV3j5gVDmmmOaCXm3EzsLBYuUTscPIMf6XuRqnSaPV9nehsA9Z
+	 xv5p6ANAgtcGx1yFldTI1Ov7nHqwDZ0G/N8HFjCuGaIRmqVq9FkEHFm6+S/7CexH6N
+	 OOssm9kPRvCxDTDui0NBMiZpGNvZctr5Ux+oL3Fw=
 From: Mukesh R <mrathor@linux.microsoft.com>
 To: linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org
@@ -49,9 +49,9 @@ Cc: haiyangz@microsoft.com,
 	decui@microsoft.com,
 	mhkelley58@gmail.com,
 	kameroncarr@linux.microsoft.com
-Subject: [PATCH 1/3] Drivers: hv: Rename HV_STATUS_TIME_OUT
-Date: Thu,  3 Dec 2026 18:58:34 -0800
-Message-ID: <20261204025836.3855312-2-mrathor@linux.microsoft.com>
+Subject: [PATCH 2/3] Drivers: hv: Create REP_COUNT define
+Date: Thu,  3 Dec 2026 18:58:35 -0800
+Message-ID: <20261204025836.3855312-3-mrathor@linux.microsoft.com>
 X-Mailer: git-send-email 2.51.2.vfs.0.1
 In-Reply-To: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
 References: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
@@ -66,55 +66,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Rename HV_STATUS_TIME_OUT to HV_STATUS_TIMEOUT to match the hypervisor
-public header files. There is really no reason for it to be different.
+When a repeat hypercall completes, it returns completions as part of
+the status in bits 43-32, and HV_HYPERCALL_REP_COMP_MASK is used to
+extract and examine it. When issuing a hypercall, the actual repeat
+count is part of the input struct at same bits. However, the same
+COMP_MASK is used to set it. This maybe confusing for anyone reading
+the code. Add HV_HYPERCALL_REP_COUNT_MASK and use it for counts
+instead of REP_COMP.
 
 Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
 ---
- arch/x86/hyperv/ivm.c       | 2 +-
- drivers/hv/hv_common.c      | 2 +-
- include/hyperv/hvgdk_mini.h | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ arch/x86/kvm/hyperv.c          | 2 +-
+ include/asm-generic/mshyperv.h | 2 +-
+ include/hyperv/hvgdk_mini.h    | 8 ++++++--
+ 3 files changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
-index 2ce4dfe53472..87857b2b2fdb 100644
---- a/arch/x86/hyperv/ivm.c
-+++ b/arch/x86/hyperv/ivm.c
-@@ -365,7 +365,7 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
+diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
+index 5d2e3617c952..ce40bb48016b 100644
+--- a/arch/x86/kvm/hyperv.c
++++ b/arch/x86/kvm/hyperv.c
+@@ -2579,7 +2579,7 @@ int kvm_hv_hypercall(struct kvm_vcpu *vcpu)
+ 	hc.code = hc.param & 0xffff;
+ 	hc.var_cnt = (hc.param & HV_HYPERCALL_VARHEAD_MASK) >> HV_HYPERCALL_VARHEAD_OFFSET;
+ 	hc.fast = !!(hc.param & HV_HYPERCALL_FAST_BIT);
+-	hc.rep_cnt = (hc.param >> HV_HYPERCALL_REP_COMP_OFFSET) & 0xfff;
++	hc.rep_cnt = (hc.param >> HV_HYPERCALL_REP_COUNT_OFFSET) & 0xfff;
+ 	hc.rep_idx = (hc.param >> HV_HYPERCALL_REP_START_OFFSET) & 0xfff;
+ 	hc.rep = !!(hc.rep_cnt || hc.rep_idx);
+ 
+diff --git a/include/asm-generic/mshyperv.h b/include/asm-generic/mshyperv.h
+index b9157ac8731c..9d4b4d1cdac3 100644
+--- a/include/asm-generic/mshyperv.h
++++ b/include/asm-generic/mshyperv.h
+@@ -143,7 +143,7 @@ static inline u64 hv_do_rep_hypercall_ex(u16 code, u16 rep_count,
+ 	u16 rep_comp;
+ 
+ 	control |= (u64)varhead_size << HV_HYPERCALL_VARHEAD_OFFSET;
+-	control |= (u64)rep_count << HV_HYPERCALL_REP_COMP_OFFSET;
++	control |= (u64)rep_count << HV_HYPERCALL_REP_COUNT_OFFSET;
+ 	control |= (u64)rep_start << HV_HYPERCALL_REP_START_OFFSET;
+ 
  	do {
- 		ret = hv_do_hypercall(HVCALL_START_VP,
- 				      start_vp_input, NULL);
--	} while (hv_result(ret) == HV_STATUS_TIME_OUT && retry--);
-+	} while (hv_result(ret) == HV_STATUS_TIMEOUT && retry--);
- 
- 	local_irq_restore(flags);
- 
-diff --git a/drivers/hv/hv_common.c b/drivers/hv/hv_common.c
-index 80981bd948cb..0e7332f4191c 100644
---- a/drivers/hv/hv_common.c
-+++ b/drivers/hv/hv_common.c
-@@ -839,7 +839,7 @@ static const struct hv_status_info hv_status_infos[] = {
- 	_STATUS_INFO(HV_STATUS_INVALID_REGISTER_VALUE,		-EINVAL),
- 	_STATUS_INFO(HV_STATUS_DEVICE_ALREADY_IN_DOMAIN,	-EEXIST),
- 	_STATUS_INFO(HV_STATUS_OPERATION_FAILED,		-EIO),
--	_STATUS_INFO(HV_STATUS_TIME_OUT,			-EIO),
-+	_STATUS_INFO(HV_STATUS_TIMEOUT,				-EIO),
- 	_STATUS_INFO(HV_STATUS_CALL_PENDING,			-EIO),
- 	_STATUS_INFO(HV_STATUS_VTL_ALREADY_ENABLED,		-EIO),
- #undef _STATUS_INFO
 diff --git a/include/hyperv/hvgdk_mini.h b/include/hyperv/hvgdk_mini.h
-index 966945f0504f..bec4e633e381 100644
+index bec4e633e381..160d0813e598 100644
 --- a/include/hyperv/hvgdk_mini.h
 +++ b/include/hyperv/hvgdk_mini.h
-@@ -41,7 +41,7 @@ struct hv_u128 {
- #define HV_STATUS_OPERATION_FAILED			0x71
- #define HV_STATUS_INSUFFICIENT_ROOT_MEMORY		0x73
- #define HV_STATUS_INSUFFICIENT_CONTIGUOUS_MEMORY	0x75
--#define HV_STATUS_TIME_OUT				0x78
-+#define HV_STATUS_TIMEOUT				0x78
- #define HV_STATUS_CALL_PENDING				0x79
- #define HV_STATUS_INSUFFICIENT_CONTIGUOUS_ROOT_MEMORY	0x83
- #define HV_STATUS_VTL_ALREADY_ENABLED			0x86
+@@ -521,9 +521,9 @@ union hv_vp_assist_msr_contents {	 /* HV_REGISTER_VP_ASSIST_PAGE */
+ #define HV_HYPERCALL_VARHEAD_MASK	GENMASK_ULL(26, 17)
+ #define HV_HYPERCALL_RSVD0_MASK		GENMASK_ULL(31, 27)
+ #define HV_HYPERCALL_NESTED		BIT_ULL(31)
+-#define HV_HYPERCALL_REP_COMP_OFFSET	32
+ #define HV_HYPERCALL_REP_COMP_1		BIT_ULL(32)
+-#define HV_HYPERCALL_REP_COMP_MASK	GENMASK_ULL(43, 32)
++#define HV_HYPERCALL_REP_COUNT_OFFSET	32
++#define HV_HYPERCALL_REP_COUNT_MASK	GENMASK_ULL(43, 32)
+ #define HV_HYPERCALL_RSVD1_MASK		GENMASK_ULL(47, 44)
+ #define HV_HYPERCALL_REP_START_OFFSET	48
+ #define HV_HYPERCALL_REP_START_MASK	GENMASK_ULL(59, 48)
+@@ -532,6 +532,10 @@ union hv_vp_assist_msr_contents {	 /* HV_REGISTER_VP_ASSIST_PAGE */
+ 					 HV_HYPERCALL_RSVD1_MASK | \
+ 					 HV_HYPERCALL_RSVD2_MASK)
+ 
++/* Hypercall output status */
++#define HV_HYPERCALL_REP_COMP_OFFSET	32
++#define HV_HYPERCALL_REP_COMP_MASK	GENMASK_ULL(43, 32)
++
+ /* HvFlushGuestPhysicalAddressSpace hypercalls */
+ struct hv_guest_mapping_flush {
+ 	u64 address_space;
 -- 
 2.51.2.vfs.0.1
 
