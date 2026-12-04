@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354019;
-	b=Ch9+FDYWalGfIyQg7HLp4GhAAZL695Hz4BG36uHfDCPp5EUNZmWQgUBlK3jMVtdlYxY7
-	 5retJQB/QRJfeP7QIUV3hODKn5a20YYJ2BRMRS4SIjRCzNlONde8f/kORd3ap9GUQcuw/
-	 hEtwUuBA7g0DtSwKFQj51a49nv9WYePe2gIlMvN4Ch3paomGunzLIoqPdN2q0UmhWVw44
-	 Mqlgu2W84zxhUHA9/OGalxj3HYW6EPb6jqNIBpenRg7ZkKxmQ7fbMDIPbMmV4rsYBFFaN
-	 vjr70Q0RSB3AZUiACYTx6tUOJYsHteEUmuNcF1w2OdwzU17FBPW0TL028l6q3R3n4gw==
+	t=1796354187;
+	b=BxhAcF6Se11mwKrqwgZC9PveBbehairJFIy7c1H+39ZL01yVbzMzg+85U4IdCN4ZsmVb
+	 hRr71TNl7rbUhDfBpIyugwlhCAsAWhAUQDcCyQBMcAG3nZk/tOMV5P1UQZ6lfhWkaJWoz
+	 IOdzBPitPdavyB1s3y6vZBug82iUnQtPoQ1LX7pBLaFemjs2ViBX4cFkGlDOIr6zNJMxq
+	 JmtAPV37aMFx/eK+LKuAMcGTZxwGoyG5Beau6eVvG+e9jLbP2Pw1/YoryrG7vF934eJRQ
+	 jKqHObbdtoa6/BeN2qPQefTxQQaKgkThO6Xs3frMFUsEqaIdVeb4+2oIuMrZ1QrHZpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354187;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=kHHT4uk3hV1Pu7Atht7iqn0MpKg3rQfc7AfK9CgoT6A=;
-	b=MjVdKNvHctlZli9h5Z+VJs+R29rrk/JE6as3viPGxyKecBeyQdKYFRM/eSJHNB2PNP1g
-	 F47NXNeEJLEdUSrhn2sa/12DPCibTBtLSDFL324l4TzaJ7XeY1LA2WpF/pWSgM3b/YKkO
-	 K2dytLgtjDA60bSLGgMka+CHTPfNIFpg0W1CAMRv+9yZ8ZFanha/DTteukKUluCYuxnQj
-	 ju+DcyWupqKrpVOF0nbJDYW17qKVm3k4lgdsByI2jd01KR7zlXYd0LGW5a4pR5XI8qgCp
-	 UyACfMmA1BS5ER/Tnq0sC40wgkL20mPBbmLcDuWhR9iytuyfczMy+4uN4QJSCWcQTow==
+	bh=1cRU3pCG+2hHZ3z6vZvvgVf+E8mhnuUvqcOFAk4kw+M=;
+	b=m7ERvWss8pPVL8969KWuSs9k1q+1M1eZv+kPX38fxk5msF0KyGzxWNthDN+3cgQGGEhJ
+	 IiaWftARkqKdth3MD2kYx414Mg3Dw8TllSydw9IC5gkmB8OEXB21s/MlQL86YAnGxPf31
+	 8Q6R8QakYs/43t2wgXTzBwOxVYBC04vH+VDk8Isfdk3zIdi/UYzVTsoPkZH8FO2rw//TF
+	 xG6hdpuLUNYlgpXSezcNZhP5W7GpiaElYp+i46zdlJFwdExIjAgxDljmdypyGUoqtc426
+	 t0N6iJJGB1G25Y8dgWrkopZVVJZjrgMJKPirwb+BgGEaM2hEaFhEwk0r2EseT8qt8tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjk1SbOv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nae/85Ub";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6973606A32D
-	for <linux-hyperv@vger.kernel.org>; Fri,  4 Dec 2026 03:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752AD606A322
+	for <linux-hyperv@vger.kernel.org>; Fri,  4 Dec 2026 03:16:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjk1SbOv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 717571F000C2;
-	Fri,  4 Dec 2026 03:13:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nae/85Ub
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF511F0092C;
+	Fri,  4 Dec 2026 03:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796354019;
-	bh=kHHT4uk3hV1Pu7Atht7iqn0MpKg3rQfc7AfK9CgoT6A=;
+	s=k20260515; t=1796354187;
+	bh=1cRU3pCG+2hHZ3z6vZvvgVf+E8mhnuUvqcOFAk4kw+M=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=bjk1SbOvPfLzuR1ag4oo9hileWF3mi+QijSamWkjP9lHpNcgu9Fq816D+SpMMtX3L
-	 NiNNbPi/jhkMRWrsUvFqV7ACJF87qZnTf9hx1P/Q8TtaboGriQvNFOjFe+5mVke2VO
-	 Ss+sah+SZZ5SW79xbVszXSrksJa9IpzGEun8As8Wm+xM9RJD9LpZSTwC+6ZqfrY1by
-	 qNGNJEcsem24sobWXKlJyxj0s0zYG7j2JWPlzjAb+hncHFsqg/A0z4d0lyVviOul9k
-	 5+ULubx1MnMW93UmK4GeFKda2zg413jQjqcyB2hZr+1Z6dLRNbuetVMeGtXUCm5yr/
-	 KsQnhkxkw8+Tw==
-Message-ID: <sashiko-outbox-249026@kernel.org>
+	b=Nae/85UbE84CQN1LvZe7JsVyLcc+AkCl3qOxhRoYZY4mAF0avZivIRqzSjPAHsjdj
+	 NpMj0ZPRD5l0VrKrk92nszn+ydCvjifgpuaumbeH4TqrX/grY0N0y4BYcjDQAFcKBM
+	 tLmH5tmQjwHOF9vB4atuUvet22AGPIWk3YHEdpXDtpWuIvXr/5pwj1d8QA9a5B/cF9
+	 ys+eF5gDKctDEljqSLWPaqWdgn6bFWCMEJx9NxzJrli5VtOEQbWxuJF6JGvfTsdcRz
+	 8/3RHmSUqVuXbZ1PP7ER5rE/gV1E6lgWw6v1VREz0ayjULD9aVcboqpMY/apv0bG8O
+	 2DgizJI1ppZww==
+Message-ID: <sashiko-outbox-249030@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] Drivers: hv: Create REP_COUNT define
+Subject: Re: [PATCH 3/3] x86/hyperv: Handle hypercall timeouts on hw
+ confidential VMs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mukesh R" <mrathor@linux.microsoft.com>, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261204025836.3855312-3-mrathor@linux.microsoft.com>
+In-Reply-To: <20261204025836.3855312-4-mrathor@linux.microsoft.com>
 References: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
- <20261204025836.3855312-3-mrathor@linux.microsoft.com>
+ <20261204025836.3855312-4-mrathor@linux.microsoft.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 03:13:38 +0000
+Date: Fri, 04 Dec 2026 03:16:26 +0000
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -59,38 +60,157 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] hv: commit message misstates REP_COUNT macro additions and usage
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] x86/hyperv: unbounded timeout retry loops without watchdog or
+  rep_comp checks
+- [Medium] x86/hyperv: reuse of dirty tdx_module_args on retry in
+  hv_tdx_hypercall()
+- [Medium] x86/hyperv: missing timeout retry in hv_ghcb_hypercall() for
+  SNP paravisor
+- [Medium] x86/hyperv: dead retry loop and lost retry cap in
+  hv_snp_boot_ap()
 --
 
-commit d129b966732e944a64145e4d392d66acc76d0cf3
+commit 6d87e857871bbab96f5f0cd1dc1cd6280f5a9405
 Author: Mukesh R <mrathor@linux.microsoft.com>
 
-Drivers: hv: Create REP_COUNT define
+x86/hyperv: Handle hypercall timeouts on hw confidential VMs
 
-This commit adds HV_HYPERCALL_REP_COUNT_OFFSET and
-HV_HYPERCALL_REP_COUNT_MASK for Hyper-V repeat hypercall inputs and
-updates kvm_hv_hypercall() and hv_do_rep_hypercall_ex() to use
-HV_HYPERCALL_REP_COUNT_OFFSET.
+This commit adds retry loops for HV_STATUS_TIMEOUT to hv_snp_hypercall() and
+hv_tdx_hypercall(), updating the repeat start index on repeat hypercalls, a=
+nd
+introduces hv_result_timeout() and hv_repcount() helpers.
 
-> count is part of the input struct at same bits. However, the same
-> COMP_MASK is used to set it. This maybe confusing for anyone reading
-> the code. Add HV_HYPERCALL_REP_COUNT_MASK and use it for counts
-> instead of REP_COMP.
+> to adjust the repeat start index in the input control parameter. Note,
+> this does not apply when running with paravisors. A paravisor will never
+> return with timeouts.
 
-[Severity: Low]
-Does the commit message accurately describe the macros added and updated
-here?
+[Severity: Medium]
+Does hv_ghcb_hypercall() also need timeout retry handling for SNP guests
+running with a paravisor?
 
-hv_do_rep_hypercall_ex() and kvm_hv_hypercall() previously used
-HV_HYPERCALL_REP_COMP_OFFSET, not HV_HYPERCALL_REP_COMP_MASK (which is
-only used for output status in hv_repcomp()).
+When ms_hyperv.paravisor_present is true, hv_post_message() (for
+non-confidential VMBus) and vmbus_set_event() bypass the paravisor and call
+the host hypervisor directly via hv_tdx_hypercall() on TDX and
+hv_ghcb_hypercall() on SNP.  Unlike hv_tdx_hypercall(), hv_ghcb_hypercall()
+is not updated to retry on HV_STATUS_TIMEOUT.  If the host returns a timeout
+there, vmbus_post_msg() fails immediately with -EINVAL and vmbus_set_event()
+silently drops the event signal.
 
-This patch adds both HV_HYPERCALL_REP_COUNT_OFFSET and
-HV_HYPERCALL_REP_COUNT_MASK, and updates those two call sites to use
-HV_HYPERCALL_REP_COUNT_OFFSET rather than HV_HYPERCALL_REP_COUNT_MASK.
+> diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
+> index 87857b2b2fdb9..0cbfaf53d28c3 100644
+> --- a/arch/x86/hyperv/ivm.c
+> +++ b/arch/x86/hyperv/ivm.c
+> @@ -365,7 +365,7 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_i=
+p, unsigned int cpu)
+>  	do {
+>  		ret =3D hv_do_hypercall(HVCALL_START_VP,
+>  				      start_vp_input, NULL);
+> -	} while (hv_result(ret) =3D=3D HV_STATUS_TIMEOUT && retry--);
+> +	} while (hv_result_timeout(ret) && retry--);
+> =20
+>  	local_irq_restore(flags);
+
+[Severity: Medium]
+Can hv_result_timeout(ret) ever be true here now?
+
+hv_snp_boot_ap() is only registered on SEV-SNP guests without a paravisor,
+where hv_do_hypercall() dispatches to hv_snp_hypercall().  Because
+hv_snp_hypercall() now loops until the status is no longer HV_STATUS_TIMEOU=
+T,
+the retry =3D 5 loop becomes dead code, and persistent HVCALL_START_VP time=
+outs
+spin forever with interrupts disabled instead of aborting and cleaning up t=
+he
+VMSA page via snp_cleanup_vmsa().
+
+> @@ -389,12 +389,26 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start=
+_ip, unsigned int cpu)
+>  u64 hv_snp_hypercall(u64 control, u64 param1, u64 param2)
+>  {
+>  	u64 hv_status;
+> +	bool rep_hcall =3D !!hv_repcount(control);
+> =20
+> -	register u64 __r8 asm("r8") =3D param2;
+> -	asm volatile("vmmcall"
+> -		     : "=3Da" (hv_status),
+> -		       "+c" (control), "+d" (param1), "+r" (__r8)
+> -		     : : "cc", "memory", "r9", "r10", "r11");
+> +	for (;;) {
+> +		register u64 __r8 asm("r8") =3D param2;
+> +		asm volatile("vmmcall"
+> +			     : "=3Da" (hv_status),
+> +			       "+c" (control), "+d" (param1), "+r" (__r8)
+> +			     : : "cc", "memory", "r9", "r10", "r11");
+> +
+> +		if (!hv_result_timeout(hv_status))
+> +			break;
+> +
+> +		if (rep_hcall) {
+> +			u16 rep_comp =3D hv_repcomp(hv_status);
+> +
+> +			control &=3D ~HV_HYPERCALL_REP_START_MASK;
+> +			control |=3D
+> +				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
+> +		}
+> +	}
+> =20
+>  	return hv_status;
+>  }
+
+[Severity: High]
+Can this unbounded retry loop (and the matching one in hv_tdx_hypercall()
+below) trigger NMI hardlockup watchdog panics or hang the vCPU with IRQs
+disabled?
+
+Long IRQ-disabled repeat hypercalls such as hv_mark_gpa_visibility() rely on
+touch_nmi_watchdog() in hv_do_rep_hypercall_ex() across continuation slices,
+which is bypassed while spinning inside these leaf loops.
+
+In addition, rep_comp from the hypervisor is not checked against rep_count =
+or
+the previous rep_start for forward progress, and zero-progress retries are
+unbounded.  Persistent timeouts or a non-advancing rep_comp will wedge the
+vCPU indefinitely instead of returning an error to callers that have recove=
+ry
+or native fallback paths (such as native_flush_tlb_multi()).
+
+> @@ -438,15 +452,31 @@ static void hv_tdx_msr_read(u64 msr, u64 *val)
+> =20
+>  u64 hv_tdx_hypercall(u64 control, u64 param1, u64 param2)
+>  {
+> +	u64 hv_status;
+> +	bool rep_hcall =3D !!hv_repcount(control);
+>  	struct tdx_module_args args =3D { };
+> =20
+> -	args.r10 =3D control;
+> -	args.rdx =3D param1;
+> -	args.r8  =3D param2;
+> +	for (;;) {
+> +		args.r10 =3D control;
+> +		args.rdx =3D param1;
+> +		args.r8  =3D param2;
+> =20
+> -	(void)__tdx_hypercall(&args);
+> +		(void)__tdx_hypercall(&args);
+> +		hv_status =3D args.r11;
+
+[Severity: Medium]
+Should struct tdx_module_args args be re-initialized inside the retry loop?
+
+__tdx_hypercall() loads all 13 register fields from args (exposed via
+TDVMCALL_EXPOSE_REGS_MASK) and writes VMM output back into all of them on
+return.  On a timeout retry, only r10, rdx, and r8 (plus rcx in
+__tdx_hypercall()) are rewritten, leaving stale VMM-returned values includi=
+ng
+HV_STATUS_TIMEOUT in args.r11 across iterations.
+
+Because the return value of __tdx_hypercall() is ignored, if a retry fails
+without the VMM updating r11, hv_status =3D args.r11 will observe the stale
+HV_STATUS_TIMEOUT and spin indefinitely.  Declaring and zero-initializing
+args inside the loop (as tdx_map_gpa() does) avoids reusing dirty state.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204025836.3855=
-312-1-mrathor@linux.microsoft.com?part=3D2
+312-1-mrathor@linux.microsoft.com?part=3D3
