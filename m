@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796368867;
-	b=uG+4BZVVpYg29H1bWW9ke2d4ZVtQ/CtvGYWAlYzTQ/fqtsNeZQf1khz4fFswkINQXBGG
-	 b2pl/lcZ9sBHVipUBDrv0YBlwuYtLCEsLq9+OVVljMeRV9yWzTAOBQb6i7x6N9ilMQJMq
-	 gc6kFZApRpqlzpnwERBHsdkG1Bb1Ig29a5c5bViT0OlCIqzuCXI7apcfB8iUUerxSubge
-	 3EGT/85snj3p3ZHJJJPbF6fNA0T7Tlhm5J21841lOSA0QQYHHf82r9w2942g6HUW7OE42
-	 f6DGWDNfM7HEFpuxpMtqvKGuX/9SaQvpEwVs0KOEkn6ZCU+71PX5Uchnr/5hPXPsftw==
+	t=1796369414;
+	b=0GnlhRYlIh6O968CHYE2caRPpz3Wn63myYHtJ/ET/n4f63H8CsmkBRVoXXKVkQvIPvj4
+	 eMFKRu8GafmQirFoMk6zK1vgHgeZRj1EuwdfWOot0DMiOoL4iQoJ77LJ2UGknCpM8SYcs
+	 bhujv47veXMOgplnTtPKVt6MJPQG1S8/p8N56DVSEYMMxenpxwd4LjXJqYfXHdzZEDFeP
+	 StJG5gOc/C2OwTPKL87zo61Jw1Ud8KLtDefbxttFAM/qEjtAuyos+yEMmUeom0IhPYC64
+	 gpZxi4odbkp6NMCSBOHRUI8UtfrK6RcX1baBLU/GEqIUzRM8AP3E/Wpfzwg1mfe+6Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796368867;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
-	b=vKEcvY0yeqjlqGyIcqui71s64tZBWoZ5XKO2YAHXgkTHo+7Cb7O8FWahhv3+Hw6+ofmm
-	 QnIrcdj3zzuwar9mzAQQtLXdzxcKxCDdGpNM+nMVubOWt5ubnZgQWoJc8zWHpNWv79mm1
-	 boxpcBCH6co2YJhr/gzM+qOho0Ffqyfg8rocKARWIabbuOIfBMI6QRIrDMN9CeMfIiRTm
-	 3ZqRLZ4mFHAgmQ8L90BA70Q+kZiXXyF174B2G8lc0aRfbG9qZ9O1gS0KJ/YFyeIqm7WjN
-	 0NcF9w7naVMrhJv9ig93rhSRJ9XlbqJvsMBDbrEPRQrq2J45fHMllicY/bw76q+WxOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369414;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=v1+9iCdX+JSk57b8yRU5jQ2rVWJku3cxYRmIIJ63yv8=;
+	b=yvsgc7maUAV4WbuA41VenBlKj8B76S3UBYRjzasQJhpT0/3JGXTzfA+wazD8cC7iiqgv
+	 zg55SLVVWbdg/5akMV1ckOOmeA9qV0CTF0cSi+524sbgi6MlBuH4Vz9pDH20emnGEYMa/
+	 HcRlCsWbrpFw6JoMs4RPrK8cgktwmc6DU/E0eIZBjE/tu+mPNjlfltc7zM5/8JhF4IpPg
+	 OYyJaKOb029MLzM0GcEdaXnJjzvlXe3a4Xp83vv/i0d6CFWD/yzx43xbV/erJDtfJgnit
+	 2kXRDMUZDxdDcd1s+KQwoU5QzS5SsJrCj1uLjkbRTezqYykFBn63yXu7WGDiy6kxBEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=00FGPkzA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=LDKgW79a;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0hPowAw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B786D606A33F;
-	Fri,  4 Dec 2026 07:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B786D606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC428606A330
+	for <linux-hyperv@vger.kernel.org>; Fri,  4 Dec 2026 07:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=00FGPkzA;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=LDKgW79a
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796368858;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
-	b=00FGPkzAR3/9k0pInXmvYISEOQ97LDqfcdPWYLnDeb6hI1FoI3xTJmmMBLZ3J1wCFxAnnb
-	9SYXb4Kp2rdVKbs/5zSWYPVUjMFXscF3UtWApbx/TAWtkB0RujHFLfxmGCIexKfvDZrlwE
-	Knj/OVbsUO8chgxeJ9Wg08U4mbay+xrI2rzDNo/A1ik2N3iMU9K7JHcbnxsuyIggH8avlX
-	Na7MjV3sJTmldzi6Zwe3dkOLAlkPGyie61BZBNopZ8oqRVCVERtE66id/v1XpSBzSkVMat
-	lQbgvPB0So88DfrB7R13L4e/JvmeXKs/7J9dnEXUnBox/s0pIPEIpv7DIA+5XQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796368858;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=/rFStQzYY3kXUo1EYABJ0jV40xv+wFiqRifJJ3V0Xdc=;
-	b=LDKgW79aqjP5jJUCrC1D9mGZC2pR7xi3Ft57Z+3WBEK+I5WrMMe+EJmA4s2MRcbudFTNpH
-	SVjgx1tmkYHkz8DA==
-Date: Fri, 04 Dec 2026 08:20:50 +0100
-Subject: [PATCH] clocksource: hyper-v: Drop the non-x86 compatibility code
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n0hPowAw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FAA91F000C2;
+	Fri,  4 Dec 2026 07:30:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796369414;
+	bh=v1+9iCdX+JSk57b8yRU5jQ2rVWJku3cxYRmIIJ63yv8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n0hPowAwjBR2BqhEynmNjtfb2htJTg7nqu3wgERecJvDR88AfUgaeefTgN20W5gMA
+	 h2V34It8rA7IJHjlHnqTIxgN81Z6axe6kmUknpFnD85Cyb/fuhufqlX729NoI0z5yy
+	 BQlA67BjBqi2DC1ArQG8MonEwvXfRb3khkefE/pukFoJ2aRUHsksZJVq66bgYT/xMQ
+	 HmIS+0W1hyDBwbMzEh8ChaedKnaAlbelJoMtYPQdSPEqpH1Fcv3mNIsnoTG85N9XH/
+	 io1ELOMnyHJHbAoRC5MiAn2Fr1AeFjopqDSK/e6huBanl2wbubXARlUEZEGafyZTiE
+	 uUyqcP/bBqZww==
+Message-ID: <sashiko-outbox-249313@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] clocksource: hyper-v: Drop the non-x86 compatibility
+ code
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?VGhvbWFzIFdlacOfc2NodWg=?= <thomas.weissschuh@linutronix.de>
+Cc: linux-hyperv@vger.kernel.org
+In-Reply-To: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
+References: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 07:30:13 +0000
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -66,91 +59,40 @@ List-Subscribe: <mailto:linux-hyperv+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqAIBBA4avErBPUoL+rRAuzsYZCZaQoorsn7
- d63eQ8kZMIEffEA40mJgs9QZQF2NX5BQXM2aKlrpWUl1jsin8LuwW4pHGwxNxp/RFG7qZFN61R
- nWsiDyOjo+ufD+L4fZaQfu2wAAAA=
-X-Change-ID: 20261203-hyperv-clocksource-cleanup-6fb7078f19a8
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Dexuan Cui <decui@microsoft.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796368857; l=1982;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=yKJqDCwAGp3KC+j7wHq3u1Srp9CvlvsXP6Y61iyv9tY=;
- b=o8wK9dfQZdAi55UPX8eGmOtl2FRRFbboXrN2c93DyrrEzUzIFgOKkIxxD9eX3xa6t8u7JgyNF
- 14HzP2zSB7eDdAvofgQdcsfhN5CxpHZn4NBMjPptLLwn0gOrfPQizP3
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-The clocksource can only be built on x86.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] clocksource/hyper-v: commit message overstates removal of
+  non-x86 code
+--
 
-Drop the unnecessary compatibility infrastructure.
+commit 55a664b1fba1bbf3eea2b93ebb263aa00de4e3e6
+Author: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
 
-Also drop the now unused driver-specific define from
-the architecture headers.
+> clocksource: hyper-v: Drop the non-x86 compatibility code
+>
+> The clocksource can only be built on x86.
+>
+> Drop the unnecessary compatibility infrastructure.
+>
+> Also drop the now unused driver-specific define from
+> the architecture headers.
+>
+> Signed-off-by: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
 
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
- arch/x86/include/asm/vdso/clocksource.h | 2 --
- drivers/clocksource/hyperv_timer.c      | 6 ------
- 2 files changed, 8 deletions(-)
+[Severity: Low]
+Does the commit message overstate what is being removed?
 
-diff --git a/arch/x86/include/asm/vdso/clocksource.h b/arch/x86/include/asm/vdso/clocksource.h
-index 136e5e57cfe1..119ac8612d89 100644
---- a/arch/x86/include/asm/vdso/clocksource.h
-+++ b/arch/x86/include/asm/vdso/clocksource.h
-@@ -7,6 +7,4 @@
- 	VDSO_CLOCKMODE_PVCLOCK,	\
- 	VDSO_CLOCKMODE_HVCLOCK
- 
--#define HAVE_VDSO_CLOCKMODE_HVCLOCK
--
- #endif /* __ASM_VDSO_CLOCKSOURCE_H */
-diff --git a/drivers/clocksource/hyperv_timer.c b/drivers/clocksource/hyperv_timer.c
-index dddfff458ebf..132be7eff0bf 100644
---- a/drivers/clocksource/hyperv_timer.c
-+++ b/drivers/clocksource/hyperv_timer.c
-@@ -389,13 +389,11 @@ void hv_adj_sched_clock_offset(u64 offset)
- 	hv_sched_clock_offset -= offset;
- }
- 
--#ifdef HAVE_VDSO_CLOCKMODE_HVCLOCK
- static int hv_cs_enable(struct clocksource *cs)
- {
- 	vclocks_set_used(VDSO_CLOCKMODE_HVCLOCK);
- 	return 0;
- }
--#endif
- 
- static struct clocksource hyperv_cs_tsc = {
- 	.name			= "hyperv_clocksource_tsc_page",
-@@ -406,12 +404,8 @@ static struct clocksource hyperv_cs_tsc = {
- 	.flags			= CLOCK_SOURCE_IS_CONTINUOUS,
- 	.suspend		= suspend_hv_clock_tsc,
- 	.resume			= resume_hv_clock_tsc,
--#ifdef HAVE_VDSO_CLOCKMODE_HVCLOCK
- 	.enable			= hv_cs_enable,
- 	.vdso_clock_mode	= VDSO_CLOCKMODE_HVCLOCK,
--#else
--	.vdso_clock_mode	= VDSO_CLOCKMODE_NONE,
--#endif
- };
- 
- static u64 notrace read_hv_clock_msr_cs(struct clocksource *arg)
+This patch only drops the HAVE_VDSO_CLOCKMODE_HVCLOCK vDSO guards in
+drivers/clocksource/hyperv_timer.c and the macro in
+arch/x86/include/asm/vdso/clocksource.h.  Other non-x86 compatibility code
+remains in drivers/clocksource/hyperv_timer.c, including the
+CONFIG_GENERIC_SCHED_CLOCK handling in hv_setup_sched_clock() and the
+per-CPU IRQ helpers in hv_setup_stimer0_irq().
 
----
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-change-id: 20261203-hyperv-clocksource-cleanup-6fb7078f19a8
+Narrowing the subject and description to mention vDSO or
+HAVE_VDSO_CLOCKMODE_HVCLOCK would match the actual diff.
 
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-hyperv-clo=
+cksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de?part=3D1
