@@ -1,61 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370471;
-	b=UFSD/tduNFY01p4JDJWGGI4A4xK3Hx0zQbQoxd9fz7vUmYGyCaKeR33ImHS5MIMINRNz
-	 IXpG0a/594lEUB6wK15lvqgH+GJ+E7KPvYKNEaRmll2MYpJODEHoWRlfMlYQDCX9MW7B+
-	 tdg+EB3Q1XtoczM0BpiI9o6/INYMKtuEKassIY5BwxPuiPdRwTOOv5jsRc9QywDrmG3J4
-	 J4jOdi3ivxE+03ZOVbJ+3w+DAM+4Id5vqxFHsfu+npEDJGkaQSmszNVjYKaNEftpxz3Al
-	 /rSqFxgOw0jE+lyOnIQc8m40ew3tfvCe9DRbsZAEfU5ySaAMIEeXGHgXFrkQEt1hapA==
+	t=1796381261;
+	b=gBCPVDRa8mfsyv5z2vK3KY0Zbuwcx0RnQoqVJ/ZY1A4L/2Az0UFDH1z9Gzc4mWIJ/npw
+	 Vhpxw2mMm3NGOO2wBk5GxrqbzU7YzOELByioLXMMTqKBL0u1ewoRD43AGUbboYMxtuusd
+	 DzuMr8uhVHXCV018O5Tpt2ge6EkOZ9Ef+7CAWiQefrXp9QJdu5VYNWcx1bYC1jHVCAzpS
+	 B9e9nBavKuxdTQsxW2equ6iRyu65n8zKdA/e5cVj7ZoSv/HwJ73acaJI0QW0fOSYOmRYm
+	 n/yum9MK5EDCou8P/z1HtxBd2osVhrHExouFSnCze/j9EN+Als9vK0Fvp8gDzaHf0hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370471;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WXnaABr5M93Sa05PoWrmeWBNhbUw6fYT8XnDOSRmuVg=;
-	b=D3F0ILWgjtm5fVkADSHOTI6uj/Jg+4p/fDNmmF9i0cYsiMbftdXJIEVPDIa/WFY7MIUi
-	 pcCD4KR9vQJdRbtCBDJm04aJ9FsGBKjE6gQm7ciB4foFrS5SgQGp1Jh8+REi7DIJRmctD
-	 4k0d/cFQECVXMFcZfszsx/FjZE5RkLT/hvm7Bzr51nP/PL5l1tdf9ausJZJwxP6GofcWD
-	 rjgUb20eC4z1yWPoGZEahdxH+6w0CGIDUksnGyZLu7dDbBr3WtBarW72yBR4IHMBnyJaX
-	 yGfhr6WnuQH/o1CQ6U0b8ESPlpgIsJnKIgUmWTplQ44QBHh6P4LRstM7OoYhA+5wzKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381261;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pWOW7ee0ymGG0cJjrYXinmUbtZq8wvvntPTUud+wCOI=;
+	b=HwkMFKaQONedBQm3HHrT3ARDa3eTtMFsWdB6p1+i44dnFOQHLik7uJ8ux7hdEEAJJvD5
+	 s3oKgjBkJEdBfWQoKC5bFtvE+1ho+/WdPK2VM/mNR0SQ4ZLgMyjz2VAXEcyTz+ceTi7O7
+	 PFknnEeuZM+DQ92xVif4MUSk1Wqg1dHSDxEq4ghTpnTZGbLZK7lxdzyDA/ObItwI0SdkM
+	 Zptq6fozg7m0+u8qoZHeXPlxXo9s1NHE13hA/KvGX0bMn2IyrllP9k0N7n8pHPB0apGBE
+	 cytXMzEuid6foqGo07Z8zowWVgckizmxOsc17r89d2bG6KUCfkhcKe3jVkGpGs5m3sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cENzc9l+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9ocCHYp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F1D606A322;
-	Fri,  4 Dec 2026 07:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D488606A337;
+	Fri,  4 Dec 2026 10:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cENzc9l+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11C0E1F00897;
-	Fri,  4 Dec 2026 07:47:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9ocCHYp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B4C71F000CE;
+	Fri,  4 Dec 2026 10:47:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796370470;
-	bh=WXnaABr5M93Sa05PoWrmeWBNhbUw6fYT8XnDOSRmuVg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cENzc9l+EIC+ezeDCi7ugczqy/+NW8Jy+qeBhpxh8QrBiBRnnntF8H1PPmV4nYfHK
-	 SO0e9wSSEAk0F3XA/OAClb5FtMhxD62+Ela5qRuZ1nPOg3YwEW6b0C1pLezkeu3tl0
-	 qSybBKvA7Huk2CDL8u5bnS4+u4HFaMjf8X0uxO0yOKyXYYBKeksKx7iprtRUmtPnuQ
-	 Srv7Pqo4wgHhevzkJTj8cijgahADyNYnd7YOQ4r0mV//TZU2qqM9/kZTtu0UQ//tit
-	 5wxvVgvK2Z8gV1hdk+0ZdAOXGtQsDJ+GAknGFSKRp4kkL1K81ofg6oG5/G14LxMM0M
-	 PKg/0ab3+RbSQ==
-Subject: Re: [PATCH net v2] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-From: netdev-bot+sashiko@kernel.org
-To: gargaditya@linux.microsoft.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
-Date: Fri, 04 Dec 2026 07:47:49 +0000
-Message-ID: <179637046957.3146.6988724081260927365@kernel.org>
-In-Reply-To: <20261203071129.396360-1-gargaditya@linux.microsoft.com>
-References: <20261203071129.396360-1-gargaditya@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796381261;
+	bh=pWOW7ee0ymGG0cJjrYXinmUbtZq8wvvntPTUud+wCOI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=V9ocCHYptXEyuFNNwaskRJ+9yAGZGmxbS1hu6qcc0VzDv4uKSVlGl8YxXDHDRYCOG
+	 NmVHgK4aJTiKDYaehC2JsvcFLZqC5Z3OUsrXTfS2KySeptZHDH8Qo3C3zYYSVnrcbX
+	 katikzx0RYEG2YFPmnCig7fqbSHXe076J8fKnXc04lgT7rKYy3oecegkibq6b8BJ/7
+	 Ign93ora+T2qgL4XrxVjGTgZpS9Ft9yT6pjGv5iFnbRmvXU0eReyUeKFVB68sTVxnU
+	 Ydj8Tv8wBtUJkOMZ96FdXQy4vQpat1Wgaj1Mmaw1co9Z5j0AQIuVgO1tsJaSk8TmY4
+	 E8Gcv9nxDWmxw==
+Message-ID: <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
+Date: Fri, 4 Dec 2026 11:47:35 +0100
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -65,167 +51,188 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
+To: Shradha Gupta <shradhagupta@linux.microsoft.com>, netdev@vger.kernel.org
+Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org,
+ "K . Y . Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>
+References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/3/26 12:30, Shradha Gupta wrote:
+> XDP programs attached to a MANA netdevice currently cannot access the
+> receive RSS hash or its protocol type. They must either recompute the
+> hash or operate without metadata that the hardware has already
+> provided.
+> 
+> Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
+> programs can use the same receive-hash information as the skb path.
+> Keep the hash value packet-local for coalesced receive completions, and
+> decode the NDIS hash-type bitmask with protocol-specific L4 types
+> taking precedence over L3-only types. Return -ENODATA when no
+> recognized hash type is present.
+> 
+> Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
+> Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+> ---
+>   .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
+>   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
+>   include/net/mana/mana.h                       |  7 +++
+>   3 files changed, 63 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> index 494267b30..5aec18b19 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> @@ -10,6 +10,54 @@
+>   
+>   #include <net/mana/mana.h>
+>   
+> +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
+> +{
+> +	if (hash_type & NDIS_HASH_TCP_IPV4)
+> +		return XDP_RSS_TYPE_L4_IPV4_TCP;
+> +	if (hash_type & NDIS_HASH_UDP_IPV4)
+> +		return XDP_RSS_TYPE_L4_IPV4_UDP;
+> +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
+> +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
+> +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
+> +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
+> +	if (hash_type & NDIS_HASH_TCP_IPV6)
+> +		return XDP_RSS_TYPE_L4_IPV6_TCP;
+> +	if (hash_type & NDIS_HASH_UDP_IPV6)
+> +		return XDP_RSS_TYPE_L4_IPV6_UDP;
+> +	if (hash_type & NDIS_HASH_IPV4)
+> +		return XDP_RSS_TYPE_L3_IPV4;
+> +	if (hash_type & NDIS_HASH_IPV6)
+> +		return XDP_RSS_TYPE_L3_IPV6;
+> +	if (hash_type & NDIS_HASH_IPV6_EX)
+> +		return XDP_RSS_TYPE_L3_IPV6_EX;
 
-- [Medium] When netvsc_attach() hits its multi-queue error fallback, it
-  zeroes the only cached copy of the RSS Toeplitz key.
-- [Medium] If rndis_set_subchannel() succeeds and only the new
-  rndis_filter_set_rss_param() call fails, netvsc_attach() zeroes…
+Why does NDIS_HASH_IPV6 take precedence over NDIS_HASH_IPV6_EX?
 
---
+Especially when above NDIS_HASH_TCP_IPV6_EX takes precedence over 
+NDIS_HASH_TCP_IPV6.
 
-net: hv_netvsc: Preserve RSS indirection table across device recreation
+Other drivers have a lookup table to avoid this kind of if-statements,
+but I assume you have some good reason for not doing a lookup table(?)
 
-This patch saves a user-configured RSS indirection table in
-netvsc_device_info before the RNDIS device is recreated. The table is
-restored after subchannel negotiation if it is still valid. Otherwise
-defaults are used and the loss is reported with ethtool_rxfh_indir_lost().
-On subchannel or RSS programming failure in netvsc_attach(), the patch
-also clears the cached table and key.
+--Jesper
 
-Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
-
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-> index 1d43c73fd73f1..4df17d7baa30c 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
-
-[ ... ]
-
-> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->  		if (ret) {
->  			nvdev->max_chn = 1;
->  			nvdev->num_chn = 1;
-> +		} else {
-> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
-> +		}
 > +
-> +		if (ret) {
-> +			netdev_err(ndev,
-> +				   "unable to restore RSS parameters (ret %d).\n",
-> +				   ret);
-> +			/* Do not report the saved parameters as restored. */
-> +			memset(ndev_ctx->rx_table, 0,
-> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
+> +	return XDP_RSS_TYPE_NONE;
+> +}
+> +
+> +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
+> +			    enum xdp_rss_hash_type *rss_type)
+> +{
+> +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
+> +	enum xdp_rss_hash_type hash_type;
+> +
+> +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
+> +	    !mxdp->cqe->rx_hashtype)
+> +		return -ENODATA;
+> +
+> +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
+> +	if (hash_type == XDP_RSS_TYPE_NONE)
+> +		return -ENODATA;
+> +
+> +	*hash = mxdp->pkt_hash;
+> +	*rss_type = hash_type;
+> +
+> +	return 0;
+> +}
+> +
+> +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
+> +	.xmo_rx_hash		= mana_xdp_rx_hash,
+> +};
+> +
+>   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
+>   {
+>   	u16 txq_idx = skb_get_queue_mapping(skb);
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3..6bfc3cff1 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   	struct net_device *ndev = rxq->ndev;
+>   	u16 rxq_idx = rxq->rxq_idx;
+>   	struct napi_struct *napi;
+> -	struct xdp_buff xdp = {};
+> +	struct mana_xdp_buff mxdp = {
+> +		.cqe = cqe,
+> +		.pkt_hash = pkt_hash,
+> +	};
+> +	struct xdp_buff *xdp = &mxdp.xdp;
+>   	struct sk_buff *skb;
+>   	u32 act;
+>   
+> @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   		return;
+>   	}
+>   
+> -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
+> +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
+>   
+>   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
+>   		return;
+> @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   	if (act != XDP_PASS && act != XDP_TX)
+>   		goto drop_xdp;
+>   
+> -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
+> +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
+>   
+>   	if (!skb)
+>   		goto drop;
+> @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+>   
+>   	ndev->netdev_ops = &mana_devops;
+>   	ndev->ethtool_ops = &mana_ethtool_ops;
+> +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
+>   	ndev->mtu = ETH_DATA_LEN;
+>   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+>   	ndev->min_mtu = ETH_MIN_MTU;
+> diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+> index 84afc4199..1085266e3 100644
+> --- a/include/net/mana/mana.h
+> +++ b/include/net/mana/mana.h
+> @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
+>   	u32 rx_wqe_offset;
+>   }; /* HW DATA */
+>   
+> +struct mana_xdp_buff {
+> +	struct xdp_buff xdp;
+> +	const struct mana_rxcomp_oob *cqe;
+> +	u32 pkt_hash;
+> +};
+> +
+>   struct mana_tx_comp_oob {
+>   	struct mana_cqe_header cqe_hdr;
+>   
+> @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
+>   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
+>   
+>   extern const struct ethtool_ops mana_ethtool_ops;
+> +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
+>   extern struct dentry *mana_debugfs_root;
+>   
+>   /* A CQ can be created not associated with any EQ */
+> 
+> base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
 
-[Severity: Medium]
-
-Suppose rndis_set_subchannel() succeeds and only the new
-rndis_filter_set_rss_param() call fails. This memset then zeroes rx_table,
-but nvdev->num_chn is still greater than 1, and rndis_set_subchannel() has
-already set the real rx queue count to num_chn. Is an all-zero table the
-intended state for a multi-queue device here?
-
-If the table was user-configured, the check further down calls
-ethtool_rxfh_indir_lost(). That clears rss_indir_user_size, so the ethtool
-core treats the device as using the default table. The driver, however,
-holds all zeros, not ethtool_rxfh_indir_default(i, num_chn). The same
-all-zero table is left behind when no custom table was configured.
-
-A later key-only update such as "ethtool -X ethX hkey ..." reaches
-netvsc_set_rxfh() with rxfh->indir == NULL. It leaves rx_table untouched
-and programs it to the host:
-
-drivers/net/hyperv/netvsc_drv.c:netvsc_set_rxfh() {
-    ...
-	rndis_dev = ndev->extension;
-	if (rxfh->indir) {
-	    ...
-	}
-    ...
-	return rndis_filter_set_rss_param(rndis_dev, key);
-}
-
-rndis_set_rss_param_msg() then copies ndc->rx_table straight into the
-request:
-
-	for (i = 0; i < ndc->rx_table_sz; i++)
-		itab[i] = ndc->rx_table[i];
-
-Wouldn't that enable RSS with every entry pointing at queue 0? ethtool -x
-would also show an all-zero table on a multi-queue device that the core
-reports as unconfigured.
-
-Before this patch, rndis_set_subchannel() ignored set_rss_param failures
-here and rx_table kept valid entries. An all-zero table matches the
-num_chn == 1 case on the out: path of rndis_filter_device_add(), but this
-branch keeps the subchannels.
-
-When only RSS programming failed, should rx_table be filled with defaults
-for num_chn instead?
-
-> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-
-[Severity: Medium]
-
-This memset runs on both the subchannel failure path and the RSS
-programming failure path, whether or not netif_is_rxfh_configured() is
-true. Is it safe to clear rdev->rss_key here, when the same cache is the
-source for later host programming?
-
-On the next recreation (MTU change, ethtool -L, ringparam change or
-suspend/resume), netvsc_devinfo_get() copies the zeroed key into dev_info:
-
-	memcpy(dev_info->rss_key, nvdev->extension->rss_key,
-	       NETVSC_HASH_KEYLEN);
-
-The new memcpy in rndis_filter_device_add() carries that key into the new
-rndis_device:
-
-	memcpy(rndis_device->rss_key, device_info->rss_key,
-	       NETVSC_HASH_KEYLEN);
-
-netvsc_attach() then calls rndis_filter_set_rss_param(nvdev->extension,
-dev_info->rss_key). rndis_set_rss_param_msg() copies the 40 zero bytes into
-the Toeplitz OID_GEN_RECEIVE_SCALE_PARAMETERS request:
-
-	memcpy(keyp, rss_key, NETVSC_HASH_KEYLEN);
-
-A table-only retry such as "ethtool -X ethX equal N" without hkey takes
-this fallback in netvsc_set_rxfh(), so it also programs the zero key:
-
-	if (!key) {
-		if (!rxfh->indir)
-			return 0;
-
-		key = rndis_dev->rss_key;
-	}
-
-A Toeplitz hash with an all-zero key is 0 for every input. If the host
-accepts the key, wouldn't every flow land on rx_table[0]? That is the
-all-RX-on-queue-0 symptom this patch is meant to fix. If the host rejects
-the key, RSS programming would fail on every recreation and the device
-would stay single-queue.
-
-rndis_set_rss_param_msg() refreshes rdev->rss_key only when the host
-reports success. netvsc_hash_key is used only on the probe path, where
-dev_info is NULL. So nothing seems to restore a valid key unless the user
-supplies an explicit hkey.
-
-The commit message says:
-
-    Preserve the cached RSS key and zero table entries on single-queue error
-    fallbacks.
-
-The out: single-queue fallback in rndis_filter_device_add() keeps the key.
-The single-queue fallback here, after a subchannel failure, clears it.
-Should these two paths behave the same way?
-
-> +			rss_failed = true;
->  		}
->  	}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203071129.396360-1-gargaditya%40linux.microsoft.com
