@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383937;
-	b=aFwKxpzKT8Tt/FBpu7qGk/YXHvCZr5tLasRC2pd0BlNhRtyksHPrvwGeWdud5iCJtBcr
-	 878u51Tdb4JGPJsDh4dINGprq7vTKD+h1xUEluaOJPbYgbEubpsWihQCiENFNSRVro0hB
-	 Z/QbAAGJlXtsE8+7cuPFNlqdSI/UeSgP9Khm2PEiM1AagKIRew2KabA9ObLYy4o+OyjLa
-	 j8y4BbbTkhcyJS5vWctNA8QXwWj3WSjZgp2fwpNf5cK5J/t5fCc+TFYqtWm6nXwvG4xAe
-	 10W8Gwc5PXmEq1Zaf8d3dwgIaY8Pf8zNykl5zTMHYYZwOdBODYeNMaHbzU+YuFJplCQ==
+	t=1796392063;
+	b=Jbu77LJC3AUcSt49CKAgQgpJ9CiVigAb0/tSF5oA7F7atqrrUoHHyg6jJZj1fZ0+iR6p
+	 BQOrlQfggUyzahu0qxDOXz86m8Nli3qrd2vOgnK2THW10vMmfQD/O8jNmhkMHlcQysuvg
+	 sS75Pl3jHOpi8YDNf8sR2SA5H9Ruk7CXnropD9bnHi0PvK/rw0zNrwqa1cW412AaO/ESu
+	 2Erypvwdpmzd9hFHXkNw4MFVgm4HJ17KKAoeb7UuXA46AxQeLneIqaeSxJxexyJaC83gS
+	 Kg0tR8iDWMgeOM6xIouNM2NTeEOfgNJxZALFtR16xsr8TwMDl83iDqI4pkJRKdOq2cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383937;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=FuPFBTf9gIAntO9Ngq+hUb5o4tCauXer+t374WbndL4=;
-	b=JNBSmsG1Fr6pl0GHGp2wKmLP5XAqhhHFDyIP/UtO5BHXtq9rfdgJI/WWzxKO9+p3Sk9x
-	 G+9fLDk0b6JNpXw19ahSZw5hPhj8P7HAomLW5Y9M7kYT4JuRqs2KDsT+phfwXsysyY5E0
-	 86RfoQCmc9AlE1liFeBdkI6tDTHbh0ZLEr1KMSfWC8/l+C7x0hRsdhwUHMzuuF2A5wqOF
-	 eV9hdqM5iEEwVJuY8dKyzma31Cy8Loz4BQaentNCOX7gqwDSfl5W22yThVpKsKaptEABC
-	 3j/mlz1RvG011UuWEkTbuyxWOSKx2FpqEqZCtG9jOroc1V0FwZihv5NoSq4jmdkQgZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392063;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=C2wdLgvXSVZbyEYwXCogn9uEWM8xKWNtm7dcLzWwYAA=;
+	b=GgC/Y2/WjvOYDIHbn24/p53O91p778z/drLfDPvkyS32yuZLiNHnG0M21UTwrNVriq0v
+	 D03mHiMoesa+T38TtYWvJ/64OmwDY3WlBqMIwz7YUi+rcj1EqDv0CK/DoehpClUEb8aI1
+	 Opy8aO6BH474QC34fKgJqoWm07alEWfKBWMj5GFYK9qOo1/xZib5eQFTrXX3HPzzEoJ/v
+	 lXhUOkXbXixR4JvDjVjL9tp1aCI6Ew1P+Vik7F2MH26SFmnlAuylJUOnDg+IYfV02l2ST
+	 KuCpRMozo9UBmaWSraGQlHnU1R309sZncpxciQAMDu0saoT9K4UjQx3rXV/W7UyxSXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkCx4nwN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eY3hAtVk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0D0606A330;
-	Fri,  4 Dec 2026 11:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A444F606A322;
+	Fri,  4 Dec 2026 13:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JkCx4nwN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F6B1F00931;
-	Fri,  4 Dec 2026 11:32:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eY3hAtVk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B211F000CE;
+	Fri,  4 Dec 2026 13:47:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796383937;
-	bh=FuPFBTf9gIAntO9Ngq+hUb5o4tCauXer+t374WbndL4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JkCx4nwNk1IRjLmIg0v/PXLyob5FLrNQ3dHngI0vhxeCOVYLu7w0Fu13Y1BMJohmT
-	 K41cMXkcyOf5ykFLJA1r1DpaFUSFAuRzcl8kqFanhWdbNKQ2GkWzwFJ6yVit3SZdSt
-	 YV9AP02GEcBEEHrHu1v7RRUMA9hUleS7Twa1EkXs2/xe3aU8bmV01Ip/WDlW2j159X
-	 wEqOjAZ0ikFAlXkuauEuapOpZ4lWjfh/36CaOJY+XFR+Wj+PdhI7F2vRwrQ+P0GBoN
-	 Y5qpdcvkMYXjUNHKp4thvnnQckankTGj4KkLkzWknAI0i8HPE2nDGu6kAWJZ3lsVi1
-	 iVmB48xaSWbiA==
-Message-ID: <sashiko-outbox-249687@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shradha Gupta" <shradhagupta@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org
-In-Reply-To: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 11:32:16 +0000
+	s=k20260515; t=1796392063;
+	bh=C2wdLgvXSVZbyEYwXCogn9uEWM8xKWNtm7dcLzWwYAA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eY3hAtVkNVhvzXE500pMCTiTyG8PYkHjPZs2fy972OCA4Msgq/j6Pn0Y6oQZaMLTW
+	 3mg4qUB6FrpmzJJAgvWQDUUnzF+E9YUJqGJ18bFeqaEfvvugFi2yY0HYsvun9l5tH/
+	 1sVouU1+4evJAx2GVtO3BiFWEhgVO/a86WwIdpPc+KGJZs77hZBRULpiBo98dDmhDc
+	 WU777hJyDoVGHgiuuKX9GMQ9CTEe1hvd53yaGldTnDiPYdUMHv76GLnkd6P9fk/qVH
+	 XF/PkRDbOWzkCvn5s/KhYK4M9CMJVSHlyMVk+Fl8MYfpRV5c/JotGq+15p/a1N5aN9
+	 3w9iaYEsjq5jQ==
+Date: Fri, 4 Dec 2026 08:47:41 -0500
+From: Hamza Mahfooz <hamza@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: hamzamahfooz@linux.microsoft.com, netdev@vger.kernel.org,
+	haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
+	kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
+	linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
+Subject: Re: [PATCH net-next] net: mana: add UDP segmentation offload support
+Message-ID: <axLEffyjtC1WK3H3@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+ <179633972649.3146.6197822221634880833@kernel.org>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -58,59 +61,268 @@ List-Subscribe: <mailto:linux-hyperv+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179633972649.3146.6197822221634880833@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] net: mana: NDIS_HASH_IPV6 shadows NDIS_HASH_IPV6_EX in
-  mana_xdp_rss_type()
---
+On Thu, Dec 03, 2026 at 11:15:26PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 3 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] USO is advertised to the stack without checking whether the PF
+>   supports it.
+> - [Medium] The GSO branch of __mana_start_xmit() decides IPv4 vs IPv6
+>   from skb->protocol alone (mana_en.c:438-441).
+> - [Medium] gso_size is not range-checked for USO skbs.
+> - [Low] UDP GSO skbs are now counted in the per-queue
+>   tso_packets/tso_bytes (or tso_inner_*) counters in __mana_start_xmit()…
+> 
+> --
+> 
+> I found four possible regressions in this patch: three questions about the transmit path and feature advertising, plus one naming note about the TSO statistics. They are inline below.
+> 
+> net: mana: add UDP segmentation offload support
+> 
+> This patch advertises NETIF_F_GSO_UDP_L4 on MANA ports. For SKB_GSO_UDP_L4
+> skbs, __mana_start_xmit() now sets comp_udp_csum and seeds the UDP
+> pseudo-header checksum instead of the TCP one. It also adds the
+> driver capability bit GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to
+> GDMA_DRV_CAP_FLAGS1, which is sent to the PF.
+> 
+> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > index 95bf153c3e1a8..b8c21e26a2aeb 100644
+> > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > @@ -441,6 +441,9 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+> >  		ipv6 = true;
+> >  
+> >  	if (skb_is_gso(skb)) {
+> > +		bool is_uso = skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4;
+> > +		u8 l4_proto = is_uso ? IPPROTO_UDP : IPPROTO_TCP;
+> > +		__sum16 *l4_check;
+> >  		int num_sge;
+> >  
+> >  		gso_hs = mana_get_gso_hs(skb);
+> 
+> [Severity: Low]
+> This isn't a bug, but UDP GSO skbs now go through the existing stats
+> block just below this in __mana_start_xmit():
+> 
+> 	} else {
+> 		tx_stats->tso_packets++;
+> 		tx_stats->tso_bytes += skb->len - gso_hs;
+> 	}
+> 
+> These counters appear in ethtool -S as tx_N_tso_packets and
+> tx_N_tso_bytes (and the tso_inner_* variants). USO traffic is now counted
+> under TSO-named counters and can't be told apart from TSO.
+> 
+> mlx5 counts SKB_GSO_UDP_L4 under tso_packets too, so this is mostly a
+> naming question. Is this the intended accounting?
+> 
 
-commit a23000e64af6f7600430222158d1aa0f1d0fc454
-Author: Shradha Gupta <shradhagupta@linux.microsoft.com>
+Yup, this is as intended.
 
-net: mana: add XDP RX hash metadata
+> > @@ -465,7 +468,13 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+> >  		pkg.tx_oob.s_oob.is_outer_ipv6 = ipv6;
+> >  
+> >  		pkg.tx_oob.s_oob.comp_iphdr_csum = 1;
+> > -		pkg.tx_oob.s_oob.comp_tcp_csum = 1;
+> > +		if (is_uso) {
+> > +			pkg.tx_oob.s_oob.comp_udp_csum = 1;
+> > +			l4_check = &udp_hdr(skb)->check;
+> > +		} else {
+> > +			pkg.tx_oob.s_oob.comp_tcp_csum = 1;
+> > +			l4_check = &tcp_hdr(skb)->check;
+> > +		}
+> >  		pkg.tx_oob.s_oob.trans_off = skb_transport_offset(skb);
+> >  
+> >  		pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
+> 
+> [Severity: Medium]
+> Is gso_size range-checked anywhere for USO skbs before it goes into the
+> WQE?
+> 
+> mana_gd_write_client_oob() copies client_data_unit into a 14-bit field:
+> 
+> include/net/mana/gdma.h:struct gdma_wqe {
+> 	...
+> 			u32 client_data_unit	:14;
+> 	...
+> }
+> 
+> A gso_size above 16383 is silently truncated, and 16384 is encoded as
+> an MSS of 0.
+> 
+> Locally generated UDP GSO is limited by the path MTU in udp_send_skb().
+> Forwarded or redirected GSO skbs can carry a gso_size up to 65535. This
+> covers bridge, macvlan, tc redirect, and tap or AF_PACKET with
+> virtio_net_hdr. Before this patch those skbs were segmented in software,
+> which kept the datagram boundaries.
+> 
 
-This commit exposes the hardware RSS hash and hash type to XDP programs on
-MANA devices via xdp_metadata_ops.
+This is actually an existing issue, since TSO has the same problem.
+The hardware treats an MSS of 0 (or > 9k jumbo frame limit), as a
+malformed WQE and stops the SQ. So, I think this should be fixed in it's
+own patch directed at the net tree.
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net=
-/ethernet/microsoft/mana/mana_bpf.c
-> index 494267b3069a3..5aec18b1940b3 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> @@ -10,6 +10,54 @@
-> =20
->  #include <net/mana/mana.h>
-> =20
-> +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-> +{
-> +	if (hash_type & NDIS_HASH_TCP_IPV4)
-> +		return XDP_RSS_TYPE_L4_IPV4_TCP;
-> +	if (hash_type & NDIS_HASH_UDP_IPV4)
-> +		return XDP_RSS_TYPE_L4_IPV4_UDP;
-> +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
-> +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
-> +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
-> +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
-> +	if (hash_type & NDIS_HASH_TCP_IPV6)
-> +		return XDP_RSS_TYPE_L4_IPV6_TCP;
-> +	if (hash_type & NDIS_HASH_UDP_IPV6)
-> +		return XDP_RSS_TYPE_L4_IPV6_UDP;
-> +	if (hash_type & NDIS_HASH_IPV4)
-> +		return XDP_RSS_TYPE_L3_IPV4;
-> +	if (hash_type & NDIS_HASH_IPV6)
-> +		return XDP_RSS_TYPE_L3_IPV6;
-> +	if (hash_type & NDIS_HASH_IPV6_EX)
-> +		return XDP_RSS_TYPE_L3_IPV6_EX;
+> At the low end, UDP_SEGMENT accepts any value up to USHRT_MAX. An
+> unprivileged user can call setsockopt(UDP_SEGMENT, 1) and send a few
+> bytes, which gives client_data_unit = 1. Until now an unprivileged user
+> could reach the LSO engine only through TCP, where TCP_MIN_SND_MSS applies.
+> 
+> mana_features_check() only looks at nr_frags. It is also only built when
+> MAX_SKB_FRAGS + 2 > MANA_MAX_TX_WQE_SGL_ENTRIES:
+> 
+> 	if (skb_shinfo(skb)->nr_frags + 2 > MAX_TX_WQE_SGL_ENTRIES) {
+> 		...
+> 		features &= ~NETIF_F_GSO_MASK;
+> 	}
+> 
+> The driver can't show what the hardware does with a truncated or very
+> small MSS. i40e, ice and idpf clear GSO in ndo_features_check for MSS
+> values their hardware can't handle.
+> 
 
-[Severity: Low]
-Should NDIS_HASH_IPV6_EX be checked before NDIS_HASH_IPV6 here?
+The low end is fine actually. Since, MANA has no minimum MSS. I tested
+with gso_size set to 1 and 8 with 128 segments, over IPv4 and IPv6
+and on two hardware generations, and every datagram arrived with the
+right length and a valid checksum. UDP_MAX_SEGMENTS also limits a USO
+skb to 128 segments. TCP with a small MSS already puts far more
+segments than that into one WQE, and an unprivileged user can already
+send 128 small datagrams one at a time.
 
-For L4 IPv6 above, the _EX bits are tested before the base bits.  Checking
-NDIS_HASH_IPV6 first shadows NDIS_HASH_IPV6_EX whenever both bits are set
-in cqe->rx_hashtype, returning XDP_RSS_TYPE_L3_IPV6 and dropping
-XDP_RSS_L3_DYNHDR from the hash type reported to XDP programs.
+> Should mana also fall back to software GSO when gso_size is outside the
+> range the hardware accepts?
+> 
+> > @@ -473,16 +482,14 @@ netdev_tx_t __mana_start_xmit(struct sk_buff *skb, struct net_device *ndev,
+> >  		if (ipv4) {
+> >  			ip_hdr(skb)->tot_len = 0;
+> >  			ip_hdr(skb)->check = 0;
+> > -			tcp_hdr(skb)->check =
+> > -				~csum_tcpudp_magic(ip_hdr(skb)->saddr,
+> > -						   ip_hdr(skb)->daddr, 0,
+> > -						   IPPROTO_TCP, 0);
+> > +			*l4_check = ~csum_tcpudp_magic(ip_hdr(skb)->saddr,
+> > +						       ip_hdr(skb)->daddr, 0,
+> > +						       l4_proto, 0);
+> >  		} else {
+> >  			ipv6_hdr(skb)->payload_len = 0;
+> > -			tcp_hdr(skb)->check =
+> > -				~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
+> > -						 &ipv6_hdr(skb)->daddr, 0,
+> > -						 IPPROTO_TCP, 0);
+> > +			*l4_check = ~csum_ipv6_magic(&ipv6_hdr(skb)->saddr,
+> > +						     &ipv6_hdr(skb)->daddr, 0,
+> > +						     l4_proto, 0);
+> >  		}
+> 
+> [Severity: Medium]
+> What happens here for a UDP GSO skb whose skb->protocol is neither
+> ETH_P_IP nor ETH_P_IPV6?
+> 
+> Earlier in __mana_start_xmit(), ipv4 and ipv6 are set from skb->protocol
+> only:
+> 
+> 	if (skb->protocol == htons(ETH_P_IP))
+> 		ipv4 = true;
+> 	else if (skb->protocol == htons(ETH_P_IPV6))
+> 		ipv6 = true;
+> 
+> NETIF_F_GSO_UDP_L4 also ends up in vlan_features, but
+> NETIF_F_HW_VLAN_STAG_TX isn't advertised. For an 802.1ad VLAN on top of
+> mana, the path looks like:
+> 
+>   __netif_skb_features()
+>     keeps GSO_UDP_L4 via vlan_features
+>     harmonize_features() sees ETH_P_IP via skb_network_protocol()
+>   validate_xmit_vlan()
+>     vlan_hw_offload_capable(features, ETH_P_8021AD) is false
+>     __vlan_hwaccel_push_inside()
+>       skb->protocol = ETH_P_8021AD
+> 
+> The unsegmented GSO skb then reaches mana. In-band 802.1Q tagged GSO skbs
+> forwarded through a bridge take a similar path.
+> 
+> Both ipv4 and ipv6 are then false, so is_outer_ipv4 and is_outer_ipv6
+> are 0. This else arm then runs on an IPv4/UDP header:
+> 
+> - payload_len = 0 overwrites the IPv4 ID field.
+> - csum_ipv6_magic() reads saddr and daddr from network offsets 8..39.
+>   mana_fix_skb_head() only guarantees gso_hs bytes, which here is
+>   network + 20 + 8 = 28. Up to 12 bytes past the headers (tailroom or
+>   skb_shared_info in the head) are folded into the UDP checksum seed.
+> 
+> TSO already had this misclassification, but its 40-byte IPv4+TCP header
+> covered the read. Before this patch these UDP GSO skbs were segmented in
+> software.
+> 
+> The non-GSO path handles this case: mana_checksum_info() returns 0 and
+> the code falls back to skb_checksum_help().
+> 
+> Should the GSO path also fall back to software GSO when skb->protocol
+> isn't IPv4 or IPv6, for example from ndo_features_check?
+> 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203113055.4315=
-19-1-shradhagupta@linux.microsoft.com?part=3D1
+Yup, TSO has the same problem, so this will go in the same
+aforementioned fix.
+
+> [ ... ]
+> 
+> > @@ -4000,6 +4007,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+> >  	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
+> >  	ndev->hw_features |= NETIF_F_RXCSUM;
+> >  	ndev->hw_features |= NETIF_F_TSO | NETIF_F_TSO6;
+> > +	ndev->hw_features |= NETIF_F_GSO_UDP_L4;
+> >  	ndev->hw_features |= NETIF_F_RXHASH;
+> >  	ndev->features = ndev->hw_features | NETIF_F_HW_VLAN_CTAG_TX |
+> >  			 NETIF_F_HW_VLAN_CTAG_RX;
+> 
+> [Severity: Medium]
+> Should this be gated on the PF reporting USO support?
+> 
+> mana_gd_verify_vf_version() now sends
+> GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD to the PF in
+> GDMA_DRV_CAP_FLAGS1. However, mana_probe_port() sets NETIF_F_GSO_UDP_L4
+> for every port whatever the PF replies. No matching PF capability bit is
+> defined, and gc->pf_cap_flags1 isn't checked.
+> 
+> Other optional data path features in this driver check the PF side. DIM
+> does this:
+> 
+> 	if (gc->pf_cap_flags1 & GDMA_PF_CAP_FLAG_1_DYN_INTERRUPT_MODERATION) {
+> 		cq_spec.req_cq_moderation = true;
+> 
+> CQE8 coalescing does this:
+> 
+> 	gc->cqe8_coalescing_sup = !!(resp.pf_cap_flags1 &
+> 				     MANA_PF_FLAG_1_CQE_8_COALESCING_SUPPORTED);
+> 
+> HWC_TIMEOUT_RECONFIG is also only used when the PF echoes the driver bit
+> back.
+> 
+> Take a host or PF that doesn't know bit 35, or doesn't enable UDP LSO for
+> the vPort. The driver would still post SKB_GSO_UDP_L4 WQEs with
+> comp_udp_csum = 1 and client_data_unit = gso_size. USO is on by default,
+> so every UDP_SEGMENT sender would be affected.
+> 
+> Can older hosts handle these WQEs? If not, should NETIF_F_GSO_UDP_L4 only
+> be advertised when the PF reports support?
+> 
+
+Yes, they can (so no gating is needed here).
+
+Hamza
+
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130231409.2567518-1-hamzamahfooz%40linux.microsoft.com
