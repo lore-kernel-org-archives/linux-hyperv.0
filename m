@@ -1,45 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623516;
-	b=fMqov9Q7kqJuZsh6mkmgjp/zXvnJGuOIPqoNbzd3JDxGubottqtGpUsrv+PJJgLWDxPx
-	 l27kf4vRVQ55S7xjaumQeDUpvIpQrag+xaQ7KGmPL9/IjlsQdCtd2s6kx3mzpMVVn1Fag
-	 9oP2f4VRImQsui/8kpFvCmm+c9bhoWz/VX52dVxdkOEB3013NFV7KykIQOA+6DevEo7tv
-	 ViLhQMhNjV2NdOhtbbnEV49yiUvOB/uJ+9cZYzOZD3n4qSjXElBaSK6ElPmMipXGWvlO1
-	 nG8qjNdol7TlityLoqTtXHkh06cRInQkbiiY6ooZCeB0P8XkwpZghKpeEIO5hfXgQGg==
+	t=1796623517;
+	b=U4Rhu1w0Ryvw4TRLUYLR8hEM5bk2GRC4nUcBA+SCGz13RhGGRlL2VQLQ/O8LYf1cT5kF
+	 5CuCSdm4YUvsLh+KzvVhLKfUQseqL52V22TEJmLX/GacfVLimxnT6R80S40eqnNPx2S8f
+	 vT5cHII6y69x175MWFqdPX3bYdHFIgEJQDNYrMk7Av2M/S1MHuQW1eECaZ2pQeEEaEtkw
+	 BvfKeV98rqYQyjfznVrN42/NFjxCTpWYExLBqssSWYa4tGW1k/9gmufDWB+kGWElFTW8K
+	 F6VWRubvJ/tf8k+mFJ4PqyAs63s5Pb1TbbubiFoxADHi3hAsDscBRVZb0dIKkqzluWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623517;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=y6U+/5kHHX7RZ79YdLzOZWbvWA+x8OPFAhl66jfYFL0=;
-	b=y4A1jsUSM7g1dkh3GzN+p+oTAbJrox1jOd6PyNls2JcRJp80QsAD55tNDQGKgpkrGD3W
-	 WHxq2mST702mcigVrsZc70IpSjwZEcFWxOHREB0me3Jo3OO8Djo+OWJTMKjlR9iiQlNRF
-	 tEOTMFV/db/8dLN4RCKXnSsFGABP4u58stCQTkjBw1s+Rhgm/466HF6//YwEfQbnGGGSS
-	 bIHjwHRcstxvudKs4iK6mOtEuvecRP+joMEn+9tp+hxyl9+wEXGUD/yTis1zVw0XSQUfB
-	 T+gPJ+JLoWO3amVSdxQqgmulOPA/Q5chbkb+0Ob4a1dZVqx0HBKINKAIUIt1zorGozw==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8eRZGyX0w0VhEGcFKhL3Caky5e3SEFbMLREdBP2OGN4=;
+	b=2zWZZ3Fbfk/2Q55wJoI50NPEDUgVw3IDkmmD1NG3L5lxyC7e126YivNZu7L4+cu9/9Vg
+	 9EO4fMBlGk++whFyFI3cz9Zi1kV+SgjOdrGJ5hwdNj739QR7GhBJQbW1dbmCyjsfh5Gre
+	 /50OG5yJUmGYijjXsxApMkewKDaCDlg+8OlA8lYTWYmCoFXsMKB21+Qt/fhjwdiAGQZVN
+	 kdQDKh2RFEjocLYyxZHMUWsq3lNojNBz30yG5ax1cEugDvpSJCqND9YSB4UTAOUZOPVCz
+	 UGNfnx5sw4W/kWd/zM+KtnfBtY+1nQWFOo0gutgJrtRb8KHZ9uRJQYqbyd+XCR7cusw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dzQfbgiR;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="Mj/8E3gL";
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53FEF606A333;
-	Mon,  7 Dec 2026 06:05:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FEF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03E73606A6A6;
+	Mon,  7 Dec 2026 06:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03E73606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dzQfbgiR
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Mj/8E3gL
 Received: by linux.microsoft.com (Postfix, from userid 1173)
-	id 6844020B717B; Sun,  6 Dec 2026 22:05:13 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6844020B717B
+	id D937620B7179; Sun,  6 Dec 2026 22:05:11 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D937620B7179
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796623513;
-	bh=y6U+/5kHHX7RZ79YdLzOZWbvWA+x8OPFAhl66jfYFL0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=dzQfbgiRqshsIc4+fusOz6c4/Dh5Ou++fx/VzRwXEINlxvy0UQBeTDafpwpmRdbAB
-	 24SHluob6ahszcQIgoL3S6qgxikSi4s+ePEE13H+xoFe1MKiN8U6/XuFdI05g33JzZ
-	 dWaDPrvl2hnScB1/vhmmkizR2DfH4v4hOtXMoZks=
+	s=default; t=1796623511;
+	bh=8eRZGyX0w0VhEGcFKhL3Caky5e3SEFbMLREdBP2OGN4=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Mj/8E3gLjSGaNdfHnzYtqm+W49bckgzFOBEFZ0Y1hVpqwzUKYtGQtCpnWuxzUkxvz
+	 OWVswNFQUTy+nt55z872f/krj+qH7y4DGuIzGCk62eSetT6goeXzwProOvn3OfcHYk
+	 HhVY/xYlhQkLF4AkwDufqNYrROvmwrrXUh1M+nCA=
 From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 To: linux-hyperv@vger.kernel.org,
 	netdev@vger.kernel.org,
@@ -56,12 +55,10 @@ To: linux-hyperv@vger.kernel.org,
 	gregkh@linuxfoundation.org,
 	kys@microsoft.com
 Cc: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 2/9] Drivers: hv: vmbus: don't free a channel that the rescind handler owns
-Date: Sun,  6 Dec 2026 22:05:02 -0800
-Message-ID: <20261207060510.511998-3-ernis@linux.microsoft.com>
+Subject: [PATCH 0/9] Hyper-V: VMBus and netvsc hot-remove fixes
+Date: Sun,  6 Dec 2026 22:05:00 -0800
+Message-ID: <20261207060510.511998-1-ernis@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261207060510.511998-1-ernis@linux.microsoft.com>
-References: <20261207060510.511998-1-ernis@linux.microsoft.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -73,47 +70,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The channel setup error path can race with rescind handling. After
-vmbus_onoffer_rescind() claims a subchannel with rescind_ref,
-vmbus_add_channel_work() can still unlink and free it. The rescind
-worker then accesses freed memory and can fault while holding
-channel_mutex.
+Hot-removing a Hyper-V virtual NIC during probe or subchannel setup can
+leave the guest waiting for a host response that will never arrive.
+Several waits hold RTNL, so the stalled operation also blocks device
+removal and other network configuration. Removal itself can also hang
+waiting for outstanding sends on a rescinded channel, preventing
+CHANNELMSG_RELID_RELEASED.
 
-Leave claimed subchannels to the rescind worker after publishing
-probe_done. Keep primary-channel cleanup in the setup error path, since
-failed primary registration may leave no device for rescind handling to
-unregister.
+The overlap between setup and removal also exposes competing channel
+cleanup owners, a double reference release and subchannel close waits
+without a completion producer. Failed OPEN attempts expose NAPI lifecycle
+and fallback accounting problems.
 
-Fixes: 37c2578c0c40 ("Drivers: hv: vmbus: Offload the handling of channels to two workqueues")
-Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+The patches are organized as follows:
+
+Patch 1: Avoid double channel-reference release on sysfs setup errors.
+
+Patch 2: Honor rescind ownership on subchannel setup failure.
+
+Patch 3: Coordinate subchannel ownership between close and rescind, and
+finish failed-child cleanup handed to the closer.
+
+Patch 4: Allow concurrent rescind processing for different devices.
+
+Patch 5: Track NAPI enabled state to avoid duplicate disable calls.
+
+Patch 6: Skip RSS programming when no requested subchannel opened. Track
+NAPI registrations separately from active queues and publish one RX and
+one TX queue on synchronous fallback.
+
+Patch 7: Publish queue/NAPI links under RTNL after child OPEN completes,
+and clear the links before unregistering NAPI.
+
+Patch 8: Abort unanswered primary-channel NVSP waits on rescind, and stop
+primary NAPI before closing rings during initialization rollback.
+
+Patch 9: Abort RNDIS, subchannel and drain waits on rescind, and stop TX
+before RNDIS teardown. Keep RNDIS requests alive while the receive path
+is processing their responses.
+
 ---
- drivers/hv/channel_mgmt.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+This series is based on hyperv-next and proposed for pickup through the
+Hyper-V tree, with netdev review of the networking changes. The VMBus
+patches change channel ownership and rescind handling, and patch 8 both
+exports and uses a VMBus helper.
+---
+Erni Sri Satya Vennela (9):
+  Drivers: hv: vmbus: fix double kobject_put() on the channel setup
+    error path
+  Drivers: hv: vmbus: don't free a channel that the rescind handler owns
+  Drivers: hv: vmbus: fix the rescind ownership protocol for sub
+    channels
+  Drivers: hv: vmbus: allow rescind messages to be handled concurrently
+  net: hv_netvsc: disable a sub channel NAPI exactly once
+  net: hv_netvsc: give up sub channel setup when no sub channel opened
+  net: hv_netvsc: do not touch queue/NAPI association outside sub
+    channel setup
+  net: hv_netvsc: abort primary channel NVSP waits on rescind
+  net: hv_netvsc: do not wait forever for the host on a rescinded
+    channel
 
-diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
-index d7c91d890..989eb0f58 100644
---- a/drivers/hv/channel_mgmt.c
-+++ b/drivers/hv/channel_mgmt.c
-@@ -584,6 +584,19 @@ static void vmbus_add_channel_work(struct work_struct *work)
- 	 */
- 	newchannel->probe_done = true;
- 
-+	/*
-+	 * If vmbus_onoffer_rescind() has already claimed this channel it
-+	 * removes and frees it once it observes probe_done above, so doing
-+	 * that here as well would do both twice.  Only a sub channel can be
-+	 * handed over: for a primary channel the rescind handler has nothing
-+	 * to remove it with, because device_obj is either NULL or already
-+	 * gone by this point.
-+	 */
-+	if (primary_channel != NULL && newchannel->rescind_ref) {
-+		mutex_unlock(&vmbus_connection.channel_mutex);
-+		return;
-+	}
-+
- 	if (primary_channel == NULL)
- 		list_del(&newchannel->listentry);
- 	else
+ drivers/hv/channel.c              |  73 +++++++++++--
+ drivers/hv/channel_mgmt.c         |  43 +++++++-
+ drivers/hv/connection.c           |   9 +-
+ drivers/hv/vmbus_drv.c            |  11 +-
+ drivers/net/hyperv/hyperv_net.h   |  20 ++++
+ drivers/net/hyperv/netvsc.c       |  80 +++++++++++----
+ drivers/net/hyperv/netvsc_drv.c   |  16 ++-
+ drivers/net/hyperv/rndis_filter.c | 164 +++++++++++++++++++++++++-----
+ include/linux/hyperv.h            |   9 ++
+ 9 files changed, 366 insertions(+), 59 deletions(-)
+
+
+base-commit: eab80895d447ec164a1d91a1ab377bd3a9dc9044
 -- 
 2.34.1
 
