@@ -1,53 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622601;
-	b=juCIEG2u9cUjTQvO1kDfTZBTidT+s4sGwHwan8wdVt+CbbGmXaCz8cFJew+kmeNTPJsi
-	 jYTv1fos+nFkbcKEsPMzw4kqx+KZTgYoYBprTxHouYW0G8VjJ+JfGH1Dt483IjAxVpJ2K
-	 oEJwpPQ2kIQ+LUY+v3ChoZChKXtFUMVSObB+TrZagMtTZkufISvrFeeOOSdhtFbj8Aezq
-	 w+Tw43Yy3D51gvuslvlrjif6wAsirZV16u7DBeWLh5m9KPV2ZUyr69F/eo4JguOGuS6kj
-	 0aXUNJZXqNiwG+2Oxtr8FiTmgJUbeTYpZs8ZRwlduGOj4DpmZ+8gpuzu5g4pC5eRjSw==
+	t=1796623516;
+	b=fMqov9Q7kqJuZsh6mkmgjp/zXvnJGuOIPqoNbzd3JDxGubottqtGpUsrv+PJJgLWDxPx
+	 l27kf4vRVQ55S7xjaumQeDUpvIpQrag+xaQ7KGmPL9/IjlsQdCtd2s6kx3mzpMVVn1Fag
+	 9oP2f4VRImQsui/8kpFvCmm+c9bhoWz/VX52dVxdkOEB3013NFV7KykIQOA+6DevEo7tv
+	 ViLhQMhNjV2NdOhtbbnEV49yiUvOB/uJ+9cZYzOZD3n4qSjXElBaSK6ElPmMipXGWvlO1
+	 nG8qjNdol7TlityLoqTtXHkh06cRInQkbiiY6ooZCeB0P8XkwpZghKpeEIO5hfXgQGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622601;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=fLVv2nShzX7EncVu4sPYOfh4Lr6kaMg/Zd9GsNrCX2Y=;
-	b=RXdJlyZ3IlcCGKX2kkTviaYAVqTLu9Q3ITxJKksuveIcp1NT/3q1eEJqoBAYHcA0mVS/
-	 oC/BxlaDVmuTh6SX3RYuwuCUVLUzy27l8IL97T74v+0+XUgoVwrSTfHhovecQB5C3VNHX
-	 SXY7WKka3tmYq5ZEBtH7GVVszib85akb5cA1smf0uSCsyHbJLsPHEJoXVSKkA4GkPS3Zd
-	 RRGy3+njqb8g2YRila7idNfJjE6YLH7nBjE/vtz2vHQQDD7EIZBG4Ohr+bZ9d6iabXo9O
-	 P3aEBNIFEzCa+jkHC2euXxkWmWI299GokQy3B9zGttzog5HEl6fzMi94oCA0lrdbjvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623516;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=y6U+/5kHHX7RZ79YdLzOZWbvWA+x8OPFAhl66jfYFL0=;
+	b=y4A1jsUSM7g1dkh3GzN+p+oTAbJrox1jOd6PyNls2JcRJp80QsAD55tNDQGKgpkrGD3W
+	 WHxq2mST702mcigVrsZc70IpSjwZEcFWxOHREB0me3Jo3OO8Djo+OWJTMKjlR9iiQlNRF
+	 tEOTMFV/db/8dLN4RCKXnSsFGABP4u58stCQTkjBw1s+Rhgm/466HF6//YwEfQbnGGGSS
+	 bIHjwHRcstxvudKs4iK6mOtEuvecRP+joMEn+9tp+hxyl9+wEXGUD/yTis1zVw0XSQUfB
+	 T+gPJ+JLoWO3amVSdxQqgmulOPA/Q5chbkb+0Ob4a1dZVqx0HBKINKAIUIt1zorGozw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Q8rFvbUt;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dzQfbgiR;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64AD3606A31D;
-	Mon,  7 Dec 2026 05:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64AD3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53FEF606A333;
+	Mon,  7 Dec 2026 06:05:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FEF606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Q8rFvbUt
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 5904B20B7179; Sun,  6 Dec 2026 21:49:58 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 5904B20B7179
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dzQfbgiR
+Received: by linux.microsoft.com (Postfix, from userid 1173)
+	id 6844020B717B; Sun,  6 Dec 2026 22:05:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6844020B717B
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796622598;
-	bh=fLVv2nShzX7EncVu4sPYOfh4Lr6kaMg/Zd9GsNrCX2Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Q8rFvbUt31gqnCgYjogIxeu58SBXlnrhaPgtOEnPrQMjmUFOCnMWXL6GK4HAIIqhG
-	 xnDn9k6HOSsO1bMHD3q2qr07bSiXUXystTn8rBvkMXzOK+BV5hPgYMURq0WTzh3HFO
-	 qgRNzofIbLXoU9Y1O/ShC7ADmOd9HeZ+XDgYlNII=
-Date: Sun, 6 Dec 2026 21:49:58 -0800
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
-Message-ID: <axZJBv3r+mpbEzkz@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
- <sashiko-outbox-249687@kernel.org>
+	s=default; t=1796623513;
+	bh=y6U+/5kHHX7RZ79YdLzOZWbvWA+x8OPFAhl66jfYFL0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=dzQfbgiRqshsIc4+fusOz6c4/Dh5Ou++fx/VzRwXEINlxvy0UQBeTDafpwpmRdbAB
+	 24SHluob6ahszcQIgoL3S6qgxikSi4s+ePEE13H+xoFe1MKiN8U6/XuFdI05g33JzZ
+	 dWaDPrvl2hnScB1/vhmmkizR2DfH4v4hOtXMoZks=
+From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+To: linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	juvazq@linux.microsoft.com,
+	linmq006@gmail.com,
+	gregkh@linuxfoundation.org,
+	kys@microsoft.com
+Cc: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Subject: [PATCH 2/9] Drivers: hv: vmbus: don't free a channel that the rescind handler owns
+Date: Sun,  6 Dec 2026 22:05:02 -0800
+Message-ID: <20261207060510.511998-3-ernis@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261207060510.511998-1-ernis@linux.microsoft.com>
+References: <20261207060510.511998-1-ernis@linux.microsoft.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -57,65 +71,49 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-249687@kernel.org>
 
-On Fri, Dec 04, 2026 at 11:32:16AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] net: mana: NDIS_HASH_IPV6 shadows NDIS_HASH_IPV6_EX in
->   mana_xdp_rss_type()
+The channel setup error path can race with rescind handling. After
+vmbus_onoffer_rescind() claims a subchannel with rescind_ref,
+vmbus_add_channel_work() can still unlink and free it. The rescind
+worker then accesses freed memory and can fault while holding
+channel_mutex.
 
-Fixing in v2
+Leave claimed subchannels to the rescind worker after publishing
+probe_done. Keep primary-channel cleanup in the setup error path, since
+failed primary registration may leave no device for rescind handling to
+unregister.
 
-> --
-> 
-> commit a23000e64af6f7600430222158d1aa0f1d0fc454
-> Author: Shradha Gupta <shradhagupta@linux.microsoft.com>
-> 
-> net: mana: add XDP RX hash metadata
-> 
-> This commit exposes the hardware RSS hash and hash type to XDP programs on
-> MANA devices via xdp_metadata_ops.
-> 
-> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > index 494267b3069a3..5aec18b1940b3 100644
-> > --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > @@ -10,6 +10,54 @@
-> >  
-> >  #include <net/mana/mana.h>
-> >  
-> > +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
-> > +{
-> > +	if (hash_type & NDIS_HASH_TCP_IPV4)
-> > +		return XDP_RSS_TYPE_L4_IPV4_TCP;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV4)
-> > +		return XDP_RSS_TYPE_L4_IPV4_UDP;
-> > +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
-> > +	if (hash_type & NDIS_HASH_TCP_IPV6)
-> > +		return XDP_RSS_TYPE_L4_IPV6_TCP;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV6)
-> > +		return XDP_RSS_TYPE_L4_IPV6_UDP;
-> > +	if (hash_type & NDIS_HASH_IPV4)
-> > +		return XDP_RSS_TYPE_L3_IPV4;
-> > +	if (hash_type & NDIS_HASH_IPV6)
-> > +		return XDP_RSS_TYPE_L3_IPV6;
-> > +	if (hash_type & NDIS_HASH_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L3_IPV6_EX;
-> 
-> [Severity: Low]
-> Should NDIS_HASH_IPV6_EX be checked before NDIS_HASH_IPV6 here?
-> 
-> For L4 IPv6 above, the _EX bits are tested before the base bits.  Checking
-> NDIS_HASH_IPV6 first shadows NDIS_HASH_IPV6_EX whenever both bits are set
-> in cqe->rx_hashtype, returning XDP_RSS_TYPE_L3_IPV6 and dropping
-> XDP_RSS_L3_DYNHDR from the hash type reported to XDP programs.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261203113055.431519-1-shradhagupta@linux.microsoft.com?part=1
+Fixes: 37c2578c0c40 ("Drivers: hv: vmbus: Offload the handling of channels to two workqueues")
+Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+---
+ drivers/hv/channel_mgmt.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
+index d7c91d890..989eb0f58 100644
+--- a/drivers/hv/channel_mgmt.c
++++ b/drivers/hv/channel_mgmt.c
+@@ -584,6 +584,19 @@ static void vmbus_add_channel_work(struct work_struct *work)
+ 	 */
+ 	newchannel->probe_done = true;
+ 
++	/*
++	 * If vmbus_onoffer_rescind() has already claimed this channel it
++	 * removes and frees it once it observes probe_done above, so doing
++	 * that here as well would do both twice.  Only a sub channel can be
++	 * handed over: for a primary channel the rescind handler has nothing
++	 * to remove it with, because device_obj is either NULL or already
++	 * gone by this point.
++	 */
++	if (primary_channel != NULL && newchannel->rescind_ref) {
++		mutex_unlock(&vmbus_connection.channel_mutex);
++		return;
++	}
++
+ 	if (primary_channel == NULL)
+ 		list_del(&newchannel->listentry);
+ 	else
+-- 
+2.34.1
+
