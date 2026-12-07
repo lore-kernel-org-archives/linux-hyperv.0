@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623518;
-	b=C7uRE1QhX/mFxiX9e3UdDsoRo6EAo7MNjAcS1SNCXC4dVW3MQePpyldtqvahSg8hHvgY
-	 Yx9U0YIjqbjLfIFYBAy0bSB6hUyTUDw/eBGejvx4NIF7/sRnSys+gPqVjm1HQwK8bjoEQ
-	 8Ku3k47+kqSIOvtpVbY+xF1cX0rymjYXQxgJLhkc9h6rJlE0v4QkiqbkfFBKv4y+KrhvL
-	 HgFLlAMXkfDbfqKczm19ZCh6JoBuRSEKloVLlo+eExTz4PQMSwSBRNvT95k7VhnwmdDT0
-	 X3wYZY4gPfbFQMXJmvyc5EpB/RwPdVduTDHVnsmeo/jYwu8UsJ0NalAysUuU78qMMLQ==
+	t=1796623524;
+	b=Qsnluhr+EHCSHWJSEaJiDvfJqWQKFek0QRIHG5EwYGhJBYV2MZ+HlsQ3sKmo/A169Qks
+	 5mGh/L+foNUdryg4pojeQdXsku4tRST15p0zCZq9wDg1rjw63H0FyutAErpEwrolkiMGA
+	 d+n9uHhP/lkoxv/l/AkmzM59Yw/marjownrfz/jeuqNetxnTRBQq4xA5fn3AggUqmycwI
+	 80+lxyo3oGC66Pf7uDpFwcYT+ffPlndA6uCdQb69gbLoIxgHqCzrcB5DNYYe6NzIrlXGf
+	 95JpHvMgkw4b/oPW6WBn4m9y4ty4qp6oSUa0lgI8h2QrTbASLEHXNkp1nKnqA2Emn/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623524;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=igSY8ZXaiP9z9HoLz5/7ikmK2CRZ8ajvdXGIHH1aLqY=;
-	b=gX+zkdQ3fPH7SlFA66vUGsSsyGFOx9XGPdbrWtX4USF14oUqKERpvTPBFIT387Ks53cc
-	 jX0Ki+D7hTnITvlXmKBy5woVgzxsxbh9D9VGC4VT5WoxFeMcLOyq9Iea6eR+G9tf/97xg
-	 pFeaq0VNNMv87cTYINNMIAbscyjng0ijRyjkYwGASpl/EV1USWOOOC0nW0SDPNBsKERHy
-	 rJZepKVRezQbs0CtexOFadKMQGbiIg8nfuKxI5UFtOB4ghAd/OUxTrUA5CohqAgVs4phv
-	 k7+7HA+CyWncIfIFednG9WgM4VVdDBqs/IAzcBDBmcHHliGF9AUXqPFJKPqwSNF2KSQ==
+	bh=+xMRh8eGuyqkMx1tXkIcJVED09Nr0OgUI+Pfj6gmD94=;
+	b=bShz311B0Ub4y1TlCKgtfguaXO9iU5JDEyet74gMFmlJ1q9UtJVyuEsuz144L279qN6J
+	 6UTiD81MQDUIOMtZbUy+3WusyhfMHKMFZL9n2qLzWzDKTsxPkzMFPo9ttRnTSuMPbMcG4
+	 yqjNzBwDd9lq6YRR0RZWlkuO4Ot23YiKzepye7BkUAMyW9KRbmlMX449juUH0D1JpFxNn
+	 wA5TWs0HXY2DZWPL+3skrCYXxxd9J+N+JfDf46Te+DQCavgGQpj0bWOYoHiIRyRtfiG5K
+	 aVlg5noUL6qyVwDYsQd0+jjn0xXPraeBHh/jNO56DzF5cyzaRUERRlhOALWU4kmspHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Rbpkj6mA;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=aJqZMIaU;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B001606A699;
-	Mon,  7 Dec 2026 06:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B001606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B60160A2600;
+	Mon,  7 Dec 2026 06:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B60160A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Rbpkj6mA
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=aJqZMIaU
 Received: by linux.microsoft.com (Postfix, from userid 1173)
-	id 9D20E20B717A; Sun,  6 Dec 2026 22:05:12 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9D20E20B717A
+	id BA3AB20B7179; Sun,  6 Dec 2026 22:05:16 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com BA3AB20B7179
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796623512;
-	bh=igSY8ZXaiP9z9HoLz5/7ikmK2CRZ8ajvdXGIHH1aLqY=;
+	s=default; t=1796623516;
+	bh=+xMRh8eGuyqkMx1tXkIcJVED09Nr0OgUI+Pfj6gmD94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Rbpkj6mApdzSrANfiZM8I9XvRvoyOwEoTLrObo07c0aR1OEq5U91EUsoK/BN/2LfW
-	 2DOvKvXuB9z8c1txBoqiOC5nArD3sl9czIeQkmMZIgd9w7uWkXiSM+0CddtGp9aDk8
-	 yyxPtTJa5LnOvBMdIGZPhcsz/AQhf0UdtTOq+xBs=
+	b=aJqZMIaU3nxykACeeZdaTQrMdwKwR7z8ouoErviQJb0k1ZPgWM8tEH6sixIL4SCVA
+	 qgH1OORrTj3gBrvs/N7nG18W0PqLjWxVnR9RuDQhF44rzMptWBGbHRvEfRAG0Kcze2
+	 hcvotUEO4JzSCLTK+6FDn1t/214kcOk9AKa8fwAY=
 From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 To: linux-hyperv@vger.kernel.org,
 	netdev@vger.kernel.org,
@@ -56,9 +56,9 @@ To: linux-hyperv@vger.kernel.org,
 	gregkh@linuxfoundation.org,
 	kys@microsoft.com
 Cc: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 1/9] Drivers: hv: vmbus: fix double kobject_put() on the channel setup error path
-Date: Sun,  6 Dec 2026 22:05:01 -0800
-Message-ID: <20261207060510.511998-2-ernis@linux.microsoft.com>
+Subject: [PATCH 6/9] net: hv_netvsc: give up sub channel setup when no sub channel opened
+Date: Sun,  6 Dec 2026 22:05:06 -0800
+Message-ID: <20261207060510.511998-7-ernis@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207060510.511998-1-ernis@linux.microsoft.com>
 References: <20261207060510.511998-1-ernis@linux.microsoft.com>
@@ -73,73 +73,158 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vmbus_add_channel_kobj() drops the channel reference on failure, but its
-callers continue using the channel and release it again. A rescind
-during subchannel sysfs setup can expose this use-after-free and
-reference-count underflow.
+The subchannel completion count includes failed OPEN attempts.
+Consequently, setup can continue to RSS programming even when no child
+opened, potentially waiting for a host response during removal while
+holding RTNL.
 
-Leave the reference to the caller's cleanup path. If
-sysfs_create_group() fails, remove the directory with kobject_del()
-without dropping the reference. Only remove channel attributes from
-free_channel() when the kobject is present in sysfs.
+Count successful opens separately. When additional channels were
+requested but none opened, return -ENODEV before programming RSS. The
+existing error path can fall back to the primary channel instead.
 
-Fixes: 8bc69f86328e ("Drivers: hv: vmbus: Fix memory leak in vmbus_add_channel_kobj")
+NAPI registrations outlive the active channel count on fallback. Track
+registered entries separately so teardown deletes them all, and publish
+one RX and one TX queue on synchronous fallback.
+
 Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 ---
- drivers/hv/channel_mgmt.c |  9 ++++++++-
- drivers/hv/vmbus_drv.c    | 11 +++++++----
- 2 files changed, 15 insertions(+), 5 deletions(-)
+ drivers/net/hyperv/hyperv_net.h   |  2 ++
+ drivers/net/hyperv/netvsc.c       |  8 +++++---
+ drivers/net/hyperv/netvsc_drv.c   |  6 ++++++
+ drivers/net/hyperv/rndis_filter.c | 16 ++++++++++++++++
+ 4 files changed, 29 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
-index c42def04a..d7c91d890 100644
---- a/drivers/hv/channel_mgmt.c
-+++ b/drivers/hv/channel_mgmt.c
-@@ -377,7 +377,14 @@ static struct vmbus_channel *alloc_channel(void)
- static void free_channel(struct vmbus_channel *channel)
- {
- 	tasklet_kill(&channel->callback_event);
--	vmbus_remove_channel_attr_group(channel);
+diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
+index 503f844fe..59b8a23ec 100644
+--- a/drivers/net/hyperv/hyperv_net.h
++++ b/drivers/net/hyperv/hyperv_net.h
+@@ -1203,10 +1203,12 @@ struct netvsc_device {
+ 
+ 	u32 max_chn;
+ 	u32 num_chn;
++	u32 num_napi;	/* Registered NAPI entries, including the primary. */
+ 
+ 	u32 netvsc_gso_max_size;
+ 
+ 	atomic_t open_chn;
++	atomic_t open_chn_ok;
+ 	struct work_struct subchan_work;
+ 	wait_queue_head_t subchan_open;
+ 
+diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+index 0a7040d3c..4bdbbf778 100644
+--- a/drivers/net/hyperv/netvsc.c
++++ b/drivers/net/hyperv/netvsc.c
+@@ -117,7 +117,7 @@ static void netvsc_subchan_work(struct work_struct *w)
+ 			netif_device_attach(rdev->ndev);
+ 		} else {
+ 			/* fallback to only primary channel */
+-			for (i = 1; i < nvdev->num_chn; i++) {
++			for (i = 1; i < nvdev->num_napi; i++) {
+ 				struct netvsc_channel *nvchan =
+ 					&nvdev->chan_table[i];
+ 
+@@ -131,6 +131,7 @@ static void netvsc_subchan_work(struct work_struct *w)
+ 				netif_napi_del(&nvchan->napi);
+ 			}
+ 
++			nvdev->num_napi = 1;
+ 			nvdev->max_chn = 1;
+ 			nvdev->num_chn = 1;
+ 		}
+@@ -742,7 +743,7 @@ void netvsc_device_remove(struct hv_device *device)
+ 	RCU_INIT_POINTER(net_device_ctx->nvdev, NULL);
+ 
+ 	/* Disable NAPI and disassociate its context from the device. */
+-	for (i = 0; i < net_device->num_chn; i++) {
++	for (i = 0; i < net_device->num_napi; i++) {
+ 		struct netvsc_channel *nvchan = &net_device->chan_table[i];
+ 
+ 		/* See also vmbus_reset_channel_cb(). */
+@@ -757,9 +758,9 @@ void netvsc_device_remove(struct hv_device *device)
+ 					     NULL);
+ 			netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_RX,
+ 					     NULL);
+-			netvsc_napi_disable(nvchan);
+ 		}
+ 
++		netvsc_napi_disable(nvchan);
+ 		netif_napi_del(&nvchan->napi);
+ 	}
+ 
+@@ -1853,6 +1854,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+ 
+ 	/* Enable NAPI handler before init callbacks */
+ 	netif_napi_add(ndev, &net_device->chan_table[0].napi, netvsc_poll);
++	net_device->num_napi = 1;
+ 	napi_enable(&net_device->chan_table[0].napi);
+ 	atomic_set(&net_device->chan_table[0].napi_enabled, 1);
+ 	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_RX,
+diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
+index 1d43c73fd..3db5703d1 100644
+--- a/drivers/net/hyperv/netvsc_drv.c
++++ b/drivers/net/hyperv/netvsc_drv.c
+@@ -1036,6 +1036,12 @@ static int netvsc_attach(struct net_device *ndev,
+ 		if (ret) {
+ 			nvdev->max_chn = 1;
+ 			nvdev->num_chn = 1;
++			ret = netif_set_real_num_queues(ndev, 1, 1);
++			if (ret) {
++				netdev_err(ndev, "failed to set fallback queue counts: %d\n",
++					   ret);
++				goto err1;
++			}
+ 		}
+ 	}
+ 
+diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+index 3a4972186..615c0e440 100644
+--- a/drivers/net/hyperv/rndis_filter.c
++++ b/drivers/net/hyperv/rndis_filter.c
+@@ -1273,6 +1273,8 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
+ 		netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
+ 				     NULL);
+ 		netvsc_napi_disable(nvchan);
++	} else {
++		atomic_inc(&nvscdev->open_chn_ok);
+ 	}
+ 
+ 	if (atomic_inc_return(&nvscdev->open_chn) == nvscdev->num_chn)
+@@ -1330,6 +1332,18 @@ int rndis_set_subchannel(struct net_device *ndev,
+ 	wait_event(nvdev->subchan_open,
+ 		   atomic_read(&nvdev->open_chn) == nvdev->num_chn);
+ 
++	/* Read OPEN results after observing the completion count. */
++	smp_rmb();
 +
 +	/*
-+	 * The attribute group only exists if vmbus_add_channel_kobj()
-+	 * completed successfully.  Removing it otherwise makes kernfs
-+	 * complain about every attribute in the group.
++	 * open_chn counts the sub channels netvsc_sc_open() was called for,
++	 * not the ones that opened.  If none opened, the device is gone.
 +	 */
-+	if (channel->kobj.state_in_sysfs)
-+		vmbus_remove_channel_attr_group(channel);
++	if (nvdev->num_chn > 1 && !atomic_read(&nvdev->open_chn_ok)) {
++		netdev_err(ndev, "no sub channel could be opened, device is gone\n");
++		return -ENODEV;
++	}
++
+ 	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
+ 		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
  
- 	kobject_put(&channel->kobj);
- }
-diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
-index c8330fffb..a873c0a83 100644
---- a/drivers/hv/vmbus_drv.c
-+++ b/drivers/hv/vmbus_drv.c
-@@ -2099,7 +2099,10 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
- 	ret = kobject_init_and_add(kobj, &vmbus_chan_ktype, NULL,
- 				   "%u", relid);
- 	if (ret) {
--		kobject_put(kobj);
-+		/*
-+		 * The channel reference is dropped by the caller's error
-+		 * handling path, which calls free_channel().
-+		 */
- 		return ret;
+@@ -1578,6 +1592,7 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
  	}
  
-@@ -2107,10 +2110,10 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
+ 	atomic_set(&net_device->open_chn, 1);
++	atomic_set(&net_device->open_chn_ok, 0);
+ 	vmbus_set_sc_create_callback(dev->channel, netvsc_sc_open);
  
- 	if (ret) {
- 		/*
--		 * The calling functions' error handling paths will cleanup the
--		 * empty channel directory.
-+		 * Remove the empty channel directory here; the channel
-+		 * reference is dropped by the caller's error handling path.
- 		 */
--		kobject_put(kobj);
-+		kobject_del(kobj);
- 		dev_err(device, "Unable to set up channel sysfs files\n");
- 		return ret;
- 	}
+ 	for (i = 1; i < net_device->num_chn; i++) {
+@@ -1592,6 +1607,7 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
+ 	for (i = 1; i < net_device->num_chn; i++)
+ 		netif_napi_add(net, &net_device->chan_table[i].napi,
+ 			       netvsc_poll);
++	net_device->num_napi = net_device->num_chn;
+ 
+ 	return net_device;
+ 
 -- 
 2.34.1
 
