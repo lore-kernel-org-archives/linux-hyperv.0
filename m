@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796623518;
-	b=rxHDaXr/D1/fkVA8fxXOxXR412fGZFCP5lZ1sWphhnEc/ZbWCrnMiXa2xR0BA+h32Moy
-	 Hp6JGiyjmIbiysyvDOVEUZaOSMXm5DmBbfDFn2ZTPUFUkBYcYOBaYflKwf4icqD/4WXpA
-	 Jla/IDOGISU9z4tBgsguqi4yLJ0nruKI6gdXCa9ld/SZ3iXNXXV8+uXHVbX5czU3CsNhp
-	 tjo/4ukGLVV83LErr62n7py+6gavNmPj+xkFHGIoAySlCUnv1q8L5wLrFWRwj8p4gI3IL
-	 4E+XNDGnoZ+Ca3dpDOHCm9XrFxDw7t2xtSEAMphr+fteDCfCh9TTk52optGtah5GlSQ==
+	b=C7uRE1QhX/mFxiX9e3UdDsoRo6EAo7MNjAcS1SNCXC4dVW3MQePpyldtqvahSg8hHvgY
+	 Yx9U0YIjqbjLfIFYBAy0bSB6hUyTUDw/eBGejvx4NIF7/sRnSys+gPqVjm1HQwK8bjoEQ
+	 8Ku3k47+kqSIOvtpVbY+xF1cX0rymjYXQxgJLhkc9h6rJlE0v4QkiqbkfFBKv4y+KrhvL
+	 HgFLlAMXkfDbfqKczm19ZCh6JoBuRSEKloVLlo+eExTz4PQMSwSBRNvT95k7VhnwmdDT0
+	 X3wYZY4gPfbFQMXJmvyc5EpB/RwPdVduTDHVnsmeo/jYwu8UsJ0NalAysUuU78qMMLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796623518;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5eN2lrQM7crTkiYcfoAQAVR1xC26S9Siq4j1PT6AdCo=;
-	b=xsC8+yNZvTD4x8LzO4R9MR4YRdJZNWJe91mSGQEVySi6hgtIvupMVQoOFizb+ivpdZ2c
-	 sS3jIJHl6djOVsz8ES6IXkV5GQNraV9rZt+H1GcmXkF51/0JOyzcwjDmEfXgrGcF797iQ
-	 RwssytvSWDoXTLajEIJRVcxJbqvuFh4F89HN/ZarbV8z/GnOv09jGtK36jIkhA66v1EAK
-	 0GeRmVozTqLV+JZytfPMUJYIH5VrqMeLZGKm0L3O23norva8sK50i6ztiJZpOlm+oD5IO
-	 HiNJIMcsgOgLi/azmOnk1HDiaKuX7DOp2FFMRLdQ4OSf+LtwUlCXn++BIM+UIW6hlLg==
+	bh=igSY8ZXaiP9z9HoLz5/7ikmK2CRZ8ajvdXGIHH1aLqY=;
+	b=gX+zkdQ3fPH7SlFA66vUGsSsyGFOx9XGPdbrWtX4USF14oUqKERpvTPBFIT387Ks53cc
+	 jX0Ki+D7hTnITvlXmKBy5woVgzxsxbh9D9VGC4VT5WoxFeMcLOyq9Iea6eR+G9tf/97xg
+	 pFeaq0VNNMv87cTYINNMIAbscyjng0ijRyjkYwGASpl/EV1USWOOOC0nW0SDPNBsKERHy
+	 rJZepKVRezQbs0CtexOFadKMQGbiIg8nfuKxI5UFtOB4ghAd/OUxTrUA5CohqAgVs4phv
+	 k7+7HA+CyWncIfIFednG9WgM4VVdDBqs/IAzcBDBmcHHliGF9AUXqPFJKPqwSNF2KSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kQ7RZarG;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Rbpkj6mA;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BD174606A682;
-	Mon,  7 Dec 2026 06:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD174606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B001606A699;
+	Mon,  7 Dec 2026 06:05:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B001606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=kQ7RZarG
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Rbpkj6mA
 Received: by linux.microsoft.com (Postfix, from userid 1173)
-	id D72E420B7186; Sun,  6 Dec 2026 22:05:14 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D72E420B7186
+	id 9D20E20B717A; Sun,  6 Dec 2026 22:05:12 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9D20E20B717A
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796623514;
-	bh=5eN2lrQM7crTkiYcfoAQAVR1xC26S9Siq4j1PT6AdCo=;
+	s=default; t=1796623512;
+	bh=igSY8ZXaiP9z9HoLz5/7ikmK2CRZ8ajvdXGIHH1aLqY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kQ7RZarGVQEfnujFy6aPoq0TaCvjj9ymHeUFzguD+eqdcmP8bVZmsuhLYD8iZsgoi
-	 uyEq3Zcfyw9qUHY++gG1gEp4RuFF1+XgEhCav0ogpNwbB9lnAFI0oah3qvqWJTQIEP
-	 lTCOr+7UCtMKz03ZpIwnmv4kPiTEf20PAbjpjIcY=
+	b=Rbpkj6mApdzSrANfiZM8I9XvRvoyOwEoTLrObo07c0aR1OEq5U91EUsoK/BN/2LfW
+	 2DOvKvXuB9z8c1txBoqiOC5nArD3sl9czIeQkmMZIgd9w7uWkXiSM+0CddtGp9aDk8
+	 yyxPtTJa5LnOvBMdIGZPhcsz/AQhf0UdtTOq+xBs=
 From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 To: linux-hyperv@vger.kernel.org,
 	netdev@vger.kernel.org,
@@ -56,9 +56,9 @@ To: linux-hyperv@vger.kernel.org,
 	gregkh@linuxfoundation.org,
 	kys@microsoft.com
 Cc: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 4/9] Drivers: hv: vmbus: allow rescind messages to be handled concurrently
-Date: Sun,  6 Dec 2026 22:05:04 -0800
-Message-ID: <20261207060510.511998-5-ernis@linux.microsoft.com>
+Subject: [PATCH 1/9] Drivers: hv: vmbus: fix double kobject_put() on the channel setup error path
+Date: Sun,  6 Dec 2026 22:05:01 -0800
+Message-ID: <20261207060510.511998-2-ernis@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207060510.511998-1-ernis@linux.microsoft.com>
 References: <20261207060510.511998-1-ernis@linux.microsoft.com>
@@ -73,42 +73,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A rescind worker can block on RTNL held by another NIC's probe. The
-probe may be waiting for an OPEN response that will never arrive after
-removal. If that NIC's rescind is queued behind the blocked worker on
-the same CPU, neither path can progress.
+vmbus_add_channel_kobj() drops the channel reference on failure, but its
+callers continue using the channel and release it again. A rescind
+during subchannel sysfs setup can expose this use-after-free and
+reference-count underflow.
 
-Create the rescind queue with WQ_UNBOUND and the default concurrency
-limit so these work items can run concurrently. Omit WQ_MEM_RECLAIM:
-removal flushes driver queues that are not reclaim-safe, and the rescind
-queue is not required for memory reclaim.
+Leave the reference to the caller's cleanup path. If
+sysfs_create_group() fails, remove the directory with kobject_del()
+without dropping the reference. Only remove channel attributes from
+free_channel() when the kobject is present in sysfs.
 
+Fixes: 8bc69f86328e ("Drivers: hv: vmbus: Fix memory leak in vmbus_add_channel_kobj")
 Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 ---
- drivers/hv/connection.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/hv/channel_mgmt.c |  9 ++++++++-
+ drivers/hv/vmbus_drv.c    | 11 +++++++----
+ 2 files changed, 15 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/hv/connection.c b/drivers/hv/connection.c
-index 818667ef9..ea6d74d34 100644
---- a/drivers/hv/connection.c
-+++ b/drivers/hv/connection.c
-@@ -199,8 +199,15 @@ int vmbus_connect(void)
- 		goto cleanup;
+diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
+index c42def04a..d7c91d890 100644
+--- a/drivers/hv/channel_mgmt.c
++++ b/drivers/hv/channel_mgmt.c
+@@ -377,7 +377,14 @@ static struct vmbus_channel *alloc_channel(void)
+ static void free_channel(struct vmbus_channel *channel)
+ {
+ 	tasklet_kill(&channel->callback_event);
+-	vmbus_remove_channel_attr_group(channel);
++
++	/*
++	 * The attribute group only exists if vmbus_add_channel_kobj()
++	 * completed successfully.  Removing it otherwise makes kernfs
++	 * complain about every attribute in the group.
++	 */
++	if (channel->kobj.state_in_sysfs)
++		vmbus_remove_channel_attr_group(channel);
+ 
+ 	kobject_put(&channel->kobj);
+ }
+diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
+index c8330fffb..a873c0a83 100644
+--- a/drivers/hv/vmbus_drv.c
++++ b/drivers/hv/vmbus_drv.c
+@@ -2099,7 +2099,10 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
+ 	ret = kobject_init_and_add(kobj, &vmbus_chan_ktype, NULL,
+ 				   "%u", relid);
+ 	if (ret) {
+-		kobject_put(kobj);
++		/*
++		 * The channel reference is dropped by the caller's error
++		 * handling path, which calls free_channel().
++		 */
+ 		return ret;
  	}
  
-+	/*
-+	 * Rescind messages for different devices must be able to make
-+	 * progress independently of each other, so this workqueue is
-+	 * created with an unbounded concurrency level rather than with
-+	 * create_workqueue(), which would limit it to one work item per
-+	 * CPU.  vmbus_onoffer_rescind() is safe to run concurrently.
-+	 */
- 	vmbus_connection.rescind_work_queue =
--		create_workqueue("hv_vmbus_rescind");
-+		alloc_workqueue("hv_vmbus_rescind", WQ_UNBOUND, 0);
- 	if (!vmbus_connection.rescind_work_queue) {
- 		ret = -ENOMEM;
- 		goto cleanup;
+@@ -2107,10 +2110,10 @@ int vmbus_add_channel_kobj(struct hv_device *dev, struct vmbus_channel *channel)
+ 
+ 	if (ret) {
+ 		/*
+-		 * The calling functions' error handling paths will cleanup the
+-		 * empty channel directory.
++		 * Remove the empty channel directory here; the channel
++		 * reference is dropped by the caller's error handling path.
+ 		 */
+-		kobject_put(kobj);
++		kobject_del(kobj);
+ 		dev_err(device, "Unable to set up channel sysfs files\n");
+ 		return ret;
+ 	}
 -- 
 2.34.1
 
