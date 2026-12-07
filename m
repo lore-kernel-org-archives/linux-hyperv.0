@@ -1,80 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610548;
-	b=Fib7frCdRHLLUCqpAgOi8byrl8Z/oeq4+52nKD0uCSs5CEGd4QLLkrz+HzfTt3MrPtU6
-	 L2l5TcgcTJ9mYMfay5t2o7F4qGLSXrE6meA1/pvk65zFlE1+3tepip0YCLGz2N0uEl5Jj
-	 4WWqjJMhRIId6Qs2GKs/5xmM5uegR4bFmhVgpAdkXiqb6KiuMz1dhK0DyOm7uYC6G4XrI
-	 vUBVD/A9QGwctOaSUdltNyL5HngkgRCtpU/lOPtidZiliZGTadCTewWHaFt6XnjBG7s0U
-	 mpVhPmfdpB9thy4T6T6QWNtDXKulMjXpX3sEh96MIdnTpfNYLhVQAL8wKoZfQpFFoxA==
+	t=1796618001;
+	b=lniOTNJcSJ4naxFjqYYdUNjN4R42ndHIgpSvoCJz0mo9y57NHMhcCydsO2iSeVRdS8O+
+	 //zhc2cs3VtLNOqf822GwQbh/dpA7q5UtMhlCKH6JhbkNVed/x65EhPrVzxCdt5u4uzHF
+	 J7+ZakAkAgIUYMXi0v9RpawIQPlRCifL5F3DMhQzAr7Ea/BnKROtfDygLfutrFp8rx9Hj
+	 /sJca4FdQCjKYgvMJwgsfpg6v/8AfI3f4wGVxQitpF6jF/fBRSbjL2qPa8GOKZ3INiRPR
+	 wXdePZBI3GGkVUSzImfm6nb0TmjAxC6+LdK4u26wrM4AZc/dhW3HcdoJfD3eO1RhR/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610548;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=Vc7cLtzCIbzeT1TC+URkGxuh2dvvnxgseJdP060YGrs=;
-	b=1kPTV++JxzHkdUnzHxNDbbpgMIeJmYNrGcdPHZZ7GfLRyXA1/0PP3VyYlmT64RHraA5c
-	 PUaAhU41IueCNl81v1b+D46ozRph+/R38Wi7Uc/tUMEpPqI5FcrOvGJO73KXXSkA5Ee5U
-	 a2PjSgC2hoaWmqZVY4ebHbxBOwe/UjVBLJgAmkY/FPSR+MhMNs0dZInLzXsqK8fRpQYxO
-	 mFBS0ZUDj1Q3MJsNaPEmi2isCYKCadZhoeC7yTDZaHENbI9201kXKfBWH6oJS+zANFUeA
-	 L7BqhNp486vgCDVUDcwHldCYS0t4y1t4tVUDu73rR5N2bL7H30Sasr5EPnw+2gSzt7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618001;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=ORIKpaKp2LyRTbQkvU5za7cT0bw63GpCJoaxtdq3dBY=;
+	b=WsQtnquBnMQwlWxhofc5LimfTUw4kqGo6mDTuaKRIIF7lVw9iGXtwRG1MjfOMdnP+jE9
+	 l85KsxJ6RF/Kd9hj0vFuASfUsFIXvbSkPSKgd7GW5LqAHbH527EfI5wgixgCD57GSarjo
+	 THP2vrYujt6UpQrKUOly/UAsQwphRQoU6ly7IFTvMqzdW94AMNIDC9f1fxonge66f6Sr+
+	 S0Fgm4jbljieYu9sLJxMBmTAzQz5ezDXaN2tsH0zXUH7uBb5sma4ldnp7ABQy0usV9OYO
+	 k3mApVy1oHAASnWMuV02fLZOZld00eWUchbLikgkPpA4cKNpOHI4dQmq+CuLs+oDXbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="W7BO/Rjz";
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VTHDhifV;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DEB7606A69D;
-	Mon,  7 Dec 2026 02:29:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DEB7606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DE666606A339;
+	Mon,  7 Dec 2026 04:33:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE666606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=W7BO/Rjz
-Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 397BE20B7185;
-	Sun,  6 Dec 2026 18:29:05 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 397BE20B7185
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VTHDhifV
+Received: from [10.95.64.55] (unknown [52.172.102.187])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 246C620B7178;
+	Sun,  6 Dec 2026 20:33:13 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 246C620B7178
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796610546;
-	bh=Vc7cLtzCIbzeT1TC+URkGxuh2dvvnxgseJdP060YGrs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=W7BO/RjzSSOknpZD47Ajxknwuwp/77AQBwIE3NzMkCxQTi6JsFcCJxmO/oD3U9LoF
-	 BJzw4f2aHp7NrRS9JjgvD7goZsYMT+0O6IMVXJqGFA6p4pguzVYA89CQ3cX7SEmggJ
-	 GmploknMyb31iTVzukPdxGR2XOJcEW77ix+ZVrJU=
-From: Wei Hu <weh@linux.microsoft.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: longli@kernel.org,
-	kotaranov@microsoft.com,
-	kuba@kernel.org,
-	davem@davemloft.net,
-	pabeni@redhat.com,
-	edumazet@google.com,
-	andrew+netdev@lunn.ch,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	shradhagupta@linux.microsoft.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	stephen@networkplumber.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	gargaditya@linux.microsoft.com,
-	kees+treewide@kernel.org,
-	kees@kernel.org,
-	mawasthi@linux.microsoft.com,
-	weh@microsoft.com,
-	edumazet@kernel.org
-Subject: Re: [PATCH net-next v13 5/5] net: mana: use the reported HWC queue depth
-Date: Mon,  7 Dec 2026 02:29:01 +0000
-Message-ID: <20261207014110.hwc-v13-sashiko-p5.weh@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179644540466.3146.14682429380154028120@kernel.org>
-References: <hwc-v13.ab4ca86c3bf24a51ad8a84cc8a0220d1.5@linux.microsoft.com> <179644540466.3146.14682429380154028120@kernel.org>
+	s=default; t=1796617998;
+	bh=ORIKpaKp2LyRTbQkvU5za7cT0bw63GpCJoaxtdq3dBY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VTHDhifVZr4hXJyaFWL6Va4SuLDalPilVz07Lo+7vcBu4zrxzJ4zsadlQn/owyiM1
+	 5tRoEb/eahiWqkQ7HHDFmKkf6lPJfFvqfGEi0l/NpzcoOc4dlLRJRFaDGgN0/Lvj02
+	 9eCnguOKe9wnbdNOacnsa/T4ENYumgiZobhsTNR8=
+Message-ID: <762d0243-ec02-4049-96ca-27f0cc6fec8c@linux.microsoft.com>
+Date: Mon, 7 Dec 2026 10:03:11 +0530
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -84,30 +53,43 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mshv_vtl: Add a per-CPU transition statistics ioctl
+To: vdso@mailbox.org
+Cc: hargar@linux.microsoft.com, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, mhklinux@outlook.com, muislam@microsoft.com,
+ ssengar@linux.microsoft.com, anbelski@linux.microsoft.com,
+ linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, corbet@lwn.net, decui@microsoft.com,
+ wei.liu@kernel.org, haiyangz@microsoft.com
+References: <20261203054302.3544702-1-namjain@linux.microsoft.com>
+ <580714666.62719.1796457238593@app.mailbox.org>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <580714666.62719.1796457238593@app.mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 5, 2026, netdev-bot+sashiko@kernel.org wrote:
-> Does this now fail the whole probe on the depth-one bootstrap
-> channel?
 
-Yes. In v13 a missing or zero initial depth or message size returns
--EPROTO before the driver even tests the bootstrap channel. Upstream
-does not require those reports to try depth one. I've fixed this in
-the v14 respin.
 
-An incomplete initial report now skips the depth upgrade and tests the
-existing channel. A missing size uses the allocated bootstrap buffer
-size in that direction only. For example, if MAX_REQUEST is absent but
-MAX_RESPONSE is 1024, the VF can receive up to its 4 KiB buffer size,
-but it still cannot send more than 1024 bytes. If the bootstrap test
-fails, its error is returned and the channel is not published. Checks
-on a rebuilt channel are unchanged.
+On 12/5/2026 1:23 PM, vdso@mailbox.org wrote:
+> Hi Naman,
+> 
+> I do remember num_vtl0_transitions was shared through a /proc-based interface
+> but maybe that part wasn't upstreamed. The new interface is above and beyond
+> that by any measure.
+> 
+> LGTM.
+> 
+> Signed-off-by: Roman Kisel <vdso@mailbox.org>
 
-The host regression reproduced the rejection on the submitted v13 and
-passed on v14, including the asymmetric case above and an injected
-bootstrap test failure. This was not a hardware test.
+Hi Roman,
+Thanks for reviewing. Yes, there were couple of challenges in
+upstreaming that interface, so we had to move to this new approach.
 
-Thanks,
-Wei
+Would you mind sharing your review on v3 please. I had to solve AI
+review comments on this one.
 
-pw-bot: cr
+Regards,
+Naman
+
