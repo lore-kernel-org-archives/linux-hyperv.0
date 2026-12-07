@@ -1,69 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622526;
-	b=qMBAAPOkfWWw+1Lb8Qrs2AZ+emPZwMxFDYKYWmNCSaDqkCMDvwS9YfiQbcey2c+tJJce
-	 GAjr3FBzGxJw+2J8fWMQXrjjWVIclaJXNQPAS8ZcwO4Mo8TS72/z+WSDmuFfvxGxrgNCD
-	 DO8pm7eHBy5c2OOueDO1HTPcdnlz1hbNKAG7zFd/1wCEqXPB0jj/cwimyQxOBL4vnPO0w
-	 iYjJ6NfAkZbiqLlQV9SVlJMFtLlQDdTKVZb+H/6jz8JHz5ud4FSrMRYTkhn4BjDdqoV1v
-	 BTpQhLuS7dr619d0b1NkMQUv5KzoJzntFKU7lBoOWngaVIKT2xOwka+Wo6KU/dlkttA==
+	t=1796622571;
+	b=A8MmS0hrtmxonBkjfUoCDmkRsK7+rx+VCm+ra8LJYCzusE6VimeqHdd5F855pAGdG6Lt
+	 Ijm/TJOzg3kx0qIAA6fWsP68FDJ+PJuLe47wbbzjcaklCo8gYg7spLe7JyF0C1PlvVhBe
+	 PpuHfrVcfJIErnZoNik69uDTBsJmVgJqlcEUOhmzQL7n2OGhp8IkYKTVc98F29Sm0RgSb
+	 cfNoEBNePQxHDRcw+BabHIN5n6kNhuoQhCkJ/taY1q87bbvhkA5pLJDyGfdnq3aUNLpRt
+	 bq/256h/VZ3KzXYG9bJohTF6mbMkq0fEdZpxTdJKG8w7bqYcIlOYeSuudyQrvX9lr5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622526;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=j0+TwDGWTb3ywMo6/MhLYCkQ9kum9qYK3XXXlHz49GA=;
-	b=C9+BA9SPPkK7a+WhREeROnnTde53psRj80rqYBOd+c2PEmP4odDuSGEoDc0RU5m0+wkg
-	 zwSw3xBUzTG+3ao3TnQOFMc73Kpc8w7BtNhxJuEGdXNhsXTPscx6DD66mVKldUzGsU+bU
-	 ka0GP65ZUjjcNFP0CXrhxbqY1uICWR7f+MQ3tudbbUqpE4NlHx4xn3szUsatO4STkxb3H
-	 sde5KYmctoTe1bUUp6ojVeHz6ORo+Py7CrWgpT+2EYKfUwTsgLIDcpEgwOdMnhY2QC5YX
-	 PqB7IF5sPxYMJtjXtGb4dRI+yuvaKcQZXxLC4MjK5xjamo0Xo+lrFVK7pCjdkODMKcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622571;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YZhuEiS2kHe3Qhnj6N7MlKgQyorAdOpzaYG2sbtcHVk=;
+	b=nUlnPz+hyMkMw8EvQT3guBneBJsT7dxxz2wpPjwemCnCzFDzvDV015FYuMd2wfHQWIbJ
+	 NdHDNPjgjRzNmCsTLTLO0cYagjyNNgxDHYXBgtTJ/4l2R+S2RQNbXbfAVzvBNFA0opYkz
+	 61p3e2dYlw418Hq909fg7x5MDsJ7Slr5ptE289K35pdaw5TIGg6oMVIJ07Gh85s5/RnM6
+	 1zIShdBVGHz7/0aufB6ebWo3dae1izXIdZGDbyTwYA1fc4B7zs6Q/J25Wt/PcbzQif2Oj
+	 zqZ9gTkcWOnptxAUpAjDHBvYFUkvVpBhT2SmVFzl+Mf42rMUp9lWkVn/HF9RqdgUsvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=m0ivYsdg;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V8wJsqdZ;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A634606A31D;
-	Mon,  7 Dec 2026 05:48:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A634606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BC4D606A31F;
+	Mon,  7 Dec 2026 05:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC4D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=m0ivYsdg
-Received: from kali.mshome.net (unknown [4.213.232.16])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 27CD320B7179;
-	Sun,  6 Dec 2026 21:48:38 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 27CD320B7179
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V8wJsqdZ
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id 29CCD20B7186; Sun,  6 Dec 2026 21:49:29 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 29CCD20B7186
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796622523;
-	bh=j0+TwDGWTb3ywMo6/MhLYCkQ9kum9qYK3XXXlHz49GA=;
-	h=From:To:Subject:Date:From;
-	b=m0ivYsdg6NLpTNXJkTtONw8Sl0DDqalzX0YbBbsttPpJ3kRZAz/NCXow7nhNch2yB
-	 6OX4Sua1xpQc6C4tvcUtC4xGMSVo0PtsB9+BpFmqkXmEQ6HLKYeeBD/WPpIWiQwQKS
-	 MuUfw5QXzHqvXxyzArh2ptvdlssFQTCMTeBsQ2R8=
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-To: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	kotaranov@microsoft.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	gargaditya@linux.microsoft.com,
-	mawasthi@linux.microsoft.com,
-	leitao@debian.org,
-	linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Subject: [PATCH net-next v2] net: mana: Add CQE polling as first level TX timeout recovery
-Date: Sun,  6 Dec 2026 23:48:20 -0600
-Message-ID: <20261207054831.3262209-1-sahilchandna@linux.microsoft.com>
-X-Mailer: git-send-email 2.53.0
+	s=default; t=1796622569;
+	bh=YZhuEiS2kHe3Qhnj6N7MlKgQyorAdOpzaYG2sbtcHVk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=V8wJsqdZpCd4swMbKQ+S78dd1dwxRGwRZYbGzIblUxZKyddRgCEEUwEZNyLxkxaMj
+	 kX7wAjcYgMEqLG5GeXuddba9U3NER3G5c1KchncWw1VKTlOnySElRKYeBBy+TT4XMJ
+	 BIfex5t081OIHSjB0EtuWIIHKnjlnt8W0FQ0555w=
+Date: Sun, 6 Dec 2026 21:49:29 -0800
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: Jesper Dangaard Brouer <hawk@kernel.org>
+Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
+	bpf@vger.kernel.org, "K . Y . Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
+Message-ID: <axZI6S6yBP8bgOGS@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
+ <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -73,163 +69,168 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <58dfd816-19ab-4340-a8b1-646405b07609@kernel.org>
 
-The current mana_tx_timeout() handler unconditionally schedules a full
-port queue reset (detach/attach) whenever the TX watchdog fires. This is
-unnecessary for transient stall scenarios where the TX completions are
-already in the TX CQ and only the notification for that CQ did not reach
-the driver, for example, because the CQ was not re-armed.
+On Fri, Dec 04, 2026 at 11:47:35AM +0100, Jesper Dangaard Brouer wrote:
+> 
+> 
+> On 12/3/26 12:30, Shradha Gupta wrote:
+> > XDP programs attached to a MANA netdevice currently cannot access the
+> > receive RSS hash or its protocol type. They must either recompute the
+> > hash or operate without metadata that the hardware has already
+> > provided.
+> > 
+> > Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
+> > programs can use the same receive-hash information as the skb path.
+> > Keep the hash value packet-local for coalesced receive completions, and
+> > decode the NDIS hash-type bitmask with protocol-specific L4 types
+> > taking precedence over L3-only types. Return -ENODATA when no
+> > recognized hash type is present.
+> > 
+> > Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
+> > Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+> > ---
+> >   .../net/ethernet/microsoft/mana/mana_bpf.c    | 48 +++++++++++++++++++
+> >   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 +++--
+> >   include/net/mana/mana.h                       |  7 +++
+> >   3 files changed, 63 insertions(+), 3 deletions(-)
+> > 
+> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> > index 494267b30..5aec18b19 100644
+> > --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> > +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> > @@ -10,6 +10,54 @@
+> >   #include <net/mana/mana.h>
+> > +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
+> > +{
+> > +	if (hash_type & NDIS_HASH_TCP_IPV4)
+> > +		return XDP_RSS_TYPE_L4_IPV4_TCP;
+> > +	if (hash_type & NDIS_HASH_UDP_IPV4)
+> > +		return XDP_RSS_TYPE_L4_IPV4_UDP;
+> > +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
+> > +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
+> > +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
+> > +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
+> > +	if (hash_type & NDIS_HASH_TCP_IPV6)
+> > +		return XDP_RSS_TYPE_L4_IPV6_TCP;
+> > +	if (hash_type & NDIS_HASH_UDP_IPV6)
+> > +		return XDP_RSS_TYPE_L4_IPV6_UDP;
+> > +	if (hash_type & NDIS_HASH_IPV4)
+> > +		return XDP_RSS_TYPE_L3_IPV4;
+> > +	if (hash_type & NDIS_HASH_IPV6)
+> > +		return XDP_RSS_TYPE_L3_IPV6;
+> > +	if (hash_type & NDIS_HASH_IPV6_EX)
+> > +		return XDP_RSS_TYPE_L3_IPV6_EX;
+> 
+> Why does NDIS_HASH_IPV6 take precedence over NDIS_HASH_IPV6_EX?
+> 
+> Especially when above NDIS_HASH_TCP_IPV6_EX takes precedence over
+> NDIS_HASH_TCP_IPV6.
+> 
+> Other drivers have a lookup table to avoid this kind of if-statements,
+> but I assume you have some good reason for not doing a lookup table(?)
+> 
+> --Jesper
+>
 
-Implement a graduated recovery approach: on a queue's first TX timeout
-(or when its previous timeout was more than 2 * watchdog_timeo ago, 30
-seconds for MANA), schedule NAPI on the stalled queue's TX CQ. This
-triggers mana_poll_tx_cq() through the normal NAPI path, processing any
-pending completions and recovering the queue without a queue reset.
-This polling drains TX CQ once, but does not recover lost MSI-X
-on parent EQ.
+Hi Jesper,
 
-If any subsequent TX timeout fires on the queue within 2 * watchdog_timeo
-of the previous one, or in case multiple queues are stalled, escalate to
-existing port-level detach/attach reset as the CQE poll did not recover
-the queue.
+You are right, _EX type should take precedence.
+I will fix the ordering and send out a v2
 
-Add a tx_timeout_cqe_poll ethtool counter for the number of CQ polls.
-
-Co-developed-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
-Signed-off-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
-Signed-off-by: Sahil Chandna <sahilchandna@linux.microsoft.com>
----
-Changes in v2:
-- Track last_tx_timeout per queue and use 2 * watchdog_timeo instead of
-  2 minutes.
-- Escalate to port reset when multiple TX queues are stalled.
-- Clarify commit message on per-CQ notification vs lost EQ MSI-X.
-
-v1: https://lore.kernel.org/all/20261112105752.978446-1-sahilchandna@linux.microsoft.com/
-
- drivers/net/ethernet/microsoft/mana/mana_en.c | 60 +++++++++++++++++--
- .../ethernet/microsoft/mana/mana_ethtool.c    |  2 +
- include/net/mana/mana.h                       |  2 +
- 3 files changed, 60 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index 95bf153c3e1a..7c08a49ae9f4 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -959,11 +959,37 @@ static int mana_change_mtu(struct net_device *ndev, int new_mtu)
- 	return err;
- }
-
-+static bool mana_tx_multi_queue_stalled(struct net_device *netdev)
-+{
-+	struct mana_port_context *apc = netdev_priv(netdev);
-+	bool queue_stalled = false;
-+	struct netdev_queue *nq;
-+	unsigned int i;
-+
-+	for (i = 0; i < apc->num_queues; i++) {
-+		nq = netdev_get_tx_queue(netdev, i);
-+
-+		if (!netif_xmit_stopped(nq) ||
-+		    !time_after(jiffies, READ_ONCE(nq->trans_start) +
-+					 netdev->watchdog_timeo))
-+			continue;
-+
-+		if (queue_stalled)
-+			return true;
-+
-+		queue_stalled = true;
-+	}
-+
-+	return false;
-+}
-+
- static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
- {
- 	struct mana_port_context *apc = netdev_priv(netdev);
- 	struct mana_context *ac = apc->ac;
- 	struct gdma_context *gc = ac->gdma_dev->gdma_context;
-+	struct mana_tx_qp *tx_qp;
-+	unsigned long last;
-
- 	/* Debug knob for bringup/qualification: when set, log the timeout and
- 	 * skip the reset so the failing state is preserved for telemetry.
-@@ -980,11 +1006,37 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
- 	if (test_bit(GC_IN_SERVICE, &gc->flags))
- 		return;
-
--	/* Note: If there are pending queue reset work for this port(apc),
--	 * subsequent request queued up from here are ignored. This is because
--	 * we are using the same work instance per port(apc).
-+	if (!apc->port_is_up)
-+		return;
-+
-+	tx_qp = apc->tx_qp[txqueue];
-+	last = READ_ONCE(tx_qp->txq.last_tx_timeout);
-+	WRITE_ONCE(tx_qp->txq.last_tx_timeout, jiffies);
-+
-+	/* If more than one queue is stalled or if particular queue has been
-+	 * stalled again in less than 2 * timeout, progress to port level
-+	 * reset recovery.
-+	 */
-+	if (mana_tx_multi_queue_stalled(netdev) ||
-+	    (last && time_before_eq(jiffies, last +
-+	     2 * netdev->watchdog_timeo))) {
-+		/* Note: If there are pending queue reset work for this
-+		 * port(apc), subsequent request queued up from here are
-+		 * ignored. This is because we are using the same work
-+		 * instance per port(apc).
-+		 */
-+		queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
-+		return;
-+	}
-+
-+	/* First time timeout, or the previous one was 2 * timeout ago: try
-+	 * to recover by polling the TX CQ for completions before escalating to
-+	 * a port level reset.
- 	 */
--	queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
-+	apc->eth_stats.tx_timeout_cqe_poll++;
-+	netdev_info(netdev,
-+		    "TX timeout on queue %u: polling TX CQ\n", txqueue);
-+	napi_schedule(&tx_qp->tx_cq.napi);
- }
-
- static int mana_shaper_set(struct net_shaper_binding *binding,
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
-index 96aabf7a8f08..5de2f2ae3969 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
-@@ -22,6 +22,8 @@ static const struct mana_stats_desc mana_eth_stats[] = {
- 				       tx_linear_pkt_cnt)},
- 	{"rx_cqe_unknown_type", offsetof(struct mana_ethtool_stats,
- 					rx_cqe_unknown_type)},
-+	{"tx_timeout_cqe_poll", offsetof(struct mana_ethtool_stats,
-+					tx_timeout_cqe_poll)},
- };
-
- static const struct mana_stats_desc mana_hc_stats[] = {
-diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-index 84afc4199e87..2e72cfc3ff8a 100644
---- a/include/net/mana/mana.h
-+++ b/include/net/mana/mana.h
-@@ -148,6 +148,7 @@ struct mana_txq {
- 	bool napi_initialized;
-
- 	struct mana_stats_tx stats;
-+	unsigned long last_tx_timeout;
- };
-
- /* skb data and frags dma mappings */
-@@ -452,6 +453,7 @@ struct mana_tx_qp {
- struct mana_ethtool_stats {
- 	u64 stop_queue;
- 	u64 wake_queue;
-+	u64 tx_timeout_cqe_poll;
- 	u64 tx_cqe_err;
- 	u64 tx_cqe_unknown_type;
- 	u64 tx_linear_pkt_cnt;
---
-2.53.0
-
+Thanks,
+Shradha.
+ 
+> > +
+> > +	return XDP_RSS_TYPE_NONE;
+> > +}
+> > +
+> > +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
+> > +			    enum xdp_rss_hash_type *rss_type)
+> > +{
+> > +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
+> > +	enum xdp_rss_hash_type hash_type;
+> > +
+> > +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
+> > +	    !mxdp->cqe->rx_hashtype)
+> > +		return -ENODATA;
+> > +
+> > +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
+> > +	if (hash_type == XDP_RSS_TYPE_NONE)
+> > +		return -ENODATA;
+> > +
+> > +	*hash = mxdp->pkt_hash;
+> > +	*rss_type = hash_type;
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
+> > +	.xmo_rx_hash		= mana_xdp_rx_hash,
+> > +};
+> > +
+> >   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
+> >   {
+> >   	u16 txq_idx = skb_get_queue_mapping(skb);
+> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > index 95bf153c3..6bfc3cff1 100644
+> > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+> >   	struct net_device *ndev = rxq->ndev;
+> >   	u16 rxq_idx = rxq->rxq_idx;
+> >   	struct napi_struct *napi;
+> > -	struct xdp_buff xdp = {};
+> > +	struct mana_xdp_buff mxdp = {
+> > +		.cqe = cqe,
+> > +		.pkt_hash = pkt_hash,
+> > +	};
+> > +	struct xdp_buff *xdp = &mxdp.xdp;
+> >   	struct sk_buff *skb;
+> >   	u32 act;
+> > @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+> >   		return;
+> >   	}
+> > -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
+> > +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
+> >   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
+> >   		return;
+> > @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+> >   	if (act != XDP_PASS && act != XDP_TX)
+> >   		goto drop_xdp;
+> > -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
+> > +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
+> >   	if (!skb)
+> >   		goto drop;
+> > @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+> >   	ndev->netdev_ops = &mana_devops;
+> >   	ndev->ethtool_ops = &mana_ethtool_ops;
+> > +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
+> >   	ndev->mtu = ETH_DATA_LEN;
+> >   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+> >   	ndev->min_mtu = ETH_MIN_MTU;
+> > diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+> > index 84afc4199..1085266e3 100644
+> > --- a/include/net/mana/mana.h
+> > +++ b/include/net/mana/mana.h
+> > @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
+> >   	u32 rx_wqe_offset;
+> >   }; /* HW DATA */
+> > +struct mana_xdp_buff {
+> > +	struct xdp_buff xdp;
+> > +	const struct mana_rxcomp_oob *cqe;
+> > +	u32 pkt_hash;
+> > +};
+> > +
+> >   struct mana_tx_comp_oob {
+> >   	struct mana_cqe_header cqe_hdr;
+> > @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
+> >   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
+> >   extern const struct ethtool_ops mana_ethtool_ops;
+> > +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
+> >   extern struct dentry *mana_debugfs_root;
+> >   /* A CQ can be created not associated with any EQ */
+> > 
+> > base-commit: ed3135d0881a926de56a7f490dea3d51698ba118
