@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647523;
-	b=soQ53mA3yidv8HkKv16VAqK1F+GsJx5/OJbIZOTKusS7I4azD3CTjsyKNr6UFLkzTqSC
-	 DkPju8ijfodE7GqgOuBDnKllh24jmDbpbnZOESigjoDgivoe/aP3v+cjzCJ1N82wOuJSZ
-	 fYgLftZrTSIe2kPtAYFIcLpPVpdjr0i1HwHJCurwXvywO1PcD8MKNWWqXDLFPfV9p+lue
-	 mPLW+EWlhHs+XxuQDDAz4Z+0D1pKuCUKc3lq3pJCW5EkA4uUWYZYvP08g39Huz1AwA3eG
-	 pB45HtINCzBmIeXr5WB+72L6ES4ApVnOxSyusqRWGYJXVvdK9VOHiheQTE4DZNVp7BQ==
+	t=1796649618;
+	b=hXysLmjhnBTe+BGYNnHze9/7aPNG2yzPOAHgMaBvDPiH7Cjxvy2Dlrv541OOkX3KKr4N
+	 H3ODOJ9K1L+uk4epE7xU4o3vQ+1MXyi8vUdTp+C2AuA94tb7UhQyJAyOf5hKfLI0ia8tD
+	 pJllorpp8pwHMvAj1C5VWZ/Tal4ks0MdB3x66LYvc4kEosZyJUD+z3SLsHy6gs5T4JPOM
+	 V/p7eX4UJZqzOO5YO6tWOL7u0QnIUTa2dhW6TZpfdwFtQYyQj1inS1bhJrmvG9aHUhhNq
+	 OLQN+b010Y/ZJrPd9Y3elPRushnxMxGxZTj06VV5lVeJUX6QV8v8yDKf+o0T/NfmbBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649618;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=L0jJ+Arh2YjKvBypx60tLGQKdh6UdnsdbEUmhdSoHpU=;
-	b=HkKWdyFbD7l2Q396qVpY/fezKnaKJtBp41ugaNsS5QkwBAu1Mtav618iZON1GSLgaW/d
-	 iSdGw48GHLpKvdsFNl0Q4tA6bEbp0DntlKEYSrhxqww2B+SEMHYewGZovdNztuqfXcFFH
-	 fUAelyxf59ESytbIDBusRv5OA95dzq9wzDimaSdHpaqHLP8FYNZxi7R+SSlW7PumIoG4q
-	 UlEK53wwAyo6itx5gKlAbYqOOpIDaZVnOK5Tfb1cu7NsIRoOYUQnkIIMUXGXef24EQxGJ
-	 Q0iHs7Esk553ia/ojzrCwestLidkorF6XrODYFJqaZkPKP1rrIF31SUiU/nz6KzU9QA==
+	bh=QmVMAeUkgIQ38diZn8oJ7dHBZh1WiO8gaiQaRE7DpVo=;
+	b=AvfMhBkY6HWZNC1dBvabP0LSmMrIVJmwyxnV/F/akWvLeeQqfqr4SPDHq11JjyEGYCle
+	 6oW5kDkD0b9hsp4N17mGfKA/MbMsYJdlTUlA6iKMHKIn0uweZpLoTn1UYRHrlSTjkhUcm
+	 MAN/vFD3wZmqJKPg/lXHWeTRvRneWzlkv6ep/nCAXrirHZ3ZEcJBKHTFax2FwekrtNi0s
+	 B0zFTJxNqQ66IyluAcJAqB8780S0oRQKQatDfIdGntz2DCkliTUZcJ13cB2crcw2fTnX/
+	 qQFVzcOjHKHDIBrDj/LA0CUNtZTrlNUwqyi9LcMwhxrl3X6tFuDzeqpo+HWH3zcbgiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B93fb017;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N+gaX/v4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F1A606A32F;
-	Mon,  7 Dec 2026 12:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE0D9606A31D;
+	Mon,  7 Dec 2026 13:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B93fb017
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A6A91F0093B;
-	Mon,  7 Dec 2026 12:45:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+gaX/v4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3012D1F00936;
+	Mon,  7 Dec 2026 13:20:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796647523;
-	bh=L0jJ+Arh2YjKvBypx60tLGQKdh6UdnsdbEUmhdSoHpU=;
+	s=k20260515; t=1796649618;
+	bh=QmVMAeUkgIQ38diZn8oJ7dHBZh1WiO8gaiQaRE7DpVo=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=B93fb017e9fV+dQ9gqcD90V+Npw4ZvJKhECL+MJodBL6tTHnQYZKVb/T5rX2GB5S0
-	 yal97OZh7UKBYfy8QjhY591suO92Qj150SpBhbLp1W5Kswg8eY5x4184CeItawl3nM
-	 x0TTu3LU504wS4afrSfgWJuMCWI4BCyFWo6+raTljo4LEwB8Ur8Duv/e/PGkFY0+Os
-	 ruCIkcC7NgHAKkwaOqu5W/luaUa6TXWbmo4KzjAxooulyH4k3Cs6WI1UTf031mFOVf
-	 8L7pvMgXp/A/ZCPqHJpAS+CAgjvoxWgMYVwyhmlLSzq/YKpaVfFDaBvGh1EYNlpKLv
-	 RAfIuiH+TPfJA==
+	b=N+gaX/v4IFwPUcXeDd+t2oe3D84YqBOuHYhBab/cP4ipeNd/9JjqwFe6V/qq/lPDV
+	 hwQFkYDiZMtVHRet5D6NLuzkRkVjGXN3QHv0edl++woEbi3t5h/ZHV7iMEvnPnjwJD
+	 J3P45CJu21jB9Rw8Nkkjuu1h7zfzrKtLxMnbDK93Lfx3zQaw403Pf2vGK+sj8eIPI6
+	 mb7mM+d/POM/1r6rgV0cxmEz1KdFOiszZsaUHOLQVs0xdwX/u0XPtB5GZVlWjvPxJL
+	 lQFNyptQs5U4fuE067NiZAlMTpcb8j8h6llA5OIFwla9615a4qQVJQy4BvAoY9cotR
+	 h6Vgzm9L/izlQ==
 From: Hamza Mahfooz <hamza@kernel.org>
-To: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
- corbet@lwn.net, Naman Jain <namjain@linux.microsoft.com>
-Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mhklinux@outlook.com, 
- romank@linux.microsoft.com, skinsburskii@linux.microsoft.com, 
- muislam@microsoft.com, anbelski@linux.microsoft.com, 
- linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, hargar@linux.microsoft.com, 
- ssengar@linux.microsoft.com
-In-Reply-To: <20261203112422.52576-1-namjain@linux.microsoft.com>
-References: <20261203112422.52576-1-namjain@linux.microsoft.com>
-Subject: Re: [PATCH v3] mshv_vtl: Add a per-CPU transition statistics ioctl
-Message-Id: <179664752207.457364.16677429755393573176.b4-ty@b4>
-Date: Mon, 07 Dec 2026 07:45:22 -0500
+To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Dexuan Cui <decui@microsoft.com>, 
+ Andrey Misiurov <amisiurov@cloudlinux.com>
+Cc: Michael Kelley <mhklinux@outlook.com>, linux-hyperv@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261104203049.1031148-1-amisiurov@cloudlinux.com>
+References: <20261104203049.1031148-1-amisiurov@cloudlinux.com>
+Subject: Re: [PATCH] Drivers: hv: util: Fix transport teardown on
+ util_probe() failure
+Message-Id: <179664961809.485979.1135782965071681115.b4-ty@b4>
+Date: Mon, 07 Dec 2026 08:20:18 -0500
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -68,24 +66,24 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Thu, 03 Dec 2026 11:24:22 +0000, Naman Jain wrote:
-> The VTL driver does not expose per-CPU transition counts or timing.
-> This information is important to track number of VTL transitions based
-> on the use-case, debug issues where a VP gets stuck in VTL2 etc.
-> It is needed in production, where debugfs and tracing are not enabled.
-> Add MSHV_GET_VTL_STATS IOCTL so userspace can query them and print this
-> information periodically or on error handling paths. Report switch
-> counts in each direction, the latest timestamps, and total and maximum
-> interval durations. Include the last observed state so userspace
-> can calculate the age of an unfinished interval. These are elapsed times,
-> not exclusive CPU execution times.
+On Wed, 04 Nov 2026 21:30:49 +0100, Andrey Misiurov wrote:
+> Commit 07a756a49f4b ("Drivers: hv: util: Avoid accessing a ringbuffer
+> not initialized yet") moved the creation of the KVP and VSS transports
+> after vmbus_open(). util_probe() still calls srv->util_deinit() when
+> vmbus_open() or util_init_transport() fails, and hv_kvp_deinit() and
+> hv_vss_deinit() destroy hvt unconditionally.
+> 
+> On the first probe, or when hvutil_transport_init() has failed, hvt is
+> NULL and hvutil_transport_destroy() dereferences it.  After an unbind,
+> hvt still points to the transport freed by util_remove(), so a failed
+> re-probe frees it a second time.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] mshv_vtl: Add a per-CPU transition statistics ioctl
-      https://git.kernel.org/hyperv/linux/c/2218f28a6552
+[1/1] Drivers: hv: util: Fix transport teardown on util_probe() failure
+      https://git.kernel.org/hyperv/linux/c/ee553219316d
 
 Best regards,
 -- 
