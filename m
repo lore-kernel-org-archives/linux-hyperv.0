@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796623526;
-	b=BSrcp790hWTgawPQTYhm3oM/aSdrr8bc5dv2Uoy72UGktPPzXpM0yEsS/ON6oPd41Gjf
-	 Br5gEXGce8A2eDo1TBnd1JPcaRfXylb190Ss8pFroV7KUsx3LzBahVhhZgUwmC1cjcm5d
-	 ewIvlgYdzlKHdhmnVAOwdtMZoaRzfdeAnYwUK+dtndzFhrQ599Li3Mwepv0CDpxeb6UNT
-	 43O+OQPmC8Bt4Vuf3EYQ1GnahK3GH8rjONFp8ZwsnZb24/+t9jqAVAv1cNuADmqNcoC35
-	 p8FHSnjh/U2Cuh5Y69chFPBz1PhHmT6s3TAV/iAIus8BI0yAfUMh9q3/nBG+3mhixPQ==
+	t=1796623527;
+	b=HMznLKtyrUxe2UEHCHne9jHF22F3EM9clj6LifZdK3d6qjZOOhat595kAe8LHkQdZLm/
+	 pOn3/xPhVkmMiCLrT3WR6uAkqFGMp1p6j2xTgIBFQTzoXYWM2sK0HZeiX6y3ekV6I+RWb
+	 OoC6QiPXP7JL1n1Jg3K6YXKp2sOfwd3E/5MRzBwQxIG/ClQ/orIK4vTozrhk6udc/Zfzp
+	 ZxegEh92Ecn7jo1R1MsyLN7Ka06IfTC5QbtSS7Rv2H6kSXKILNZehfZaAlZqa09oa3j7W
+	 sbFQRzPDVMVexyaGPKaAWY1/qNd5BaRYPhQS7g2hW8Z5Mskio94/EPBADp5q4vmJyNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796623526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623527;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pRbLxyiA30fEfozaLPeoVC/vUCiLz2/acA6fa4HRN84=;
-	b=heD6QwU6xWW3hCZVaUIVxZz/Bm82SQcIalTSkJB4ngEOc2mEeyZqxlEdWUU5DdnXnbkJ
-	 dG2w2kQSFEADi9Dh9GjbTLI520LsYRmRF/iKCEokJ/CkrHHyxSg8fJ6D/EVcpTDhi+Vj7
-	 j2KevRNBx0CeBvX4V5OAoXdLvetTyfvQ6t9shs2tPXY8nua+vgvNL544ExPQOfW1F5r/c
-	 b1sHw19Ycg//HeDKdgUVur2U1cXd61hBz3ZDKhsnH9AnFIyt7stXdisWjgvqB0DWTP9h0
-	 t2Aqo/lIs7TdjRd1T+fwKes9gJ18J0vuXI5Rn0mNvDzl2ccRT0Smj4xp815oVq/nnog==
+	bh=Dc+zf1Pwv4zmP2vX6Ne0bOqQExo2s3FBcdur7X9TbBY=;
+	b=j9fWGeZTFAUXIcT1Kjckrunvd9Xda7PSUnx+hVVtHIdOMg3qdol0F3OfBmR+Byj5q6Uz
+	 oAQawFD8Ju+UZ8h12Lsq3RJFYW5KhzBjBk3E4frSIKaj49E7wA7aNc8nzr8LyvaMmQbh3
+	 /prxkgv8I/uROzduIpVPgsFTo9MfaDjyWt9w8fS28k6p1prd5x4CI8wmQIJkJChshdcw9
+	 5Z3la8sFuCOKfCRAeGLX4OD0r7jNrzxcvcca3h3EsidSiaJ6E+OmtleJphPnuddauYL9M
+	 fc4m9KYggXcAm+RRbNftjDIrMVSypCDtipYC+vsbsoe0/gR0WrKW3pKD23DFpIE38qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=r+uMrLh6;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=HluPhSKw;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1A75D606A6A1;
-	Mon,  7 Dec 2026 06:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A75D606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A4EB606A339;
+	Mon,  7 Dec 2026 06:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A4EB606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=r+uMrLh6
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=HluPhSKw
 Received: by linux.microsoft.com (Postfix, from userid 1173)
-	id 2DAAA20B7185; Sun,  6 Dec 2026 22:05:14 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2DAAA20B7185
+	id 7655D20B7194; Sun,  6 Dec 2026 22:05:18 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7655D20B7194
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796623514;
-	bh=pRbLxyiA30fEfozaLPeoVC/vUCiLz2/acA6fa4HRN84=;
+	s=default; t=1796623518;
+	bh=Dc+zf1Pwv4zmP2vX6Ne0bOqQExo2s3FBcdur7X9TbBY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=r+uMrLh66X+1LK23ePjIopNd2N2Ih7CNF1416xKAGKstwfT+IPE5ICDn7owinaioh
-	 9qIcVHUe6W49eDxTLqO3bOOdx0PBSF+iWsFO2h4XG9veQ9TKqfh+saV5DB42B1aSn1
-	 cHY2OCa0L2tMlFFRbHUW1a1GOOYuaQgwFZzKWyhY=
+	b=HluPhSKw3gwgHLJSEcwpT+Kz2IXKzIqKf6SydZOrUbBqFoKCbTXb8uu6KWOW271HE
+	 EiwysdycNn05asJD56lg21Our+O6KpEw2s0u+Abg7Rcq1AlnpuQaDZ5nnDJdBHWqxb
+	 gnwEhd5QE188NtLjcGQw6EJKahpd1VdlhTI2yD+4=
 From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 To: linux-hyperv@vger.kernel.org,
 	netdev@vger.kernel.org,
@@ -56,9 +56,9 @@ To: linux-hyperv@vger.kernel.org,
 	gregkh@linuxfoundation.org,
 	kys@microsoft.com
 Cc: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH 3/9] Drivers: hv: vmbus: fix the rescind ownership protocol for sub channels
-Date: Sun,  6 Dec 2026 22:05:03 -0800
-Message-ID: <20261207060510.511998-4-ernis@linux.microsoft.com>
+Subject: [PATCH 8/9] net: hv_netvsc: abort primary channel NVSP waits on rescind
+Date: Sun,  6 Dec 2026 22:05:08 -0800
+Message-ID: <20261207060510.511998-9-ernis@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261207060510.511998-1-ernis@linux.microsoft.com>
 References: <20261207060510.511998-1-ernis@linux.microsoft.com>
@@ -73,212 +73,146 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The closer and rescind handler can disagree on who releases a
-subchannel, leaving removal waiting for an event that never arrives.
-A setup error can also strand a non-rescinded child and its RELID when
-the setup worker defers cleanup to the closer.
+NVSP negotiation, buffer setup and datapath switching wait indefinitely
+for host responses. If the primary channel is rescinded, a response may
+never arrive. A waiter holding RTNL then blocks device removal and other
+network configuration.
 
-Claim children under channel_mutex so setup and rescind honor the
-closer's ownership, and re-read the list after sleeping operations.
-Record setup failure before handing off cleanup. Have the final sweep
-remove failed children not owned by rescind through the existing
-removal function.
+Use a common helper to wait in one-second intervals and return -ENODEV
+when an unanswered wait observes rescind. Keep waiting for completion
+while the channel has not been rescinded.
 
-Fixes: 7fa32e5ec28b ("Drivers: hv: vmbus: Fix a rescind issue")
+On initialization failure, stop channel callbacks and disable/delete
+primary NAPI before closing its rings. Close the channel only after a
+successful OPEN, and export the callback-reset helper for modular builds.
+
 Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 ---
- drivers/hv/channel.c      | 72 +++++++++++++++++++++++++++++++++++----
- drivers/hv/channel_mgmt.c | 35 ++++++++++++++-----
- include/linux/hyperv.h    |  9 +++++
- 3 files changed, 101 insertions(+), 15 deletions(-)
+ drivers/hv/channel.c        |  1 +
+ drivers/net/hyperv/netvsc.c | 45 ++++++++++++++++++++++++++++++-------
+ 2 files changed, 38 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-index a0883ddf3..76e65beb5 100644
+index 76e65beb5..0d3622469 100644
 --- a/drivers/hv/channel.c
 +++ b/drivers/hv/channel.c
-@@ -1159,6 +1159,33 @@ static int vmbus_close_internal(struct vmbus_channel *channel)
- 	return ret;
+@@ -1101,6 +1101,7 @@ void vmbus_reset_channel_cb(struct vmbus_channel *channel)
+ 	/* Re-enable tasklet for use on re-open */
+ 	tasklet_enable(&channel->callback_event);
  }
++EXPORT_SYMBOL_GPL(vmbus_reset_channel_cb);
  
-+/*
-+ * Claim the next sub channel that has not been visited yet, or NULL once all
-+ * of them have been.
-+ *
-+ * The list is re-read on every round because the caller sleeps, and both
-+ * vmbus_onoffer_rescind() and the error path of vmbus_add_channel_work()
-+ * remove entries meanwhile, so a cached next pointer can be freed.
-+ * closer_owns is both the claim and the visited marker: while it is set,
-+ * neither of those paths frees the channel.
-+ */
-+static struct vmbus_channel *vmbus_claim_next_sc(struct vmbus_channel *primary)
+ static int vmbus_close_internal(struct vmbus_channel *channel)
+ {
+diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+index a8f119734..3855fbecd 100644
+--- a/drivers/net/hyperv/netvsc.c
++++ b/drivers/net/hyperv/netvsc.c
+@@ -31,6 +31,23 @@
+ 
+ static struct workqueue_struct *netvsc_wq;
+ 
++static int netvsc_wait_for_nvsp_response(struct hv_device *device,
++					 struct netvsc_device *net_device)
 +{
-+	struct vmbus_channel *sc, *claimed = NULL;
++	struct net_device *ndev = hv_get_drvdata(device);
 +
-+	mutex_lock(&vmbus_connection.channel_mutex);
-+	list_for_each_entry(sc, &primary->sc_list, sc_list) {
-+		if (!sc->closer_owns) {
-+			sc->closer_owns = true;
-+			claimed = sc;
-+			break;
++	while (!wait_for_completion_timeout(&net_device->channel_init_wait, HZ)) {
++		if (device->channel->rescind) {
++			netdev_err(ndev,
++				   "NVSP message 0x%x aborted, channel rescinded\n",
++				   net_device->channel_init_pkt.hdr.msg_type);
++			return -ENODEV;
 +		}
 +	}
-+	mutex_unlock(&vmbus_connection.channel_mutex);
 +
-+	return claimed;
++	return 0;
 +}
 +
- /* disconnect ring - close all channels */
- int vmbus_disconnect_ring(struct vmbus_channel *channel)
- {
-@@ -1168,20 +1195,53 @@ int vmbus_disconnect_ring(struct vmbus_channel *channel)
- 	if (channel->primary_channel != NULL)
- 		return -EINVAL;
- 
--	list_for_each_entry_safe(cur_channel, tmp, &channel->sc_list, sc_list) {
--		if (cur_channel->rescind)
-+	while ((cur_channel = vmbus_claim_next_sc(channel)) != NULL) {
-+		if (cur_channel->rescind) {
-+			/*
-+			 * The channel is claimed, so the rescind handler only
-+			 * completes rescind_event rather than freeing it, and
-+			 * this wait always makes progress.
-+			 */
- 			wait_for_completion(&cur_channel->rescind_event);
-+		}
- 
- 		mutex_lock(&vmbus_connection.channel_mutex);
--		if (vmbus_close_internal(cur_channel) == 0) {
-+
-+		ret = vmbus_close_internal(cur_channel);
-+		if (ret == 0)
- 			vmbus_free_ring(cur_channel);
- 
--			if (cur_channel->rescind)
--				hv_process_channel_removal(cur_channel);
--		}
-+		/*
-+		 * Free a rescinded channel here, including one the close
-+		 * refused because it was never open: the rescind handler left
-+		 * the teardown to this thread, and missing it leaks the relid,
-+		 * so the next hot-add of the device fails.
-+		 */
-+		if (cur_channel->rescind)
-+			hv_process_channel_removal(cur_channel);
-+
- 		mutex_unlock(&vmbus_connection.channel_mutex);
+ /*
+  * Switch the data path from the synthetic interface to the VF
+  * interface.
+@@ -87,7 +104,10 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+ 		}
  	}
  
-+	/*
-+	 * Release the claim on the sub channels still listed.  A rescind
-+	 * arriving from here on has to be free to tear them down itself; one
-+	 * that arrived while they were claimed only completed rescind_event,
-+	 * so those are freed here.
-+	 */
-+	mutex_lock(&vmbus_connection.channel_mutex);
-+	list_for_each_entry_safe(cur_channel, tmp, &channel->sc_list, sc_list) {
-+		if (!cur_channel->closer_owns)
-+			continue;
+-	wait_for_completion(&nv_dev->channel_init_wait);
++	ret = netvsc_wait_for_nvsp_response(dev, nv_dev);
++	if (ret)
++		return ret;
 +
-+		if (cur_channel->rescind ||
-+		    (cur_channel->setup_failed && !cur_channel->rescind_ref))
-+			hv_process_channel_removal(cur_channel);
-+		else
-+			cur_channel->closer_owns = false;
-+	}
-+	mutex_unlock(&vmbus_connection.channel_mutex);
-+
- 	/*
- 	 * Now close the primary.
- 	 */
-diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
-index 989eb0f58..1683707d9 100644
---- a/drivers/hv/channel_mgmt.c
-+++ b/drivers/hv/channel_mgmt.c
-@@ -456,8 +456,16 @@ static void vmbus_release_relid(u32 relid)
+ 	net_device_ctx->data_path_is_vf = vf;
  
- void hv_process_channel_removal(struct vmbus_channel *channel)
- {
-+	bool failed_child;
-+
- 	lockdep_assert_held(&vmbus_connection.channel_mutex);
--	BUG_ON(!channel->rescind);
-+
-+	failed_child = channel->primary_channel &&
-+		       channel->setup_failed &&
-+		       channel->closer_owns &&
-+		       !channel->rescind_ref;
-+	if (WARN_ON_ONCE(!channel->rescind && !failed_child))
-+		return;
- 
- 	/*
- 	 * hv_process_channel_removal() could find INVALID_RELID only for
-@@ -577,6 +585,7 @@ static void vmbus_add_channel_work(struct work_struct *work)
- 
- err_deq_chan:
- 	mutex_lock(&vmbus_connection.channel_mutex);
-+	newchannel->setup_failed = true;
- 
- 	/*
- 	 * We need to set the flag, otherwise
-@@ -585,14 +594,15 @@ static void vmbus_add_channel_work(struct work_struct *work)
- 	newchannel->probe_done = true;
- 
- 	/*
--	 * If vmbus_onoffer_rescind() has already claimed this channel it
--	 * removes and frees it once it observes probe_done above, so doing
--	 * that here as well would do both twice.  Only a sub channel can be
--	 * handed over: for a primary channel the rescind handler has nothing
--	 * to remove it with, because device_obj is either NULL or already
--	 * gone by this point.
-+	 * If vmbus_onoffer_rescind() has claimed this channel it frees it once
-+	 * it observes probe_done above, and if vmbus_disconnect_ring() has
-+	 * claimed it, it tears it down itself; freeing it here would do it
-+	 * twice, or leave the closer on freed memory.  Only a sub channel can
-+	 * be handed over: for a primary channel the rescind handler has nothing
-+	 * to remove it with.
- 	 */
--	if (primary_channel != NULL && newchannel->rescind_ref) {
-+	if (primary_channel != NULL &&
-+	    (newchannel->rescind_ref || newchannel->closer_owns)) {
- 		mutex_unlock(&vmbus_connection.channel_mutex);
- 		return;
+ 	return 0;
+@@ -441,7 +461,9 @@ static int netvsc_init_buf(struct hv_device *device,
+ 		goto cleanup;
  	}
-@@ -1304,7 +1314,14 @@ static void vmbus_onoffer_rescind(struct vmbus_channel_message_header *hdr)
- 		 * 2. Then close the primary channel.
- 		 */
- 		mutex_lock(&vmbus_connection.channel_mutex);
--		if (channel->state == CHANNEL_OPEN_STATE) {
-+		if (channel->closer_owns) {
-+			/*
-+			 * The closer has claimed this channel and tears it
-+			 * down itself; freeing it here would leave it on freed
-+			 * memory.  Publish the completion instead.
-+			 */
-+			complete(&channel->rescind_event);
-+		} else if (channel->state == CHANNEL_OPEN_STATE) {
- 			/*
- 			 * The channel is currently not open;
- 			 * it is safe for us to cleanup the channel.
-diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index e85a1a043..a8ca11f53 100644
---- a/include/linux/hyperv.h
-+++ b/include/linux/hyperv.h
-@@ -833,6 +833,15 @@ struct vmbus_channel {
  
- 	bool rescind; /* got rescind msg */
- 	bool rescind_ref; /* got rescind msg, got channel reference */
-+	/*
-+	 * Set by vmbus_disconnect_ring() under channel_mutex to claim a sub
-+	 * channel and mark it visited.  While it is set the channel must not
-+	 * be freed by anyone else; the rescind handler only completes
-+	 * rescind_event and leaves the teardown to the closer.
-+	 */
-+	bool closer_owns;
-+	/* Setup error published under channel_mutex before cleanup handoff. */
-+	bool setup_failed;
- 	struct completion rescind_event;
+-	wait_for_completion(&net_device->channel_init_wait);
++	ret = netvsc_wait_for_nvsp_response(device, net_device);
++	if (ret)
++		goto cleanup;
  
- 	struct vmbus_gpadl ringbuffer_gpadlhandle;
+ 	/* Check the response */
+ 	resp = &init_packet->msg.v1_msg.send_recv_buf_complete;
+@@ -547,7 +569,9 @@ static int netvsc_init_buf(struct hv_device *device,
+ 		goto cleanup;
+ 	}
+ 
+-	wait_for_completion(&net_device->channel_init_wait);
++	ret = netvsc_wait_for_nvsp_response(device, net_device);
++	if (ret)
++		goto cleanup;
+ 
+ 	/* Check the response */
+ 	if (init_packet->msg.v1_msg.
+@@ -621,7 +645,9 @@ static int negotiate_nvsp_ver(struct hv_device *device,
+ 	if (ret != 0)
+ 		return ret;
+ 
+-	wait_for_completion(&net_device->channel_init_wait);
++	ret = netvsc_wait_for_nvsp_response(device, net_device);
++	if (ret)
++		return ret;
+ 
+ 	if (init_packet->msg.init_msg.init_complete.status !=
+ 	    NVSP_STAT_SUCCESS)
+@@ -1796,6 +1822,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+ 	struct netvsc_device *net_device;
+ 	struct net_device *ndev = hv_get_drvdata(device);
+ 	struct net_device_context *net_device_ctx = netdev_priv(ndev);
++	bool channel_open = false;
+ 
+ 	net_device = alloc_net_device();
+ 	if (!net_device)
+@@ -1865,6 +1892,8 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+ 		goto cleanup;
+ 	}
+ 
++	channel_open = true;
++
+ 	/* Channel is opened */
+ 	netdev_dbg(ndev, "hv_netvsc channel opened successfully\n");
+ 
+@@ -1886,14 +1915,14 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+ close:
+ 	RCU_INIT_POINTER(net_device_ctx->nvdev, NULL);
+ 
+-	/* Now, we can close the channel safely */
+-	vmbus_close(device->channel);
+-
+ cleanup:
++	vmbus_reset_channel_cb(device->channel);
++	netvsc_napi_disable(&net_device->chan_table[0]);
+ 	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
+ 	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
+-	netvsc_napi_disable(&net_device->chan_table[0]);
+ 	netif_napi_del(&net_device->chan_table[0].napi);
++	if (channel_open)
++		vmbus_close(device->channel);
+ 
+ cleanup2:
+ 	/*
 -- 
 2.34.1
 
