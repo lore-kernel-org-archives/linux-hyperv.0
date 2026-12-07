@@ -1,148 +1,155 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.2
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796671469;
-	b=qqutswDjgVeCP9dtfJVG6+qxo2CvI82yij19FUNN590xxWT0piTHV1x4QfaRmRAffmac
-	 YhSChS9ZqejUNncrelEp0G0mPZV6js3AyNR8EF9nwxsJAxHPCy+4KiTeGNsvswXC8Ai8j
-	 uFTIDY6hUsfSzfuOtz4Av69w6x3yhFNqwTLYMfTmaRq+fwFc7dgQgVstBVMO6qkBB0hvx
-	 SqkIf/i6zfmn7b8Pjo/qNBFkytz//6r2LFSte7jUVBN3Cnfv+Geqz91ydmR07/88qqLT7
-	 k/p/ywzbJl9o9+Gy5jNCe9dYOs6w4ABrNuPUn1oEt9LPPZJGS/jkavqETWWTdjYXPdQ==
+	t=1796675286;
+	b=COOxmT2mH2ZJ8rJwtqZCwbN16NFP3oT4dVBnqZ26epXW66GGy24CWDB5bG/CHBzPMrfo
+	 Xu23jH5OSregxtGs4zMsKEJ7YkfWsPhwAxtZhcE+b37At3wQZxq+CAVAP6gpLUxoCw7dp
+	 nixhlTQTIK7RU3Iip5ufS97GGzMHo+IWx3DcGiIYo1wChVJKaH5UyvZOUJqOmNycuir3G
+	 xHc8tBHp/uijMmjLdf6pvHa+B3L9nxLeaL35Cymtr1I1aGUqWWdhckJ6v+rpfzpstssj9
+	 f6MNTya5h0jWnaNDLp0ZfwHmQSGM5YOCAotc2X5C1ff7OEvM4BIdL+uNz6kPjTa3v0A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796675286;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
 	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
 	 x-ms-exchange-antispam-messagedata-chunkcount:
 	 x-ms-exchange-antispam-messagedata-0:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-originalarrivaltime:
 	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ejd6NOhrOlwbl5sr5chTwubpAQWLCla+l9Fc691qJy4=;
-	b=r8QiA0T317AXtpXfyjs7M7w6emunr5k8q/bvjAdU6/Rsz4XtN+hshr7R7CRGJWJjSyRC
-	 iOxfu4SUhNniG4FEeqHH84uq6NWt6YJtZD3fBEKuduz+wgtwzZjePDMPGWT3Zf4B8SGPH
-	 H3/+/pqyXn4yb56DkU9m5/c/VTy1PGdkeDHG+t6X42hE6cPyexobFga08hinTGEzpjzHf
-	 4DyLfq1QTlhpAmq9FTL/aVx/IhEQ07OS0J+7tLxtKPisG7UtjJUCtzlwr7cPPNfjJGDJ6
-	 EKglAfQh6Q8WJ9T8Ws7F0xiz2cEXlp+gzK+KwTr1nCcV90P59cwVbXxvYaqzolsIo2w==
+	bh=gTWX895KniKujLQCEGpcjRcXZp62IVz52nS+D457Xro=;
+	b=e7DmarnJOSI88gdNvmS7+d17MyOAVg0j7af1KqJJXVZHfK9gzOPLZyO8sCvaNZZUNJyi
+	 610MkmAbcoEMjonTupnDwgS3Tnnc34u1r8GRMHbwnReQrvCPM6P04xJ58V9qp7Zkvtz0u
+	 a8LLAXn8+v2OwWh3KYuub6L01bkaUOpqrcRjr13BMFVDr8xw5dT0ZzHQCCffwS3f9wRGT
+	 yC3zleMl3yUzFyrY5JSAJEeUWpEeZybyceTuyxs6SSSak4GUUYlcW7QE3S2NLD+QoLZo4
+	 pxHpPZG+Yqp6NTkJJkKKn1noHLJMJjRGAaG3Fp8xgNt+RXJxPFe2ykB5r2fcuixddhA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microsoft.com;
-	spf=pass smtp.mailfrom=microsoft.com;
-	dkim=pass header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=D81CEf0v;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.131
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11022131.outbound.protection.outlook.com [40.93.195.131])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=S3JSbR44;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.2
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010002.outbound.protection.outlook.com [52.103.2.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0BE606A31D;
-	Mon,  7 Dec 2026 19:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED0BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microsoft.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257D9606A31C;
+	Mon,  7 Dec 2026 20:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 257D9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=microsoft.com header.i=@microsoft.com header.a=rsa-sha256 header.s=selector2 header.b=D81CEf0v
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=S3JSbR44
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c1T53iivpeCOEE6ISSCB6e806Jvb8jV5NctASk5rRa4nixlj99IcdM4Nt66KCVKBYj7ERf3WNi+M8wbg3EcjVfwDOMJEEMQHpPiRnGfinO0yFcrSOpYx3COeYyskBqm5Mo96R1DAVEEklEZWnB88hhfj/eP0KFw+4xeSxinatSqCfHqS3FCjCgsRLV3zOiRV7ng+epanKBMSKgngqFTq8dbHCLoJy+fgplX7adJ8FE3pLDAxo/XBPW3k1S2ltdnw35yljgH8MR8pEmy+4Of2yDdUTm7BoQ7K2U3svUSXnXYL77yw7y7NtFnda3KTVI+c1xSkOGoAiDm/FYNkSU+XCg==
+ b=dfyvUoiv6HXqGrX2AXs6hW2jvfGC7x8ZysjeDAR7T5Zp1xHcwAaye309yizYfLSD9EHkRZILiEMmKpmenf8yQvy1alLk4dHapqqRpnn6A4WDcoubTHYpOXYVDVhqOZQZU3+kbzGArk/6aDXxHuLefAFVhngZgTkSM+MB3NtBIGHEc+tq1CMFBrzZtQE4dbMnzgtvJ73rWp/mHw99BcPq1nf2nsLwR20bcg+BhO3BRBt4+jHlUhG9d9F1YYYRMkvkcxeq0qyfNoLwuacrxDH1TgV4PvjDGbOUtopknx85KU1yeU+CWhBoyEbHJyAeJjI98yb/fKWTj1uraGVL/kmtWw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ejd6NOhrOlwbl5sr5chTwubpAQWLCla+l9Fc691qJy4=;
- b=TIVwRhnukIt4ba2pSWgo4K7KY2GfUuXJ7q7LOzvroKY62tDyeB5+ieUXUcsyqEUbdAjX0NfORF9z8KN/L6Vx2/awEkrzTFKp4oT5VDcl/Xx6qf0Mg+XaVt86xx41zNhDuNPw/KeCaC3HQAwKPztyyLlM+g5rgi1IegbLx1Dz+0d9dX+74DTs4u3k6cF9Pd1Ex+e7+O75K2YOzTJG0FieL1w2iJI5ps1pX7/1XA36N7FxOhhNpnxyn8yUW8qGb7uG+Vs7jpHj6Ayg0h7T9Yhb20Pkz3JpHtcSW/EDgyPg/qDg51ns6kZqdzBMYabzBEy4d7llxLPHhM0ZMIKCYLHMmA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microsoft.com; dmarc=pass action=none
- header.from=microsoft.com; dkim=pass header.d=microsoft.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=selector2;
+ bh=gTWX895KniKujLQCEGpcjRcXZp62IVz52nS+D457Xro=;
+ b=GLoRcdvPOylB0JON+bm26iSLO4/rl5BYWVzbMk5Cn0WToIRBTnGLQ1Vdq/OMzZteOO+1Ex87GguZzWf4giKdKOAlrjw/2rIaan1o6oX2Cekuw6oMMKHgV4McZs7BGAGFqfgNPrJXfbi2nuZmxqt7PtR9Y7syBOn/ehUJSTNKFSkbv/e1lc90ChLOwDUILVopssvbnyvyekzf4buBBSLuXFpRHSLUbergpRE/5waidKCp1q1YwqiUD77M7P7mRvDhArHwgTwrNMYduffGOjP6Bx4PFafpldw0oCxAvKLmT7nHlbde+md4hYUiyP2W7P9NCtDwcsOsjtTW3VkQNWShgw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ejd6NOhrOlwbl5sr5chTwubpAQWLCla+l9Fc691qJy4=;
- b=D81CEf0vRodEFrwtddcVL2aHhF+ruVJQ4ONimujgVe3+/FJ4sMD6tjAhu0pAdz189Gtf3Sc3e2zEcy+7iD4XYN8zgxqTMZb6zWh6BZDoEl5YGzNJz8K4JTb4Al5IlcmFzk7j5gCOUy1L5HOXfe/9XIWzTstFeXHYpViyDwn451c=
-Received: from DS4PR21MB6867.namprd21.prod.outlook.com (2603:10b6:8:2e5::19)
- by DS4PR21MB5539.namprd21.prod.outlook.com with HTTP via P2P; Mon, 7 Dec 2026
- 19:24:24 +0000
-Received: from DS4PR21MB6867.namprd21.prod.outlook.com
- ([fe80::ca4d:7155:e45a:3250]) by DS4PR21MB6867.namprd21.prod.outlook.com
- ([fe80::ca4d:7155:e45a:3250%6]) with mapi id 15.21.0731.000; Mon, 7 Dec 2026
- 19:24:24 +0000
-From: Haiyang Zhang <haiyangz@microsoft.com>
-To: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>
-CC: Wei Liu <wei.liu@kernel.org>, Dexuan Cui <DECUI@microsoft.com>, Andrew
- Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Wei Hu <weh@microsoft.com>, Konstantin Taranov
-	<kotaranov@microsoft.com>, Willem de Bruijn <willemb@google.com>, Simon
- Horman <horms@kernel.org>, "linux-hyperv@vger.kernel.org"
-	<linux-hyperv@vger.kernel.org>, "linux-rdma@vger.kernel.org"
-	<linux-rdma@vger.kernel.org>
-Subject: RE: [PATCH net-next] net: mana: add UDP segmentation offload support
-Thread-Topic: [PATCH net-next] net: mana: add UDP segmentation offload support
-Thread-Index: AQHdgSCi6hZNPT+lAUCAvIeU5nqpM7dR/nfg
-Date: Mon, 7 Dec 2026 19:24:24 +0000
+ bh=gTWX895KniKujLQCEGpcjRcXZp62IVz52nS+D457Xro=;
+ b=S3JSbR44Fe6rkifD0A9zOngY0n29tlwP2Ty9Mm7cYr69xO+vKc/n5CqXllFEssbL7oVWUbvuznI3p/ZYxuyyUChsCgXbGt5fqcEgz0NA8kurGEtOn3ep788NXMPqHTC8oprZnojhf917KfKScWpYc+HCM+N7IRWj3muONtyoNx39JXQ4oe/4vaDzQqUvHdRzh0ALP5WViBq4lJ5pESH5tdaaY0XCaWVMa94KMWK9aeDpcNFLs+FgfZAQ4YmIGKfdrQ6LJXQXHa+DSiUvtKWdJ3lWvwYRNAPcWxFhYF1nSBiInjqAWVIOIXrzYHdFC2mU9mwjIRE05dEIlPJGHYi9zw==
+Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
+ by BY5PR02MB7010.namprd02.prod.outlook.com (2603:10b6:a03:23b::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 20:28:02 +0000
+Received: from MN2PR02MB6863.namprd02.prod.outlook.com
+ ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
+ ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 20:28:02 +0000
+From: Michael Kelley <mhklinux@outlook.com>
+To: "Pratik R. Sampat" <prsampat@amd.com>, "x86@kernel.org" <x86@kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "linux-hyperv@vger.kernel.org"
+	<linux-hyperv@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+CC: "tglx@kernel.org" <tglx@kernel.org>, "mingo@redhat.com"
+	<mingo@redhat.com>, "bp@alien8.de" <bp@alien8.de>,
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
+	"haiyangz@microsoft.com" <haiyangz@microsoft.com>, "wei.liu@kernel.org"
+	<wei.liu@kernel.org>, "seanjc@google.com" <seanjc@google.com>,
+	"pbonzini@redhat.com" <pbonzini@redhat.com>, "thomas.lendacky@amd.com"
+	<thomas.lendacky@amd.com>, "kim.phillips@amd.com" <kim.phillips@amd.com>,
+	"nikunj@amd.com" <nikunj@amd.com>, "michael.roth@amd.com"
+	<michael.roth@amd.com>, "ashish.kalra@amd.com" <ashish.kalra@amd.com>
+Subject: RE: [Patch v5 3/3] x86/hyperv: Add guest support for Enhanced SMT
+ Protection
+Thread-Topic: [Patch v5 3/3] x86/hyperv: Add guest support for Enhanced SMT
+ Protection
+Thread-Index: AQIx2CqwrSpnSMT6jCZLMYP4I80DAAHJjt1ltpsV09A=
+Date: Mon, 7 Dec 2026 20:28:02 +0000
 Message-ID:
- <DS4PR21MB686706E76532F5C98C733F40CA572@DS4PR21MB6867.namprd21.prod.outlook.com>
-References: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
-In-Reply-To: <20261130231409.2567518-1-hamzamahfooz@linux.microsoft.com>
+ <MN2PR02MB6863F18CF6E1DBEF865AC2DED4572@MN2PR02MB6863.namprd02.prod.outlook.com>
+References: <cover.1794935627.git.prsampat@amd.com>
+ <c03379e62765c3408889baef5f582abc8bc19916.1794935627.git.prsampat@amd.com>
+In-Reply-To:
+ <c03379e62765c3408889baef5f582abc8bc19916.1794935627.git.prsampat@amd.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ActionId=c2fb8327-3f31-4f51-8571-349a51bd75c2;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_ContentBits=0;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Enabled=true;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Method=Standard;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Name=Internal;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SetDate=2026-12-07T19:22:55Z;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_SiteId=72f988bf-86f1-41af-91ab-2d7cd011db47;MSIP_Label_f42aa342-8706-4288-bd11-ebb85995028c_Tag=10,
- 3, 0, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microsoft.com;
-x-ms-traffictypediagnostic: DS4PR21MB6867:EE_|DS4PR21MB5539:EE_
 x-ms-publictraffictype: Email
-client-request-id: 698128ae-f249-4fbe-943f-e31b6192b077
-request-id: 19c41072-1901-4961-59c7-08df5497b3fd
-x-ms-office365-filtering-correlation-id: 19c41072-1901-4961-59c7-08df5497b3fd
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
+x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|BY5PR02MB7010:EE_
+x-ms-office365-filtering-correlation-id: 24b82199-f2f1-4135-96e7-08df54a097bc
 x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|7053199004|38070700021|10067099003|7146999003|56012099006|261022075727099003|261009223027099003|261021123027099003|261102123227099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|18002099003|22082099003|11063799006|3023799007;
+ BCL:0;ARA:14566002|13091999003|51005399006|24021099003|15080799012|37011999003|19110799012|8060799015|8062599012|31061999003|25010399006|4140399003|102099032|440099028|3412199025|40105399003;
 x-microsoft-antispam-message-info:
- ufUPK85qSVS/2RXy4lUlxU6tHAfT3+q963Nc/6olSX0KThx3UvVdOiuUR6QnTEeAduo5leVPhEN6roo01s6sOM+7phtNV1XOxsItiu3d4PtG1mLp4qbF4dlw7OMzl0zqfpqAyJXqhcKxIsw2rXFQ3GN10VVKlUgMlQMRPBVlrjmSnLSyGZRCgWNskJFa2mban4x2mWgavj4AvBM2RrFk4ITms6ttpt1n5zK7EPpgwwzG0Ov5KVHl4zat/7QDjocqUYWm0FRJqUpi2s6c3KrSZBfj1cKQed/s4bLh9XLhWwrMwrQFzKSysPHEoCXSkMz5kbu/iWsBoV8TOSWAUwOhESAXIyDNxt7FifddxrZY5EUE+5ld8u/BXeuplLMH/TjIFs/ZR1NDrFw9ztzAy09F1t+piKOu1sseXyS+5GdsUrJ4J2hYhUmuC0isZmUToMf51swyaEnNK5NSUmYSD9iDx1L36MVYGhqCM2iqkA3X6tyREoGapliZlvOjZHxuiw5xKe/aBE8nPxYCZrzYoAI45umjZ6JCyscjufE6Ud1O1ehDd2as4ip9KQqEhbwzruo8o9TsqXnNiErY2GQBkDggstTm8BD8NHpvSG+d8NWhnAlBJKuzmE+uuvlTG43Id6bBKsfJ+nupL70r7b3HO0tQTCmb/I1EPGj45/xWvvmFO77pwAAchewd6hWtS97zpqoc+RRMjBBVTKI5L0dIjPo6nyiakqWeWfj9YQmubzL8h04=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(7053199004)(38070700021)(10067099003)(7146999003)(56012099006)(261022075727099003)(261009223027099003)(261021123027099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1102;
+ =?us-ascii?Q?bVQ5kGGLNVHOQ6i5uR0YVzTqQnt9m9KeKdlK0DP0Ybw5cHpGidMUrLuo5m2s?=
+ =?us-ascii?Q?XFnbcSW+iTEu+YKXRKLrZ+7yfp4QeZuS81WJUvrhBFltKWMRlQ4514pnmjUa?=
+ =?us-ascii?Q?wzRUkPDLD8d3T7v1KiL2tVn82TPcIHy303FoFUQwrkWupXNpMNfbR0tfYmQm?=
+ =?us-ascii?Q?yLtqOy5o3Fa/6L/Wz/uxkjw7h74OPit81D+bRIJ5TBDl/H9Tdlkx+KMx3sOk?=
+ =?us-ascii?Q?AIJuR2fn4sjcQ+Mq5h3Uh0OR5prWrqstlkKfA1suN26efX0lLlRHDjaBfFnT?=
+ =?us-ascii?Q?W3O34cyRZWdxoNwH+841KEhVnJiIN2CGaS3ibBQ0A0KcgWwPLk4l2B0ewPsf?=
+ =?us-ascii?Q?rGShixLisIxFIpwhSYzpw/DQgI8QBXTIiRhSNGmsZp3xt7BR7WA94+KvVcUj?=
+ =?us-ascii?Q?txo6bB/SwwWuiQZ8/9pe7E7ivROHEHAEynh2IW7XNJjo5Kf41SVYBTR9ZtWX?=
+ =?us-ascii?Q?6OltJ20igXlQSmbqIf2aLmxgICVyMfVqfjaJOLZAjqiBY2UphvH3gqulUWWM?=
+ =?us-ascii?Q?KCQMmoapzfDu7Y/VHW2q5B1bv1iHpU5Phx1WrzQBmpOmUSBIDbNtwsNxpjU3?=
+ =?us-ascii?Q?4XAASxQQSWaJx13u3X3KOWi/5wSrKAyeooRnm8BbULXTByliwbNOTvBqSmzh?=
+ =?us-ascii?Q?yxP/YtQOhzbLimk9rDh3w1+4j2Psi0u65UbD6uHB+pYdpb/8LrMOiuBTO1V5?=
+ =?us-ascii?Q?YGM9wyRIWEQcV4V3sGMkFuyFypXO9Xo+Is8IFxzUncIAIOAvzdHNvdPi4d7u?=
+ =?us-ascii?Q?SgEQkmy0vJ18nglPg2Se5F+Ud2aMHxaiDmDz0noVDL0RIkHnTCO5mhJ0z9uU?=
+ =?us-ascii?Q?t2LvNqhsWQCLSwEBwAW/fs9hDGrbKOO0mLsaY7sR8uXa4wYhJM6Q7CKM0IEP?=
+ =?us-ascii?Q?Q7fKiTep+CRqNMIdLBXmxiKXHTSTNHvQzhoexzWEVz2ydhdCTUCx9gIos9uO?=
+ =?us-ascii?Q?0o8sxzLNTiMunPB1QYOUCJeFWePEeiU49rDyOTzj2wT03aGkgSHQ/uJM1LCc?=
+ =?us-ascii?Q?adrR?=
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?oQDPY/0XKzyhRT7A0fKLKpB04Qb9ZgHppLMuR3W96/1JqI1I5RKNbvKVtOxi?=
- =?us-ascii?Q?pK1VvzgJDSghdlypJ4c3JSJRMmQoZPijihS6Pi+UxAiRXg/ZDMg7eI5VsnS2?=
- =?us-ascii?Q?BjgMfS1q5Nyg5M0TBPvd4VaYQaiobcgmQhV2MsJNXqt5q1gwYTwroBVhsx3Y?=
- =?us-ascii?Q?J6O1s9bWX4D4MgBD/Y3DOzqstArq0jXLlcHSSa5IjX8ikB6ACJMd1XbPvo+/?=
- =?us-ascii?Q?WRqnApSoaKHZPBNPL+1iNbeOMGb50CppKMHzo4x84pobq0PkPmwfouOQcL4e?=
- =?us-ascii?Q?4RMcRIgBex1AGNdfFAkIjb7Tm1ROO0DIJ3w8eKsJIbIWF/AmKFzVbyaVk4kk?=
- =?us-ascii?Q?HhS1r87ax3/0H4epZP20cC+MXzXYJPIvx+3RsqzZLNbyi8Rxjlntawc5CCy+?=
- =?us-ascii?Q?iiut48xqyE2ubaZbP4B3/7c17LV8G1ih/Fp++29JlubcsnGNMYxy6duR3M2d?=
- =?us-ascii?Q?CkGh5jUbEhDp5xl2l6MCI0Apej5yrMJblgHfmf51hO7C0MT2TP361T97InF9?=
- =?us-ascii?Q?5STMolOEpPnMq98yjhkkNwPpM2kOEwC9lgnKUFe8iISlBX/XkF1e8In8hwfk?=
- =?us-ascii?Q?igqGLMIo7zs7/J8Rtso9MinaHf1KB1hU/nQ11XABYE04wGkiKzU8M3IJ7E5M?=
- =?us-ascii?Q?I0oYsU6Mb96XZCVhE5+Q+lXECrX+tOdPPjvry6rijzEspfEjrm1sucY/nmOe?=
- =?us-ascii?Q?ESPXi5layd8ipn9xKTbTamIwkBCOILFKDpKJHk7XcQJLcPVuQKFmoKDAH3hL?=
- =?us-ascii?Q?A05/QywJM+0xaEfubYyUxVHLJN7IUyMqiv7Ifg5jNQTfArue7BjiZxgpEl88?=
- =?us-ascii?Q?AGC9de7TfdvXtJKnP5sC6t3b+dPYY1engnIohorHrqFY2rudsSu66D7JFsay?=
- =?us-ascii?Q?cFlmAoYfeFNHuBrI1zfQslRlRTUBZbWEIXd+WjGMVXmmXnzHXSy5Mv8e3npp?=
- =?us-ascii?Q?hYXL5QUwaGQLlqihMygoNb7oKsLqc+WYP/zlDsoVWT4194lipxFS58dMfF2q?=
- =?us-ascii?Q?+kZAyaIsRoThtywP0Lh9iZ+FCpW5KwAZJm6GOiiFBezeRE+uUU7QZH/AXJ7I?=
- =?us-ascii?Q?XOiiF+yh5Le3RJOgDggcs3kA8b2neiJ55wEev0mmT8KuR4S1jxdques7uZ7W?=
- =?us-ascii?Q?r2VYLiSg1iBdJb1FP6XVdg6hKQGou8fq6z5HUDP4Iyvk5FvD54biGixK0Du7?=
- =?us-ascii?Q?TtEcmRz6mgdRHxVxd931hR6VDkWAsGkVg7IA+kjTJSbYwvesJPIZK+eLfjcE?=
- =?us-ascii?Q?KA7b0bj3avf7XRFNas2/CZxh3NQi6o5Id1iVcxtdhFMMlQtnmECIH+ErIdO9?=
- =?us-ascii?Q?fPbuWQ/c4abjQWF9z+19yU9+ZugodCtC06wp+q7s1VwD9bYyt2jL/XaqI+fU?=
- =?us-ascii?Q?NJyIqDaYlzaZIo/0M6MHsNODajkdNk7S8aSyvWeaQ2v60x2eiB3DXe3NwPbI?=
- =?us-ascii?Q?lyY70KMswGNgEsWdbabbdwC+9lcIw4jljWWvjPTdCW99brRYeaN/ZZojVHn8?=
- =?us-ascii?Q?EUnP9MwXWnvB68tLjfYiolztju22nhTUi1VyiS6QqVQz19vGjJ+bZ4uJ23y5?=
- =?us-ascii?Q?3ASlCiFfsYrViC6tvaLq1PyjRelqy0LLS9oQuhe7Be4yg4Ogz79b3egRfEPI?=
- =?us-ascii?Q?c1T5IjuNWvY9cTgFh0x9fRS6koWUUQmASuqP8mImDYEvrGPMG/j7+3PeiGs+?=
- =?us-ascii?Q?szqjDB6HvnpOojnsJGmCzSCULLgeNIGhNjmmhq4Im71CR8ZCy5e0OFEbuRrt?=
- =?us-ascii?Q?Ir0R0NqzNg=3D=3D?=
+ =?us-ascii?Q?YCUakxNXqwwk6xkgruk/tr4QaSxcKFQN6d35gPirskK3tPwFcfpnYrvIW5VS?=
+ =?us-ascii?Q?8x/rahxcnDNB4gPqAUfmeSIuis6ngAANqB4a68hH+uICaD2y2DJqQItlpG/+?=
+ =?us-ascii?Q?CkBEBUNJOug13Ex/MsEZMVZOQEoaRb96UqjpnkO+VDuo2yoAKrYoEeOIgbhL?=
+ =?us-ascii?Q?PlvQTfAUbUMpWYBabFE3hMCGMd9TGytP5sG7XBqDWr9318SJ/9dDctg2jQe0?=
+ =?us-ascii?Q?9+Rifhy//sYewk/gSkIcjkCaOYl1qiZI64gsUCwTlFsH14esAC/sD4ZCPmav?=
+ =?us-ascii?Q?JI8bIWHEwkRo8cz4xeQatdRP1/j7i4bmJ5EJF8bnSV6SQPn/oc+pHcli3oZj?=
+ =?us-ascii?Q?G2sr/N16fB2JEKRYl0DChST4hT6tB50XeN2w03PJYZJa2WauowPbimHKE0/L?=
+ =?us-ascii?Q?4DUrYcpQ6kOkwtzvzmj3QtMVYMLJtmVIRqzKhKErBePdgOjWUr6J6LUkbFII?=
+ =?us-ascii?Q?H3zR7uwF/mQDmVon3Xku2L8+2PMjlDNJiFgD5cOAk1oALqgxPx7RUds5qAPE?=
+ =?us-ascii?Q?ZavVm9wQ5zkcS4uT0W2/AO4bu7vskFQjM21SIKXt711z9sNSVTR9s7zsWIg4?=
+ =?us-ascii?Q?I1HfhIvnPpxk751tJqEEht51XNN8CztYBPAa5HUzP3ymXX1pyawZlR2Ff2FG?=
+ =?us-ascii?Q?xtoeJwa8aL7i3nLY8w8r7Td+tpL9+yjVIIDvdhtmzor6InFBZL5QAHCuCCcL?=
+ =?us-ascii?Q?b737Qk5OQjW6Qw/XkkQT2ai2KG6nZqvtOh8LkxlhXVbHlKnK2ArnJM9LDVgg?=
+ =?us-ascii?Q?3jKGNx2gr997cr7cPyzcTjuGkLSz+N1u2lsCl8xUZNFri0Kxen/1AqGOkSpz?=
+ =?us-ascii?Q?9jyqXY58qmHz5D8n70psJtvsu+XHRxSGIxN0UtE/hJNHz66lXTHxD0gDWTPQ?=
+ =?us-ascii?Q?AGojMGRl8oZ9U3qhlu2lZ4Zy7U01SAn2BF8vKZqxtg3Xn0P/KKhnS7rBnV95?=
+ =?us-ascii?Q?25mmXhZ66uyN+WcCYh8kEAXvyH8wd/wu0thwNjzDyWvh1Sih53mpPZofK8Vp?=
+ =?us-ascii?Q?GAXYD0DNT0HoWfwchqxSSii/4Ck2mOnfLWR47RbJIzsC3g4/sG/k1Ip4ZJmB?=
+ =?us-ascii?Q?NZjwi5MQYtIfmBiII9sldSRb9irwqirvidkP4jS1sM5p2J6VZaliIFAjmenu?=
+ =?us-ascii?Q?WY2+OA4uph5qzcTeTeICj1S5EACM7y8+D3lcoZArCLppPx0tfG9T/AHael7X?=
+ =?us-ascii?Q?OtZpJlhBaCjjFXKzs1kUbeHhZFxIezBIazVAzWZ3d0OF3YM6eJHDqNBUAy4U?=
+ =?us-ascii?Q?7GtuHacfW/CI7hMxOFPFj6R/2eUD3iZGL87C75sJGJqf/VnStPl1La4AYOoT?=
+ =?us-ascii?Q?4Yup//unAqX5UH9+Wddh45VIRnxaMENzX6eXIq3XF7yEQrij3ZNZPIa0RVCh?=
+ =?us-ascii?Q?Gzw61Mk=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -154,94 +161,60 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: microsoft.com
+X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR21MB6867.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 19c41072-1901-4961-59c7-08df5497b3fd
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 19:24:24.5926
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 24b82199-f2f1-4135-96e7-08df54a097bc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 20:28:02.6281
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 72f988bf-86f1-41af-91ab-2d7cd011db47
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: dc0Ltd0FPTDlurzcVEhfsBMFP35Q7M7/SjWhXMKnprklnZR4IDJgMI+0eFYWb/+si3HTqiZfBPrwgq5tkWxh+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR21MB5539
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR02MB7010
 
+From: Pratik R. Sampat <prsampat@amd.com> Sent: Tuesday, November 17, 2026 =
+9:57 AM
+>=20
+> Add corresponding hyperv support for Enhanced SMT protection. A fully
+> enlightened SEV-SNP guest on Hyper-V builds the VMSA itself when
+> bringing up an AP, so populate both fields there, before the page is
+> turned into a VMSA and while it is still writable.
+>=20
+> Similar to KVM, fully set the sibling mask so that all threads of the
+> same guest trust each other.
+>=20
+> Signed-off-by: Pratik R. Sampat <prsampat@amd.com>
 
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
 
-> -----Original Message-----
-> From: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-> Sent: Monday, November 30, 2026 6:14 PM
-> To: netdev@vger.kernel.org
-> Cc: Haiyang Zhang <haiyangz@microsoft.com>; Wei Liu <wei.liu@kernel.org>;
-> Dexuan Cui <DECUI@microsoft.com>; Andrew Lunn <andrew+netdev@lunn.ch>;
-> David S. Miller <davem@davemloft.net>; Eric Dumazet <edumazet@kernel.org>=
-;
-> Jakub Kicinski <kuba@kernel.org>; Paolo Abeni <pabeni@redhat.com>; Wei Hu
-> <weh@microsoft.com>; Konstantin Taranov <kotaranov@microsoft.com>; Willem
-> de Bruijn <willemb@google.com>; Simon Horman <horms@kernel.org>; linux-
-> hyperv@vger.kernel.org; linux-rdma@vger.kernel.org; Hamza Mahfooz
-> <hamzamahfooz@linux.microsoft.com>
-> Subject: [PATCH net-next] net: mana: add UDP segmentation offload support
+> ---
+> v4..v5:
+> * Remove comment about vCPU sibling mask configuration - Boris
 >=20
-> The hardware segments both TCP and UDP. In LSO mode it takes the L4
-> protocol from the parsed header, rewrites the IP total/payload length,
-> the IPv4 ID and the UDP length of each segment, and computes the L4
-> checksum from scratch. However, it reports a non-fatal error if neither
-> the TCP nor the UDP checksum offload bit is set in the TX OOB.
+> v3..v4: No change
+> ---
+>  arch/x86/hyperv/ivm.c | 5 +++++
+>  1 file changed, 5 insertions(+)
 >=20
-> Advertise NETIF_F_GSO_UDP_L4 and, for SKB_GSO_UDP_L4 skbs, set
-> comp_udp_csum instead of comp_tcp_csum and seed the UDP checksum
-> rather than the TCP one. Everything else, including the header size
-> calculation in mana_get_gso_hs(), is shared with TSO.
+> diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
+> index 2ce4dfe53472..bd57cac18181 100644
+> --- a/arch/x86/hyperv/ivm.c
+> +++ b/arch/x86/hyperv/ivm.c
+> @@ -347,6 +347,11 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_=
+ip, unsigned int cpu)
+>  	vmsa->vmpl =3D 0;
+>  	vmsa->sev_features =3D sev_status >> 2;
 >=20
-> Advertise this change to the PF with the new driver capability flag
-> GDMA_DRV_CAP_FLAG_1_UDP_SEGMENTATION_OFFLOAD.
+> +	if (sev_status & MSR_AMD64_SNP_ESMT_PROT) {
+> +		vmsa->vcpu_id =3D apic_id;
+> +		vmsa->vcpu_sibling_mask =3D U32_MAX;
+> +	}
+> +
+>  	ret =3D snp_set_vmsa(vmsa, true);
+>  	if (ret) {
+>  		pr_err("RMPADJUST(%llx) failed: %llx\n", (u64)vmsa, ret);
+> --
+> 2.43.0
 >=20
-> Tested between two Azure Standard_E372is_v7 VMs on different hosts,
-> where the MANA device is the VM's only network interface. The changes
-> below are relative to the same kernel with tx-udp-segmentation turned
-> off.
->=20
-> udpgso_bench_tx, one sender pinned to a CPU, 61600 byte sends split
-> into 1400 byte segments, median of three 10 second runs:
->=20
->                  throughput  CPU per byte
->   IPv4                +307%          -84%
->   IPv6                +348%          -84%
->   IPv4 zerocopy       +498%          -80%
->   IPv6 zerocopy       +190%          -79%
->=20
-> CPU is the user plus system time of the sending process. With USO a
-> single sender is no longer CPU bound. Its throughput varied widely,
-> both within and between runs, but its CPU time per byte did not.
->=20
-> With 8 IPv4 senders, each on its own core, the total throughput went
-> up by 432% while the senders' CPU usage went down by 51%. With the
-> default 212992 byte send buffer, a socket can only have about three
-> such sends in flight, so the rate also depends on TX completion
-> latency. With net.core.wmem_default raised to 4 MiB, 8, 16 and 32
-> senders all came close to the VMs' network limit, with 604% to 656%
-> more throughput than software GSO.
->=20
-> Uploads with msquic's secnetperf (which uses UDP_SEGMENT):
->=20
->                  throughput  CPU per byte
->   1 connection         +39%          -48%
->   8 connections       +104%          -56%
->=20
-> IPv6 results were similar. Sending without GSO is unaffected.
->=20
-> NOTE: netvsc does not advertise NETIF_F_GSO_UDP_L4. On VMs with
-> accelerated networking, where traffic goes through the netvsc device
-> and is then passed to the VF, UDP GSO packets are therefore still
-> segmented in software until netvsc supports USO as well. Where the
-> MANA device is the VM's network interface, as in the tests above,
-> this patch is enough.
->=20
-> Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-
-Looks good, thanks.
-
-Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
-
 
