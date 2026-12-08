@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735410;
-	b=v/9yD2Irl3ABDplA5AR1BxUmmJSskk8290XMK69YxmIzfmV4cbuk3jn1qGXO/5u9wY9H
-	 aJfWqUO/C4uaJLvszrgZhPuZIUSWtFKxDG26E9HgjC1yEqNcbpgmU1thnSBI1lsC/d8k+
-	 eXPs4zAJUSShazB+xdD1qQtE61oRB7USGGbmYc8zOI40xrGaxL/82lgcpaHXOJYIL6n3W
-	 gpRJ0C8zNoF5aucQknXsLKwrXWHEceuPjpRQooBzDY3FQAlh5Pq0tUltY6DUv6pTinEtG
-	 8zBrfziDW7GBntiU26OUO4o3Jyyyaymq8in0qt4+7J2emQMANtGfZDU/x2U0jNKZpTg==
+	t=1796735518;
+	b=HbnI52beEpjG1Yu4FnBuWOFk6qP7n4zIIBm1GW9SxjXiljdZ1zG8luYJ3ZJzv0EelfiU
+	 Ga7vpss3+JQI+scOjGcVCrgMX1ErPQVUt31D/rU2S/2dsuZAXElH2TvcZoeRB0xiucple
+	 4hJqkLgjZdMCb07BxbhcqYf0G8+5pfgEen9SVtm1A5Vdt5cEbd/MEfWx12X0viawoCNWS
+	 3M2gjAAJSF4SzhtuoGxlnL8w5FhyTfwhQHc8PsZaGIpnvq9gM+o+Quh6Qybswn+apnvf2
+	 OBSlcl8jOhrT1RO0n2VOA5U+ko8EKiEtgPDOfFiPtzQ197ZNYPfa8xqIrQZvKHUtOJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735410;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=c6E9wrU9IsuFSRZFhrPaIz3UA0ZVvcRmMS2b9zMcdus=;
-	b=bfT3BCxrTe7ub9fs/kqehpOc72mwAhHTxJaUB1CzLrmWNiD8lzK5qBqTCsbJMWznzuvj
-	 QO0fQD/ZGPMf6jUpNT+hZGG9re/qtnrOU1C4d9ILY5pehrM6Zp+cvt3jZP/gDTQLr2gP/
-	 R3/DLrRt3sInTu2xnnjMtKkdZseSX6iA2FpwyJ99wz1Er8RQlsNKutWbiSZylsl9UUpQ7
-	 QK3Y1STzKm882kTBxMuwy7kMp+FNRgIrYPTCT+5xrTXTUZV7/ysFtcOHPgDujLLbvQYcJ
-	 kWr7+OxTv2B7ibdirhyPJPmlw5s/RBVD1K/HgUW3fNRXfAdf45q/4SyXNEzbO0+IkYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735518;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=A2shM+wRH4nPpI7OlnFZbODjh/pNYLPeJtIHLk32uBfhw51l204YlRywQ9f5e+zPv2Ng
+	 t8r4DX3//wguaKyS0pC7uP8t0BKD/vtgsxEFHB7w9BDVJ1IlEDI4etgRAXWJkCNa8+rd4
+	 2k/O/sMreJaKM6VrFTuBV90RZd4iOA7nCTMfN5iSCXzD2sJd5wlWqfHu5xAv5KLbzvONj
+	 V1yYyPBc8rUeZ0EVSlwLHsBT8SAukwe42rHfFK5n9YnidBAlGS7kTwXLuFgYUSkq9NYAW
+	 ozYZN6JUnhCzog5lJ5rsauRBSaEIujrNP/m9TOdXm7AyLkh6KKGBnBTc4qRwovVWXuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=oZ9uNbyt;
-	arc=none smtp.remote-ip=117.135.210.9
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBAXIuyW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241D3606A31D;
-	Tue,  8 Dec 2026 13:10:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 241D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDD3606A31D;
+	Tue,  8 Dec 2026 13:11:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=oZ9uNbyt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=c6
-	E9wrU9IsuFSRZFhrPaIz3UA0ZVvcRmMS2b9zMcdus=; b=oZ9uNbytorK6CKEoRu
-	808UEThdl800S+H97exmqjkEqPja9ZHr5NjBvhTxA0wogT49SQeiiwwwrBKQDFX0
-	LSIirL7GvYLc8aTsEFHUM7oXfS6vEXQeKvVM2gKQ0e3KqRo3b5nxP+q/NaSnpjfK
-	w8PPRn/Tfv3WPnX1kYIynlmIU=
-Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3n4B4ARhrjSRlEw--.33116S2;
-	Tue, 08 Dec 2026 21:09:15 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Zizhen Liu <pointerliu@126.com>
-Subject: [PATCH net] hv_netvsc: fix dma_range use-after-free and SWIOTLB leak
-Date: Tue,  8 Dec 2026 21:08:36 +0800
-Message-Id: <20261208130836.3872274-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBAXIuyW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B673E1F0092B;
+	Tue,  8 Dec 2026 13:11:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796735518;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QBAXIuyW45V5o1n5YbZDfbFvhOCcNgqvZduLmPH3m/UkWUbGBKBMfQPlyP6056mKZ
+	 TfkH0IHny0uCKdtH65Qq9XWBTw6DykaRkikwQ+kPlli0BAfw+6Oneq3hNUA99rAHub
+	 o2b4X4KBuLiiLcfdkWNZ2vKrzv8+G9NBJfxTHNj+ham6xUjN4ldlx91GAEOtua9ylH
+	 q/tm9k4qNSWrLEKX2oKYXQo10IRFL6cAkx+XzIQ4SN1v2uuYCIqCF+ZPOTCsHv+XJg
+	 GgSOPcG2JWvsN9+nZvRGzYLLs21s/i4eeHrtmcMx8teOFJekM1BhMt6KWEdh+Chq83
+	 0LNCHIjcyZ41Q==
+From: netdev-bot+sinfo@kernel.org
+To: Zizhen Liu <pointerliu@126.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: 
+ Re: [PATCH net] hv_netvsc: fix dma_range use-after-free and SWIOTLB leak
+Date: Tue, 08 Dec 2026 13:11:57 +0000
+Message-ID: <179673551732.3307.3093319405212367708@kernel.org>
+In-Reply-To: <20261208130836.3872274-1-pointerliu@126.com>
+References: <20261208130836.3872274-1-pointerliu@126.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -68,152 +65,22 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n4B4ARhrjSRlEw--.33116S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr4DAr13trWUWFyUtFWUArb_yoW7Jr47pF
-	4rGayYkrW2ga1kAr1kGa13JF15Ja1Yv3y8uFyrAr92vwn8XF1rtFyjvFyYgFy2kFy8Jwn2
-	qF1DCa1rGFyjyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piwZ27UUUUU=
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqxxAx2sYAXzyOQAA31
 
-In an isolated (Confidential Computing) Hyper-V VM, netvsc_dma_map()
-allocates packet->dma_range and maps each page buffer with
-dma_map_single(), while netvsc_dma_unmap() guards on
-`if (!packet->dma_range)` before unmapping and freeing it.
+Hi!
 
-Two bugs exist in this path:
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
- - On dma_mapping_error() at page index i > 0, netvsc_dma_map() frees
-   packet->dma_range and returns -ENOMEM without unmapping the already
-   mapped [0 .. i - 1] entries, permanently leaking those SWIOTLB
-   bounce buffer slots. It also leaves a dangling non-NULL pointer in
-   packet->dma_range.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
- - netvsc_dma_unmap() does not clear packet->dma_range after kfree().
-   For RNDIS control requests, get_rndis_request() links the request
-   into dev->req_list before netvsc_send_pkt() is called, and
-   rndis_filter_receive_response() does not unlink it before calling
-   netvsc_dma_unmap(). A duplicate or early host VSP completion for an
-   in-flight req_id therefore re-enters netvsc_dma_unmap() with a
-   dangling packet->dma_range, causing a kmalloc-16 slab use-after-free
-   read, invalid dma_unmap_single(), and double-free:
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-    BUG: KASAN: slab-use-after-free in netvsc_dma_unmap+0x1ad/0x210
-    Read of size 4 at addr ffff88800bab1ea8 by task pr/ttyS0/30
-    Call Trace:
-     <IRQ>
-     netvsc_dma_unmap+0x1ad/0x210
-     rndis_filter_receive+0x90a/0x1fd0
-     netvsc_poll+0x9e4/0x2c70
-     __napi_poll+0x9c/0x520
-     net_rx_action+0x87a/0xf60
-    Allocated by task 40:
-     __kmalloc_noprof+0x1b5/0x460
-     netvsc_send_pkt+0xa3d/0x15c0
-     rndis_filter_send_request+0x1bf/0x3b0
-     rndis_filter_set_packet_filter.part.0+0x14e/0x2f0
-    Freed by task 30:
-     kfree+0x121/0x390
-     rndis_filter_receive+0x90a/0x1fd0
-     netvsc_poll+0x9e4/0x2c70
-
-Populate a local dma_range array in netvsc_dma_map(), unwind [0 .. i - 1]
-in reverse order on mapping failure, and assign packet->dma_range only
-after all entries succeed. In netvsc_dma_unmap(), atomically claim and
-clear packet->dma_range via xchg() so repeated or concurrent unmap calls
-cannot operate on a freed pointer.
-
-Both bugs were reproduced in OpenVMM with KASAN using a test-only module
-to force hv_is_isolation_supported() to return true and SWIOTLB fault
-injection (not tested on physical AMD SEV-SNP / Intel TDX hardware).
-
-Fixes: 846da38de0e8 ("net: netvsc: Add Isolation VM support for netvsc driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
-Assisted-by: deepseek-v4-flash
----
- drivers/net/hyperv/netvsc.c | 34 ++++++++++++++++++++++------------
- 1 file changed, 22 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-index fc6548b16c91..000000000000 100644
---- a/drivers/net/hyperv/netvsc.c
-+++ b/drivers/net/hyperv/netvsc.c
-@@ -1007,20 +1007,22 @@ static void netvsc_copy_to_send_buf(struct netvsc_device *net_device,
- void netvsc_dma_unmap(struct hv_device *hv_dev,
- 		      struct hv_netvsc_packet *packet)
- {
-+	struct hv_dma_range *dma_range;
- 	int i;
- 
- 	if (!hv_is_isolation_supported())
- 		return;
- 
--	if (!packet->dma_range)
-+	dma_range = xchg(&packet->dma_range, NULL);
-+	if (!dma_range)
- 		return;
- 
- 	for (i = 0; i < packet->page_buf_cnt; i++)
--		dma_unmap_single(&hv_dev->device, packet->dma_range[i].dma,
--				 packet->dma_range[i].mapping_size,
-+		dma_unmap_single(&hv_dev->device, dma_range[i].dma,
-+				 dma_range[i].mapping_size,
- 				 DMA_TO_DEVICE);
- 
--	kfree(packet->dma_range);
-+	kfree(dma_range);
- }
- 
- /* netvsc_dma_map - Map swiotlb bounce buffer with data page of
-@@ -1046,15 +1048,15 @@ static int netvsc_dma_map(struct hv_device *hv_dev,
- 			  struct hv_page_buffer *pb)
- {
- 	u32 page_count = packet->page_buf_cnt;
-+	struct hv_dma_range *dma_range;
- 	dma_addr_t dma;
- 	int i;
- 
- 	if (!hv_is_isolation_supported())
- 		return 0;
- 
--	packet->dma_range = kzalloc_objs(*packet->dma_range, page_count,
--					 GFP_ATOMIC);
--	if (!packet->dma_range)
-+	dma_range = kzalloc_objs(*dma_range, page_count, GFP_ATOMIC);
-+	if (!dma_range)
- 		return -ENOMEM;
- 
- 	for (i = 0; i < page_count; i++) {
-@@ -1065,18 +1067,25 @@ static int netvsc_dma_map(struct hv_device *hv_dev,
- 		dma = dma_map_single(&hv_dev->device, src, len,
- 				     DMA_TO_DEVICE);
- 		if (dma_mapping_error(&hv_dev->device, dma)) {
--			kfree(packet->dma_range);
-+			while (--i >= 0)
-+				dma_unmap_single(&hv_dev->device,
-+						 dma_range[i].dma,
-+						 dma_range[i].mapping_size,
-+						 DMA_TO_DEVICE);
-+			kfree(dma_range);
- 			return -ENOMEM;
- 		}
- 
- 		/* pb[].offset and pb[].len are not changed during dma mapping
- 		 * and so not reassign.
- 		 */
--		packet->dma_range[i].dma = dma;
--		packet->dma_range[i].mapping_size = len;
-+		dma_range[i].dma = dma;
-+		dma_range[i].mapping_size = len;
- 		pb[i].pfn = dma >> HV_HYP_PAGE_SHIFT;
- 	}
- 
-+	packet->dma_range = dma_range;
-+
- 	return 0;
- }
- 
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.43.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
