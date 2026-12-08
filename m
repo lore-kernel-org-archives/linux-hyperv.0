@@ -1,56 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745130;
-	b=XAe0v3jqaLd5vXeX9UxqiMj5151mIBFuiA6SUpmXZI1dTjK0H9Y9/4/0TxczYcm2MLO2
-	 jaU7wqyJRmwI5Y3cYRTPoiKSU+QZx+R6tSH8Ee7N1sC/xYusKdqbkzZqZ+/0CbOkF0Pkx
-	 gDd0sME/pDtkqay5btp9fbfAA0jVDB46Xt0YqMAA9gcvyVsIP6oScYxZsE43WXHdzfT/i
-	 K3250S1g+ykmUznSeAPP3zfs6K8xfhwYR+ASKK9I66f+XXOYUwSGukUKOKAbzT02jx5c8
-	 xG6itsdvi/TVl2NtHsZ5WI///iCgpt/QTed8JHcScqbvokh8R9QMwjpqM9ZYL2j5h8g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745130;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=C7GneWl9hq+VSADQtrk3tvffK3OOONlHT+zY3DBMm3k=;
-	b=uljtJKYYYch2gZ+i1RwkX0jBG7wN9HgE25n8973gXTx72QZqWi9D65s/uCkidYQsgJB9
-	 l9EjFzuEWxSUU9tsjfn9FVanIAKPS6dWYk4ttoRNloMP8B3akNwp70GCxpkNp5L63GLT/
-	 qdmjmRnpGdCiLWGfy4L4wVHFg4BevGerpOAjrR7r1HpP1wFyphiO9du2RGV2BaVu4fooL
-	 0QzpckXpgkepWx0w7BGemn3c/ATPW/UCDWK2nyuYi1Gy/nzxzMAqB13hRgNwK9NJ8YciP
-	 p6vSJ5LYmWsAFcGYfF93gEWMp0tSU6I26/l04R4xEzlfLxCtbM5EhlWsqU4YSYvJBOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O7mXmI3/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796754594;
+	b=mgXP9AmedxwrlORoCDcrKNN82q8/IUwAa9F9ZJHlD/aLCYmbOo+/p2q2ZPyR8vS6HTD9
+	 S4deI0H/THGwSctqcCejSj6cnKZAi2XsRy2600H8Cc5vmQVk1TeZ4q0B+zIKCZUPMjnV/
+	 i3Kb9k4duHJWy4vXytIf40GsyXEHT6CVjT5ZDt92yuej2Jza0QIqvntWAG2Avzz/4V4uI
+	 WgUO58TIzo8PDzSg5t9nopaMqiyVheuQhQZOn/cWhQAP7NrXrCjvG/ajt+itArOtZRS+Q
+	 SiY5Zm6/V93bNYX2dR1TR3FlpMPzq165xYE08cENyKapmG0I9+adOG80K7JUsE6zakg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754594;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ULv6Q9i8i4JjV+Pv/yenTR7gTWQqP3W4YChIe0WqwlM=;
+	b=XntjIftKS6xUeR0Wlb07WON51mDfnLYfR7IcoO7LS3IenC36SbK2zy9cKBbbrItlNhX2
+	 INvW7OiJzNMK4i61JJ1c2bNx8S3CRK0UBrm6Yecwe6LoKcqDqk+ULzdQiDWlWZDXLP0ya
+	 qZCPpdcLHsHlWKlCJtIgQSG+QBSB2lW3psuNlg4ob+zkEvYmiyjnyr/GWYckgjVzfRK3R
+	 JP/kpYYSPiNvADT7jvrvnn8aDbajjeRxqAK/KvyabaTzFnDfLYdK7LmjhHc38Tve1bAfz
+	 vmS6m+hy4D19Rus8QL4aKTjwz3I7fRwRBxfBbx6jCgeZpf35hePPg5jv8c7ne3/AZVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=nF0mNnYr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.38
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19012038.outbound.protection.outlook.com [52.103.23.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1044B606A32F;
-	Tue,  8 Dec 2026 15:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33ABD606A32F;
+	Tue,  8 Dec 2026 18:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33ABD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7mXmI3/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7171F0092B;
-	Tue,  8 Dec 2026 15:52:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745129;
-	bh=C7GneWl9hq+VSADQtrk3tvffK3OOONlHT+zY3DBMm3k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O7mXmI3/GS7SsT0TyIxbGTQUPTb553+6H/JGIyB200tkNkppJXjs4lhxM1hU/4pku
-	 3bRX45O5pP2ZjMNZ7X242xz/3dqpB18WQl8LuGsT9Papbr8SXBxdO1Wx1qdFUGfrk0
-	 2p/ljODJhifon8A06yzAdf/Vk7sbuQ6MPvithgmDwvOCr/EJhm8f5lPXVn0Cl6FNq0
-	 000Uj+LHB2TzolmIGQzblkCvoX9CFHTPmnh/z01FdDfT+0+QKQoDDufY6RMxdJoy4g
-	 T5le31qquBKzWuqSJuMxxFSSCbL8pnhpAo3IdeaPP6Ma/195mNJ1F3XU7/ViA0TeK3
-	 /fTHG3mJ/tA9g==
-Message-ID: <sashiko-outbox-256949@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/1] PCI: hv: Keep MSIX table decrypted in the CoCo
- VM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tianyu Lan" <ltykernel@gmail.com>
-Cc: linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org
-In-Reply-To: <20261208153708.130491-1-tiala@microsoft.com>
-References: <20261208153708.130491-1-tiala@microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=nF0mNnYr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jQy9dZujuanw4qeW8gru61jzU+5rw5uF57507S9Nl3a5M40PrwAd6BlPrb+vyv9d9YX9R1U+s9/6oaQ1EGBVROcVUXg/E7SrprO31QUtRm3u6/+h7ZX5SXiinJADYCQVvBN7D55CQDEJOrOuWL2VHXfBhQ6g+SVVCcS0WDvJzyGFYgXaS6QkRiCg3ebWcHoDQlpcouHhJA4l2c47bsRmS8OKJ7W/h2y7leeYYk9n+10TAKhj8MEnivv/IbTxEEgk7/sTYdjqOD6SpZsHWbkAktzCtvLvh5tPbFUF82tOvcZ0MH/ZabVWs8fn6y4Aey1jQorWZXoUiuzLg92flh+NSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ULv6Q9i8i4JjV+Pv/yenTR7gTWQqP3W4YChIe0WqwlM=;
+ b=cX65W+Vysq99LGkPWPVSZfnFUUgjNW7dGHtSWwG44UWEDYVscRfblIQMMNheyLvtM3OrgI6+BREGB6xfF4CckZBu71EykJyd7YggttqRXpUGEOYlOj8TMrhTogZ7qN1LA/Ldq2qWqqEd2eQ5uHwGo5LqzjqHuER5fIQhsh7EvW6ghdkiz8qcwCzf1gYH+Pvkj76BHCrzO3rynal+n24ANEvbbRDCjw0GbXx5nemubW447BJ+mzBPgc/3QEtqMtO5fn/aiQPV3KLqNRi4iiP3UWfDRV7wjwhD/q4TK3P+YKP8JBOMEQQgu9LMTZha9O6PRyqVcPWu2YQtQMwRHvoVMw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ULv6Q9i8i4JjV+Pv/yenTR7gTWQqP3W4YChIe0WqwlM=;
+ b=nF0mNnYrMcCwlz0Kq1TeMhiZz+FAH3j3E7fulZbZlEXucbuBTN/AdY8egm00V/Po5GTJqDuxUxDxoUqJtas1z3ASeEykMwWRJd08I0mxwaWLPeat30i5+gx79KJalEIWaN2wTvpQsLt+oNwwfPSR/SYEXqkG0PWqmsUcoLVlgbGHeLHea4NLfk4zLiDtICZDdM6/dA7d1xIToN86PzB3kXcQenspCxS/f6gBTamPelcon03pLWgFzk4Y+znZ186E/k0jIgvR4UpjGEYcZE2H6yFEDLfSjmwQQrPU883HVkIJjxkR1YNL7GrPjn9hyqvefQZli5NdJQHviejCxF5P+Q==
+Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
+ by DS4PR02MB879275.namprd02.prod.outlook.com (2603:10b6:8:53c::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
+ 18:29:52 +0000
+Received: from MN2PR02MB6863.namprd02.prod.outlook.com
+ ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
+ ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 18:29:51 +0000
+From: Michael Kelley <mhklinux@outlook.com>
+To: Mukesh R <mrathor@linux.microsoft.com>, "linux-hyperv@vger.kernel.org"
+	<linux-hyperv@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+CC: "haiyangz@microsoft.com" <haiyangz@microsoft.com>, "wei.liu@kernel.org"
+	<wei.liu@kernel.org>, "decui@microsoft.com" <decui@microsoft.com>
+Subject: RE: [PATCH] mshv: Do not map mmio in map user memory ioctl
+Thread-Topic: [PATCH] mshv: Do not map mmio in map user memory ioctl
+Thread-Index: AQHdc1jYKri8GZ4IqU6twvMrOri3fbc7I4DggAFX2oCAFyImcA==
+Date: Tue, 8 Dec 2026 18:29:51 +0000
+Message-ID:
+ <MN2PR02MB68632163465175C59D280B2ED4562@MN2PR02MB6863.namprd02.prod.outlook.com>
+References: <20261113031343.896489-1-mrathor@linux.microsoft.com>
+ <MN2PR02MB6863AD86B89C4055793E6724D4452@MN2PR02MB6863.namprd02.prod.outlook.com>
+ <e66367e8-b6d0-b9f2-6e0a-691790c99d27@linux.microsoft.com>
+In-Reply-To: <e66367e8-b6d0-b9f2-6e0a-691790c99d27@linux.microsoft.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|DS4PR02MB879275:EE_
+x-ms-office365-filtering-correlation-id: c1b2c7fd-fc03-4b05-8129-08df55593fa8
+x-ms-exchange-slblob-mailprops:
+ 02NmSoc12Dcj/mAxI/NGvzdUkjNASRo/Mp7rDHxm7DJCuMHNBRCiBo/gHJdwNIJb97xzvRoJKJk/8lVcURJA4yh+pOlQc4eM9JhtGmauV3xVBbF9GV3lkJuDZ1q/wOrd48S9beW9+F7pxSlHYn5qa0NDXQzDMx3nEb0cRXJQ/ePZHSvtl+yKQQsPVn6qgKsOBva2FifvZa/RnjW2i57dhdZnS+/gcKdgMTmebYgbve4+FwS0MvWgYwsLnzbLJ4Df0ag0ovIqknvwuO6uEkfUmuBvBIa2V6yjNtYjQjlOExWDWl5mR+UP4r3rMVc6JddgF7vyLkrET1pMPY/z14QelOBOzgFvRKRN5urG6FMfq8zfNqo/srZJibu1v5KlNgmNCIoCb7sNqTy5Y8jn2uFIlXZ+r2hQ+AP8PttSvjxZUlE0WskMQmj+WEmqi0Z9MXy+NDiFmPI6/gdPGnY447mP/pbF16u1iL0HZDgP9z/hhDSXhekFWrTjt7SSRhrjAvHMebBY2lFosZZsbw5rAEMztcV/2sXbH8TbgjKoRH2PlZvwS4sV3QpaMXx8O5tO1U9WPwc9OnBxG43eKg8lIAH14BD0uxApulx+h6gPUjA4e63U4TTSYgYqqb4isvUtxHq1bTIb940d7rIQ69v0RrnRU6MPorsBwsRtis/+XWCKJKK6q5+xfR9L7VHVyd2ekVX2RvoGsmASQHg3wudCe5W+J6ib/+qIjugxLiDhk4tuWq4SuegYS7IvDxONYzn4NXB4
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|51005399006|25010399006|13091999003|8062599012|8060799015|19110799012|31061999003|24021099003|37011999003|41001999006|15080799012|40105399003|56899033|102099032|3412199025|440099028;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?WXFXSlh2UGJReTlwc3JNTC9aR0d5WHRMc1k4cGtSM2lSYkdZZm1GbjVKcDQw?=
+ =?utf-8?B?QzFMZ3I2Y2lqMG51L3dxODN2K1pjejloNWs1WDFDTmJPSXpwaG1SMzRmZ1Z0?=
+ =?utf-8?B?Yk0xNC9RRG1vUGNEd0xUM3ozUkNLZXJvdEp2d0cvTFFoUUxnNTZGTmwyT1FU?=
+ =?utf-8?B?NG5CS2xqeEdkbWxwT2I2RThXU2pKcS9rVFAxVS8yTDhxSXhHeTk0b1huMFpG?=
+ =?utf-8?B?am9jQjBBR1JTa2NpeGdMTnkvRHJReFl2L2RwRWx0dEs3elhHUkFtZXR4M0Qx?=
+ =?utf-8?B?Y3YwOWI5bjllYnJjS3l0ZWxMK0gyV0ZhZUR4cnNOV3ZVOFpkTURUUFVQVnBS?=
+ =?utf-8?B?UURsTlJpYXI2cjZucVJnbGZlUXgrbWhiL3JHUnJKY3lDSUtnUUtQbEZVTmVU?=
+ =?utf-8?B?OFFXYTFuamRHYkI1WGtGQmV5dGc2N0dtVHhCZHR2cXIyemJ3ZkxqaGtLT3RC?=
+ =?utf-8?B?TEhLdE1qYkxJb2NkUlZNM2tPRnRWbEJCa1ptUjFSN3luTGJYZ3ZYSE1icmRn?=
+ =?utf-8?B?RkdYa0N2U1pIQmN5UmZnbHJDSHJIcTd1UTZqOUVPenRualRJMGdQaG56NDBs?=
+ =?utf-8?B?R0hpdHlWSTk5a1NTVVp0NjdTOGhkZUxaQWd4aVJjVEV2R0dtWkJrWHhxVnh4?=
+ =?utf-8?B?SSs0Y2ZoelE2MVdtRHVWZ2x0S1NaODQzdkJJT1BnU0hWRnNEMUFkbk91UUM4?=
+ =?utf-8?B?KzRJUm1wOFN2OGZ6VjczSnNhaXprZGJqS3BBbndwZmJqR3o3QVRSczJWQ2Yw?=
+ =?utf-8?B?Ym5FNzRLZ1N3WWxhVWdiQWJleDVZUzdjdTJRMUo2YWEwblBua2dmSjArbGxI?=
+ =?utf-8?B?MzNuWGUyVVV6dTBJOVdoWGVydHgva3dBOUNFMXpicVFseXh3V0xSK0FXbXFv?=
+ =?utf-8?B?clBzZlE3UkhLdTRkbnJMNjVrVGpsN1VmbFNnQ0lqWE1ROEpNdVNRMDlCaGtE?=
+ =?utf-8?B?VWRHMmJkOGFuZVpMMko2U3NiRDJ2V0RMMTI2blpxdlJhL2dBQm5qa0pSMFlu?=
+ =?utf-8?B?ZG1oMlJsZEtDRHYrYk1qeWw1RHd1TG1TbEVZRndJUEVmL1Q1L3g0T3p5ZGxT?=
+ =?utf-8?B?WUtWZ2pMSHRyaTNudWVFV1FLVE8zN0hoakU2aHArSWxqeUg1LzlzbVdjVDE2?=
+ =?utf-8?B?ZmlRNlE1Nm5zUWk1OUJscm5yWVhVblR6WEc1YUNrSmZNZDdCemZvUnltVmlk?=
+ =?utf-8?B?ZXBTRWp1S0NEUzJBMEFISmpEVUxSWjhpb2VZVDlKQldSTXppRVNmNG5TU2xK?=
+ =?utf-8?B?T1JHV1BJYjEvbW5ia2NCeEl4Y3VCWlVKWWk4SUtNc252U29yNVMvYUZHODJi?=
+ =?utf-8?B?WlM3aXFrRDNyb01XU083UGdqVUVDUVZIVWtFbWdnYS8vcmg2a002eUZGQjNm?=
+ =?utf-8?Q?MGrwqmqtJtdGqoxXQUrtA5GGtnO0/DQw=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?QWdRbGxOQVRWWVRUNzUvTVpmSThoMy9mTG1NZTdtT1krSFRpMUtidExTVE5i?=
+ =?utf-8?B?djF4aG0xTXMxVUpETjhhN2dxcjBFRWNSa09LcHVPS0JSTXZMNGoyclRodjlF?=
+ =?utf-8?B?WlArVmx3WmJEcWlGRFdTaXlIeVpyV0ozUis0MDg5Y2VKODV3WG5qZVh3VUcw?=
+ =?utf-8?B?NHdaa2xaWXNicytQTzhqUlI0WlB6WlFPMVJGWE5qdm9DTlAyUmdaK3FLd2Z3?=
+ =?utf-8?B?T1gvcmxLWVowNkVWRTZoSXk5WHliREE1QWFzM3dPakJqaDA1UjQ0WEQvU0Q5?=
+ =?utf-8?B?bjdhVHdFZEw1U0czZ2F0SVd4K2IvOVNhSUdDTTljdHgwbWVKKzdOV05XaDlC?=
+ =?utf-8?B?a0wzWVcyTzJJbHFCSDREZU5MbjJocDU3WGlkVXBIbTN4WEw0dExtamtxem5r?=
+ =?utf-8?B?VFBycWtGb1hHcnZsZkUycWM3U0FyK1k5MHllTGc4VlJOZE55QlA2aldaT1lH?=
+ =?utf-8?B?bUs1TUJaWE1PZ2YxYXl5U2xGVk5Bc3k0R0VEVkJzV3c2R2themJjSHExVjBG?=
+ =?utf-8?B?eHQxZ0xOVFQ4aERWRlZBWWhuVUVFVE9MWXRUbkVuZmZ0bkRwNVhmUFpUdG9B?=
+ =?utf-8?B?c2tRMmxva0V5c2UrRXlxNEZTcEZYQWpUQUkwSERrdkZMTUZxRmVJcno5QkpS?=
+ =?utf-8?B?MEdsQ0Fzc0VOa21KMU10eXVVNmdWMlJ5c2Zvc252M1M1QmJ4Q1RXWCtEN0Nr?=
+ =?utf-8?B?Y09BelNtQUo5VXV0cGZZblJUQkRBWkFjZEc1bkYxcEZSKzJZVUdjZ3lSVDdP?=
+ =?utf-8?B?OUh2U2VlS0wrNVd1R04wU00zRGdyWHRiWEN5SkFDaVptdnFpZ3NVamkxYnNp?=
+ =?utf-8?B?OHFVYVMzSjdSRWpYaXJtYm43ZWdERWdhc2kwMUtqMXFSRk1VMnU0S0ZweXJz?=
+ =?utf-8?B?SDFqN1p0aVlJdmQyazJBV2Z3OVBTcnR3WVhHMXhQWm1EU2FqMnpCK3JMS1FS?=
+ =?utf-8?B?MTc1a2dRY3BVR2EvczFscXlOQnlTQkRRZ1VGWUpraHVLQ0xNUCtuRG9HV3Br?=
+ =?utf-8?B?Mi84Z2paZ0tjaG52Sm1BYXNDaklHZFVrU2kyM0ptbWtyZllPT3RXTlIvS2o0?=
+ =?utf-8?B?RjFENFI5N0lEa3pJWXRySVpQZUt1RjhrR3VKU0d3c0pHbHVWb0VZTHVHT1NR?=
+ =?utf-8?B?aUEzWWRwSUtyUXVESEIxWGlDa05jaGdOaFdGa2cwVFZYYUVXRE9yTm12OEhh?=
+ =?utf-8?B?a0lYY21UTGt0K0h0Zzg0U1dRYUNncmQ1NnJsd0xuWnFYQXRjOUpadjVrdTNW?=
+ =?utf-8?B?NXVQbU1Wd2NicmZoNzFhYmxZOGFldEdKRnNZY1piQ2ZxNk9rSGxsdThSeGlp?=
+ =?utf-8?B?U0sxakFJM01pWTdTQzlPb0pKb1FoZWF0c0xsTSs1TlY4SU1yK0REVEZUL0h0?=
+ =?utf-8?B?dHB2VXE4bjN4WTBWUWxiV3I2NUFPdllrYkt1UjVZT1JLR1hCVStVNDB4UGtz?=
+ =?utf-8?B?VlBCeWF6anRYMG50elBYWmp5RXRoQ3VFc290UmhVb2dQVWRud0FPZkZIODh0?=
+ =?utf-8?B?bERQZnRqMlk0c1FjUDFHNHRoYThpNFFMRW5vNmV4Q0JmcmNXalN4bUdXN3NV?=
+ =?utf-8?B?ZWtDT29Fd0k0N002dW4zLzdUSUFQVy9MdGxQTG5LK1ZJOHIraU9peWhLOXRP?=
+ =?utf-8?B?QkF4UTJ1ZFJiVUkyUzB5OE14a2VtUEMxT0hjWi9YWlBEaXpvMnk3cFh0Ukto?=
+ =?utf-8?B?N1pYV0RJcFRsWjErbm4xejJGd2FJZzk0eVk5YXBJVm5TM20vTmJWWXVDWm84?=
+ =?utf-8?B?bzhOQTNaK085Mk1DUkJaaVVhaXRMODgrL2ZsaUJuMDJoQ3AvSXdNUXUzK3N1?=
+ =?utf-8?Q?9jmyk4eSGviDn5fXMajAfI+6CkQR2PR5k6dJc=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -60,360 +167,60 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 15:52:09 +0000
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: c1b2c7fd-fc03-4b05-8129-08df55593fa8
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 18:29:51.8032
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR02MB879275
 
-Thank you for your contribution! Sashiko AI review found 18 potential
-issues to consider:
-- [High] PCI: hv: missing Signed-off-by trailer in commit message
-- [High] PCI: hv: hv_pci_msix_prepare_desc() misses initial descs and
-  leaks ioremap
-- [High] PCI: hv: pci_free_msi_irqs() calls iounmap() on vmap_pfn()
-  msix_base
-- [High] PCI: hv: PAGE_KERNEL_IO in msix_remap() breaks ARM64 build
-- [High] PCI: hv: msix_remap() maps PCI MSI-X MMIO as Write-Back
-  cacheable on x86
-- [High] PCI: hv: msix_remap() drops sub-page offset in size and
-  returned address
-- [High] PCI: hv: NULL pointer dereference of hpdev in
-  hv_pci_msix_prepare_desc()
-- [High] PCI: hv: hpdev reference count leak in
-  hv_pci_msix_prepare_desc()
-- [High] PCI: hv: broken lifecycle and data race on hpdev->msix_remap
-- [High] PCI: hv: missing config-read and BAR validation in msix_remap()
-- [Medium] PCI: hv: commit message contradicts T-Disp MMIO and runs on
-  non-CoCo VMs
-- [Medium] PCI: hv: hpdev->msix_remap races with bus relations and is
-  stale on re-enable
-- [Medium] PCI: hv: hv_pci_msix_prepare_desc() stores ERR_PTR(-ENOMEM)
-  in msix_base
-- [Medium] PCI: hv: prepare_desc installed unconditionally for non-MSI-X
-  domains
-- [Medium] PCI: hv: missing static on hv_pci_msix_prepare_desc() and
-  __iomem mismatch
-- [Medium] PCI: hv: per-vector lock scan and unconditional vmap_pfn() in
-  prepare_desc
-- [Low] PCI: hv: msix_remap() returns void * as void __iomem *
-- [Low] PCI: hv: msix_remap() frees kvmalloc_array() buffer with kfree()
---
-
-commit ea9cdc953fa4e129265c52d1d912ed15ca2c3d73
-Author: Tianyu Lan <ltykernel@gmail.com>
-
-> PCI: hv: Keep MSIX table decrypted in the CoCo VM
->
-> MSIX table should be decrypted in the CoCo and hypervisor
-> may get guest interrupt information to emulate
-> interrupt deliver.
->
-> MSIX table locates in the PCI Bar and these MMIOs are mapped
-> as decrypted now in the CoCo VM. PCI device with T-Disp support
-> in CoCo VM may support decrypted MMIO and so the MSIX also may
-> be mapped as decrypted in the MSI core code.
->
-> To keep MSIX table to be mapped as decrypted in T-Disp case, remap
-> the table in PCI Hyper-V driver and T-Disp capability check will be
-> added in the future.
-
-[Severity: High]
-This commit message is missing a Signed-off-by trailer.
-
-> diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller=
-/pci-hyperv.c
-> index 824cf27e85e67..0dae582eeee91 100644
-> --- a/drivers/pci/controller/pci-hyperv.c
-> +++ b/drivers/pci/controller/pci-hyperv.c
-
-[ ... ]
-
-> @@ -1879,6 +1881,41 @@ static u32 hv_compose_msi_req_v3(
->  	return sizeof(*int_pkt);
->  }
-> =20
-> +static void __iomem *msix_remap(struct pci_dev *dev)
-> +{
-> +	resource_size_t phys_addr;
-> +	u32 table_offset;
-> +	int nr_entries, i;
-> +	unsigned long n_pfn, pfn;
-> +	unsigned long *pfns;
-> +	u16 control;
-> +	void *vaddr;
-> +	u8 bir;
-> +
-> +	pci_read_config_word(dev, dev->msix_cap + PCI_MSIX_FLAGS, &control);
-> +	nr_entries =3D ((control & PCI_MSIX_FLAGS_QSIZE) + 1);
-> +
-> +	pci_read_config_dword(dev, dev->msix_cap + PCI_MSIX_TABLE,
-> +			      &table_offset);
-> +	bir =3D (u8)(table_offset & PCI_MSIX_TABLE_BIR);
-> +	table_offset &=3D PCI_MSIX_TABLE_OFFSET;
-> +
-> +	phys_addr =3D pci_resource_start(dev, bir) + table_offset;
-
-[Severity: High]
-Can msix_remap() map invalid or out-of-BAR physical addresses here?
-
-The return values of pci_read_config_word() and pci_read_config_dword()
-are ignored, and neither bir < PCI_STD_NUM_BARS, pci_resource_flags(dev,
-bir), nor the table bounds against pci_resource_len(dev, bir) are checked.
-On a disconnected device returning all-ones, or if an untrusted CoCo host
-alters PCI_MSIX_TABLE, bir can index past standard BARs or table_offset
-can escape the BAR, passing unintended PFNs to vmap_pfn() or hitting
-WARN_ON_ONCE(pfn_valid(pfn)) in vmap_pfn_apply().
-
-> +	n_pfn =3D PFN_UP(nr_entries * PCI_MSIX_ENTRY_SIZE);
-> +
-> +	pfns =3D kvmalloc_array(n_pfn, sizeof(*pfns), GFP_KERNEL);
-> +	if (!pfns)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	for (i =3D 0, pfn =3D PFN_DOWN(phys_addr); i < n_pfn; i++, pfn++)
-> +		pfns[i] =3D pfn;
-
-[Severity: High]
-Does msix_remap() drop the sub-page offset of phys_addr in both n_pfn and
-the returned virtual address?
-
-PCI_MSIX_TABLE_OFFSET is only 8-byte aligned.  When
-offset_in_page(phys_addr) is non-zero, returning the page-aligned vaddr
-causes MSI-X writes to corrupt BAR registers before the table, and
-omitting offset_in_page(phys_addr) from n_pfn leaves the last page
-unmapped when the table crosses an extra page boundary, faulting on the
-vmalloc guard page.
-
-> +	vaddr =3D vmap_pfn(pfns, n_pfn, pgprot_decrypted(PAGE_KERNEL_IO));
-
-[Severity: High]
-Does PAGE_KERNEL_IO break the ARM64 build?
-
-PCI_HYPERV depends on ARM64 as well as x86_64 in drivers/pci/Kconfig, but
-PAGE_KERNEL_IO is not defined on ARM64.
-
-[Severity: High]
-Does PAGE_KERNEL_IO map the MSI-X MMIO table as Write-Back cacheable on
-x86?
-
-On x86, __PAGE_KERNEL_IO is identical to __PAGE_KERNEL (Write-Back),
-whereas ioremap() explicitly adds _PAGE_CACHE_MODE_UC_MINUS on top of it
-(or PAGE_KERNEL_IO_NOCACHE can be used).  Mapping PCI MMIO registers as
-Write-Back breaks MMIO ordering and visibility and creates conflicting WB
-and UC- PAT aliases for the BAR pages.
-
-[Severity: High]
-Will pci_free_msi_irqs() corrupt x86 PAT accounting when it calls
-iounmap() on this vmap_pfn() mapping?
-
-vmap_pfn() leaves area->phys_addr as 0 without reserving a PAT memtype and
-expects teardown via vunmap().  When MSI-X is disabled,
-pci_free_msi_irqs() calls iounmap(dev->msix_base), which on x86 invokes
-memtype_free(0, size) on unrelated low RAM or logs an invalid memtype
-error.
-
-> +	kfree(pfns);
-
-[Severity: Low]
-Should pfns be freed with kvfree() instead of kfree() since it was
-allocated with kvmalloc_array()?  Because the array is at most 72 bytes on
-4KB pages, kmalloc_array() with kfree() would also work.
-
-> +	return vaddr;
-> +}
-
-[Severity: Low]
-Does returning plain void * vaddr from a void __iomem * function trigger a
-sparse address-space mismatch warning?
-
-[ ... ]
-
-> @@ -2126,6 +2163,33 @@ static void hv_compose_msi_msg(struct irq_data *da=
-ta, struct msi_msg *msg)
->  	msg->data =3D 0;
->  }
-> =20
-> +void hv_pci_msix_prepare_desc(struct irq_domain *domain, msi_alloc_info_=
-t *arg,
-> +			   struct msi_desc *desc)
-
-[Severity: Medium]
-Should hv_pci_msix_prepare_desc() be static?  It has no header prototype,
-which triggers -Wmissing-prototypes and fails builds under CONFIG_WERROR.
-Separately, msix_remap() returns void * as void __iomem *, causing a
-sparse warning.
-
-> +{
-> +	struct pci_dev *pdev =3D msi_desc_to_pci_dev(desc);
-> +	struct hv_pcibus_device *hbus;
-> +	struct hv_pci_dev *hpdev;
-> +	void __iomem *base;
-> +
-> +	hbus =3D container_of(pdev->bus->sysdata, struct hv_pcibus_device, sysd=
-ata);
-> +	hpdev =3D get_pcichild_wslot(hbus, devfn_to_wslot(pdev->devfn));
-
-[Severity: High]
-Can hpdev be NULL here and cause a NULL pointer dereference on
-hpdev->msix_remap?
-
-get_pcichild_wslot() returns NULL if the child device was concurrently
-removed from hbus->children (for example during hot-unplug or a host
-PCI_EJECT).
-
-[Severity: High]
-Does hv_pci_msix_prepare_desc() leak the hpdev reference taken by
-get_pcichild_wslot()?
-
-get_pcichild_wslot() increments hpdev->refs, but put_pcichild(hpdev) is
-never called before returning.  Because ops->prepare_desc runs for every
-allocated vector, hpdev->refs never reaches zero and struct hv_pci_dev can
-never be freed.
-
-[Severity: Medium]
-Does running get_pcichild_wslot() and msix_remap() inside prepare_desc
-regress MSI-X setup performance across all Hyper-V guests?
-
-__msi_domain_alloc_irqs() calls ops->prepare_desc in a loop for every
-allocated vector (up to 2048 per device), so every vector now takes
-hbus->device_list_lock with IRQs disabled and linearly scans
-hbus->children.  Without a CoCo guard, it also runs kvmalloc_array() and
-vmap_pfn() on every non-CoCo guest after msix_map_region() already called
-ioremap().
-
-> +
-> +	/*
-> +	 * The msix remap should only work in CVM with T-Disp
-> +	 * and will add such check later.
-> +	 */
-> +	if (pdev->msix_enabled && !hpdev->msix_remap) {
-> +		base  =3D msix_remap(pdev);
-> +		if (!base)
-> +			pr_err("Fail to remap MSIX table.\n");
-> +		else
-> +			pdev->msix_base =3D base;
-> +		hpdev->msix_remap =3D true;
-> +	}
-> +
-> +	pci_msix_prepare_desc(domain, arg, desc);
-> +}
-
-[Severity: Medium]
-Should this remap be gated on a Confidential Computing or isolation check
-such as cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT) or
-hv_is_isolation_supported()?
-
-As written, every standard non-CoCo Hyper-V guest executes msix_remap()
-unconditionally.  Also, the second paragraph of the commit message
-contradicts the third by stating that T-Disp devices may support decrypted
-MMIO and be mapped decrypted in MSI core code, when T-Disp supports
-encrypted MMIO.
-
-[Severity: Medium]
-Can this install ERR_PTR(-ENOMEM) into pdev->msix_base and crash the
-kernel?
-
-When kvmalloc_array() fails, msix_remap() returns ERR_PTR(-ENOMEM), which
-passes the if (!base) check.  msix_capability_init() then calls
-msix_mask_all(dev->msix_base, tsize) and faults on writel().
-Additionally, hpdev->msix_remap is set to true even when remapping fails.
-
-[Severity: High]
-Does overwriting pdev->msix_base here leak the original ioremap() mapping
-and leave all initial MSI-X descriptors pointing to it?
-
-msix_capability_init() maps dev->msix_base via msix_map_region() and then
-calls __msix_setup_interrupts(), which populates all initial descriptors
-via msix_setup_msi_descs() before calling pci_msi_setup_msi_irqs():
-
-drivers/pci/msi/msi.c:__msix_setup_interrupts() {
-    ...
-	int ret =3D msix_setup_msi_descs(dev, entries, nvec, masks);
-	if (ret)
-		return ret;
-
-	ret =3D pci_msi_setup_msi_irqs(dev, nvec, PCI_CAP_ID_MSIX);
-    ...
-}
-
-By the time hv_pci_msix_prepare_desc() runs, every initial descriptor has
-already cached the original mapping in desc->pci.mask_base, and
-pci_msix_prepare_desc() skips updating it because desc->pci.mask_base is
-non-NULL.  Overwriting pdev->msix_base without unmapping also permanently
-leaks the original ioremap() vm_struct, page tables, and PAT reservation.
-
-[Severity: Medium]
-Can hpdev->msix_remap stay stale across MSI-X disable/re-enable, or race
-with pci_devices_present_work()?
-
-Disabling and re-enabling MSI-X (for example on driver reload or device
-reset) clears dev->msix_base in pci_free_msi_irqs() without resetting
-hpdev->msix_remap, so the new mapping is never remapped.  Conversely,
-pci_devices_present_work() resets hpdev->msix_remap under
-hbus->device_list_lock while hv_pci_msix_prepare_desc() accesses it
-without that lock, racing and leaking mappings on later dynamic MSI-X
-allocations.
-
->  static bool hv_pcie_init_dev_msi_info(struct device *dev, struct irq_dom=
-ain *domain,
->  				      struct irq_domain *real_parent, struct msi_domain_info *info)
->  {
-> @@ -2135,6 +2199,7 @@ static bool hv_pcie_init_dev_msi_info(struct device=
- *dev, struct irq_domain *dom
->  		return false;
-> =20
->  	info->ops->msi_prepare =3D hv_msi_prepare;
-> +	info->ops->prepare_desc =3D hv_pci_msix_prepare_desc;
-
-[Severity: Medium]
-Should overriding info->ops->prepare_desc be restricted to
-info->bus_token =3D=3D DOMAIN_BUS_PCI_DEVICE_MSIX?
-
-msi_lib_init_dev_msi_info() also accepts DOMAIN_BUS_PCI_DEVICE_MSI,
-DOMAIN_BUS_DEVICE_MSI, and DOMAIN_BUS_WIRED_TO_MSI.  Running
-hv_pci_msix_prepare_desc() and pci_msix_prepare_desc() on non-MSI-X
-domains invokes msi_desc_to_pci_dev() and checks desc->pci.mask_base on
-descriptors where desc->dev may not be a pci_dev or mask_base aliases
-other union fields.
-
-[ ... ]
-
-> @@ -2757,6 +2822,7 @@ static void pci_devices_present_work(struct work_st=
-ruct *work)
->  	spin_lock_irqsave(&hbus->device_list_lock, flags);
->  	list_for_each_entry(hpdev, &hbus->children, list_entry) {
->  		hpdev->reported_missing =3D true;
-> +		hpdev->msix_remap =3D false;
->  	}
->  	spin_unlock_irqrestore(&hbus->device_list_lock, flags);
-
-[Severity: High]
-Does unconditionally clearing hpdev->msix_remap here race with
-hv_pci_msix_prepare_desc() and leak mappings on active devices?
-
-pci_devices_present_work() writes hpdev->msix_remap under
-hbus->device_list_lock, while hv_pci_msix_prepare_desc() reads and writes
-it under msi_descs_lock without holding hbus->device_list_lock:
-
-CPU0                                  CPU1
-__msi_domain_alloc_irqs()
-  hv_pci_msix_prepare_desc()
-    pdev->msix_base =3D msix_remap()
-    hpdev->msix_remap =3D true
-                                      pci_devices_present_work()
-                                        lock(&hbus->device_list_lock)
-                                        hpdev->msix_remap =3D false  <-- ra=
-ce
-                                        unlock(&hbus->device_list_lock)
-  hv_pci_msix_prepare_desc()
-    pdev->msix_base =3D msix_remap()    <-- overwrites and leaks previous m=
-ap
-
-Even without a concurrent race, any bus-relations update (such as sibling
-hotplug or resume) resets hpdev->msix_remap for still-present devices, so
-a subsequent dynamic pci_msix_alloc_irq_at() remaps and leaks the previous
-vmap_pfn() mapping while splitting descriptors across mismatched bases.
-Meanwhile, pci_free_msi_irqs() never resets hpdev->msix_remap on MSI-X
-teardown, so re-enabling MSI-X skips remapping, and remap failures still
-latch hpdev->msix_remap to true.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208153708.1304=
-91-1-tiala@microsoft.com?part=3D1
+RnJvbTogTXVrZXNoIFIgPG1yYXRob3JAbGludXgubWljcm9zb2Z0LmNvbT4gU2VudDogTW9uZGF5
+LCBOb3ZlbWJlciAyMywgMjAyNiA1OjE0IFBNDQo+IA0KPiBPbiAxMS8yMi8yNiAyMDo0MiwgTWlj
+aGFlbCBLZWxsZXkgd3JvdGU6DQo+ID4gRnJvbTogTXVrZXNoIFIgPG1yYXRob3JAbGludXgubWlj
+cm9zb2Z0LmNvbT4gU2VudDogVGh1cnNkYXksIE5vdmVtYmVyIDEyLCAyMDI2IDc6MTQgUE0NCj4g
+Pj4NCj4gPj4gQ3VycmVudGx5LCBtc2h2X21hcF91c2VyX21lbW9yeSgpIHNub29wcyBpbnRvIHZt
+YSB0byBnZXQgdGhlIG1taW8NCj4gPj4gcGZuIHZpYSB2bV9wZ29mZi4gVGhlIG1taW8gcGZuIGlz
+IG5vIGxvbmdlciBzdG9yZWQgdGhlcmUgYW5kIHdpbGwNCj4gPg0KPiA+IERpZCB5b3UgaWRlbnRp
+ZnkgYSBzcGVjaWZpYyBjb21taXQgdGhhdCBjaGFuZ2VkIGhvdyB0aGUgbW1pbyBwZm4NCj4gPiBp
+cyBzdG9yZWQ/IEdpdmVuIHRoYXQgdGhlIGlzc3VlIGZpeGVkIGJ5IHRoaXMgcGF0Y2ggY2F1c2Vz
+IGEgc3lzdGVtDQo+ID4gY3Jhc2gsIGl0IHNlZW1zIGxpa2UgdGhpcyBwYXRjaCBzaG91bGQgaGF2
+ZSBhIEZpeGVzOiB0YWcgc28gaXQgY2FuDQo+ID4gYmUgYmFja3BvcnRlZC4NCj4gDQo+IE5vLCBi
+ZWNhdXNlIHRoYXQgZGlkbid0IGJyZWFrIGl0LCBpdCB3YXMgbmV2ZXIgc3VwcG9zZWQgdG8gYmUg
+dGhhdA0KPiB3YXkuIHZmaW8gZm9sa3Mgc3Ryb25nbHkgcmVqZWN0ZWQgYW55b25lIG91dHNpZGUg
+dGhlIHZmaW8gZHJpdmVyDQo+IHNub29waW5nIGludG8gaXQsIGJ1dCB0aGUgY29kZSB0byBkbyB0
+aGF0IGhlcmUgdW4taW50ZW50aW9uYWxseSBnb3QgaW4NCj4gdmlhIGluaXRpYWwgYmlnIGRyaXZl
+ciBjaGVja2luLiBUaGUgY2hhbmdlIGluIHZmaW8gaGFwcGVuZWQgc29tZXdoZXJlDQo+IGFmdGVy
+IDYuNiwgYnV0IGxpa2UgaSBzYWlkLCBvdXIgbG9va3VwIHdhcyBpbGxlZ2l0IHRvIGJlZ2luIHdp
+dGguDQoNCkFwb2xvZ2llcyBmb3IgdGhlIGxhdGUgZm9sbG93LXVwLiBZb3VyIGNvbW1pdCBtZXNz
+YWdlIHNheXMNCnRoYXQgdGhlIGlzc3VlICJ3aWxsIGNhdXNlIHRoZSBzeXN0ZW0gdG8gY3Jhc2gu
+IiBEb2VzIHRoYXQgbm90DQp3YXJyYW50IGEgRml4ZXM6IHRhZyBmb3IgdGhlIGluaXRpYWwgYmln
+IGRyaXZlciBjaGVja2luIHNvIHRoYXQNCnRoaXMgcGF0Y2ggd2lsbCBiZSBiYWNrcG9ydGVkPyBP
+ciBhcmUgdGhlIGNpcmN1bXN0YW5jZXMgc3VjaA0KdGhhdCB0aGUgY3Jhc2ggZG9lc24ndCBoYXBw
+ZW4gaW4gcHJhY3RpY2UgKG1heWJlIGJlY2F1c2UgdGhlDQpWTU0gbmV2ZXIgbWFwcyBNTUlPIHVz
+aW5nIHRoaXMgaW9jdGwpPyBTb21lIGV4cGxhbmF0aW9uDQpmb3IgZGVhbGluZyB3aXRoIChvciBu
+b3QgZGVhbGluZyB3aXRoKSB0aGUgY3Jhc2ggc2VlbXMgd2FycmFudGVkLg0KDQpNaWNoYWVsDQoN
+Cj4gDQo+ID4gSXMgdGhlIG1taW8gcGZuIG5vdyBzdG9yZWQgc29tZXBsYWNlIGVsc2UgdGhhdCBp
+cyBhY2Nlc3NpYmxlPw0KPiA+IEknbSB3b25kZXJpbmcgaWYgdGhpcyBwYXRjaCBpcyBhIHRlbXBv
+cmFyeSBiYW5kLWFpZCB0byBwcmV2ZW50IHRoZQ0KPiA+IGNyYXNoLCB3aXRoIHVwZnJvbnQgbWFw
+cGluZyBvZiBNTUlPIHNwYWNlIGNvbWluZyBiYWNrIGFnYWluDQo+ID4gbGF0ZXIgdmlhIGEgbW9y
+ZSBjb21wbGV4L21vcmUgY29tcGxldGUgZml4Lg0KPiANCj4gSXQgaXMgc3RvcmVkIGRpZmZlcmVu
+dGx5LCBidXQgdGhlIHBhdGNoIHRvIG1ha2UgdGhlIGxvb2t1cCB2ZmlvDQo+IGZ1bmN0aW9uIHB1
+YmxpYyB3YXMgcmVqZWN0ZWQuIEluc3RlYWQsIGkgc3VwcG9zZSB3ZSB3aWxsIGRvIHdoYXQNCj4g
+a3ZtIGRvZXMgd2hpY2ggaXMgbG9vayB1cCB2aWEgdXNlciBhZGRyZXNzLiBUaGF0IHdpbGwgYWxs
+IGJlDQo+IHBhcnQgb2YgdXBjb21pbmcgImd1ZXN0IHBjaS1wYXNzdGhydSB1c2luZyBpb21tdWZk
+IiBwYXRjaGVzLi4uLg0KPiANCj4gPj4gY2F1c2UgdGhlIHN5c3RlbSB0byBjcmFzaC4gTW9yZW92
+ZXIsIGl0IGlzIG5vdCBsZWdpdCB0byBvYnRhaW4NCj4gPj4gbW1pbyBwZm4gdmlhIHRoYXQgbWV0
+aG9kLiBTbywgcmVtb3ZlIHVwZnJvbnQgbW1pbyBtYXBwaW5ncywganVzdA0KPiA+PiBjcmVhdGUg
+cmVnaW9uIGFuZCBkbyBiYXNpYyBjaGVja3MuIFRoZSBtbWlvIGVudHJpZXMgd2lsbCBiZSBwb3B1
+bGF0ZWQNCj4gPj4gb24gZGVtYW5kIGR1cmluZyBpbnRlcmNlcHRzIGluIGZ1dHVyZS4NCj4gPj4N
+Cj4gPj4gU2lnbmVkLW9mZi1ieTogTXVrZXNoIFIgPG1yYXRob3JAbGludXgubWljcm9zb2Z0LmNv
+bT4NCj4gPj4gLS0tDQo+ID4+ICAgZHJpdmVycy9odi9tc2h2X3Jvb3QuaCAgICAgICAgIHwgIDEg
+LQ0KPiA+PiAgIGRyaXZlcnMvaHYvbXNodl9yb290X2h2X2NhbGwuYyB8IDE1IC0tLS0tLS0tLS0t
+LS0tLQ0KPiA+PiAgIGRyaXZlcnMvaHYvbXNodl9yb290X21haW4uYyAgICB8IDI4ICsrKysrKysr
+KysrLS0tLS0tLS0tLS0tLS0tLS0NCj4gPj4gICAzIGZpbGVzIGNoYW5nZWQsIDExIGluc2VydGlv
+bnMoKyksIDMzIGRlbGV0aW9ucygtKQ0KPiA+Pg0K
