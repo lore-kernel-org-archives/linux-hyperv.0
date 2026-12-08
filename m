@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796711695;
-	b=KY26G+pvhyXinvqmY6OFx7GywntQ5SAuK/Icf1YLVQd/OFWs/LPpwpF1VYQk6xMi2H4w
-	 Kv3cRscBi7kDKw3o9U45pjUQW2VrUhuNH/mG6W5ci4ebKv2TBcg++FDqxL01PzznoWp18
-	 f0Zm9rXI3ZmdoVUWFsOD42wuumKnTFuIReAh4jXRzHJrht1tLJHWA3onchue4WCmvgQ/8
-	 VKBGXgdpp01qzc0KYUUBAcG7IzvCQtVtxQk05M229VFbStvWwXLRQrkisMINJUld1ohSK
-	 leVZaL2aPZbld03e10Xb86HmO/lRQGo53TYqHQL23cICmEMmG7MNmZ8ngvAQICofcnQ==
+	t=1796712279;
+	b=dxhnoHg9ddqm4P0ongWzS9AdKJL/0uusTOcNWehsg4uaab0PJRluMR6l6X63PWDWs4uJ
+	 aqiLaR6AVvQB0Ig3FZ2LTlh/SiHNYB8QnSvE1EPzMsn3jSokdqJ/+gvMP6rNHrLcSp2PQ
+	 o5KywCPEgXIwG2sL7DKPBeIG+xWvwSRYi2bEo8g/K/BD8zUONhX/36I2QBTmuhz0TWJy6
+	 gxr3DzJWTcWL9r9EBLk88y/mCkInJLi9oTmmV8JNJTYjEnFlaM8aKiJgKORwV5UoUJFGf
+	 r+icvzkSxmbVxyi7Qo1Z2eQJeCNag/xS8sj0yoyNHtRiXc9zLp9V9yeUj5W3tnLsabg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796711695;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yw2RDGWGpKFkS/JnCPakVpkrZsYfqjJTOLlfG2g5a68=;
-	b=gTiLcH7Np33u2E04mEX7q9P5fI6agUPlaIuKfKDUgdhY75gktUvOf+7IGUgwDpz342pB
-	 SKHBgpW+YEBVnSCD9SwvJswVP0IwYvkHvf5aR3m/aiV6A8VIFAZ0uFWXIxZjIbfIyhCK2
-	 PubbfD62iZVesWplDaK1xZ3nk/83455JMtgA8N22qS1qT4lAO+r/R1i+u7K07gjjlbB1p
-	 ZtMymBwelxSCabHrr1yIZuN6DBcXQkv52v/xoEH5apxgZc0uVy9b9X4uwWclOO762kjWc
-	 AaN4DaaPnQLQUsmpHqYbSsk+1MoSAOOHKInldr76UveGrrPDEqmH7IPuVH34ZQRZhaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712279;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mGDZeASk/4XDTvhVG3u09+iXShv8SLqmbMu/1F+Ry1U=;
+	b=KmBxLgvGfdSvehFSOu4w9U7JN8LaRs8FNz48ADxTW0lDjvOLYh7J1u3zNmnwaXiYniXm
+	 dd+7dQfhschPh9Zze8UH8P9zsSpE2sse+BGWhX6HE/bwBMFj6r0NMpLarw8b7T0vOsP7S
+	 xqlfdCOha4BfsjO1zBjTycL0g7JYd86c2XhbzfhNnmIXpK7TgXw647vbJPL8PaQaTeIEx
+	 yEot37ejlRKW3lPInrijeOB0THZ9Zl0Ck8Ngy2eFwFM8rrb0AQLdjxNJfQle5AIblXW87
+	 zTXvjwtT97ay8XSEUT/DP74nzM+WPiqCAD/FQiaNVqo04VCECjOqIYLfNY/K551XKFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wo7fnrZX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAFB606A31D;
-	Tue,  8 Dec 2026 06:34:55 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UhtyMZUC;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81200606A31D;
+	Tue,  8 Dec 2026 06:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81200606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wo7fnrZX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520C01F0092B;
-	Tue,  8 Dec 2026 06:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796711695;
-	bh=yw2RDGWGpKFkS/JnCPakVpkrZsYfqjJTOLlfG2g5a68=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wo7fnrZXKVMT0m8l43aqJi8kB9AsYHs+wy3vLNXYhVku+k6q8CrVDtWWudpCZ6Zoj
-	 x0FpCnvJ05oArVZ0TOm0qQKim6+Sypyrr779tFsuae8bGTYPy7RVpLZT+4A1NZnh8W
-	 34BGzhctqgh0DjKa7gIZ3N60UvtJU9Jd2uJE9VXTDjSME8tj2CGrO3X6CfxtpaL8vy
-	 ZlIqYrMoYAASJnuLeC1q8qwdfecVujgy/HaQgbsRHrtnmzCLoekfpWv0tVLP0TFeEH
-	 L6uuorEed+InI9IyR10WfBnOSHmqBdEECuLr4f1WdayNroi80R1M6IJHxOqMw4CPrr
-	 WXKpnfwZBy9Jg==
-Message-ID: <sashiko-outbox-255872@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] Drivers: hv: vmbus: Reject oversized packets and
- cap storvsc transfers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shradha Gupta" <shradhagupta@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
-References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
- <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UhtyMZUC
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id CDDE120B717B; Mon,  7 Dec 2026 22:44:36 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com CDDE120B717B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796712276;
+	bh=mGDZeASk/4XDTvhVG3u09+iXShv8SLqmbMu/1F+Ry1U=;
+	h=From:To:Cc:Subject:Date:From;
+	b=UhtyMZUCknR0+X4VYndponlFWBCKnyriSH3kNuULbni+jmuj+fR1qFmSPX9zy5xDv
+	 9GVwnEbCRWcLnBoR2VbNhDfLDkUGKpQ9fo2gfNRCzHneVsWhMB2RCyhf4lePr7jegg
+	 LSBi2C9lbh+akfAZZu/6rRh8pTo6y6xLjWQ2lhuQ=
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: netdev@vger.kernel.org
+Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
+	linux-hyperv@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>
+Subject: [PATCH net-next v2] net: mana: add XDP RX hash metadata
+Date: Mon,  7 Dec 2026 22:44:33 -0800
+Message-ID: <20261208064435.759203-1-shradhagupta@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -61,73 +72,166 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:34:54 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] scsi: storvsc: missing lower bound on max_xfer_bytes in
-  storvsc_probe()
---
+XDP programs attached to a MANA netdevice currently cannot access the
+receive RSS hash or its protocol type. They must either recompute the
+hash or operate without metadata that the hardware has already
+provided.
 
-commit 29b26f8f0b5d8af3e913d7fe7089c6a96db973d4
-Author: Shradha Gupta <shradhagupta@linux.microsoft.com>
+Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
+programs can use the same receive-hash information as the skb path.
+Keep the hash value packet-local for coalesced receive completions, and
+decode the NDIS hash-type bitmask with protocol-specific L4 types
+taking precedence over L3-only types. Return -ENODATA when no
+recognized hash type is present.
 
-Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
+Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
+Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+---
+Changes in v2:
+- Use an ordered mapping table for explicit precedence.
+- Prefer IPv6 extension-header types over their base types.
+- Link to v1: https://lore.kernel.org/netdev/20261203113055.431519-1-shradhagupta@linux.microsoft.com/
 
-This commit rejects VMBus packets whose length overflows or exceeds
-VMBUS_MAX_PACKET_LEN in vmbus_sendpacket_getid() and
-vmbus_sendpacket_mpb_desc(), and caps max_xfer_bytes in storvsc_probe()
-so storvsc requests fit within that limit.
+ .../net/ethernet/microsoft/mana/mana_bpf.c    | 52 +++++++++++++++++++
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 11 ++--
+ include/net/mana/mana.h                       |  7 +++
+ 3 files changed, 67 insertions(+), 3 deletions(-)
 
-> diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-> index 58b6ae96d03ff..3ee526788f7a5 100644
-> --- a/drivers/scsi/storvsc_drv.c
-> +++ b/drivers/scsi/storvsc_drv.c
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+index 494267b30..08362c2b0 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+@@ -10,6 +10,58 @@
+ 
+ #include <net/mana/mana.h>
+ 
++struct mana_xdp_rss_type {
++	u16 ndis_type;
++	enum xdp_rss_hash_type xdp_type;
++};
++
++static const struct mana_xdp_rss_type mana_xdp_rss_types[] = {
++	{ NDIS_HASH_TCP_IPV4, XDP_RSS_TYPE_L4_IPV4_TCP },
++	{ NDIS_HASH_UDP_IPV4, XDP_RSS_TYPE_L4_IPV4_UDP },
++	{ NDIS_HASH_TCP_IPV6_EX, XDP_RSS_TYPE_L4_IPV6_TCP_EX },
++	{ NDIS_HASH_UDP_IPV6_EX, XDP_RSS_TYPE_L4_IPV6_UDP_EX },
++	{ NDIS_HASH_TCP_IPV6, XDP_RSS_TYPE_L4_IPV6_TCP },
++	{ NDIS_HASH_UDP_IPV6, XDP_RSS_TYPE_L4_IPV6_UDP },
++	{ NDIS_HASH_IPV4, XDP_RSS_TYPE_L3_IPV4 },
++	{ NDIS_HASH_IPV6_EX, XDP_RSS_TYPE_L3_IPV6_EX },
++	{ NDIS_HASH_IPV6, XDP_RSS_TYPE_L3_IPV6 },
++};
++
++static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
++{
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(mana_xdp_rss_types); i++)
++		if (hash_type & mana_xdp_rss_types[i].ndis_type)
++			return mana_xdp_rss_types[i].xdp_type;
++
++	return XDP_RSS_TYPE_NONE;
++}
++
++static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
++			    enum xdp_rss_hash_type *rss_type)
++{
++	const struct mana_xdp_buff *mxdp = (const void *)ctx;
++	enum xdp_rss_hash_type hash_type;
++
++	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
++	    !mxdp->cqe->rx_hashtype)
++		return -ENODATA;
++
++	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
++	if (hash_type == XDP_RSS_TYPE_NONE)
++		return -ENODATA;
++
++	*hash = mxdp->pkt_hash;
++	*rss_type = hash_type;
++
++	return 0;
++}
++
++const struct xdp_metadata_ops mana_xdp_metadata_ops = {
++	.xmo_rx_hash		= mana_xdp_rx_hash,
++};
++
+ void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
+ {
+ 	u16 txq_idx = skb_get_queue_mapping(skb);
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3..6bfc3cff1 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+ 	struct net_device *ndev = rxq->ndev;
+ 	u16 rxq_idx = rxq->rxq_idx;
+ 	struct napi_struct *napi;
+-	struct xdp_buff xdp = {};
++	struct mana_xdp_buff mxdp = {
++		.cqe = cqe,
++		.pkt_hash = pkt_hash,
++	};
++	struct xdp_buff *xdp = &mxdp.xdp;
+ 	struct sk_buff *skb;
+ 	u32 act;
+ 
+@@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+ 		return;
+ 	}
+ 
+-	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
++	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
+ 
+ 	if (act == XDP_REDIRECT && !rxq->xdp_rc)
+ 		return;
+@@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+ 	if (act != XDP_PASS && act != XDP_TX)
+ 		goto drop_xdp;
+ 
+-	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
++	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
+ 
+ 	if (!skb)
+ 		goto drop;
+@@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+ 
+ 	ndev->netdev_ops = &mana_devops;
+ 	ndev->ethtool_ops = &mana_ethtool_ops;
++	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
+ 	ndev->mtu = ETH_DATA_LEN;
+ 	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+ 	ndev->min_mtu = ETH_MIN_MTU;
+diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+index 84afc4199..1085266e3 100644
+--- a/include/net/mana/mana.h
++++ b/include/net/mana/mana.h
+@@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
+ 	u32 rx_wqe_offset;
+ }; /* HW DATA */
+ 
++struct mana_xdp_buff {
++	struct xdp_buff xdp;
++	const struct mana_rxcomp_oob *cqe;
++	u32 pkt_hash;
++};
++
+ struct mana_tx_comp_oob {
+ 	struct mana_cqe_header cqe_hdr;
+ 
+@@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
+ void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
+ 
+ extern const struct ethtool_ops mana_ethtool_ops;
++extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
+ extern struct dentry *mana_debugfs_root;
+ 
+ /* A CQ can be created not associated with any EQ */
 
-[ ... ]
+base-commit: a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5
+-- 
+2.43.0
 
-> @@ -2063,6 +2075,7 @@ static int storvsc_probe(struct hv_device *device,
->  	 * protecting it from any weird value.
->  	 */
->  	max_xfer_bytes =3D round_down(stor_device->max_transfer_bytes, HV_HYP_P=
-AGE_SIZE);
-> +	max_xfer_bytes =3D min(max_xfer_bytes, STORVSC_MAX_XFER_SIZE);
->  	if (is_fc)
->  		max_xfer_bytes =3D min(max_xfer_bytes, STORVSC_FC_MAX_XFER_SIZE);
-
-[Severity: Medium]
-Can max_xfer_bytes still bypass the STORVSC_MAX_XFER_SIZE cap when the
-host reports max_transfer_bytes smaller than HV_HYP_PAGE_SIZE?
-
-In that case round_down() produces 0, leaving host->max_sectors set to 0
-and host->sg_tablesize set to 1.  When scsi_add_host() runs,
-scsi_add_host_with_dma() overwrites a zero max_sectors:
-
-drivers/scsi/hosts.c:scsi_add_host_with_dma() {
-    ...
-	shost->max_sectors =3D min_not_zero(shost->max_sectors,
-			dma_max_mapping_size(dma_dev) >> SECTOR_SHIFT);
-    ...
-}
-
-Because vmbus_device_register() sets a 64-bit DMA mask on VMBus child
-devices, dma_max_mapping_size() returns SIZE_MAX on non-SWIOTLB
-direct-DMA guests, turning shost->max_sectors into UINT_MAX.
-
-Since storvsc sets virt_boundary_mask, scsi_host_alloc() also sets
-shost->max_segment_size to UINT_MAX, letting a single-segment I/O larger
-than STORVSC_MAX_XFER_SIZE (such as a >256 MiB hugetlb slice registered
-as an io_uring fixed buffer) reach storvsc_queuecommand().
-
-vmbus_sendpacket_mpb_desc() then returns -EINVAL.  Since
-storvsc_queuecommand() only handles -EAGAIN, it leaks the kzalloc()
-payload buffer and returns 0 without completing the command, hanging the
-request because storvsc_eh_timed_out() always returns SCSI_EH_RESET_TIMER.
-
-Enforcing a non-zero lower bound on max_xfer_bytes (such as
-HV_HYP_PAGE_SIZE, or failing probe) would prevent host->max_sectors from
-being left at 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208061221.7550=
-16-1-shradhagupta@linux.microsoft.com?part=3D2
