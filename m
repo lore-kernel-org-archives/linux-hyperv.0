@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796709934;
-	b=UTsEjNp3J6YZuHw1V51UstAFm/WKnWYkREAYrivRrbDBqXcpbahBpSNeBhghPoPP9Zfr
-	 gvbw0FoQUTsWebqoNomD8caRFT9TQ6Lm8Gvm6hupc8ETkCkfvB8jKzlrt3FxjSjwa1nak
-	 vz4sZ9vofIi9esUOe9BNUePTsOEA6Y04aQjXVYGZ0Nv/ndLA2jaPsgVp3Yc+AcYr1CXrG
-	 NtAjzDHlRZ81AQK4RqrYnyPu2LMo8cznv6FBqQ0BZ8Bs6IPC2/tij4jQpZyh68/GA6lkB
-	 LW8woR70jhrwP7CNePqSD6RO+UB9f0zARjoGKq/zhKKyErtIS2lOrrm+t78ovNTEtTQ==
+	b=niusQJK4Un1ML/yKjxdmw9ACZsUH7QLUEX9Dco2mU91HNwUK6P2ZMo2Go0P5wwtTZMLp
+	 3rxZR7PyO1d6ybNrXmhK8UB/Aqzmytr3AaoGVnw2z41ITq8UmwX1wl7Kk1JCak/ni8a62
+	 sGp+bAcEv3IaAZDiFMalGpuFHpGLsH63OXnZWcpqZtJGb0zUTEJepSN72Rl48W7z5WCyW
+	 kspRyDp3mM3wCJoHz16MNAe+KYA6syxnbXGLy5TAOI+Bjza4Ljasy6p1I6T1F4z+SutVw
+	 AOR9/j/LSXxMvEoCm44egFFh2IEZmS+T+9+U7rlOzWuhDgN7Nt/PzkitvMA8/TY2dBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796709934;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=AMjKrlNGthU/A5RMMOL4G/pIcWMABnab8hVDV+zBC64=;
-	b=LMB9igjqpkJe9RbyBMA7YhmvTYjSMCmqcNw2LdbsQa82hZ/c3U0F8EEAi4/S1R9Lz0Dr
-	 jkPd9Ehqb4fKPwq/jWtotSFxynBHe1ZO1qHPspBnvCTj/WZ8FesZXZaTl0uyGaEUq2e8j
-	 Orpjlf04ysUrbX2W441TVMLS8oLdWlr5dOjUmG4IXGjMnCPxvVjFo0MYJKOAqFwuzfAS3
-	 wEf0P7//wxxGBvne7VnaSz6UvUFYmtAd5QaqS4hpH4ImD/5PpBQZzSCc5Yt5TxqiIQ3bL
-	 2LgPd9A8VX3LS+FdVV/k6S7IDsglPEDxTUBWRDL5SzsRPIwTYJBReU51WSZbxyzzKFA==
+	bh=s1XA+rLqvp64IPX2wfQ6ngMP57o5sc8hO5BI4U/Xv+I=;
+	b=KreaMkEBm3DMvr7Wt0kU5MBFuaogswTiGhQd/NroUCLRw4aMbC/51ejJJpwaWSOy4sn+
+	 jH8IcC/G8eF9CN3yzIn5WxB7fu+LP+CG3l/iusK/22OtKPyF7KTgKgBn2MzhXowozllnH
+	 YTD8+QJ7CyhV5RltTfQvVPAGkcI9cMXCbSGNdnMnu8qAVozgFhJPzIvkoZtN+AH7dbAu3
+	 6X+edwe+mzRxsA6htIAIrJYFN2GrUQoSkoYvel8t/mDzJEpykaXWlOw+xWRpBMu1AYmce
+	 AGeGyodWl1lvqlS+zXH6ZQE9EbgbfAdY2/ejwuY9n2oqiTk6iDv4tA3R39bpsHVJoGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OknyJIf+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK4MgCBI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0848606A330
-	for <linux-hyperv@vger.kernel.org>; Tue,  8 Dec 2026 06:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7FE606A330
+	for <linux-hyperv@vger.kernel.org>; Tue,  8 Dec 2026 06:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OknyJIf+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA93D1F00A06;
-	Tue,  8 Dec 2026 06:05:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EK4MgCBI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DDC51F00A07;
+	Tue,  8 Dec 2026 06:05:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796709933;
-	bh=AMjKrlNGthU/A5RMMOL4G/pIcWMABnab8hVDV+zBC64=;
+	s=k20260515; t=1796709934;
+	bh=s1XA+rLqvp64IPX2wfQ6ngMP57o5sc8hO5BI4U/Xv+I=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=OknyJIf+Rk3jRdriKpGboSkLPwDTBMNI1FbRigHjIWAGelq86o3A9L1ONCDf6bJLb
-	 2OdUbbeqwRoQ/8QBMDIl+RXAYYUpbV6e4WgZXmuF0eKDq1KjhRla1B7pG4AbkjcJiv
-	 LTBGxHcmwMRBNaka7Y8SeOQNxIPGvhrd9y1ihpkedDKubSaWWgyd0r20YJrxFCuC3c
-	 Cnst6RMDti5z2yk+ewEX0CZ2SlAja+T/LlFJw20qXNh3TEdbbm/wq3FY6FoDGJUA/H
-	 eTyH3kfx9GeXyAyE0V3V7vJzq5Zwp8TBJI5gNflT1rINIIQd3cNos7HyEzYVgWb6PA
-	 nSgMe/GvNHMvA==
-Message-ID: <sashiko-outbox-255850@kernel.org>
+	b=EK4MgCBIYYcXARWI4cPApT+asStVQMmclxp333j098dC1qUeYAk/XAdvb9t6vaBBZ
+	 b/lPLlSoorfEOvFCfFzaB5w59WHnP3j2TtE6wuqX/LVr87sN2cNUSISC1sbFkBLBxH
+	 WiTYzrJswop1PNkpLW4O/0LcQYNUMDtOGVppd6lsbJz8lvL1NPHlFb/hT4R8wrx8uY
+	 qT3YEqBsPu+pM1kyfQ5VQOxs6snLsZ04QTWQNYBOvuHU9y59BADvZzz39HrRwgkc27
+	 Hf7HaLCas2f5KEBw6mb1YTS3kuKKXW5vUMzqKnDSSo37aGtLK5wB/x/TVa+ZPHqpX8
+	 6QLKfbzNvGUpA==
+Message-ID: <sashiko-outbox-255851@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/9] Drivers: hv: vmbus: allow rescind messages to be
- handled concurrently
+Subject: Re: [PATCH 5/9] net: hv_netvsc: disable a sub channel NAPI exactly
+ once
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Erni Sri Satya Vennela" <ernis@linux.microsoft.com>, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261207060510.511998-5-ernis@linux.microsoft.com>
+In-Reply-To: <20261207060510.511998-6-ernis@linux.microsoft.com>
 References: <20261207060510.511998-1-ernis@linux.microsoft.com>
- <20261207060510.511998-5-ernis@linux.microsoft.com>
+ <20261207060510.511998-6-ernis@linux.microsoft.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -62,173 +62,119 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 08 Dec 2026 06:05:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] hv: vmbus: concurrent rescinds cause primary channel and device
-  UAF
-- [High] hv: vmbus: vmbus_disconnect_ring() frees sub-channel during
-  rescind
-- [High] hv: vmbus: concurrent rescinds deadlock on channel_mutex in
-  teardown
-- [Low] hv: vmbus: missing Fixes tag for commit 52be93558a9b
-- [Low] hv: vmbus: inaccurate unbounded concurrency comment in
-  vmbus_connect()
+- [High] net: hv_netvsc: unlocked napi_enabled flag races NAPI enable,
+  disable and del
+- [Low] net: hv_netvsc: missing Fixes trailer for ac5047671758
 --
 
-commit 5d9ad9e719783fa95c7cd58c372510c515cbd451
+commit 9a1980a4cf1013fc203e9145b6ff940bd4be35df
 Author: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 
-> Drivers: hv: vmbus: allow rescind messages to be handled concurrently
+> net: hv_netvsc: disable a sub channel NAPI exactly once
 >
-> A rescind worker can block on RTNL held by another NIC's probe. The
-> probe may be waiting for an OPEN response that will never arrive after
-> removal. If that NIC's rescind is queued behind the blocked worker on
-> the same CPU, neither path can progress.
+> A failed subchannel OPEN disables NAPI, but device removal may disable
+> it again. A second napi_disable() without a matching enable can hang.
+> Conversely, primary-only fallback can delete NAPI for successfully
+> opened children without first disabling it.
 >
-> Create the rescind queue with WQ_UNBOUND and the default concurrency
-> limit so these work items can run concurrently. Omit WQ_MEM_RECLAIM:
-> removal flushes driver queues that are not reclaim-safe, and the rescind
-> queue is not required for memory reclaim.
+> Track enabled state per channel and use an atomic claim to avoid
+> duplicate disable calls. Use the helper in OPEN failure, fallback,
+> removal and initialization cleanup, and disable child NAPI before
+> deleting it during fallback.
 >
 > Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 
 [Severity: Low]
-This fixes the single-item-per-CPU deadlock and unnecessary WQ_MEM_RECLAIM
-flag introduced when rescind work was moved off system_wq.  Should it
-include:
+This fixes a standalone hang in netvsc_device_remove() when a subchannel
+vmbus_open() fails.  Should this include:
 
-  Fixes: 52be93558a9b ("Drivers: hv: vm_bus: Handle vmbus rescind calls aft=
-er vmbus is suspended")
+  Fixes: ac5047671758 ("hv_netvsc: Disable NAPI before closing the VMBus ch=
+annel")
 
-> diff --git a/drivers/hv/connection.c b/drivers/hv/connection.c
-> index 818667ef9c74d..ea6d74d345141 100644
-> --- a/drivers/hv/connection.c
-> +++ b/drivers/hv/connection.c
-> @@ -199,8 +199,15 @@ int vmbus_connect(void)
->  		goto cleanup;
->  	}
+> diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_=
+net.h
+> index 4841367fdab2f..503f844fe04c5 100644
+> --- a/drivers/net/hyperv/hyperv_net.h
+> +++ b/drivers/net/hyperv/hyperv_net.h
+> @@ -1136,6 +1136,7 @@ struct netvsc_channel {
+>  	void *recv_buf; /* buffer to copy packets out from the receive buffer */
+>  	const struct vmpacket_descriptor *desc;
+>  	struct napi_struct napi;
+> +	atomic_t napi_enabled;
+>  	struct multi_send_data msd;
+>  	struct multi_recv_comp mrc;
+>  	atomic_t queue_sends;
+> @@ -1149,6 +1150,23 @@ struct netvsc_channel {
+>  	struct netvsc_stats_rx rx_stats;
+>  };
 > =20
-> +	/*
-> +	 * Rescind messages for different devices must be able to make
-> +	 * progress independently of each other, so this workqueue is
-> +	 * created with an unbounded concurrency level rather than with
-> +	 * create_workqueue(), which would limit it to one work item per
-> +	 * CPU.  vmbus_onoffer_rescind() is safe to run concurrently.
-> +	 */
-
-[Severity: Low]
-WQ_UNBOUND means workers are not bound to a specific CPU rather than
-making concurrency unbounded; passing max_active =3D 0 gives the bounded
-default limit WQ_DFL_ACTIVE, as the commit message describes.  Could this
-comment be updated to match?
-
->  	vmbus_connection.rescind_work_queue =3D
-> -		create_workqueue("hv_vmbus_rescind");
-> +		alloc_workqueue("hv_vmbus_rescind", WQ_UNBOUND, 0);
-
-[Severity: High]
-Can running primary-channel and sub-channel rescinds concurrently free the
-primary channel and device while a sub-channel is still on sc_list or
-being added?
-
-Previously, create_workqueue() serialized all rescinds queued on
-VMBUS_CONNECT_CPU in FIFO order, so sub-channel rescinds ran to completion
-before the primary channel's rescind began.  With WQ_UNBOUND, primary
-channel P's rescind can overtake sub-channel S's rescind during
-multi-channel device hot-removal:
-
-CPU0 (primary rescind)            CPU1 (sub-channel rescind)
-vmbus_onoffer_rescind(P)
-  vmbus_device_unregister()
-    vmbus_close(P)
-      vmbus_disconnect_ring(P)
-        S->rescind is false
-        S->closer_owns =3D false
-    kset_unregister(...)
-    device_unregister(...)
-      vmbus_device_release()
-        kfree_rcu(P, rcu)
-                                  vmbus_onoffer_rescind(S)
-                                    hv_process_channel_removal(S)
-                                      list_del(&S->sc_list)
-                                        <-- use-after-free write to P
-
-If S is not yet open (or closes cleanly before S->rescind is set),
-vmbus_disconnect_ring(P) clears S->closer_owns and leaves S linked on
-P->sc_list.  kset_unregister() immediately drops the parent reference on
-device_obj->device, so vmbus_device_release() frees P and hv_dev while S
-remains; when S's rescind later runs, list_del(&S->sc_list) writes into
-the freed P.
-
-In addition, because primary rescind no longer waits behind sub-channel
-rescind's probe_done wait (nor flushes handle_sub_chan_wq),
-vmbus_add_channel_work(S) can run after P, device_obj, channels_kset, and
-driver state have already been freed.
+> +/*
+> + * Disable a netvsc channel NAPI exactly once.  napi_disable() leaves
+> + * NAPI_STATE_SCHED set and spins for as long as it is set, so a second =
+call
+> + * never returns, and it spins holding the netdev instance lock, which w=
+edges
+> + * every other netdev_lock() user and through them RTNL.  netvsc_sc_open=
+() and
+> + * the sub channel setup fallback are not serialised against each other,=
+ so
+> + * claim the disable atomically.  Return true if this caller performed i=
+t.
+> + */
+> +static inline bool netvsc_napi_disable(struct netvsc_channel *nvchan)
+> +{
+> +	if (atomic_cmpxchg(&nvchan->napi_enabled, 1, 0) !=3D 1)
+> +		return false;
+> +
+> +	napi_disable(&nvchan->napi);
+> +	return true;
+> +}
+> +
 
 [Severity: High]
-Can vmbus_disconnect_ring() free a sub-channel while
-vmbus_onoffer_rescind() is still using it?
+Can clearing nvchan->napi_enabled before napi_disable() completes allow a
+concurrent teardown to delete or free nvchan->napi while it is still enable=
+d?
 
-vmbus_onoffer_rescind(S) drops channel_mutex without holding a kobject
-reference or RCU read lock on S.  When P and S are rescinded concurrently,
-vmbus_disconnect_ring(P) can skip wait_for_completion(&S->rescind_event)
-while S->rescind is still false, then observe S->rescind =3D=3D true after
-vmbus_rescind_cleanup(S) sets it and free S immediately:
+When vmbus_open() fails in netvsc_sc_open(), netvsc_napi_disable() clears
+napi_enabled before napi_disable() acquires netdev_lock() or finishes:
 
-CPU0 (primary rescind)            CPU1 (sub-channel rescind)
-                                  vmbus_onoffer_rescind(S)
-                                    lock(channel_mutex)
-                                    S =3D relid2channel(...)
-                                    S->rescind_ref =3D true
-                                    unlock(channel_mutex)
-vmbus_onoffer_rescind(P)
-  ... -> vmbus_disconnect_ring(P)
-    S->closer_owns =3D true
-    S->rescind is false
-    lock(channel_mutex)
-    vmbus_close_internal(S)
-                                    vmbus_rescind_cleanup(S)
-                                      S->rescind =3D true
-                                      wake vmbus_teardown_gpadl(S)
-                                    msleep(1) / lock(channel_mutex)
-    S->rescind is true
-    hv_process_channel_removal(S)
-      kfree_rcu(S, rcu)
-    unlock(channel_mutex)
-                                    lock(channel_mutex)
-                                    complete(&S->rescind_event)
-                                      <-- use-after-free
+CPU0 (netvsc_sc_open)             CPU1 (netvsc_subchan_work)
+vmbus_open() fails
+netvsc_napi_disable()
+  atomic_cmpxchg(1 -> 0)
+                                  netvsc_napi_disable()
+                                    atomic_cmpxchg(1 -> 0) !=3D 1
+                                  netif_napi_del(&nvchan->napi)
+                                    <-- deletes still-enabled NAPI
+  napi_disable(&nvchan->napi)     <-- operates on deleted/freed NAPI
 
-The same unguarded removal also happens in the final sweep of
-vmbus_disconnect_ring() if S->rescind becomes true while closing a later
-sub-channel.  Since CPU1 sleeps outside RCU, an RCU grace period can pass
-and reclaim S before CPU1 resumes and writes to S->rescind_event.
+If netif_napi_del() acquires netdev_lock() first, __netif_napi_del_locked()
+hits WARN_ON(!test_bit(NAPI_STATE_SCHED, &napi->state)) and leaves
+&nvchan->napi in napi_by_id because napi_hash_del() only runs in
+napi_disable_locked().  Once netvsc_device_remove() calls
+free_netvsc_device_rcu(), the dangling napi_by_id entry and the in-flight
+napi_disable() become a use-after-free.
 
-[Severity: High]
-Does concurrent rescind handling deadlock on channel_mutex when
-vmbus_disconnect_ring() tears down a sub-channel's GPADL?
+There are two related races with the unlocked napi_enabled flag in
+netvsc_sc_open(): napi_enable() runs before atomic_set(&nvchan->napi_enable=
+d,
+1), so a concurrent fallback can observe 0 and call netif_napi_del() on an
+enabled NAPI (and reversing the order would let fallback call napi_disable()
+before napi_enable() clears NAPI_STATE_SCHED and spin forever).
+netvsc_sc_open() also checks chn_index >=3D nvscdev->num_chn without
+serialization against fallback resetting nvdev->num_chn =3D 1, so a racing
+worker can call napi_enable() after netif_napi_del() and leave the NAPI
+enabled in napi_by_id when nvdev is freed.
 
-If primary rescind reaches vmbus_disconnect_ring(P) before sub-channel
-rescind acquires channel_mutex, vmbus_close_internal(S) calls
-vmbus_teardown_gpadl(S) while holding channel_mutex:
-
-CPU0 (primary rescind)            CPU1 (sub-channel rescind)
-vmbus_onoffer_rescind(P)
-  ... -> vmbus_disconnect_ring(P)
-    S->rescind is false
-    lock(channel_mutex)
-    vmbus_close_internal(S)
-      vmbus_teardown_gpadl(S)
-        wait_for_completion(...)
-                                  vmbus_onoffer_rescind(S)
-                                    lock(channel_mutex)  <-- deadlocks
-
-Hyper-V does not reply to GPADL teardown for an already-rescinded channel,
-so only vmbus_rescind_cleanup(S) on CPU1 can wake info->waitevent.  CPU1
-cannot reach vmbus_rescind_cleanup(S) because it is blocked on
-channel_mutex held by CPU0, permanently stalling VMBus channel management
-(and RTNL when invoked from netvsc_remove()).
+Serializing NAPI enable, disable, and delete under a real lock (such as
+netdev_lock() with napi_enable_locked(), napi_disable_locked(), and
+__netif_napi_del_locked() plus a teardown state) and draining subchannel op=
+en
+work before teardown would close these races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207060510.5119=
-98-1-ernis@linux.microsoft.com?part=3D4
+98-1-ernis@linux.microsoft.com?part=3D5
