@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709935;
-	b=rLKf9AAojNHLV7PrqsCapuSCveveqboljrqVCBho6YNz2phcsKXCLQX+yXo4uQ//Sv0z
-	 v6eFj85Pyf8hir/XLpOmHb9u6/sqRV8JTClLciepSUc6IzfB/oq08pENuW5WkiE6wuddh
-	 FjzOFex+kOlXgJco11/Lk+RFUtCmTDxgQqRK2lW8rUWCpMc7CPvpCs8DYMoxke+WNOGAr
-	 7qimEhO/UZ7g/671PNBGxHcsBdg0vaR3NqxVUcne52RFUGJGQdRu5uxhTDcKm83PnR/L8
-	 NkBjoGR1e+j3N8b/oW2fLGlaMYGT3KYi2kAB0sc17HNPcffWlzBnMMoOnmCzlAbjGYw==
+	t=1796709938;
+	b=G/9wU49SVE8JpuGRhGmnMjqXRCsrCId4p0o2/DjrBkUnwGlJzN61G0toXvKIv4xlJPhc
+	 gxPVJwdON3KLWkhyuDBvPS3H2AKqdezO/1nGtqGh9afviX/+lgGnWjFCOJmRSCvjloT3a
+	 LinrcoMJ2l2iKJ2zfnVems0G2Hc4M3VpLtwBwgGDBz9LqjHG3+Yveg0fJS+N+vqQrQtTS
+	 corsxGuLQ1l+riFiAgpV/IAbR8u9t3wGTY/1wVnUFo5Sn/xt8FM5x0nnVgp6tKNWahb78
+	 0TSayvt/JngkWcRnYngZxI0ZcUpRIGFfkhJ7LGALpXJ7+GisSjTcAyRJ6DCW4qJYMKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709938;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=IhMl37jZy+gV3rrOHWdCeLpv8GZWOCD9c9zkNXCi9Vo=;
-	b=me4F3Ri2lS6KrmJTv2shxKLwFZUKX+4qY2ubpkrIv5vWKSI5OafJBV48HD3dsp0HFwPP
-	 x2YpCYbMjDbmmlqRnj7k9/ApQ79M2PZOJMI/Gcxc/EntLZib3So8AQK0DWNJH41hSh6O6
-	 irMjc9IGPrn+jHHIL1Fetlwcw32P2xa2T5mz1/rl9ZFVWLdPj2Oe3wryhoTlBC5Aw6Col
-	 4QLPPSoz+fjOiqTB5EPp+wTI2oIV+hwVGjO2wsW+TpfLB6Z2eUtbW1YKeUD2SF1tECXx5
-	 Z78qLS6qFpmpX5c21HMI+IkR9H0zvbzKYZ6vw9n/BbVrUFtGJaOiIW5knRkWEU9DVJg==
+	bh=8iZ3l1N4StpCqxOKNQTpTTWUdwqN/+mRKrWObz4nR/g=;
+	b=xz9EEz6ebfBWxIA7s9PSFUSl8e9KUmFrtqrCwUJDdCHCRDvcgUZISXuZge4fRQ6vMO/6
+	 1QuVr1TE8fI6jrj+wB5Rzv4gANaUaazvazy0GuAEHWDfQ531gsa2s73asqCOCuUSmj/OZ
+	 hrb06ozyiyiODMjjBy7e+vwbfqghMM+Zvgk4DSEoHt+Lgd0nYD8r3Oyi9huxPnSnaRere
+	 kStXhN3aP8RCukHjIDT2iITJZHir1LmtV5L0Grt72MTPcKXfuPvksPZ0+Fsyi71Qw9EG0
+	 lR2fMShLAP/k8ROME+ntkrmR+yYtF2AfIwY+B5VdpMNccsbDZ4KM75jEVk/FyxghYNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS0AHhpO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5iXkrKm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12327606A330
-	for <linux-hyperv@vger.kernel.org>; Tue,  8 Dec 2026 06:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA57D606A31D
+	for <linux-hyperv@vger.kernel.org>; Tue,  8 Dec 2026 06:05:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GS0AHhpO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D20351F00936;
-	Tue,  8 Dec 2026 06:05:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W5iXkrKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 627271F00936;
+	Tue,  8 Dec 2026 06:05:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796709934;
-	bh=IhMl37jZy+gV3rrOHWdCeLpv8GZWOCD9c9zkNXCi9Vo=;
+	s=k20260515; t=1796709938;
+	bh=8iZ3l1N4StpCqxOKNQTpTTWUdwqN/+mRKrWObz4nR/g=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=GS0AHhpOuEzRcSHKcGdwU6tTSUx5G/Xznnr93On6/tAsQivrocIfqBnU5JXCdAQBr
-	 DCSIWTXSetIB/hPD1lDhvGWU5FqgVUBkc4ld9fSZTAIF5lqT99yUmPkhw+xoI18EdM
-	 rifzeQ4gBwsiT/TuZOsHQ/amRU8NrsPaAz3CBT1MwFwQoEpH4gP/or1tgWLhkGbBNt
-	 YaYO/QnsdDtmAdNRtXWYOcg2Kw4RrFKca0THSm/kyoutFYZ3IfhnPlOggaGKn8QwJ6
-	 aDmYb8QBBlsZBkXoC2MqwwkF9rXxrqa0DiIU39NAKRGO8oisUYVDPSf9xarefLL6HY
-	 TBJLqTgIYGs1A==
-Message-ID: <sashiko-outbox-255852@kernel.org>
+	b=W5iXkrKmEoN3e3DyuEHPQE2e91o1lnO7izd0wE5i7O1Jn3YgcTEsujfEzdkQL7Tqz
+	 PWTGs7Ma2zcd6OyfUa8eHpl63En41GB1rK2Z6Iwzqg17eprA5F1GcDmeqlsNpsEIsN
+	 Tq5PlVlygf+CafDSmlE6PuTWgEgKiSrTuQVlHRqhOT74FXYKAwi7CkVng2EfDufrEQ
+	 UkKH3Ktfx93uOAGgWyCK/BqlFdmxjumb0LghmUGsKyWSoA+CWExkf05h+ncHJN+fHq
+	 RK6pP/ilYPAsDInl3BZGEEYjOsxvkseE0DNiDhvqPD0+oxbgn20itup8SGaPIiinhP
+	 RyVa74VqI8eew==
+Message-ID: <sashiko-outbox-255853@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6/9] net: hv_netvsc: give up sub channel setup when no
- sub channel opened
+Subject: Re: [PATCH 7/9] net: hv_netvsc: do not touch queue/NAPI association
+ outside sub channel setup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Erni Sri Satya Vennela" <ernis@linux.microsoft.com>, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261207060510.511998-7-ernis@linux.microsoft.com>
+In-Reply-To: <20261207060510.511998-8-ernis@linux.microsoft.com>
 References: <20261207060510.511998-1-ernis@linux.microsoft.com>
- <20261207060510.511998-7-ernis@linux.microsoft.com>
+ <20261207060510.511998-8-ernis@linux.microsoft.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -60,123 +60,91 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:05:34 +0000
+Date: Tue, 08 Dec 2026 06:05:35 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] hv_netvsc: race between netvsc_sc_open() and
-  netvsc_subchan_work() fallback
-- [Medium] net: hv_netvsc: netvsc_attach() fallback leaves subchannel
-  NAPIs registered
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] net: hv_netvsc: unserialized NAPI enable/disable/delete races
+  on rescind
 --
 
-commit ae9e8776a8727d02dddbadc8f8fffca0bcaf5522
+commit 970618bb8b48174b78ba4ae7e7fcaee1b4b74a02
 Author: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 
-net: hv_netvsc: give up sub channel setup when no sub channel opened
+net: hv_netvsc: do not touch queue/NAPI association outside sub channel set=
+up
 
-This commit counts successful subchannel opens separately so
-rndis_set_subchannel() returns -ENODEV when none opened, and tracks
-registered NAPIs in num_napi so teardown cleans them all up on fallback.
+This commit moves subchannel queue-to-NAPI association out of
+netvsc_sc_open() into rndis_set_subchannel() under RTNL, and updates
+netvsc_device_remove() to clear queue-to-NAPI links for all registered
+NAPIs unconditionally.
 
-> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-> index 0a7040d3cacb9..4bdbbf7788c3c 100644
-> --- a/drivers/net/hyperv/netvsc.c
-> +++ b/drivers/net/hyperv/netvsc.c
-> @@ -117,7 +117,7 @@ static void netvsc_subchan_work(struct work_struct *w)
->  			netif_device_attach(rdev->ndev);
->  		} else {
->  			/* fallback to only primary channel */
-> -			for (i =3D 1; i < nvdev->num_chn; i++) {
-> +			for (i =3D 1; i < nvdev->num_napi; i++) {
->  				struct netvsc_channel *nvchan =3D
->  					&nvdev->chan_table[i];
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis=
+_filter.c
+> index 615c0e4402eeb..d4e0bc5b94fec 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+> @@ -1258,20 +1258,12 @@ static void netvsc_sc_open(struct vmbus_channel *=
+new_sc)
+>  	 */
+>  	napi_enable(&nvchan->napi);
+>  	atomic_set(&nvchan->napi_enabled, 1);
+> -	netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
+> -			     &nvchan->napi);
+> -	netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_TX,
+> -			     &nvchan->napi);
 > =20
-> @@ -131,6 +131,7 @@ static void netvsc_subchan_work(struct work_struct *w)
->  				netif_napi_del(&nvchan->napi);
->  			}
-> =20
-> +			nvdev->num_napi =3D 1;
->  			nvdev->max_chn =3D 1;
->  			nvdev->num_chn =3D 1;
->  		}
+>  	ret =3D vmbus_open(new_sc, netvsc_ring_bytes,
+>  			 netvsc_ring_bytes, NULL, 0,
+>  			 netvsc_channel_cb, nvchan);
+>  	if (ret !=3D 0) {
+>  		netdev_notice(ndev, "sub channel open failed: %d\n", ret);
+> -		netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_TX,
+> -				     NULL);
+> -		netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
+> -				     NULL);
+>  		netvsc_napi_disable(nvchan);
+>  	} else {
+>  		atomic_inc(&nvscdev->open_chn_ok);
 
 [Severity: High]
-Can netvsc_subchan_work() race with an in-flight netvsc_sc_open() and
-leave a subchannel NAPI enabled and hashed across free_netvsc_device_rcu()?
+Can an outliving netvsc_sc_open() callback still race on nvchan->napi
+lifecycle against netvsc_device_remove() or the netvsc_subchan_work()
+fallback when setup returns early on rescind?
 
-netvsc_sc_open() runs on handle_sub_chan_wq without RTNL, and
-vmbus_reset_channel_cb() only clears sc_creation_callback without
-flushing that workqueue.  If rndis_set_subchannel() returns an error
-before all subchannels finish opening, netvsc_subchan_work() deletes the
-subchannel NAPIs and lowers nvdev->num_napi to 1 while netvsc_sc_open()
-is still running:
+netvsc_sc_open() enables NAPI before setting napi_enabled to 1, so a
+concurrent teardown can observe 0 in netvsc_napi_disable() and skip
+napi_disable():
 
-CPU0 (netvsc_subchan_work)          CPU1 (handle_sub_chan_wq)
-                                    vmbus_add_channel_work()
-                                      netvsc_sc_open()
-                                        chn_index < nvscdev->num_chn
-rndis_set_subchannel() fails
-  netvsc_napi_disable() [no-op]
-  netif_napi_del(&nvchan->napi)
-  nvdev->num_napi =3D 1
-                                        napi_enable(&nvchan->napi)
-                                        atomic_set(&nvchan->napi_enabled, 1)
-                                        vmbus_open() succeeds
-netvsc_device_remove()
-  loop i < num_napi (only i =3D=3D 0)
-  vmbus_close()
-  free_netvsc_device_rcu()          <-- use-after-free in napi_hash
+CPU0 (netvsc_sc_open)             CPU1 (netvsc_device_remove)
+napi_enable(&nvchan->napi)
+  napi_hash_add(&nvchan->napi)
+                                  netvsc_napi_disable(nvchan)
+                                    atomic_cmpxchg(..., 1, 0)  <-- sees 0
+                                  netif_napi_del(&nvchan->napi)
+                                    WARN_ON(...)  <-- stays in napi_hash
+                                  free_netvsc_device_rcu(nvdev)
+atomic_set(&nvchan->napi_enabled, 1)
 
-Because napi_enable_locked() does not check NAPI_STATE_LISTED, it
-re-adds the deleted NAPI to napi_hash.  With num_napi lowered to 1,
-netvsc_device_remove() skips that channel, leaving the NAPI enabled
-across vmbus_close() and linked in napi_hash after nvdev is freed.
+Because napi_hash_del() only runs in napi_disable_locked(), deleting an
+enabled NAPI triggers WARN_ON(!test_bit(NAPI_STATE_SCHED, &napi->state))
+in __netif_napi_del_locked() and leaves nvchan->napi linked in napi_hash
+after nvdev is freed, causing a use-after-free in napi_by_id().
 
-There is a second window in netvsc_sc_open(): napi_enable() runs before
-atomic_set(&nvchan->napi_enabled, 1), so netvsc_napi_disable() in
-netvsc_subchan_work() can see 0 and skip napi_disable(), causing
-netif_napi_del() to delete an enabled NAPI and leave it in napi_hash.
+Two related races exist with the same atomic_t napi_enabled flag.  If
+vmbus_open() fails and netvsc_sc_open() wins the cmpxchg in
+netvsc_napi_disable(), teardown sees 0, skips waiting for napi_disable()
+to finish, and calls netif_napi_del() while napi_disable() is running.
 
-Clearing sc_creation_callback and flushing handle_sub_chan_wq before
-cleaning up subchannel NAPIs would close both races.
+Also, teardown does not drain in-flight netvsc_sc_open() callbacks before
+netif_napi_del() (vmbus_close() runs afterwards), so a callback that
+already read nvscdev can call napi_enable() after deletion and re-insert
+nvchan->napi into napi_hash before nvdev is freed.
 
-[ ... ]
-
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_=
-drv.c
-> index 1d43c73fd73f1..3db5703d1d850 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
-> @@ -1036,6 +1036,12 @@ static int netvsc_attach(struct net_device *ndev,
->  		if (ret) {
->  			nvdev->max_chn =3D 1;
->  			nvdev->num_chn =3D 1;
-> +			ret =3D netif_set_real_num_queues(ndev, 1, 1);
-> +			if (ret) {
-> +				netdev_err(ndev, "failed to set fallback queue counts: %d\n",
-> +					   ret);
-> +				goto err1;
-> +			}
->  		}
->  	}
-
-[Severity: Medium]
-Should this fallback path also disable and delete the subchannel NAPIs
-and reset nvdev->num_napi to 1, as netvsc_subchan_work() does?
-
-When rndis_set_subchannel() returns -ENODEV because no subchannel
-opened, netvsc_sc_open() has already enabled and disabled each
-subchannel NAPI without clearing napi->napi_id.
-
-Leaving those NAPIs on ndev->napi_list causes netdev_nl_napi_dump_one()
-to expose dead NAPI IDs that return -ENOENT on lookup, and causes
-netif_set_threaded() to spawn unused napi kthreads for them.
-
-If any subchannel opened before rndis_set_subchannel() failed, its NAPI
-would also remain enabled outside nvdev->num_chn while the device runs
-in single-queue mode.
+Replacing the napi_enabled atomic flag with a real lock or draining
+in-flight netvsc_sc_open() callbacks before deleting NAPIs would prevent
+these races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207060510.5119=
-98-1-ernis@linux.microsoft.com?part=3D6
+98-1-ernis@linux.microsoft.com?part=3D7
