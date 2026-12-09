@@ -1,32 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828259;
-	b=CVJUEI02BiOsUbjg+e8gEyFfsvG/BAlE3WpoloN5Gb26OW3Bi1hhfpXRlmmxOqunyLel
-	 Wttz0hLbM2SFeo9HUX3Fc/66Wd0DwPSIgkyLgdYunR+Zw5x/EIoHnRipY2aab462Saih1
-	 /1lts8kaEf7jXSuJ90RFZeQ6wUiAkLDjnckoxS/qu9HfxDqLQvn9iq1NMAqO5xIeXtofM
-	 5ri5KrRxKLMMUq4bgiR7glqHWP7sAhZBBzT1qHU5Cy0ARULRiBs4hR9Yr6sC0p/ZTkVlA
-	 wJdAYUIr+mI0/3xJGjz5GXn1vPiOB02xaboKTsuYh7Zn3v5iSYZ+tGnhtu6V0R2JmGw==
+	t=1796840679;
+	b=cxijEt9FrlzZk8ABJuO7j1cV8omlXdNBLh0ZPe/HTZtWEWnFcyhluSZFAYlokHqgzwyu
+	 kaoqcuAvYM2BnpaqOKW9GRjmc+vFVypkSaJAeRieI3NZGJaYuXnNyLhRqKO+oxnbcZoQJ
+	 /RhQHMXvAiUyhQaRQgJCNDuBkBtdmsXEi534Vdltlo6yfpcnw48qXsIovjcm1gThL0llQ
+	 HOtEX9/1E+Gp+MdULptCc+ybcisfwwMkdCysJiXLrpTmPSesXwXvknL9B66JdRrmDjwCk
+	 CxhUJ9bOh55l2oczwm6n0wydRlZT3ZupXi/uR86NmqNX4h/01AwohEfbJ9GWT3ulCng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828259;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=lncYBuQAOKgS4cJc78vH4yqcnq40MZJZzjzocLdXGOI=;
-	b=QGN5dPG/FCMGnOkQPsdLy8MpUovWZwvm9J+vn08f4lN6ESgkEi7EEpVpUCabyYbVVdX9
-	 ma4unXIJiK8OUV1FQS26psmMLDt3YpeM2EyFTx+dQs38xpAcU60Fr4kx+1i8pINiTbFzi
-	 XOl6Uf/3MYqiPniIJAQZYiaWX3xp62wltRh3JKGDll1PAWyEe3HPur2l/FxWJwluZ+7Ci
-	 dYe1iYhtIdT5li2oaN6L6UmkfFpRMI9oa9bUHOqb6eUs9JBERsQSHN39DqoQeDS0rPZcb
-	 FdSkWHLsLgv0M0SUkiGls+fgZst6iazowgWDIBOi9S4hoKIqd622197dpdrUNVFfqqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840679;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=E/yLDXtYXOxSYnipjG0KNSPS7rvbqrLoJaKWxNgKdo4=;
+	b=d2dtNPBgSBDRK8kf20/eiLsetRO6eth5hbEHkbAQjcuJy6x1PxhnVsPxo22gSRdFtmTy
+	 okbIUTpgsBhtW1+hl0Rq1qp/pJ5RKluCM7cJaphCiGjs44EnQm77bGwRWLhSOYhdkJWah
+	 +aHzJ5ro2q9A0jQA3rhlMoN87Q3rieAMAAnGWKccC9NOjXo3INLxvzjdBrrmLjURk7QhT
+	 ynygSmX9TCD83WkE88jLF8s45+9Jcc0vj05raq+/LiBb1Fe17fyruSrVPvXEnxEgAkuF4
+	 HmCzHRyS3w8xy+QES+X6+atGfk6PoGXvSPGPhYnRliyAgYfHm5wc+wfZVIRIcslSnRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LP2qNj1b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EB7606A31D;
-	Wed,  9 Dec 2026 14:57:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4E21F0092B;
-	Wed,  9 Dec 2026 14:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2032606A31A;
+	Wed,  9 Dec 2026 18:24:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LP2qNj1b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FB3D1F0092B;
+	Wed,  9 Dec 2026 18:24:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796840679;
+	bh=E/yLDXtYXOxSYnipjG0KNSPS7rvbqrLoJaKWxNgKdo4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LP2qNj1bwFp7y6rmy0dTFyjzV0N9Ztb37/4P22/6lqGgfBznaaMQglpzHkLbbtIb1
+	 +gRAwmiXHJA2oNpFyPPDmvf3RJZHYzmmipTFXbsgsHPnXrDIB+EsAWRmLE//fIPiVB
+	 giET2z3lxsfD5qILB2rhSbLmaLBYktmAYKNBnJ7EjzpNKRIzC34gdKYpczt+7XweBH
+	 4p0ifhJKCGwsmAt+tkVdYqhZTBSqrFRIlDISSOLV0NVieCkD7RNcDTT0tZT1lrNuMO
+	 jDi4ZKnqC6klDeSQSSRgt2wc/YNpdk+NM9G0nJwRwhvhhQO7ZQvRV+El908bsD/sP9
+	 2+w+Sb/RK3lTA==
+Message-ID: <188342a2-423d-4c43-b34a-6fd5a7058aeb@kernel.org>
+Date: Wed, 9 Dec 2026 19:24:33 +0100
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -36,122 +51,267 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net: mana: add XDP RX hash metadata
+To: Shradha Gupta <shradhagupta@linux.microsoft.com>, netdev@vger.kernel.org
+Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>
+References: <20261208064435.759203-1-shradhagupta@linux.microsoft.com>
+Content-Language: en-US
+From: Jesper Dangaard Brouer <hawk@kernel.org>
+In-Reply-To: <20261208064435.759203-1-shradhagupta@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: hv: Don't use container_of() on non-vPCI buses in
- config block ops
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
-Cc: Dexuan Cui <decui@microsoft.com>, haiyangz@microsoft.com, 
- wei.liu@kernel.org, lpieralisi@kernel.org, kwilczynski@kernel.org, 
- mani@kernel.org, robh@kernel.org, bhelgaas@google.com, davem@davemloft.net, 
- jakeo@microsoft.com, saeedm@mellanox.com, linux-hyperv@vger.kernel.org, 
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
- abhamidipati@microsoft.com, stable@vger.kernel.org
-In-Reply-To: <av+DI3Ff6qwD2yGc@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261119192937.570043-1-decui@microsoft.com>
- <av+DI3Ff6qwD2yGc@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-Date: Wed, 09 Dec 2026 20:27:30 +0530
-Message-Id: <179682825019.82809.5094299434959594529.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4262;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=oFJa4YxTK977bO5AE4sI8dESrCH78MC3owYXoSHo7dM=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGWxckl2gaiZWIRGlHpMbe7i7h9+xJCf8PA4HW
- /XkaevCGeOJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlsXAAKCRBVnxHm/pHO
- 9dA9B/43GkQXslb/qBLeHgOMjZt5zh/lQ6ri7IlI4knq1WTkAtR6YjlKNGL4zeWG3wkrxvur5zR
- wXPoYKYf40kK8aSBHWC4Iqd7ZODFKMdZIhwiK9Y+p8umc6r7B9+cSz3dU3GBwEqVRm7yKmtL8PW
- VdYyYLhZTL+MqQ7n8NQ8x6JeVZ0ph/s1rgUcR3GT852PQ5Pk0Zay3o6YNu4h7SBBMFQrR2p17Np
- XqA5p600dKX3qou58vf99h+3L8l/Yjfen4EIxVQvnvPQ/2J5ZjHUa/3kCD/y+XYERIL3tm1iHU/
- E5KETw1wCTvV29onOUqsMIv7d3XUpvLJy/onANtEQ+80NJoo
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-19 18:15 -0500, Hamza Mahfooz wrote:
-> On Thu, Nov 19, 2026 at 11:29:37AM -0800, Dexuan Cui wrote:
-> > From: Aditya Bhamidipati <abhamidipati@microsoft.com>
-> > 
-> > hv_read_config_block(), hv_write_config_block() and
-> > hv_register_block_invalidate() are exported through hvpci_block_ops for
-> > mlx5_core, which calls them for its PCI function whenever it runs in a
-> > Hyper-V guest. They assume that pdev->bus->sysdata is embedded in a
-> > struct hv_pcibus_device and use container_of() on it.
-> > 
-> > That only holds for buses created by pci-hyperv. A Hyper-V guest can also
-> > have PCI devices behind other host bridges, for example the ACPI-enumerated
-> > ECAM root ports used for ePCIe (emulated PCIe) device assignment on Azure.
-> > For such a device, container_of() yields a bogus hv_pcibus_device, and
-> > mlx5_core crashes on a ConnectX VF. On a 7.0-based kernel it crashes in
-> > get_pcichild_wslot(), called from hv_register_block_invalidate() while
-> > the VF probes. On a 7.3-based kernel the VHCA invalidate work sends a
-> > packet on a bogus channel; UBSAN flags the spinlock, and a paging fault
-> > follows:
-> > 
-> >   UBSAN: array-index-out-of-bounds in kernel/locking/qspinlock.h:68:9
-> >   index 2129 is out of range for type 'long unsigned int [512]'
-> >   Workqueue: mlx5_hv_vhca mlx5_hv_vhca_invalidate_work [mlx5_core]
-> >   Call trace:
-> >    queued_spin_lock_slowpath+0x644/0x6e0
-> >    _raw_spin_lock_irqsave+0x98/0xf0
-> >    hv_ringbuffer_write+0x98/0x340
-> >    vmbus_sendpacket+0x9c/0x100
-> >    hv_read_config_block+0xf4/0x1b0
-> >    hyperv_read_cfg_blk+0x28/0x80
-> >    mlx5_hv_read_config+0x6c/0x130 [mlx5_core]
-> >    mlx5_hv_vhca_control_agent_invalidate+0x8c/0x280 [mlx5_core]
-> >    mlx5_hv_vhca_invalidate_work+0x88/0x120 [mlx5_core]
-> >    process_one_work+0x1dc/0x5b8
-> > 
-> > Commit 0d5acba6331c ("Drivers: hv: vmbus: Export hv_vmbus_exists() and
-> > use it in pci-hyperv") fixed the same crash for guests without VMBus, by
-> > not installing the ops at all. These guests do have VMBus, and their NIC
-> > and OS disk are on vPCI buses, so the ops are installed and a per-device
-> > check is still needed.
-> > 
-> > Treat the bus as a vPCI bus only if its ops are hv_pcifront_ops, and
-> > return -EOPNOTSUPP otherwise. mlx5_core ignores a failure to register the
-> > Hyper-V VHCA invalidate callback, so the VF probes normally.
-> > 
-> > Tested on an Azure ARM64 VM with 8 ConnectX VFs behind ACPI ePCIe host
-> > bridges, with a 7.0- and a 7.3-based kernel: all 8 VFs probe and their IB
-> > ports go Active, and a test module confirms that all three ops
-> > return -EOPNOTSUPP for a device that is not on a vPCI bus.
-> > 
-> > Fixes: e5d2f910cfec ("PCI: hv: Add a paravirtual backchannel in software")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Aditya Bhamidipati <abhamidipati@microsoft.com>
-> > Signed-off-by: Dexuan Cui <decui@microsoft.com>
-> > ---
-> > 
-> > It's based on the PCI tree's for-linus branch, and can also apply cleanly
-> > to v7.4-rc3, pci/next, hyperv-next and linux-next.
-> > 
-> >  drivers/pci/controller/pci-hyperv.c | 36 +++++++++++++++++++++--------
-> >  1 file changed, 27 insertions(+), 9 deletions(-)
-> > 
-> > diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
-> > index 824cf27e85e67..029d66a171216 100644
-> > --- a/drivers/pci/controller/pci-hyperv.c
-> > +++ b/drivers/pci/controller/pci-hyperv.c
-> > @@ -1451,6 +1451,21 @@ struct hv_read_config_compl {
-> >  	unsigned int bytes_returned;
-> >  };
-> >  
-> > +/*
-> > + * The config block ops are exported through hvpci_block_ops and can be called
-> > + * for any PCI device, including devices behind a non-Hyper-V host bridge
-> > + * (for example, ACPI-enumerated ePCIe roots). Only devices on a bus created by
-> > + * this driver are backed by a struct hv_pcibus_device.
-> > + */
-> > +static struct hv_pcibus_device *hv_pci_dev_to_hbus(struct pci_dev *pdev)
+
+
+
+On 12/8/26 07:44, Shradha Gupta wrote:
+> XDP programs attached to a MANA netdevice currently cannot access the
+> receive RSS hash or its protocol type. They must either recompute the
+> hash or operate without metadata that the hardware has already
+> provided.
 > 
-> nit: seems like this would be a good candidate for inlining.
+> Expose the hardware RSS hash and type through xdp_metadata_ops so XDP
+> programs can use the same receive-hash information as the skb path.
+> Keep the hash value packet-local for coalesced receive completions, and
+> decode the NDIS hash-type bitmask with protocol-specific L4 types
+> taking precedence over L3-only types. Return -ENODATA when no
+> recognized hash type is present.
 > 
+> Reviewed-by: Haiyang Zhang <haiyangz@microsoft.com>
+> Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+> ---
+> Changes in v2:
+> - Use an ordered mapping table for explicit precedence.
+> - Prefer IPv6 extension-header types over their base types.
+> - Link to v1: https://lore.kernel.org/netdev/20261203113055.431519-1-shradhagupta@linux.microsoft.com/
+> 
+>   .../net/ethernet/microsoft/mana/mana_bpf.c    | 52 +++++++++++++++++++
+>   drivers/net/ethernet/microsoft/mana/mana_en.c | 11 ++--
+>   include/net/mana/mana.h                       |  7 +++
+>   3 files changed, 67 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> index 494267b30..08362c2b0 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
+> @@ -10,6 +10,58 @@
+>   
+>   #include <net/mana/mana.h>
+>   
+> +struct mana_xdp_rss_type {
+> +	u16 ndis_type;
+> +	enum xdp_rss_hash_type xdp_type;
+> +};
+> +
+> +static const struct mana_xdp_rss_type mana_xdp_rss_types[] = {
+> +	{ NDIS_HASH_TCP_IPV4, XDP_RSS_TYPE_L4_IPV4_TCP },
+> +	{ NDIS_HASH_UDP_IPV4, XDP_RSS_TYPE_L4_IPV4_UDP },
+> +	{ NDIS_HASH_TCP_IPV6_EX, XDP_RSS_TYPE_L4_IPV6_TCP_EX },
+> +	{ NDIS_HASH_UDP_IPV6_EX, XDP_RSS_TYPE_L4_IPV6_UDP_EX },
+> +	{ NDIS_HASH_TCP_IPV6, XDP_RSS_TYPE_L4_IPV6_TCP },
+> +	{ NDIS_HASH_UDP_IPV6, XDP_RSS_TYPE_L4_IPV6_UDP },
+> +	{ NDIS_HASH_IPV4, XDP_RSS_TYPE_L3_IPV4 },
+> +	{ NDIS_HASH_IPV6_EX, XDP_RSS_TYPE_L3_IPV6_EX },
+> +	{ NDIS_HASH_IPV6, XDP_RSS_TYPE_L3_IPV6 },
+> +};
+> +
+> +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(mana_xdp_rss_types); i++)
+> +		if (hash_type & mana_xdp_rss_types[i].ndis_type)
+> +			return mana_xdp_rss_types[i].xdp_type;
+> +
+> +	return XDP_RSS_TYPE_NONE;
+> +}
 
-No, please don't do that. Nowadays, compilers are smart enough to inline a
-function on their own and also note that the 'inline' keyword only serves as a
-hint to them.
 
-- Mani
+Thanks for fixing the _EX order. But I don't like a for-loop here.
+This is XDP fast-path code, and it runs for every packet where the
+prog reads the RX hash. The loop is a search, not a lookup: an L3-only
+IPv6 packet walks all 9 entries.
 
+By "lookup table" I meant a table that the hash type indexes, like igc
+and mlx5 do. Their HW gives a small encoded type, so they index the
+table with it directly. MANA's rx_hashtype is a bitmask, with a
+separate bit for each NDIS hash type. So, I understood the V1 choice
+of a simple if-statement function.
+
+
+I asked AI, and it suggested using __fls() to find the highest set
+bit, and using that bit position as an index into a lookup table.
+
+The bits come in three groups, one per IP type. In each group, the
+L3-only bit is the lowest bit, and the two L4 bits follow:
+
+   group     L3 bit       L4 bits
+   IPv4      0 IPV4       1 TCP_IPV4      2 UDP_IPV4
+   IPv6      3 IPV6       4 TCP_IPV6      5 UDP_IPV6
+   IPv6 EX   6 IPV6_EX    7 TCP_IPV6_EX   8 UDP_IPV6_EX
+
+So the highest set bit gives the precedence you want: L4 wins over L3
+inside a group, and the _EX types win over the base types. There is
+one exception: the L3 bit IPV6_EX (bit 6) is above the IPv6 L4 bits
+(4 and 5). The fix is to clear the L3 bits when any L4 bit is set,
+which is the MANA_HASH_L4 test that mana_rx_skb() already does for
+the skb path.
+
+This is the untested AI code:
+
+static const enum xdp_rss_hash_type mana_xdp_rss_type[] = {
+	[ilog2(NDIS_HASH_IPV4)]		= XDP_RSS_TYPE_L3_IPV4,
+	[ilog2(NDIS_HASH_TCP_IPV4)]	= XDP_RSS_TYPE_L4_IPV4_TCP,
+	[ilog2(NDIS_HASH_UDP_IPV4)]	= XDP_RSS_TYPE_L4_IPV4_UDP,
+	[ilog2(NDIS_HASH_IPV6)]		= XDP_RSS_TYPE_L3_IPV6,
+	[ilog2(NDIS_HASH_TCP_IPV6)]	= XDP_RSS_TYPE_L4_IPV6_TCP,
+	[ilog2(NDIS_HASH_UDP_IPV6)]	= XDP_RSS_TYPE_L4_IPV6_UDP,
+	[ilog2(NDIS_HASH_IPV6_EX)]	= XDP_RSS_TYPE_L3_IPV6_EX,
+	[ilog2(NDIS_HASH_TCP_IPV6_EX)]	= XDP_RSS_TYPE_L4_IPV6_TCP_EX,
+	[ilog2(NDIS_HASH_UDP_IPV6_EX)]	= XDP_RSS_TYPE_L4_IPV6_UDP_EX,
+};
+
+static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
+			    enum xdp_rss_hash_type *rss_type)
+{
+	const struct mana_xdp_buff *mxdp = (const void *)ctx;
+	u16 type = mxdp->cqe->rx_hashtype;
+
+	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) || !type)
+		return -ENODATA;
+
+	/* L4 wins over L3. Needed as IPV6_EX is above the IPv6 L4 bits */
+	if (type & MANA_HASH_L4)
+		type &= MANA_HASH_L4;
+
+	*hash = mxdp->pkt_hash;
+	*rss_type = mana_xdp_rss_type[__fls(type)];
+
+	return 0;
+}
+
+rx_hashtype is a 9-bit field, so __fls() returns 0..8, and the table
+has an entry for every bit. That is one instruction and one load, no
+loop and no bounds check, and the XDP_RSS_TYPE_NONE case goes away.
+The precedence is the same as in your v2.
+
+Can the HW set more than one hash-type bit in a CQE? If it always sets
+exactly one bit, then the MANA_HASH_L4 masking is not needed either,
+and the commit message does not need the precedence rule.
+
+
+Did you test this with the xdp_hw_metadata tool
+(tools/testing/selftests/bpf/xdp_hw_metadata.c) on MANA? It would be
+good to mention the result in the commit message.
+
+--Jesper
+
+
+> +static int mana_xdp_rx_hash(const struct xdp_md *ctx, u32 *hash,
+> +			    enum xdp_rss_hash_type *rss_type)
+> +{
+> +	const struct mana_xdp_buff *mxdp = (const void *)ctx;
+> +	enum xdp_rss_hash_type hash_type;
+> +
+> +	if (!(mxdp->xdp.rxq->dev->features & NETIF_F_RXHASH) ||
+> +	    !mxdp->cqe->rx_hashtype)
+> +		return -ENODATA;
+> +
+> +	hash_type = mana_xdp_rss_type(mxdp->cqe->rx_hashtype);
+> +	if (hash_type == XDP_RSS_TYPE_NONE)
+> +		return -ENODATA;
+> +
+> +	*hash = mxdp->pkt_hash;
+> +	*rss_type = hash_type;
+> +
+> +	return 0;
+> +}
+> +
+> +const struct xdp_metadata_ops mana_xdp_metadata_ops = {
+> +	.xmo_rx_hash		= mana_xdp_rx_hash,
+> +};
+> +
+>   void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev)
+>   {
+>   	u16 txq_idx = skb_get_queue_mapping(skb);
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3..6bfc3cff1 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> @@ -2145,7 +2145,11 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   	struct net_device *ndev = rxq->ndev;
+>   	u16 rxq_idx = rxq->rxq_idx;
+>   	struct napi_struct *napi;
+> -	struct xdp_buff xdp = {};
+> +	struct mana_xdp_buff mxdp = {
+> +		.cqe = cqe,
+> +		.pkt_hash = pkt_hash,
+> +	};
+> +	struct xdp_buff *xdp = &mxdp.xdp;
+>   	struct sk_buff *skb;
+>   	u32 act;
+>   
+> @@ -2157,7 +2161,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   		return;
+>   	}
+>   
+> -	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
+> +	act = mana_run_xdp(ndev, rxq, xdp, buf_va, from_pool, pkt_len);
+>   
+>   	if (act == XDP_REDIRECT && !rxq->xdp_rc)
+>   		return;
+> @@ -2165,7 +2169,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+>   	if (act != XDP_PASS && act != XDP_TX)
+>   		goto drop_xdp;
+>   
+> -	skb = mana_build_skb(rxq, buf_va, pkt_len, &xdp);
+> +	skb = mana_build_skb(rxq, buf_va, pkt_len, xdp);
+>   
+>   	if (!skb)
+>   		goto drop;
+> @@ -3968,6 +3972,7 @@ static int mana_probe_port(struct mana_context *ac, int port_idx,
+>   
+>   	ndev->netdev_ops = &mana_devops;
+>   	ndev->ethtool_ops = &mana_ethtool_ops;
+> +	ndev->xdp_metadata_ops = &mana_xdp_metadata_ops;
+>   	ndev->mtu = ETH_DATA_LEN;
+>   	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+>   	ndev->min_mtu = ETH_MIN_MTU;
+> diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+> index 84afc4199..1085266e3 100644
+> --- a/include/net/mana/mana.h
+> +++ b/include/net/mana/mana.h
+> @@ -297,6 +297,12 @@ struct mana_rxcomp_oob {
+>   	u32 rx_wqe_offset;
+>   }; /* HW DATA */
+>   
+> +struct mana_xdp_buff {
+> +	struct xdp_buff xdp;
+> +	const struct mana_rxcomp_oob *cqe;
+> +	u32 pkt_hash;
+> +};
+> +
+>   struct mana_tx_comp_oob {
+>   	struct mana_cqe_header cqe_hdr;
+>   
+> @@ -717,6 +723,7 @@ void mana_pre_dealloc_rxbufs(struct mana_port_context *apc);
+>   void mana_unmap_skb(struct sk_buff *skb, struct mana_port_context *apc);
+>   
+>   extern const struct ethtool_ops mana_ethtool_ops;
+> +extern const struct xdp_metadata_ops mana_xdp_metadata_ops;
+>   extern struct dentry *mana_debugfs_root;
+>   
+>   /* A CQ can be created not associated with any EQ */
+> 
+> base-commit: a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5
 
