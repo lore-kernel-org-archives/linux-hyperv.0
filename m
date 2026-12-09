@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798882;
-	b=OpbxtWBQ4LP1oqKg4aTtN+maHk9wZLY9KFr3L7t6Ayzi7orANX7HOpkpAJMAyw7iLRjs
-	 naFrV9XILNx7Dq7ibPC75mIKK8FGbdQtfp3+yYpoa3sqg0xdk2uG+cGnbzuNRjdYcsNgW
-	 p5lUHMbmGEuWD5r8+RMxvtGaTvZJYn2IlSyofUXDhvzvo2Bro4kSsn2U2OqnaTKYiMvE6
-	 TKVWKb5QKHiHJ8i5ht2xthsPmEARz0BmnL3CIq+3zYNk7tKdwnd/BUtZ2UBvJqiLum7lH
-	 M/8e5F5WxsOxQ1Xa0bcYEjvcBTE31VrjaxtEbi5NEAZKjwr7qHtQrRpSC9/hxmkj9og==
+	t=1796800302;
+	b=udl72TFTYkv4PPrBB7w1DnIRYS41iVfU6ob+jRwUdr/aOfcxLkadC3924ezl9+XuCmgy
+	 95mg3fu9YQ9vjQ7JYfg5ajMc1RcmZaQmKOT44/wqyoTmvj4EgE8RUOusA2xFnjbPRgq65
+	 vFhP2CMJ6UQkyu2AQmeH+of7GDHTD62LIOVjahSFDZQYcAIJhq7kktE42Qa7pUpXO0/kK
+	 SNZwTG0hj+BJqd8GpBqCtt7Q08mPCXs/ffq8h776yWkzB6rwXPHLaS+TmCqsaLso0gRfX
+	 F2sC6h4rhZXSnt1dUij2P40L5S/QaqNGDKNeYpnsqfgkWGfr+w9+WXw7RKOcIyRw3JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798882;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ezUh4WnQhYd3IKA4rHByN3NMO4QceqoTZc5Kdsah+vg=;
-	b=FMcH/xe9p7V8dPWec47Huqwkf9pd6yBy63lUpPzAXx1/MZSHjhZEGIWdhvPY2DcxjFa4
-	 tBSG1tP2Y9zX4wkuEwDHa+N24CQGud03bfmZcIa8zGc8Yo4KGTTSshSHOGPAhDXmZptGM
-	 b09OvitgzME+Qt/Y9UxqYoCB7W+XPIzzxZ/4vYHt2kN46Jhj0jghEj/sUWhJ2b3HmJTcL
-	 acrRXE3uQDxBw/L3EQ5Ei4/04lFyq5I4BoKuIQgXaXdvACT3xU9afynRybaCSTkp29z+f
-	 pOk3Ri3ZDGCGipedoX6gokdUFIFTJXP1+FmEYr+10DjChz/JqWJfcmSDtb0teA+MIsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800302;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=o9dnsGzyqXf1OAy0HvuSwfeFNdCHOHMnp0D3YWrkIx8=;
+	b=4RswDnqY3tkqSzac9KaEydK3wAZPOJK1r84AJhp1u3OikXe0VDJYiEbpU+TMkj7cXFnn
+	 SsHiViDdzjReqxsW+tjjg57MkjtVyxrEOR67FA1IL0p/uBxWCzuoutAnBkkWUxkTVqZOp
+	 nIh47jlIWri1ytvKBFK1j3RSeQA4oRydzSVZNoCrxM/N9FPqJ+pK6I0Wuq5EvCtNaIj2n
+	 1F6wCFht6900syowonJIUafXpYCcuJgVkvJFVgm+6SSh/goY4vfiObYQTVC0ouE5FslDb
+	 4fJmnX8TqASBBiLv+gA9R5M3eevD+S3PB0lrHSjsfH5jvwgspXjzxYxM67ZhXXH2cUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ57zQVf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F6E606A32D
-	for <linux-hyperv@vger.kernel.org>; Wed,  9 Dec 2026 06:48:02 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=IpXPKFqF;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2BEE9606A31D;
+	Wed,  9 Dec 2026 07:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BEE9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ57zQVf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5A8B1F00A04;
-	Wed,  9 Dec 2026 06:48:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798882;
-	bh=ezUh4WnQhYd3IKA4rHByN3NMO4QceqoTZc5Kdsah+vg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YJ57zQVf3lvCA7CsOY7nvngtWM23k6tk71l9swD2GHJrfCZaefmyzYtUAZQlZIHMC
-	 nGf35pcByJuLgxXY9I4XgD6JonmDyDPvUawgmzrD2gbYccAX9SEkAYiMP+1lKcxcsK
-	 Xqww2o5eYdjpyRmCY+tDrmJ92KIpRCXniGo8XuV0J8i7tZOwHZ4QV3zRJ6Q/NGvvk/
-	 xJKLdXIrla3Pxen0eM9GxOIvgymf53JsJkI1WEphs6CJiEyPeBO2CGHRv1aCKSEyaM
-	 pfPUuKObZLJvQNXm54M7ZYTmom5vo9mCCJ5xyb69AKOPuoywIPCQKjqEj1FBt4vcvW
-	 PjGnZnxztAGNQ==
-Message-ID: <sashiko-outbox-258162@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 4/8] x86/apic: Support runtime IRQ isolation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kris Pan" <kris.pan@intel.com>
-Cc: linux-hyperv@vger.kernel.org, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com
-In-Reply-To: <20261208064413.1613273-5-kris.pan@intel.com>
-References: <20261208064413.1613273-1-kris.pan@intel.com>
- <20261208064413.1613273-5-kris.pan@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=IpXPKFqF
+Received: from kali.mshome.net (unknown [4.213.232.21])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 2134820B7168;
+	Tue,  8 Dec 2026 23:11:33 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2134820B7168
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796800298;
+	bh=o9dnsGzyqXf1OAy0HvuSwfeFNdCHOHMnp0D3YWrkIx8=;
+	h=From:To:Subject:Date:From;
+	b=IpXPKFqFwdgYVAHwFe5LbjPH7qYVzZo0Z7f+ZJKFNCt/mk1xbScessn/0lRlUJ0Zn
+	 lVBzkf7ncLjGi60zSQvGnNFl7YV1gkF12gvLaODH3nfYZLoUSRFCQwPjAdansKlWr8
+	 m2sze0EykVOE04jqfxJ7uug/tunWthalNCTDXmpY=
+From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+To: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	kotaranov@microsoft.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com,
+	gargaditya@linux.microsoft.com,
+	mawasthi@linux.microsoft.com,
+	leitao@debian.org,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH net-next v3] net: mana: Add CQE polling as first level TX timeout recovery
+Date: Wed,  9 Dec 2026 01:11:15 -0600
+Message-ID: <20261209071129.681698-1-sahilchandna@linux.microsoft.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -60,215 +73,192 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:48:01 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] x86/apic: TOCTOU in assign_irq_vector_any_locked() skips
-  explicit retry
-- [Medium] x86/apic: stale move_in_progress blocks relocation in
-  x86_vector_activate()
-- [Low] x86/apic: vector_isolation_relocated() masks -ENOSPC
-  boot-isolated fallback
+The current mana_tx_timeout() handler unconditionally schedules a full
+port queue reset (detach/attach) whenever the TX watchdog fires. This is
+unnecessary for transient stall scenarios which can occur when the TX
+completions are already in the TX CQ and only the notification for that
+CQ did not reach the driver, for example because the CQ was not
+re-armed.
+
+Implement a graduated recovery approach: on a queue's first TX timeout
+(or when its previous timeout was more than 2 * watchdog_timeo ago, 30
+seconds for MANA), schedule NAPI on the stalled queue's TX CQ. This
+triggers mana_poll_tx_cq() through the normal NAPI path, processing any
+pending completions and recovering the queue without a queue reset.
+However, the polling drains TX CQ once but does not recover lost MSI-X
+on parent EQ.
+
+If any subsequent TX timeout fires on the queue within 2 * watchdog_timeo
+of the previous one, or in case multiple queues are stalled, or without any
+new TX CQ interrupt since the last timeout, escalate to existing port-level
+detach/attach reset, as the CQE poll did not recover the queue.
+
+Add a tx_timeout_cqe_poll ethtool counter for the number of CQ polls.
+
+Co-developed-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
+Signed-off-by: Dipayaan Roy <dipayanroy@linux.microsoft.com>
+Signed-off-by: Sahil Chandna <sahilchandna@linux.microsoft.com>
+---
+Changes in v3:
+- Add smp_mb() before reading nq->trans_start in
+  mana_tx_multi_queue_stalled()
+- Guard against txqueue >= apc->num_queues in mana_tx_timeout()
+- Track tx_cq.dim_event_ctr across timeouts to escalate to port reset
+  if no EQ interrupt arrived since the previous timeout
+
+v2: https://lore.kernel.org/r/20261207054831.3262209-1-sahilchandna@linux.microsoft.com
+
+Changes in v2:
+- Track last_tx_timeout per queue and use 2 * watchdog_timeo instead of
+  2 minutes.
+- Escalate to port reset when multiple TX queues are stalled.
+- Clarify commit message on per-CQ notification vs lost EQ MSI-X.
+
+v1: https://lore.kernel.org/all/20261112105752.978446-1-sahilchandna@linux.microsoft.com/
+
+ drivers/net/ethernet/microsoft/mana/mana_en.c | 79 ++++++++++++++++++-
+ .../ethernet/microsoft/mana/mana_ethtool.c    |  2 +
+ include/net/mana/mana.h                       |  3 +
+ 3 files changed, 81 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 95bf153c3e1a..0775c4a87fc8 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -959,11 +959,45 @@ static int mana_change_mtu(struct net_device *ndev, int new_mtu)
+ 	return err;
+ }
+
++static bool mana_tx_multi_queue_stalled(struct net_device *netdev)
++{
++	struct mana_port_context *apc = netdev_priv(netdev);
++	bool queue_stalled = false;
++	struct netdev_queue *nq;
++	unsigned int i;
++
++	for (i = 0; i < apc->num_queues; i++) {
++		nq = netdev_get_tx_queue(netdev, i);
++
++		if (!netif_xmit_stopped(nq))
++			continue;
++
++		/* Paired with WRITE_ONCE() + smp_mb...() in
++		 * netdev_tx_sent_queue() and netif_tx_stop_queue().
++		 */
++		smp_mb();
++
++		if (!time_after(jiffies, READ_ONCE(nq->trans_start) +
++				netdev->watchdog_timeo))
++			continue;
++
++		if (queue_stalled)
++			return true;
++
++		queue_stalled = true;
++	}
++
++	return false;
++}
++
+ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+ {
+ 	struct mana_port_context *apc = netdev_priv(netdev);
+ 	struct mana_context *ac = apc->ac;
+ 	struct gdma_context *gc = ac->gdma_dev->gdma_context;
++	u16 last_dim_event_ctr, dim_event_ctr;
++	struct mana_tx_qp *tx_qp;
++	unsigned long last;
+
+ 	/* Debug knob for bringup/qualification: when set, log the timeout and
+ 	 * skip the reset so the failing state is preserved for telemetry.
+@@ -980,9 +1014,48 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+ 	if (test_bit(GC_IN_SERVICE, &gc->flags))
+ 		return;
+
+-	/* Note: If there are pending queue reset work for this port(apc),
+-	 * subsequent request queued up from here are ignored. This is because
+-	 * we are using the same work instance per port(apc).
++	if (!apc->port_is_up || txqueue >= apc->num_queues)
++		return;
++
++	tx_qp = apc->tx_qp[txqueue];
++	last = READ_ONCE(tx_qp->txq.last_tx_timeout);
++	last_dim_event_ctr = READ_ONCE(tx_qp->txq.last_timeout_dim_cnt);
++	dim_event_ctr = READ_ONCE(tx_qp->tx_cq.dim_event_ctr);
++	WRITE_ONCE(tx_qp->txq.last_tx_timeout, jiffies);
++	WRITE_ONCE(tx_qp->txq.last_timeout_dim_cnt, dim_event_ctr);
++
++	/* If more than one queue is stalled or if particular queue has been
++	 * stalled again within 2 * timeout, progress to port level
++	 * reset recovery.
++	 */
++	if (mana_tx_multi_queue_stalled(netdev) ||
++	    (last && time_before_eq(jiffies, last +
++	     2 * netdev->watchdog_timeo)))
++		goto reset;
++
++	/* dim_event_ctr is only incremented from the EQ interrupt path
++	 *  and not by the napi_schedule() below. If it has not moved since
++	 *  the previous timeout on this queue, no interrupt arrived for this
++	 *  CQ even after the previous CQ poll re-armed it, e.g. because the
++	 *  parent EQ lost its MSI-X. Polling the CQ again will not help.
++	 */
++	if (last && last_dim_event_ctr == dim_event_ctr)
++		goto reset;
++
++	/* Try to recover by polling the TX CQ for completions before
++	 * escalating to a port level reset.
++	 */
++	apc->eth_stats.tx_timeout_cqe_poll++;
++	netdev_info(netdev,
++		    "TX timeout on queue %u: polling TX CQ\n", txqueue);
++	napi_schedule(&tx_qp->tx_cq.napi);
++	return;
++
++reset:
++	/* Note: If there are pending queue reset work for this
++	 * port(apc), subsequent request queued up from here are
++	 * ignored. This is because we are using the same work
++	 * instance per port(apc).
+ 	 */
+ 	queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
+ }
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
+index 96aabf7a8f08..5de2f2ae3969 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_ethtool.c
+@@ -22,6 +22,8 @@ static const struct mana_stats_desc mana_eth_stats[] = {
+ 				       tx_linear_pkt_cnt)},
+ 	{"rx_cqe_unknown_type", offsetof(struct mana_ethtool_stats,
+ 					rx_cqe_unknown_type)},
++	{"tx_timeout_cqe_poll", offsetof(struct mana_ethtool_stats,
++					tx_timeout_cqe_poll)},
+ };
+
+ static const struct mana_stats_desc mana_hc_stats[] = {
+diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
+index 84afc4199e87..420424a69d5d 100644
+--- a/include/net/mana/mana.h
++++ b/include/net/mana/mana.h
+@@ -148,6 +148,8 @@ struct mana_txq {
+ 	bool napi_initialized;
+
+ 	struct mana_stats_tx stats;
++	unsigned long last_tx_timeout;
++	u16 last_timeout_dim_cnt;
+ };
+
+ /* skb data and frags dma mappings */
+@@ -452,6 +454,7 @@ struct mana_tx_qp {
+ struct mana_ethtool_stats {
+ 	u64 stop_queue;
+ 	u64 wake_queue;
++	u64 tx_timeout_cqe_poll;
+ 	u64 tx_cqe_err;
+ 	u64 tx_cqe_unknown_type;
+ 	u64 tx_linear_pkt_cnt;
 --
+2.53.0
 
-commit 9e576d9da90f7a611ca8d6dfe5b98640c222a63d
-Author: Kris Pan <kris.pan@intel.com>
-
-x86/apic: Support runtime IRQ isolation
-
-This commit integrates x86 APIC vector allocation and activation with
-runtime IRQ isolation, marking lapic_controller filterable and the
-forwarding x86 and IOMMU interrupt-remapping chips passthrough.
-
-> diff --git a/arch/x86/kernel/apic/vector.c b/arch/x86/kernel/apic/vector.c
-> index bddc544653999..3e0dcfd507197 100644
-> --- a/arch/x86/kernel/apic/vector.c
-> +++ b/arch/x86/kernel/apic/vector.c
-
-[ ... ]
-
-> @@ -302,13 +361,73 @@ static int assign_irq_vector_any_locked(struct irq_=
-data *irqd)
->  	if (!assign_vector_locked(irqd, vector_searchmask))
->  		return 0;
-> =20
-> -	if (node !=3D NUMA_NO_NODE) {
-> -		/* Try the node mask */
-> -		if (!assign_vector_locked(irqd, cpumask_of_node(node)))
-> +	isolate =3D scratch && irq_isolation_active() &&
-> +		  irq_isolation_can_filter(policy) &&
-> +		  !irqd_affinity_is_managed(policy) && irqd_can_balance(policy);
-> +
-> +	/*
-> +	 * An explicit request is authoritative: if the filtered mask has
-> +	 * no vector left, try the full request before any CPU outside it.
-> +	 * An automatic placement may relocate to the housekeeping set.
-> +	 */
-> +	if (isolate && !irq_isolation_affinity_auto(policy) &&
-> +	    affmsk !=3D irq_data_get_affinity_mask(policy)) {
-> +		cpumask_and(vector_searchmask,
-> +			    irq_data_get_affinity_mask(policy),
-> +			    cpu_online_mask);
-> +		if (!assign_vector_locked(irqd, vector_searchmask))
->  			return 0;
->  	}
-
-[Severity: Medium]
-Can re-evaluating irq_isolation_active() here skip the retry of an
-explicit affinity request?
-
-If the last runtime-isolated cpuset partition is torn down concurrently
-while the filtered subset has no free vectors, irq_isolation_active() can
-flip from true in irq_isolation_affinity_mask() to false when computing
-isolate (irq_isolation_update() does not take vector_lock):
-
-CPU0                                    CPU1
-assign_irq_vector_any_locked()
-  irq_isolation_affinity_mask()
-    irq_isolation_active() -> true
-    affmsk =3D scratch (filtered)
-  assign_vector_locked() -> -ENOSPC
-                                        irq_isolation_update()
-                                          static_branch_disable(
-                                            &irq_isolation_key)
-  isolate =3D ... &&
-    irq_isolation_active() -> false
-  if (isolate && ...)                   <-- explicit retry skipped
-  assign_vector_locked(cpu_online_mask) <-- leaves explicit mask
-
-Execution then falls through to the node and global online masks,
-breaking the explicit affinity request even though the newly unisolated
-CPUs inside it have free vectors.  Since affmsk !=3D
-irq_data_get_affinity_mask(policy) already proves the mask was filtered,
-does the explicit-request retry need to be gated on isolate?
-
-[ ... ]
-
-> @@ -402,6 +521,48 @@ static void x86_vector_deactivate(struct irq_domain =
-*dom, struct irq_data *irqd)
->  	raw_spin_unlock_irqrestore(&vector_lock, flags);
->  }
-> =20
-> +/*
-> + * An automatic placement which lost every online target is relocated to
-> + * the housekeeping set on purpose, so its effective affinity can be
-> + * outside the requested mask without vector space being exhausted.  The
-> + * suppression is limited to that case: the chain has to be filterable
-> + * and balanceable, and the request itself must have no online,
-> + * non-isolated CPU left.  A genuine -ENOSPC fallback on a filterable
-> + * chain, and every relocation of an unfiltered or non-balanceable
-> + * interrupt, still warns.
-> + */
-> +static bool vector_isolation_relocated(struct irq_data *irqd)
-> +{
-> +	const struct cpumask *eff =3D irq_data_get_effective_affinity_mask(irqd=
-);
-> +	const struct cpumask *req;
-> +	struct irq_data *policy;
-> +	bool relocated =3D false;
-> +	unsigned int cpu;
-> +
-> +	policy =3D irq_isolation_policy_data(irqd);
-> +	req =3D irq_data_get_affinity_mask(policy);
-> +
-> +	if (!irq_isolation_active() || !irq_isolation_affinity_auto(policy) ||
-> +	    irqd_affinity_is_managed(policy) ||
-> +	    !irq_isolation_can_filter(policy) || !irqd_can_balance(policy) ||
-> +	    cpumask_empty(eff))
-> +		return false;
-> +
-> +	rcu_read_lock();
-> +	if (!cpumask_intersects(eff, cpu_online_mask) ||
-> +	    housekeeping_runtime_isolated_intersects(eff))
-> +		goto out;
-
-[Severity: Low]
-Can vector_isolation_relocated() suppress the vector-exhaustion warning
-in activate_reserved() when an automatic placement spills onto a
-boot-time isolcpus=3Ddomain CPU after -ENOSPC?
-
-Intentional relocation in __irq_isolation_fallback_mask() only targets
-HK_TYPE_DOMAIN CPUs.  If those all return -ENOSPC, the node and online
-fallbacks in assign_irq_vector_any_locked() only subtract runtime-isolated
-CPUs, so allocation can land on a boot-time isolcpus=3Ddomain CPU.
-
-Because housekeeping_runtime_isolated_intersects() returns false for
-boot-time isolcpus=3Ddomain CPUs (they are absent from HK_TYPE_DOMAIN_BOOT),
-vector_isolation_relocated() returns true and masks the pr_warn().
-Checking cpumask_subset(eff, housekeeping_cpumask(HK_TYPE_DOMAIN)) would
-distinguish intentional housekeeping relocation from an -ENOSPC spill.
-
-[ ... ]
-
-> @@ -463,21 +626,39 @@ static int x86_vector_activate(struct irq_domain *d=
-om, struct irq_data *irqd,
->  {
->  	struct apic_chip_data *apicd =3D apic_chip_data(irqd);
->  	unsigned long flags;
-> +	bool moved =3D false;
->  	int ret =3D 0;
-> =20
->  	trace_vector_activate(irqd->irq, apicd->is_managed,
->  			      apicd->can_reserve, reserve);
-> =20
->  	raw_spin_lock_irqsave(&vector_lock, flags);
-> -	if (!apicd->can_reserve && !apicd->is_managed)
-> +	if (!apicd->can_reserve && !apicd->is_managed) {
->  		assign_irq_vector_any_locked(irqd);
-> -	else if (reserve || irqd_is_managed_and_shutdown(irqd))
-> +		moved =3D apicd->move_in_progress;
-> +	} else if (reserve || irqd_is_managed_and_shutdown(irqd)) {
->  		vector_assign_managed_shutdown(irqd);
-> -	else if (apicd->is_managed)
-> +	} else if (apicd->is_managed) {
->  		ret =3D activate_managed(irqd);
-> -	else if (apicd->has_reserved)
-> +	} else if (apicd->has_reserved) {
->  		ret =3D activate_reserved(irqd);
-> +	}
->  	raw_spin_unlock_irqrestore(&vector_lock, flags);
-> +	/*
-> +	 * The activation may have moved the vector away from a CPU which
-> +	 * runtime isolation took over.  This runs while the interrupt is
-> +	 * shut down, so no interrupt may arrive on the old vector and
-> +	 * complete the move from the ack path; the remapped chips which
-> +	 * complete it from their set_affinity wrapper do not run that
-> +	 * wrapper during activation either.  Schedule the cleanup so the
-> +	 * old vector does not leak; a later set_affinity can still see
-> +	 * -EBUSY until the timer frees it, but the leak no longer leaves
-> +	 * every call at -EBUSY.  The cleanup is deferred to the old CPU's
-> +	 * timer and waits for its IRR to drain, so the activation's IRTE
-> +	 * or MSI message update completes before the vector is freed.
-> +	 */
-> +	if (moved)
-> +		vector_schedule_cleanup(&apicd->hw_irq_cfg);
->  	return ret;
->  }
-
-[Severity: Medium]
-Can a stale apicd->move_in_progress left across deactivation strand a
-re-activated IRQ on a runtime-isolated CPU?
-
-For a non-reservable, non-managed interrupt (such as a non-maskable PCI
-MSI without interrupt remapping), if affinity moved from CPU A to CPU B
-and free_irq() runs before an interrupt arrives on CPU B,
-x86_vector_deactivate() returns early and leaves apicd->move_in_progress
-set with apicd->cpu on CPU B.
-
-When CPU B is later runtime-isolated and request_irq() re-activates the
-IRQ, every filtered attempt in assign_irq_vector_any_locked() returns
--EBUSY in assign_vector_locked() due to move_in_progress.  The final
-unfiltered cpu_online_mask fallback then matches CPU B and returns 0
-without moving the vector.
-
-Reading moved =3D apicd->move_in_progress mistakes that stale state for a
-new move and calls vector_schedule_cleanup(), which hashes apicd->clist.
-Immediately afterward under desc->lock, irq_startup() calls
-irq_setup_affinity(), which hits -EBUSY on !hlist_unhashed(&apicd->clist)
-and ignores the error without setting IRQD_SETAFFINITY_PENDING, leaving
-the started IRQ stranded on the isolated CPU B.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208064413.1613=
-273-1-kris.pan@intel.com?part=3D4
