@@ -1,64 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784705;
-	b=foAQQvPlqCi3dgpGoAXlENYpLEJXB7rk4N8pOLERfyhfKeXB9UnCPfOfwTWz+/PSSuIr
-	 Dp+bpA91sCOU9qkyV1GSSQUjq3JPdl/Lj44bx/226bT8J5/pd/5+QMOKzvXTh6lxQd7++
-	 7FrAR9BRJvBozGXj0UXzWEdtZPtoW0tgn61bx+5TPmOk4kJHkxZ3JrTtE98c1PByRFCPd
-	 qaN6kawqMqfBVRU1MiaGyoQLf5vDStNzxNRzaUjgUuVuaoH418ardcW3sr38PpWREfLxr
-	 unqgloqVmVYjV24ZKOC35xwjsZ8QoOXXzixLsDK2J049ILP1trnWAZ7m7POv+ZbKXzg==
+	t=1796784856;
+	b=TdUIIsGMI4mi/p4L0xQxIv6qVVBUS8LlrcbHwbTnqj+VCSNKJ3WBJDy5zOganGoywNvn
+	 q2s5jWtgUXzDvdGbDd/M9Ao4JXIvagVeN7+AQta6t1JF/qKOmpjBJhGBjbddXKK3BClMH
+	 uVJPirCOPye+AWZpMalGwHUS5O260WX2o+kIxPAkibOqTfW0f4+FYyLg1EpYXlFItU/eJ
+	 KEYzep7lvCdSnPek612dXJVo3knLZ8+dZS/VHSDCwFsEXueSqFDfJTjYdqTKZFU/d3/c6
+	 ut0/UvaBdj7LUxA+utjhR9L7+mUp+uYzHpVVd8jDHZP+Z0QorrU+C75ngBkkgwtjPMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784705;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cj9NZrVdQFk3zFZA8JYoNoxRc7YpUJasdj/iNZq8hUo=;
-	b=Ngj3vbWljfXnv6UI6MZ5xgiq48eY2GGJXNtgV24XyhmbCuqJxZsEVs7cCGMtOSeXtaxj
-	 +K5XjaWbatD5yHxW3SsWjum/fdieFKY+KymMPe3mUW7P/xEHquPjJotzjqdH6OcUlXHly
-	 SNWrWYIEQoQ66goKo9rhdPK5tZEVRLgFi3cZr1C9lPbGC7Ik7bY6PPxLYapsuokIHFfNF
-	 2EvI16h48fZCmyo0wQR1N1ol77ZaJz64qghQxR44ysFhvEEogF2J5i2trWQiftEfAV+g2
-	 7lDQUkjQ/ASb7a+DOVtEC3a/jdIIJciDw2JoKZkYtdGG9HfOifbYVB+AoqFq5B/q3qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784856;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1/jtoLXNKif8bVNGhg1vFgYbBnCIf7PjU5XNDLRoGvg=;
+	b=fHQjaS9PZ5ODJRiZTS+j8cmGsVIDSxtpcq14QF7fKfkIdXBI8fl3pGTk4chRO0XSlpQp
+	 rNlfEF+GlwM1mC+p/AaPli1u0YuSiUjv9kFEc7li2bYcS9piBgqPChvEfiHqoQrGfmdEx
+	 Rz45P2J3VHKH4mIgGCXY+vksGeGA+yZMnwZxae5QFrgYCW/j1+oDbZ+xYTOKjiIlgPGyj
+	 7mjstTCwP5HvBmBHmr0enecB0Kxv5nImhh2qpFbfgi3/1AQJcVRFXToWJl7gnTTusoUbZ
+	 w7c3w/KCt/dw1lfwvtUImHpIQSb0v1x6LApcdfUOnt9OOdjuGURnvzaGTqDTsLqjjjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMYSiK7K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2FlZFNT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCFE606A333;
-	Wed,  9 Dec 2026 02:51:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6985606A31D
+	for <linux-hyperv@vger.kernel.org>; Wed,  9 Dec 2026 02:54:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMYSiK7K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F03471F00A11;
-	Wed,  9 Dec 2026 02:51:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l2FlZFNT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79B191F00936;
+	Wed,  9 Dec 2026 02:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784705;
-	bh=cj9NZrVdQFk3zFZA8JYoNoxRc7YpUJasdj/iNZq8hUo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TMYSiK7KxUIX2PcJKRLHgVcOUXjp6duS1xZ0njK6c6PAY/gVl57wZNziBf5gr/iWs
-	 N9StaZQ5G0ZzXWkA/u0DF4ycqL6TgMMlSzmEdjXUm9zaJMju7Q/n9EmoZjxQWy4qzp
-	 iosKljtQcG4sgye1viIDh6r2JbJqj3zoI7OQN7RnwpcgQPaOAbdRR8o2ywdu+av3LR
-	 v6kPCuePXOoYSyy8y8KhZVXFm34rFn8g5nvQ6GonAg8VQBS84FoYQBjU8QyEgzYFS5
-	 1dDJvR4jWC3jskvhTga+8HhbBe+5OeBIAauzzA4hluScuUnDoyH/Y14C3AeuLNhH9N
-	 hYLorMPmmutFQ==
-Subject: Re: [PATCH net-next v2] net: mana: Clamp the recorded RX queue in
- mana_select_queue()
-From: netdev-bot+sashiko@kernel.org
-To: jmaxwell37@gmail.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- dipayanroy@linux.microsoft.com, ernis@linux.microsoft.com,
- longli@microsoft.com, gargaditya@linux.microsoft.com,
- hamzamahfooz@linux.microsoft.com, linux-hyperv@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stephen@networkplumber.org
-Date: Wed, 09 Dec 2026 02:51:43 +0000
-Message-ID: <179678470348.3148.12969625267797208673@kernel.org>
-In-Reply-To: <20261208024238.1413089-1-jmaxwell37@gmail.com>
-References: <20261208024238.1413089-1-jmaxwell37@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796784855;
+	bh=1/jtoLXNKif8bVNGhg1vFgYbBnCIf7PjU5XNDLRoGvg=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=l2FlZFNT01kVTm5rjv+14JT8Boh3SwOqJAZKCQO/EgnHFptSLYBTtBGB2RXhLnfqY
+	 cdK7jItyQvetHZuVdzPvav5PXo65f5vFq9ASjrs2XP6FMCTBIxjxHJF+Idq9MtgWsy
+	 WLHkCxMqhfQ8YJ/nuF9iIdV4YEvjGrPua7xcIgeu38gj2LYtBFZlU3zk7zsptW4KX5
+	 f8OwSmW/XdrmP1tgU+w08+AW7l0vbzz2sXFUd8pf8EAn9rkKTRtRpjOB0rMNHd9+q1
+	 vUuy82z2Lh2+6twJpYSxyCjNzU0H4RazkibVwkF/DT1x+oHKXhAbj2hsnyh60APp3c
+	 r6WNsapfe8Bcw==
+Message-ID: <sashiko-outbox-257929@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH V1] mshv: Do not map mmio in map user memory ioctl
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Mukesh R" <mrathor@linux.microsoft.com>, linux-hyperv@vger.kernel.org
+In-Reply-To: <20261209023818.427268-1-mrathor@linux.microsoft.com>
+References: <20261209023818.427268-1-mrathor@linux.microsoft.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -68,88 +58,92 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 02:54:15 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] net: mana: missing zero check on num_txq in mana_select_queue()
-
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mshv: mshv_map_user_memory() accepts unmapped MMIO regions
+  and returns 0
+- [Low] mshv: mshv_map_user_memory() returns -EPERM on undisclosed MMIO
+  size check
 --
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> @@ -684,20 +684,29 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
->  static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
->  			     struct net_device *sb_dev)
->  {
-> +	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
->  	int txq;
->  
-> -	if (ndev->real_num_tx_queues == 1)
-> +	if (num_txq == 1)
->  		return 0;
->  
->  	txq = sk_tx_queue_get(skb->sk);
->  
-> -	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
-> +	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
->  		if (skb_rx_queue_recorded(skb))
->  			txq = skb_get_rx_queue(skb);
->  		else
->  			txq = mana_get_tx_queue(ndev, skb, txq);
+commit de450b418cec34f73a83efa3a19791cdfe62d29e
+Author: Mukesh R <mrathor@linux.microsoft.com>
+
+mshv: Do not map mmio in map user memory ioctl
+
+This commit removes eager MMIO mapping via vma->vm_pgoff from
+mshv_map_user_memory(), drops hv_call_map_mmio_pages() and the mmio_spa
+parameter of hv_do_map_gpa_hcall(), and adds a VMA size check for MMIO
+regions.
+
+> diff --git a/drivers/hv/mshv_root_main.c b/drivers/hv/mshv_root_main.c
+> index 89fe6fb9244a7..340e56b7b2b8b 100644
+> --- a/drivers/hv/mshv_root_main.c
+> +++ b/drivers/hv/mshv_root_main.c
+
+[ ... ]
+
+> @@ -1372,13 +1364,18 @@ mshv_map_user_memory(struct mshv_partition *parti=
+tion,
+> =20
+>  	mmap_read_lock(current->mm);
+>  	vma =3D vma_lookup(current->mm, mem->userspace_addr);
+> -	is_mmio =3D vma ? !!(vma->vm_flags & (VM_IO | VM_PFNMAP)) : 0;
+> -	mmio_pfn =3D is_mmio ? vma->vm_pgoff : 0;
+> +	is_mmio =3D vma ? !!(vma->vm_flags & (VM_IO | VM_PFNMAP)) : false;
+> +	if (is_mmio)
+> +		vma_sz =3D vma->vm_end - mem->userspace_addr;
+>  	mmap_read_unlock(current->mm);
+> =20
+>  	if (!vma)
+>  		return -EINVAL;
+> =20
+> +	/* Upon mmio intercept, entire region will be mapped */
+> +	if (is_mmio && mem->size > vma_sz)
+> +		return -EPERM;
+
+[Severity: Low]
+Should this size check return -EINVAL instead of -EPERM, and be
+documented in the commit message?
+
+All other parameter and VMA checks in mshv_partition_ioctl_set_memory()
+and mshv_map_user_memory() return -EINVAL.  Also, mmap_read_lock() is
+dropped before this check and MMIO regions have no mmu_interval_notifier,
+so userspace can still unmap or split the VMA before a later intercept.
+
+[ ... ]
+
+> @@ -1400,10 +1397,6 @@ mshv_map_user_memory(struct mshv_partition *partit=
+ion,
+>  					    HV_MAP_GPA_NO_ACCESS, NULL);
+>  		break;
+>  	case MSHV_REGION_TYPE_MMIO:
+> -		ret =3D hv_call_map_mmio_pages(partition->pt_id,
+> -					     region->start_gfn,
+> -					     mmio_pfn,
+> -					     region->nr_pages);
+>  		break;
 >  	}
->  
-> +	/* The queue was recorded by another device, which may
-> +	 * have many more queues than this port, so wrap it
-> +	 * into range like skb_tx_hash() does. Also take ethtool
-> +	 * txq changes into account.
-> +	 */
-> +	if (unlikely(txq >= num_txq))
-> +		txq %= num_txq;
-> +
->  	return txq;
->  }
->  
 
-[Severity: High]
-Can num_txq be zero here? remove_queue_kobjects() sets
-dev->real_num_tx_queues to 0 during unregister_netdevice_many_notify(),
-before the synchronize_net() that follows it. netdev_core_pick_tx()
-only skips ndo_select_queue when real_num_tx_queues == 1, so a value
-of 0 still reaches mana_select_queue().
+[Severity: Medium]
+Can mshv_map_user_memory() silently return 0 for MMIO regions even though
+nothing maps them?
 
-There seem to be at least two ways to get here in that window.
+With hv_call_map_mmio_pages() removed, this path still allocates an
+unused struct page pointer array in mshv_region_create(), inserts the
+region into partition->pt_mem_regions, and returns 0.  Meanwhile,
+mshv_handle_gpa_intercept() only handles MSHV_REGION_TYPE_MEM_MOVABLE.
 
-On Azure, netvsc_select_queue() calls the VF's ndo_select_queue under
-rcu_read_lock() whenever vf_netdev is non-NULL.
-netvsc_unregister_vf() clears vf_netdev with RCU_INIT_POINTER() and
-does not wait for a grace period. A transmit on the synthetic device
-can therefore race with removal of the MANA VF. net_failover has the
-same shape.
+MSHV_SET_GUEST_MEMORY will therefore succeed for VM_IO or VM_PFNMAP VMAs
+and leave the guest hitting unhandled GPA intercepts at runtime, both
+before any future iommufd series lands and permanently on stable kernels
+backporting this Fixes commit.
 
-Separately, packet_snd() and tpacket_snd() hold a dev_hold()
-reference across sleeping allocations and then reach
-__dev_queue_xmit(), which picks the tx queue before it checks IFF_UP.
+Should MMIO regions be rejected with -EOPNOTSUPP or -EINVAL until
+on-demand MMIO mapping is implemented?
 
-With num_txq == 0 the early return is skipped and the fallback arm
-produces a non-negative txq. txq >= num_txq is then always true, so
-txq %= num_txq divides by zero and oopses.
-
-Before this patch there was no division here, and
-netdev_cap_txqueue() quietly capped the bogus index. That makes this
-a regression introduced by the wrap.
-
-Would changing the early return to num_txq <= 1 be enough, or would
-you rather guard the modulo itself?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208024238.1413089-1-jmaxwell37%40gmail.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209023818.4272=
+68-1-mrathor@linux.microsoft.com?part=3D1
