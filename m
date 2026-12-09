@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787972;
-	b=xBfV5BlNUOkU1BJVvZTeCDOZfo0aiEu+AuH9PEr5kGBD+v5TF0IOtEeheojsE2YEF+G4
-	 5THH+sK0si6jAm+ciwnTfS1ZDXWtpWNCYe0wYQALCEAmK3k7qbn7cVpBfVQOUxvULqvUv
-	 9vSZrOyW9qtf0hUuPy5DQt8D1fRPgVRad0tSi+j9nRgxbEISVGsKmg5ojkop8UgBw9+gX
-	 Q4Ws+Sz0xQEUh4bSw4bMppQu9Owo8TJgmF7SW3VIPdoKStaMQqQ74WVQgXfPc+QkJ++DQ
-	 Xn4kizFjnN49HdY52yM9mRkTazT/R++v11IQXXXWvD0JfmKgRc2l+qbhwQqqeRnOKfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787972;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796788703;
+	b=25bDBzLs9CGO2KslQ8DDPICHHUxq9sp2uZ5sMKuMQEsQ2KL0/Cy532t6wG+SbMDg9mka
+	 WNB7WpAL1fEytKEemXwRTuD0DKSbf43K/qKjPwe/fx4AGloC7P30W/fesje1jXcZzt1K4
+	 mT2unJyqMbyIqBAkP8Xbf5HwcIKCcZ/Iz5ypVHejvgp2HqYmsU51DKVLwL4wiMoStB2mF
+	 W7xHDx+QhR/HnMfxSS6173zKFka5PtjVFm75u6Q4TIDfZU5cLSWbGYnpWdPaQKAshfars
+	 6QI1/yVOZydrNF+F/tvNDkV3MQrW0N+6+S9RrecNIRqjoCbq1Ed+7Axr0FbO/1yNYEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788703;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=NyoRQaevC3T39GATcfedryMLpOGQ/WfTZyKnflPTS38=;
-	b=Xfwyb6N11J1KZF7yhTbhXN8wsln1McV2yVszGtETuop2tVkT+xLSZ08O5QuoGWf/OvPh
-	 vhnsXCC8Qst2pQa07nYIJ2Ji55Jvr74AzSXrGlC+f/rbGSPMFOzlTcqXtrTQHbWHFCzmx
-	 mo2tcTkvADwbYWfrbFhjRYSX2vNvfn4rONK6qdugrZLHJnJrWf27Z2Mnr7wg3+sVbC+5k
-	 CjncamsTyZsLONanFy/rzcIcSPa8n/eg+odVFjYA4wLWwTfdnEb4/Of5wuEK/Z4VnlO5j
-	 yVXQYkyHmJK+nVtrCyANQL8gK4+U9YHxKIXAV4qOj3zfww83VslxrwCQPxB4H/HCFMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ElW/Emnu";
-	arc=none smtp.remote-ip=209.85.219.72
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6f6PNWhtm0ARbZ4sndk61MYVZooIbXOTO4lxutuPVP8=;
+	b=GcYhkxqKqNVmt/gYncvSycsu6DxgxZ00C5d9IsQjIY4731SDKklpEq95k5qDQIE7iIHY
+	 kVHJPdY/mjAtWu/68tr6AFW4WPkg8fVikorpOygd5do7RI6aGARPxQb51g/c241yonvkx
+	 Jx4GQawxSQS3ah2b7ywyy6AIxDyRaY7480POD7hg62uqtu8+kP557GXWUCiIXFI6KJi5h
+	 xToViMSMfX2seC+ufCNhF9A5wXhv7UvLS1xL4jIHI6x1im0r2Yw5J16jkv1tuX4UpHTkg
+	 pUcEwWfm2RvZZuafOHYyjEgHgGERhHlSRYvAa59E+AaYwVmCZ906jaj/8OjzgmYBaXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K51AlPUB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC41606A32D
-	for <linux-hyperv@vger.kernel.org>; Wed,  9 Dec 2026 03:46:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC41606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FFA606A31D
+	for <linux-hyperv@vger.kernel.org>; Wed,  9 Dec 2026 03:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70FFA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ElW/Emnu
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921dd642509so9411436d6.0
-        for <linux-hyperv@vger.kernel.org>; Tue, 08 Dec 2026 19:46:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K51AlPUB
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67bee1f693bso443312d50.1
+        for <linux-hyperv@vger.kernel.org>; Tue, 08 Dec 2026 19:58:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796788702; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LIfT7La3E+RnLgzquj+xwQkmjNQ4m3Budn2ZrbvQ+3kSY6HEzf/nNAA/K0Mevmq3ex
+         BGnrp1NB8TyWDeoQTvVbG/J87hrlj9InmaYcyR35GEf/04SJMPTTXwQa1zbpULrhWLaS
+         KpG+928gbWj8JXipsVON2Og1zDUzrn7xirpjm6Q+iVCn0/u9QUurJ+vy+/pHWKqNd4o0
+         Tbz7X0YVb/PwVQgIu/WBqtIIKERyv5i42S+P/TQ56ZqLix0Z37WWDnQ2R5IMeToTmG+p
+         hF7uiymDnm+Ite38enjBlrl3nSWePS+RCkT2S+cX/EdwaCGsn0NClxbsHdbJDvTnt43Z
+         IubA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6f6PNWhtm0ARbZ4sndk61MYVZooIbXOTO4lxutuPVP8=;
+        fh=tnlvVJwSR3Fc57dK9BGUWiE6VHhYgMupiQfuJHsybmI=;
+        b=eiFarmlVqhJw2QX5OX/LNFW04EXHtDzQ1IRJHqoR7VocBmjGDjW2LVeBgHt97OKo2x
+         ClCzp/+2ITDl7DnZW4CQjm3srGTFR/NlXyC6N7LhRPgfVO33Rxivhlh+hFapj5nYoOqG
+         kB77G2XMbEs65GogiUDvErDSiaoq6MI2KnFKKOWUYuPaQNzrvcvT8KBig4nMM7A2uLK9
+         QzssSUrep4CYdCul7qn3ipQpNFeWQ+sncTSncepex6RvhSDF7jAMvcME93N484F1y0jX
+         cu9utv/EymNB9Thgo09OacM8cUo1i1jEPpymPTn9qumkZ5sUFzWbglhTMH/5z6ViBT5B
+         Ly7A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796787971; x=1797392771; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NyoRQaevC3T39GATcfedryMLpOGQ/WfTZyKnflPTS38=;
-        b=ElW/Emnuik2zjLdqdZAfldfys6Rtdgl0nOm57urfYsgxzqO8ePXNOCt1fGlMo6+Epo
-         v9awOoi9WD/1aZ43760pyFmcPDn58OPEvvMZDubN9jPRYSTR2W6f+wwlk8v57oKCa86j
-         ETX32eu1JZLoLmG3DjXrAO+K8WA0WK8YnYZvlUrXOT6om5KPNxCsNEmtmF/Au0FF+gr9
-         jrslmbiZ40Do7sslXUOFHcSXc530O5JokWiRhkLxW3zsvCdV7WFBsbGornJDhdcqLwOb
-         NKM1lu3A4TbG5krdQjBwthWY0aIJIVl+fdtBZsIvUvY54LkIzR5wBO7ii60QRvrStfXM
-         kgLA==
+        d=gmail.com; s=20260707; t=1796788702; x=1797393502; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6f6PNWhtm0ARbZ4sndk61MYVZooIbXOTO4lxutuPVP8=;
+        b=K51AlPUB5mcj9Bdm6xgQYBoTLfJ5BGP3PexddQFfqlYRx9056dOShVAAzR7m2McpzW
+         B/tg0W+AWR4kdEDigCAjN5mDtH+R//DEXJ3/nyQdyue2VojYe30VBDDXlULW61mTEbsj
+         LKPuTfmTDZg04OCA9hrV9D6FAZKf7C549CMLT0OUw+olyCeuyqHg7tQJ/vcwWYchPDWg
+         RzsKBYWsRY9BWvELEy/HZ5hsslFIjlDugSEjVkiHGzg1G6nwcbT2D2fhxdcfwSMyehIr
+         BBG2Q114tWgqDdVRLVr4nNkOYLx+n5WVl1Wyxj8TeGjA3r/lrH8OTUx2wNqcs+D2//ms
+         s4Eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796787971; x=1797392771;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NyoRQaevC3T39GATcfedryMLpOGQ/WfTZyKnflPTS38=;
-        b=P8PDT7NyTMHumJHLDpw/ztrU5ZGoWWsU/eWahGEuuOGN2G5j9f0bUD0ZvbTTMFLUQT
-         vxq0hcu8dLcH3XskSgdbT0xt+HDc2AIC7wi6Q2omr6nsGvK5+xR36s55p8EPynaqb2NL
-         p1FViWhyD74TUV7Zb1h01eRfSpBui7V9FdTqQJc6ohuLEwVfCVZhA4PqSO7C4U+lEsgD
-         VuboIwKqx9Igm4nQKKznM21RR0Oby+hxTNFAmUTqrjLeRwGJsBqjUG+IlTzzGbjSwWL4
-         3c91Khk5dHVLq/5AUijwjG1RghNyo9Khf4Qd6pBNyWk2UzpxFAXUGsQZ83uf8ZPMxw+u
-         iUag==
-X-Forwarded-Encrypted: i=1; AL+hErFS8RL83B9yaRl9QQMWtLkZYQDfA/JAaDw+O+tDZG78rt7PF1Ux3y8uVxM8sbKE0ABjVuN7c0Y7XwjHQQ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+pd+vICRjId9tlz+KkgO0eruf8APyW2ZynxB8r7vS5gUvSiBp
-	mIMp9Kfr8RaaWIARszxLd0AIA/1TlxOUhvVsKg316mrhmJ2bq+CL8iZEYfvycyzEWIVYrQzCHWO
-	0cS1525C3gA==
-X-Received: from qvrs3.prod.google.com ([2002:ad4:4383:0:b0:923:aafd:bf10])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:3d99:b0:91f:289:5ea7
- with SMTP id 6a1803df08f44-923c361ca3bmr20823166d6.5.1796787970753; Tue, 08
- Dec 2026 19:46:10 -0800 (PST)
-Date: Tue, 08 Dec 2026 22:46:10 -0500
-In-Reply-To: <179618099162.3305.14943192357429817825@kernel.org>
+        d=1e100.net; s=20260707; t=1796788702; x=1797393502;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6f6PNWhtm0ARbZ4sndk61MYVZooIbXOTO4lxutuPVP8=;
+        b=NCzDaccc6pSDZBCmuch4aG2dtDIpLfoXFHPTh7bQhYmNUymltf6Q0ylGu9f8TIAeyi
+         DzalEO3f/A8WCCgPFt9frxVdXSAmAirxp6WqLcm0jQqxJV+CZKELVB3Fd7H7MTD9jyuM
+         ElSN+abi3CHb3e1xLc2VP515q6+pEV2WVodI4V6PQvR5tUu1j2FbNrCbW3aAmnKCROOE
+         XwmcDy0MxtGeT+Guzt3wRL8ZJbgWjR49N2VzXJL0gUuyWbAmgWc/Xi08XmxZzqNTh7qU
+         LXyLk+Gqf6fwNwf4oSjpL+ln3HXMKxjQKvKREsTrrYlMECBxviVhmt1QCTLUkJRzYAjZ
+         2t/g==
+X-Forwarded-Encrypted: i=1; AL+hErEx1HEwpdgNtUml/G1mADJ1dG6uMvuakcb/ftMULeLELq4S/6gOsfYGEEDAyqk0lCcJ3TUcm6xoP/m6BDo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWcRGAnzLGWYnepk003OkvPWemxeJgGo2clJk+SlwPc6K3fBqD
+	hxXvAGxYbYH0BjiyGV/Xn0fcuqIjEFX0Xc9/Bj/luxi6qKGTY6vaY1gdVYUC9y8pLZlG3mCl+Aa
+	bEyjohFieYAeD/PYqHCGC/rfgVw14J6Q=
+X-Gm-Gg: AZFdTZf+N+fq2gn6GrbyXmcg0HhuBOIJm8CZqrig4ofTQuMtFmsNASv0q4Gcz6ZlJ/H
+	BOENr3ZJzx5JvJnBSotOVKm0hQjdtjjUeKkH7qdemjoO8cFPLIMZuIkHjrGBxXWS5ZAl8/bJl0t
+	6uSjiPQeh4D35i7Yf2WEbblkY2I1/rmGeoHB5kGBNYDPtxaSGLc5wDBanrEvZHRO31NDS1hSHQM
+	Lk9vz/JPKHC8+5NqOyvauJg/3csNRmVfhhWzienTm/FOQkaJT/CknFLveiYwi6yi0mre+WiFFZY
+	50SMXML8hwo5nfNf5jatCiOMXZk4XNNtO/mswg3IoKZgHmmAtuVv34/IkyBVKQsfcZrI1mQakGd
+	Ywxp6IfirnMssQdLeRj5K43NRcMgwK6EdngxTHA==
+X-Received: by 2002:a05:690e:1906:b0:67d:bb23:6312 with SMTP id
+ 956f58d0204a3-6802db0743cmr759655d50.33.1796788702421; Tue, 08 Dec 2026
+ 19:58:22 -0800 (PST)
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -77,45 +103,121 @@ List-Subscribe: <mailto:linux-hyperv+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202030600.416477-1-thnkslprpt@gmail.com> <179618099162.3305.14943192357429817825@kernel.org>
-Message-ID: <willemb.7fcc7bc44560@google.com>
-Subject: Re: [PATCH net] net: mana: Handle CPU-less NUMA nodes when assigning
- IRQ affinity
-From: Willem de Bruijn <willemb@google.com>
-To: netdev-bot+sinfo@kernel.org, Avi Weiss <thnkslprpt@gmail.com>
-Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org, 
-	haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
+MIME-Version: 1.0
+References: <20261208024238.1413089-1-jmaxwell37@gmail.com> <179678470348.3148.12969625267797208673@kernel.org>
+In-Reply-To: <179678470348.3148.12969625267797208673@kernel.org>
+From: Jonathan Maxwell <jmaxwell37@gmail.com>
+Date: Wed, 9 Dec 2026 14:57:46 +1100
+X-Gm-Features: Aa3M54r9vSOXT_Gi1QKg6wE4obwszRBmW0DnuZicmr4zh-ceXwAGMbawufamChE
+Message-ID: <CAGHK07ANOT5D3_TE9_x8LpqOmBcBbpb-DPEdMjpquFVxR2TB-g@mail.gmail.com>
+Subject: Re: [PATCH net-next v2] net: mana: Clamp the recorded RX queue in mana_select_queue()
+To: netdev-bot+sashiko@kernel.org
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
 	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com
-Content-Type: text/plain; charset="utf-8"
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	dipayanroy@linux.microsoft.com, ernis@linux.microsoft.com, 
+	longli@microsoft.com, gargaditya@linux.microsoft.com, 
+	hamzamahfooz@linux.microsoft.com, linux-hyperv@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stephen@networkplumber.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-netdev-bot+sinfo@ wrote:
-> Hi!
-> 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
-> 
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
-> 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
-> 
->  - What hardware the change was tested on. For driver fixes please
->    mention the device (and if relevant firmware version) used for
->    testing, or say that the change was not tested on real hardware.
-> 
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
-> 
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> -- 
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+I'll respin v3 that checks for non-zero txq before modulo just to be safe.
 
-Please respond, and Microsoft maintainers PTAL
+pw-bot: cr
+
+On Wed, Dec 9, 2026 at 1:51=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
+e:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [High] net: mana: missing zero check on num_txq in mana_select_queue()
+>
+> --
+>
+> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/ne=
+t/ethernet/microsoft/mana/mana_en.c
+> > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > @@ -684,20 +684,29 @@ static int mana_get_tx_queue(struct net_device *n=
+dev, struct sk_buff *skb,
+> >  static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *=
+skb,
+> >                            struct net_device *sb_dev)
+> >  {
+> > +     int num_txq =3D READ_ONCE(ndev->real_num_tx_queues);
+> >       int txq;
+> >
+> > -     if (ndev->real_num_tx_queues =3D=3D 1)
+> > +     if (num_txq =3D=3D 1)
+> >               return 0;
+> >
+> >       txq =3D sk_tx_queue_get(skb->sk);
+> >
+> > -     if (txq < 0 || skb->ooo_okay || txq >=3D ndev->real_num_tx_queues=
+) {
+> > +     if (txq < 0 || skb->ooo_okay || txq >=3D num_txq) {
+> >               if (skb_rx_queue_recorded(skb))
+> >                       txq =3D skb_get_rx_queue(skb);
+> >               else
+> >                       txq =3D mana_get_tx_queue(ndev, skb, txq);
+> >       }
+> >
+> > +     /* The queue was recorded by another device, which may
+> > +      * have many more queues than this port, so wrap it
+> > +      * into range like skb_tx_hash() does. Also take ethtool
+> > +      * txq changes into account.
+> > +      */
+> > +     if (unlikely(txq >=3D num_txq))
+> > +             txq %=3D num_txq;
+> > +
+> >       return txq;
+> >  }
+> >
+>
+> [Severity: High]
+> Can num_txq be zero here? remove_queue_kobjects() sets
+> dev->real_num_tx_queues to 0 during unregister_netdevice_many_notify(),
+> before the synchronize_net() that follows it. netdev_core_pick_tx()
+> only skips ndo_select_queue when real_num_tx_queues =3D=3D 1, so a value
+> of 0 still reaches mana_select_queue().
+>
+> There seem to be at least two ways to get here in that window.
+>
+> On Azure, netvsc_select_queue() calls the VF's ndo_select_queue under
+> rcu_read_lock() whenever vf_netdev is non-NULL.
+> netvsc_unregister_vf() clears vf_netdev with RCU_INIT_POINTER() and
+> does not wait for a grace period. A transmit on the synthetic device
+> can therefore race with removal of the MANA VF. net_failover has the
+> same shape.
+>
+> Separately, packet_snd() and tpacket_snd() hold a dev_hold()
+> reference across sleeping allocations and then reach
+> __dev_queue_xmit(), which picks the tx queue before it checks IFF_UP.
+>
+> With num_txq =3D=3D 0 the early return is skipped and the fallback arm
+> produces a non-negative txq. txq >=3D num_txq is then always true, so
+> txq %=3D num_txq divides by zero and oopses.
+>
+> Before this patch there was no division here, and
+> netdev_cap_txqueue() quietly capped the bogus index. That makes this
+> a regression introduced by the wrap.
+>
+> Would changing the early return to num_txq <=3D 1 be enough, or would
+> you rather guard the modulo itself?
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261208024238.1413089-1-jmaxwell37%40gmail.com
