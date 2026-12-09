@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815135;
-	b=aOYgtL8c/pqKqO4isbKjTRl938UpgHqTjIjmju7wYUh0YH+vOxEQk5F7uyo/N2jGXCvu
-	 84pwnE2aK1m5bFlv03NoZ1JA+Ft1oznJY4Eque6DtRMFlqQAH/EVnHeK6YLSxMYiCNb15
-	 K9SSAA5xb6QEBon1lG3+KiK7P8aOtCfciiZHibGQrXxlXOvMVKAS6/+aWiU7f9MCR6UWx
-	 /b/FTb9rZlpvui7ZkjhkS5OQ0LkUc3pCtvOWBv2rPvOfP+CNMkUMUnazKZmKZpoN2yQiz
-	 e5uCjS+XBJ3tmvcWoQkBjw1CW9SknnZdGeoF4B+Dhj78wQ4xpoD/Xac0/BNc2Rr8HHQ==
+	t=1796821823;
+	b=0MqMLIVMvFd0A9P0VsYbZ+egsSGxVh2HYuVbSIHz/LMJ23r5cD1iCifG3wiolyXBGLB6
+	 Ya7Xb/mpPj2pq0sCHClMIMBUb0j9zbraILqhVNAjdj/vlx5RPJE+6+iyuku08DO39AX8E
+	 xy1hD8EstyV+A+x5j2vz7DmLAjfHBAvNA3I01hj4nDrzAKcoh/LpRIS5bWOrpjb/Z7tF1
+	 5+/pH8MZT+AE/aANTjIL7xqN5RStaO8FjSteoYAHYdXikd8m9RzTCQhN+1SLIA6e0CckJ
+	 IisgNRo8D2Uq8PdyDnKFnOy6hCnj7JhZ5cinmHod2mND2D3q4Hn+2iRM4pkUV26chUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815135;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821823;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HysBG9+cEiMxPNgU/edGb7D5lHnXR8yF6i1cdea5tLg=;
-	b=gmAEPWsz4Ptu/i/mYhY8l13a1i/0++tbpSj/ieWSAERj3Me8iImf3ZRI2fosMOXyzBTf
-	 JC0b4sWEcPyKXRRNmBr84XDIIVRfnNDElv1LdbtfJOnXPDkRTvmCQ7DOLIPySiWcz7H1L
-	 pP2IYgZLXx00tQ1fbOnOKde9VoEL9f66Vd9ohAZdYw3/DNSsTAGsl/E1AH/MLiyHxflbw
-	 m7nfFB2sHUiG4nA3EBui8jRo8b1NbYannMrpW+B9X6WaJNMj5aE6gEpwzA9hwAB5d12l5
-	 GWkJ/1gqrcWNcaOIxqVyp5tT/wiRJCt4wlw+gLeWGOPLsLFZrjl7wNe3E3pPGuiXTtw==
+	bh=nwwLUtqmgOo+/373PHtzmWju6k4ZhcNDe04VGxTHA9s=;
+	b=QBqtd2OA5cFN5AE6BaQSvmETuCDmTwqJVJVpdJn6IPIhERMouFg+9zDTY7QIFOdYF69c
+	 xFE7e+55eVEGK1laiG+xLkp5x6K74d1rq9gerhlolV+NxlUOVt3ni/wmJ2JTdmFirjrvD
+	 WTBaSHqCnhZTcB1JeU6+qm6kBpNrLxrC9JgTC6gQZqHwK1YrEe+TkoYhKI8ACnqVbjfs8
+	 1W2yM2G4Z19NUJLV4C1U1sE05js/trMdi2sx6QgVyZC21UNnNUrBCOz8LdZD2gbwGo5Bn
+	 y56ImPMzUyM+PsepQ6HfVStgm6FJPXjRRUnEMddYyqdrCDNz7fraNkhe+XDjSIxZjcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dd6UENuo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8874wXi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6760F606A31D
-	for <linux-hyperv@vger.kernel.org>; Wed,  9 Dec 2026 11:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A484606A32D
+	for <linux-hyperv@vger.kernel.org>; Wed,  9 Dec 2026 13:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dd6UENuo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE7191F00A04;
-	Wed,  9 Dec 2026 11:18:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O8874wXi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5796C1F0092B;
+	Wed,  9 Dec 2026 13:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796815135;
-	bh=HysBG9+cEiMxPNgU/edGb7D5lHnXR8yF6i1cdea5tLg=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=dd6UENuoW4PPGKEY67QZhaYGDBYUgvdhB2NM8C9Yf/UnaUT9Auu8Y38eLq6yQplY9
-	 QH2DyQdMHgCGyG2HufVnYCKEsJlmESU8TVn0DCY71yRicC8/QIibODNRP1IFw6VNx8
-	 EhnHaPZLxhrBYbT2K1LEqNf8aS8NFZe9JgxI3/CmW8c3D6ipkv/K4RInzDqI3tmOwr
-	 /GGZjlP57fTNQ3Th0wkNa8SImfZ4i/Jw41Q0xMVt/pv4a7DrKxJ7gYdnPV6othwPsg
-	 5RWH6Ek91rDoCzIWneiKs4/GDF1jEB3qwLzGCq8PiPEH98GTDUh5NMQkkvN7z8I2ob
-	 /4+xtM8eqVAyQ==
-Message-ID: <sashiko-outbox-258574@kernel.org>
+	s=k20260515; t=1796821823;
+	bh=nwwLUtqmgOo+/373PHtzmWju6k4ZhcNDe04VGxTHA9s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O8874wXiOUs15pHrL4PdLICg+oSkKIpz+9E91xSI/W5qrH6qO+ck0XQAgWOt2DAht
+	 mDqzgPh6gEiqAJ5SMGL8ySu7ItRipyKocrcBmbGmNsPuZ/Khxo750O45kTHG9tPGFr
+	 4Rr9YQLZ8HiCsctLgNqkWpefUOsNNbGjyGV2WfXI0Hq3V7UWnL+msIUQSD3B8+aho6
+	 ZfDks1/71q+tgNxqrdJc4OowIfzBt7Nc59P6M0GRYJARtISv/G+5wHYUL8UvxKeS+P
+	 dhNeCSuMaP7utErooiEIDQ8DipXjveJN6mvFKk49Wo0zqeDI7bqfy6DHkr1Kpm8u+A
+	 NAU3HBhQb/7Dg==
+Message-ID: <sashiko-outbox-258775@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
+Subject: Re: [PATCH net] hv_netvsc: fix dma_range use-after-free and SWIOTLB
+ leak
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Garg" <gargaditya@linux.microsoft.com>, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
-References: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
+To: "Zizhen Liu" <pointerliu@126.com>
+Cc: linux-hyperv@vger.kernel.org
+In-Reply-To: <20261208130836.3872274-1-pointerliu@126.com>
+References: <20261208130836.3872274-1-pointerliu@126.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -59,126 +60,104 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 11:18:54 +0000
+Date: Wed, 09 Dec 2026 13:10:22 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] net: hv_netvsc: clearing rx_table and rss_key on error
-  poisons later RSS
-- [Low] hv_netvsc: missed ethtool_rxfh_indir_lost() on ring alloc
-  fallback
+- [Medium] hv_netvsc: netvsc_dma_map() publishes dma_range without
+  release ordering
+- [Medium] hv_netvsc: unconditional xchg() in netvsc_dma_unmap() slows
+  TX completions
 --
 
-commit 4e1bd601a89d794344ca1cd258a18ee8400e5d4f
-Author: Aditya Garg <gargaditya@linux.microsoft.com>
+commit 8247cef162592d1e681c779f1146f07a1b67a92c
+Author: Zizhen Liu <pointerliu@126.com>
 
-net: hv_netvsc: Preserve RSS indirection table across device recreation
+hv_netvsc: fix dma_range use-after-free and SWIOTLB leak
 
-This commit saves the user-configured RSS indirection table across netvsc
-device recreation and restores it if it remains valid, notifying ethtool
-via ethtool_rxfh_indir_lost() when the custom table is lost.  It also
-clears cached RSS state on subchannel or RSS setup failures and frees
-saved device info if detach fails during suspend.
+This commit unwinds partial DMA mappings on failure in netvsc_dma_map(),
+assigns packet->dma_range only after all pages are mapped, and uses xchg()
+in netvsc_dma_unmap() to clear packet->dma_range before freeing it.
 
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_=
-drv.c
-> index 1d43c73fd73f1..d2a1a38bd7441 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
-
-[ ... ]
-
-> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->  		if (ret) {
->  			nvdev->max_chn =3D 1;
->  			nvdev->num_chn =3D 1;
-> +		} else {
-> +			ret =3D rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_ke=
-y);
-> +		}
-> +
-> +		if (ret) {
-> +			netdev_err(ndev,
-> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS =
-hash key and indirection table.\n",
-> +				   ret);
-> +			/* Do not report the saved parameters as restored. */
-> +			memset(ndev_ctx->rx_table, 0,
-> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
-> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-> +			rss_failed =3D true;
->  		}
->  	}
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index fc6548b16c91e..f90845472cd0d 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -1007,20 +1007,22 @@ static void netvsc_copy_to_send_buf(struct netvsc=
+_device *net_device,
+>  void netvsc_dma_unmap(struct hv_device *hv_dev,
+>  		      struct hv_netvsc_packet *packet)
+>  {
+> +	struct hv_dma_range *dma_range;
+>  	int i;
+> =20
+>  	if (!hv_is_isolation_supported())
+>  		return;
+> =20
+> -	if (!packet->dma_range)
+> +	dma_range =3D xchg(&packet->dma_range, NULL);
+> +	if (!dma_range)
+>  		return;
 
 [Severity: Medium]
-Does zeroing ndev_ctx->rx_table and nvdev->extension->rss_key here (and
-rndis_device->rss_key in rndis_filter_device_add()) poison later RSS
-programming?
+Does this unconditional xchg() regress TX completion performance in
+Isolation VMs?
 
-Both fields are reused as fallback inputs by netvsc_set_rxfh() and
-netvsc_devinfo_get().  After a failure, a table-only ethtool -X update
-reuses the zeroed rss_key and returns 0 after programming an all-zero
-Toeplitz key, collapsing RX traffic to rx_table[0].
+netvsc_dma_unmap() runs on every completed SKB in netvsc_send_tx_complete().
+Small and medium packets copied into the send buffer have page_buf_cnt =3D=
+=3D 0
+and packet->dma_range =3D=3D NULL, so this adds a serializing atomic RMW and
+dirties the skb->cb cacheline even when no DMA mapping exists.
 
-Even without ethtool -X, the next device recreation copies the zeroed
-rss_key in netvsc_devinfo_get() and silently persists it to the host.  In
-rndis_filter_device_add()'s out: path, rss_key is also zeroed without a
-warning when rx_table_sz and rss_indir_size are both 0.
-
-Similarly, if rndis_set_subchannel() succeeds with multiple queues and
-only rndis_filter_set_rss_param() fails, a later key-only ethtool -X
-update programs the zeroed ndev_ctx->rx_table, steering all RX traffic to
-queue 0.
-
-Tracking unapplied RSS state separately from the fallback values (or
-falling back to netvsc_hash_key and ethtool_rxfh_indir_default()) would
-avoid programming all-zero parameters.
+On the TX completion path, vmbus_request_addr() already guarantees unique
+SKB ownership, so the concurrent unmap race is limited to RNDIS control
+requests.  Checking `if (!READ_ONCE(packet->dma_range)) return;` before
+xchg() would avoid the atomic RMW on the fast path.
 
 [ ... ]
 
-> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis=
-_filter.c
-> index 9622513275069..ea1e02f942fb0 100644
-> --- a/drivers/net/hyperv/rndis_filter.c
-> +++ b/drivers/net/hyperv/rndis_filter.c
-
-[ ... ]
-
-> @@ -1598,6 +1610,13 @@ struct netvsc_device *rndis_filter_device_add(stru=
-ct hv_device *dev,
->  	/* setting up multiple channels failed */
->  	net_device->max_chn =3D 1;
->  	net_device->num_chn =3D 1;
-> +	if (ndc->rx_table_sz)
-> +		memset(ndc->rx_table, 0,
-> +		       ndc->rx_table_sz * sizeof(*ndc->rx_table));
-> +	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
-> +	if (ndc->rx_table_sz || device_info->rss_indir_size)
-> +		netdev_warn(net,
-> +			    "RSS unavailable; reconfigure both RSS hash key and indirection t=
-able when available.\n");
->  	return net_device;
+>  		/* pb[].offset and pb[].len are not changed during dma mapping
+>  		 * and so not reassign.
+>  		 */
+> -		packet->dma_range[i].dma =3D dma;
+> -		packet->dma_range[i].mapping_size =3D len;
+> +		dma_range[i].dma =3D dma;
+> +		dma_range[i].mapping_size =3D len;
+>  		pb[i].pfn =3D dma >> HV_HYP_PAGE_SHIFT;
+>  	}
 > =20
->  err_dev_remv:
+> +	packet->dma_range =3D dma_range;
 
-[Severity: Low]
-Can netvsc_attach() miss calling ethtool_rxfh_indir_lost() when
-netvsc_alloc_recv_comp_ring() fails and jumps here?
+[Severity: Medium]
+Can this plain store publish packet->dma_range before the dma_range[]
+entries are written?
 
-Unlike the earlier goto out: paths, this fallback leaves ndc->rx_table
-allocated with a non-zero ndc->rx_table_sz while downgrading max_chn and
-num_chn to 1.  Back in netvsc_attach(), nvdev->num_chn =3D=3D 1 skips the
-subchannel block so rss_failed stays false.
+For RNDIS control requests, get_rndis_request() links the request onto
+dev->req_list before netvsc_send_pkt() and netvsc_dma_map() run.  Without
+release ordering, the compiler or a weakly ordered CPU can reorder the
+publication ahead of the dma_range[i] stores:
 
-If the saved custom table was all zeros (for example from ethtool -X
-equal 1), memcmp() against the zeroed ndc->rx_table returns 0 and
-ethtool_rxfh_indir_lost() is not called, despite the warning logged here.
-Leaving ndc->rx_table_sz non-zero also keeps netvsc_rss_indir_size()
-advertising RSS indirection support on the 1-channel fallback device.
+CPU0                              CPU1
+get_rndis_request()
+  list_add_tail(&dev->req_list)
+netvsc_dma_map()
+  packet->dma_range =3D dma_range   (reordered ahead of dma_range[i] writes)
+                                  rndis_filter_receive_response()
+                                    netvsc_dma_unmap()
+                                      xchg(&packet->dma_range, NULL)
+                                      dma_unmap_single(..., 0, 0, ...)
+                                      kfree(dma_range)
+  dma_range[i].dma =3D dma          <-- use-after-free
 
-Freeing ndc->rx_table and clearing ndc->rx_table_sz here would make this
-path match the other single-channel fallbacks.
+This leaks the SWIOTLB mapping and allows a slab use-after-free write when
+an early host completion arrives concurrently.  The unmarked plain store
+packet->dma_range =3D NULL in netvsc_send_pkt() also races with xchg() under
+KCSAN.
+
+Publishing with smp_store_release(&packet->dma_range, dma_range) here and
+initializing with WRITE_ONCE(packet->dma_range, NULL) in netvsc_send_pkt()
+would pair safely with xchg().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208111811.7958=
-52-1-gargaditya@linux.microsoft.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208130836.3872=
+274-1-pointerliu@126.com?part=3D1
