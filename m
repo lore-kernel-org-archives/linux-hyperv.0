@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796788703;
-	b=25bDBzLs9CGO2KslQ8DDPICHHUxq9sp2uZ5sMKuMQEsQ2KL0/Cy532t6wG+SbMDg9mka
-	 WNB7WpAL1fEytKEemXwRTuD0DKSbf43K/qKjPwe/fx4AGloC7P30W/fesje1jXcZzt1K4
-	 mT2unJyqMbyIqBAkP8Xbf5HwcIKCcZ/Iz5ypVHejvgp2HqYmsU51DKVLwL4wiMoStB2mF
-	 W7xHDx+QhR/HnMfxSS6173zKFka5PtjVFm75u6Q4TIDfZU5cLSWbGYnpWdPaQKAshfars
-	 6QI1/yVOZydrNF+F/tvNDkV3MQrW0N+6+S9RrecNIRqjoCbq1Ed+7Axr0FbO/1yNYEw==
+	t=1796789890;
+	b=S97OlIbLUdV0dnahchB4FoLrvTNqD19m9TjLjGSHs26WBxTFmCe11yFNKqg6OOBJX76Q
+	 CbtGguC/F1DmZzwrQMtgthTKMDnFcJetpXFuCFo49otRcvsGO76RvkjbQoX1/bIRKsUAH
+	 9XYHwra8GDwJ7XLqpXwQIduuf0JXinIu4TvBaFV7CoOzmkKxjFUcXl6IspjIlQtCLbNkz
+	 Ox8aA+p1IFZLQk7MvdAu/dW5TTHvLNowlIvpz0EGoD0I354ZId7EYK2m5bE06e6JLb+eg
+	 UJVoM7ky+ZBMhcoxqMvtTgMo9q16akLwNchxuoxlidif5s4FVNHnBaCh5J1qRiUZEIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=6f6PNWhtm0ARbZ4sndk61MYVZooIbXOTO4lxutuPVP8=;
-	b=GcYhkxqKqNVmt/gYncvSycsu6DxgxZ00C5d9IsQjIY4731SDKklpEq95k5qDQIE7iIHY
-	 kVHJPdY/mjAtWu/68tr6AFW4WPkg8fVikorpOygd5do7RI6aGARPxQb51g/c241yonvkx
-	 Jx4GQawxSQS3ah2b7ywyy6AIxDyRaY7480POD7hg62uqtu8+kP557GXWUCiIXFI6KJi5h
-	 xToViMSMfX2seC+ufCNhF9A5wXhv7UvLS1xL4jIHI6x1im0r2Yw5J16jkv1tuX4UpHTkg
-	 pUcEwWfm2RvZZuafOHYyjEgHgGERhHlSRYvAa59E+AaYwVmCZ906jaj/8OjzgmYBaXw==
+	bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
+	b=HOV7w0qJ8LR95Blvi+oQArjrtjRbozDo6IdFqjsluZ+CrngkeKneXzsXwM8PYa698094
+	 LBx/ZT/XR5eTVgne2DRJRcqh+lP6wGqN2cw+eJwsMZ9MCk5oos21Eand+4/u0LYa0gSUs
+	 T2t4LH7FkQC/IeT/hzXgrdtqjMGL+WbKS1VCJqjHVpEqiUGW1KxYd9PNZLhRaivwIm4aj
+	 S+TwrRzQPfIXm87JQkoKe2tx/ShHSUcSpxBudwI9QyJPloAv7DGGXkvkPEK6dJ4Q1vPze
+	 n1UB1NsVAhKx4l3jTrC8d2nCpjgWuj4dCsBiH9feZbdaEA/Vl0+KF3HKkhu+I+IxV3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K51AlPUB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNYmaSqC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FFA606A31D
-	for <linux-hyperv@vger.kernel.org>; Wed,  9 Dec 2026 03:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70FFA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D648606A320
+	for <linux-hyperv@vger.kernel.org>; Wed,  9 Dec 2026 04:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D648606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K51AlPUB
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67bee1f693bso443312d50.1
-        for <linux-hyperv@vger.kernel.org>; Tue, 08 Dec 2026 19:58:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796788702; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNYmaSqC
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67c58f18765so337408d50.1
+        for <linux-hyperv@vger.kernel.org>; Tue, 08 Dec 2026 20:18:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796789888; cv=none;
         d=google.com; s=arc-20260327;
-        b=LIfT7La3E+RnLgzquj+xwQkmjNQ4m3Budn2ZrbvQ+3kSY6HEzf/nNAA/K0Mevmq3ex
-         BGnrp1NB8TyWDeoQTvVbG/J87hrlj9InmaYcyR35GEf/04SJMPTTXwQa1zbpULrhWLaS
-         KpG+928gbWj8JXipsVON2Og1zDUzrn7xirpjm6Q+iVCn0/u9QUurJ+vy+/pHWKqNd4o0
-         Tbz7X0YVb/PwVQgIu/WBqtIIKERyv5i42S+P/TQ56ZqLix0Z37WWDnQ2R5IMeToTmG+p
-         hF7uiymDnm+Ite38enjBlrl3nSWePS+RCkT2S+cX/EdwaCGsn0NClxbsHdbJDvTnt43Z
-         IubA==
+        b=JbAdQzqbGUB0dDn6hhykr9QJF05JSKQx9NJefA7Eh6783n7gh4fUUja9JeCOGA233P
+         ffTVUCXajCFHmRCHhBVeFxtmbsZHifytK55zbQUVP1E9ORTFzZPsFczjK8XT2NZvzfRv
+         WPCBS9Rd771k57ZyUmYa55/LD9YSuqPq7sY2th1aqPkikgHIDV6YeoPghF/VLqYd8MZM
+         vs3NnZuOtRX8aokSPOBOr0us75+3/gziJzAM8DV1A8dkfLs9KEYBWkcaXoqkRxlhhbT4
+         qwAI2B8u5Y+jD8m5fgkWODOxTHhfGfUBx2VeGVvzQrStIGjywJpyrYuZz1qjb/uwv3Pi
+         s/Fg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=6f6PNWhtm0ARbZ4sndk61MYVZooIbXOTO4lxutuPVP8=;
-        fh=tnlvVJwSR3Fc57dK9BGUWiE6VHhYgMupiQfuJHsybmI=;
-        b=eiFarmlVqhJw2QX5OX/LNFW04EXHtDzQ1IRJHqoR7VocBmjGDjW2LVeBgHt97OKo2x
-         ClCzp/+2ITDl7DnZW4CQjm3srGTFR/NlXyC6N7LhRPgfVO33Rxivhlh+hFapj5nYoOqG
-         kB77G2XMbEs65GogiUDvErDSiaoq6MI2KnFKKOWUYuPaQNzrvcvT8KBig4nMM7A2uLK9
-         QzssSUrep4CYdCul7qn3ipQpNFeWQ+sncTSncepex6RvhSDF7jAMvcME93N484F1y0jX
-         cu9utv/EymNB9Thgo09OacM8cUo1i1jEPpymPTn9qumkZ5sUFzWbglhTMH/5z6ViBT5B
-         Ly7A==;
+        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
+        fh=Bl3YNBs0nG09PAxDA4B3LYUoTmWwtEhpYRk1j+W7Yow=;
+        b=ZEAU0ci1OsjHdUiazDHPFLXlFmr1lsj01alsFssLCLrPZTq4IZqE6NSvv8LFv8uMfy
+         sgHHOtwYYjBNqQ74bkleJ48KP/U//0qlif4bb24oPxED19HhSwl304SPpxtx0Wz/DDuX
+         63H9DZETNS5Hc/+Y6xzeBQiN1HQtR7JvYghMDK/i9wy7P1RhaDiSk7o1Z3ywGim6/ArX
+         qFGHsMdfR5dwG+k5OSW/ABSl38CD3bYuXgTgrswJedSp2vQsf6m3pk+RJsJtB9pJUkZE
+         pMxB/e+tFJEeh2ZXVkTSPnaQXFbiQBt+tFqH4IYwvU+rpbCawRVYhV9ymbRpP6r/B+BQ
+         SuyQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796788702; x=1797393502; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796789888; x=1797394688; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=6f6PNWhtm0ARbZ4sndk61MYVZooIbXOTO4lxutuPVP8=;
-        b=K51AlPUB5mcj9Bdm6xgQYBoTLfJ5BGP3PexddQFfqlYRx9056dOShVAAzR7m2McpzW
-         B/tg0W+AWR4kdEDigCAjN5mDtH+R//DEXJ3/nyQdyue2VojYe30VBDDXlULW61mTEbsj
-         LKPuTfmTDZg04OCA9hrV9D6FAZKf7C549CMLT0OUw+olyCeuyqHg7tQJ/vcwWYchPDWg
-         RzsKBYWsRY9BWvELEy/HZ5hsslFIjlDugSEjVkiHGzg1G6nwcbT2D2fhxdcfwSMyehIr
-         BBG2Q114tWgqDdVRLVr4nNkOYLx+n5WVl1Wyxj8TeGjA3r/lrH8OTUx2wNqcs+D2//ms
-         s4Eg==
+        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
+        b=cNYmaSqC+0rzn/ZGTDULSfDZmHzBtvcGYJuswhtvbH/MMKHLV4q9Z1UCSH/S7ur06y
+         kLJtBwP5FC2MGtO+XFQFhnOySkZD8V8yb0LyTm6CqT0UnimfJL+gL/cETqByjb5Qeg+b
+         42JAEkUrnXql7p8w5eJ+dpTRxrbcJVguYiksJ86IYYxoW0VoQLLmphqfQQwq9o/bjyar
+         18l0d1IAwwuGRXffyKDjx+MMvmy0AjxnZuR99LdBGJSuQsdq3nGz+hFtziwpY7PqA5bm
+         gEpl6RWJjwBIe9a6hwR0aZsqEiwSVuFdvmTptWeBHJlp/DmIh6+fff0YU7WnZB8lnfB7
+         hjCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788702; x=1797393502;
+        d=1e100.net; s=20260707; t=1796789888; x=1797394688;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6f6PNWhtm0ARbZ4sndk61MYVZooIbXOTO4lxutuPVP8=;
-        b=NCzDaccc6pSDZBCmuch4aG2dtDIpLfoXFHPTh7bQhYmNUymltf6Q0ylGu9f8TIAeyi
-         DzalEO3f/A8WCCgPFt9frxVdXSAmAirxp6WqLcm0jQqxJV+CZKELVB3Fd7H7MTD9jyuM
-         ElSN+abi3CHb3e1xLc2VP515q6+pEV2WVodI4V6PQvR5tUu1j2FbNrCbW3aAmnKCROOE
-         XwmcDy0MxtGeT+Guzt3wRL8ZJbgWjR49N2VzXJL0gUuyWbAmgWc/Xi08XmxZzqNTh7qU
-         LXyLk+Gqf6fwNwf4oSjpL+ln3HXMKxjQKvKREsTrrYlMECBxviVhmt1QCTLUkJRzYAjZ
-         2t/g==
-X-Forwarded-Encrypted: i=1; AL+hErEx1HEwpdgNtUml/G1mADJ1dG6uMvuakcb/ftMULeLELq4S/6gOsfYGEEDAyqk0lCcJ3TUcm6xoP/m6BDo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWcRGAnzLGWYnepk003OkvPWemxeJgGo2clJk+SlwPc6K3fBqD
-	hxXvAGxYbYH0BjiyGV/Xn0fcuqIjEFX0Xc9/Bj/luxi6qKGTY6vaY1gdVYUC9y8pLZlG3mCl+Aa
-	bEyjohFieYAeD/PYqHCGC/rfgVw14J6Q=
-X-Gm-Gg: AZFdTZf+N+fq2gn6GrbyXmcg0HhuBOIJm8CZqrig4ofTQuMtFmsNASv0q4Gcz6ZlJ/H
-	BOENr3ZJzx5JvJnBSotOVKm0hQjdtjjUeKkH7qdemjoO8cFPLIMZuIkHjrGBxXWS5ZAl8/bJl0t
-	6uSjiPQeh4D35i7Yf2WEbblkY2I1/rmGeoHB5kGBNYDPtxaSGLc5wDBanrEvZHRO31NDS1hSHQM
-	Lk9vz/JPKHC8+5NqOyvauJg/3csNRmVfhhWzienTm/FOQkaJT/CknFLveiYwi6yi0mre+WiFFZY
-	50SMXML8hwo5nfNf5jatCiOMXZk4XNNtO/mswg3IoKZgHmmAtuVv34/IkyBVKQsfcZrI1mQakGd
-	Ywxp6IfirnMssQdLeRj5K43NRcMgwK6EdngxTHA==
-X-Received: by 2002:a05:690e:1906:b0:67d:bb23:6312 with SMTP id
- 956f58d0204a3-6802db0743cmr759655d50.33.1796788702421; Tue, 08 Dec 2026
- 19:58:22 -0800 (PST)
+        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
+        b=hK07DOdMzv9ReEl5/c13+e+as4Qi8DheZUzl1muOUjoxETJIb6EX5j7bzOmkTz1/AL
+         rqGquABgg58icG8S1UfppxoRTuKWbSWpkADOlXctftS4Wm4i3He2ETkmj1lvL/NjZ4Ex
+         2E1nF6ZOl1u0c2nUuvfCi44Feuu6ebchniV1NReE8///UDqJc1qFf6kNGfD/jvDWFc83
+         w40qOiyvvEfvDf4h5NXLftOmeQvQxFC5xym3IgGn8NRO14DlpI6tJL/Ix7ur0Votraow
+         CqMFRBPemDS/YsmwT9brvTy06nTw715wS8kO4CfVfTu61SmCVRoRw67V8bI1oXpNWAly
+         vgjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNe/dOuZ+L3vqIJ61Kx1E4+iaxilbFuXecpRoOUphR7GgAMqmSu9mYkVOkjbKfGVXo/8fBithqwd7m+l4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6ensxQj+9AeHVu+P0h30Aw9EeR47CHD0soficbRLo/NecqZir
+	awTKznIGnnM4wOpu89E40oqg0HtE9pu17VLPIIQYLeKvrVY8ST9o9jo3H4jxATA8u7oITeHcn4N
+	x2gje8KbGIaJ6BWURkbbaqmS5Rhn7kuc=
+X-Gm-Gg: AZFdTZcja+ycYpFwwTxfo2lFvRgJP2KOLuozCYVORiImTuzkUwiJyojrmgP0/krlyCF
+	Fu+YaYqmClcokNZnr29yCNmq64dMTEDuFT1jmr+5WnjbchxKHw75WH3Sw+7ZQ6FRQHUQQwY5yo9
+	d1CAffDaO7Dqi7nJmKQR2mOek2F1Q2D8zl4r3GexEq16gj4BHtWmCQrD/Ypb+RzNyy2vIf8zrr7
+	4Ee5Ry4Q4WcVXlxL84JlHQYQZaMvu1LHyAwGdUS5g6IbWXk8Y4WOcIXizslSYdJfrRs0dBePY7X
+	euf7kHADQjdMPbSBqRACWBgj6OBZeLQ7oTCqAD4ySv9TO018jM3HrrP587DkbwR7Zb3e9imrhNS
+	HaBnA3s4GHAUyg8AOdyvBRb1hTtiQ6OLMkxZC6A==
+X-Received: by 2002:a05:690e:4147:b0:67d:c50e:5686 with SMTP id
+ 956f58d0204a3-6802da5a50fmr416707d50.32.1796789888396; Tue, 08 Dec 2026
+ 20:18:08 -0800 (PST)
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -104,14 +104,14 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208024238.1413089-1-jmaxwell37@gmail.com> <179678470348.3148.12969625267797208673@kernel.org>
-In-Reply-To: <179678470348.3148.12969625267797208673@kernel.org>
+References: <20261208024238.1413089-1-jmaxwell37@gmail.com> <5ea041e3-6dea-4ff2-ac73-224df9857661-hamza@kernel.org>
+In-Reply-To: <5ea041e3-6dea-4ff2-ac73-224df9857661-hamza@kernel.org>
 From: Jonathan Maxwell <jmaxwell37@gmail.com>
-Date: Wed, 9 Dec 2026 14:57:46 +1100
-X-Gm-Features: Aa3M54r9vSOXT_Gi1QKg6wE4obwszRBmW0DnuZicmr4zh-ceXwAGMbawufamChE
-Message-ID: <CAGHK07ANOT5D3_TE9_x8LpqOmBcBbpb-DPEdMjpquFVxR2TB-g@mail.gmail.com>
+Date: Wed, 9 Dec 2026 15:17:32 +1100
+X-Gm-Features: Aa3M54oK515GtZ9WufAzkfHg19cjoGT6zGetHlQO4baQUBWyQpwiE6gpn_4b67U
+Message-ID: <CAGHK07BwCW-kVkQ6yS=hyGZFwAXKPgudxoVsEXSHxsR+i2iOBA@mail.gmail.com>
 Subject: Re: [PATCH net-next v2] net: mana: Clamp the recorded RX queue in mana_select_queue()
-To: netdev-bot+sashiko@kernel.org
+To: Hamza Mahfooz <hamza@kernel.org>
 Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
 	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
 	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
@@ -123,32 +123,79 @@ Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-I'll respin v3 that checks for non-zero txq before modulo just to be safe.
+On Wed, Dec 9, 2026 at 2:12=E2=80=AFAM Hamza Mahfooz <hamza@kernel.org> wro=
+te:
+>
+> On Tue, Dec 08, 2026 at 01:42:38PM +1100, Jon Maxwell wrote:
+> > mana_select_queue() falls back to the RX queue recorded in the skb when
+> > the socket-cached TX queue is unusable:
+> >
+> >       txq =3D sk_tx_queue_get(skb->sk);
+> >
+> >       if (txq < 0 || skb->ooo_okay || txq >=3D ndev->real_num_tx_queues=
+) {
+> >               if (skb_rx_queue_recorded(skb))
+> >                       txq =3D skb_get_rx_queue(skb);
+> >               else
+> >                       txq =3D mana_get_tx_queue(ndev, skb, txq);
+> >       }
+> >
+> >       return txq;
+> >
+> > The bounds check only decides whether the socket-cached value has to be
+> > recomputed; it does not validate the value that is returned.  The
+> > recorded RX queue belongs to whichever device the skb was received on,
+> > so when a packet is forwarded from an interface with more queues than
+> > the MANA port has, an out of range index is returned and
+> > netdev_core_pick_tx() complains:
+> >
+> >   enPX selects TX queue 43, but real number of TX queues is 32
+> >   enPX selects TX queue 42, but real number of TX queues is 32
+> >   enPX selects TX queue 33, but real number of TX queues is 32
+> >
+> > netdev_cap_txqueue() then forces every one of those packets onto TX
+> > queue 0, so besides the log spam all affected flows collapse onto a
+> > single queue.
+> >
+> > This is easy to hit when traffic is forwarded out of a MANA port.
+> > Other devices may size their queues differently and end up with more
+> > TX queues than the MANA port has, so the index recorded on receive is
+> > out of range by the time it reaches the MANA transmit path.
+> >
+> > Wrap the queue into range, the same thing the generic path does in
+> > skb_tx_hash() and that mlx5e_txq_to_ch_ix() does for mlx5e.
+> >
+> > Clamp after the whole block rather than only in the recorded-queue arm,
+> > in case mana_get_tx_queue() returns a txq greater than num_txq.
+> >
+> > Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Netwo=
+rk Adapter (MANA)")
+> > Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
+>
+> This looks good to me, but it really should Cc: stable and target the net=
+ tree,
+> with that addressed:
+>
+> Reviewed-by: Hamza Mahfooz <hamza@kernel.org>
+>
 
-pw-bot: cr
+Thanks for the review I'll send v3 to the net tree and cc stable.
 
-On Wed, Dec 9, 2026 at 1:51=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] net: mana: missing zero check on num_txq in mana_select_queue()
->
-> --
->
+> > ---
+> > v2:
+> > - Make comment accurate for current kernel revision
+> > - Snapshot real_num_tx_queues into a local, so the bounds check
+> >   and the wrap can't see different values if ethtool changes the
+> >   queue count underneath us
+> > - Wrap after the whole block rather than in the recorded-queue
+> >   arm, so the mana_get_tx_queue() path is covered too
+> > ---
+> >  drivers/net/ethernet/microsoft/mana/mana_en.c | 13 +++++++++++--
+> >  1 file changed, 11 insertions(+), 2 deletions(-)
+> >
 > > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/ne=
 t/ethernet/microsoft/mana/mana_en.c
+> > index 95bf153c3e1a..937a2d356a66 100644
 > > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
 > > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
 > > @@ -684,20 +684,29 @@ static int mana_get_tx_queue(struct net_device *n=
@@ -186,38 +233,5 @@ skb,
 > >       return txq;
 > >  }
 > >
->
-> [Severity: High]
-> Can num_txq be zero here? remove_queue_kobjects() sets
-> dev->real_num_tx_queues to 0 during unregister_netdevice_many_notify(),
-> before the synchronize_net() that follows it. netdev_core_pick_tx()
-> only skips ndo_select_queue when real_num_tx_queues =3D=3D 1, so a value
-> of 0 still reaches mana_select_queue().
->
-> There seem to be at least two ways to get here in that window.
->
-> On Azure, netvsc_select_queue() calls the VF's ndo_select_queue under
-> rcu_read_lock() whenever vf_netdev is non-NULL.
-> netvsc_unregister_vf() clears vf_netdev with RCU_INIT_POINTER() and
-> does not wait for a grace period. A transmit on the synthetic device
-> can therefore race with removal of the MANA VF. net_failover has the
-> same shape.
->
-> Separately, packet_snd() and tpacket_snd() hold a dev_hold()
-> reference across sleeping allocations and then reach
-> __dev_queue_xmit(), which picks the tx queue before it checks IFF_UP.
->
-> With num_txq =3D=3D 0 the early return is skipped and the fallback arm
-> produces a non-negative txq. txq >=3D num_txq is then always true, so
-> txq %=3D num_txq divides by zero and oopses.
->
-> Before this patch there was no division here, and
-> netdev_cap_txqueue() quietly capped the bogus index. That makes this
-> a regression introduced by the wrap.
->
-> Would changing the early return to num_txq <=3D 1 be enough, or would
-> you rather guard the modulo itself?
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261208024238.1413089-1-jmaxwell37%40gmail.com
+> > --
+> > 2.56.1
