@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.13.19
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.22
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796867936;
-	b=UFi7NszUfgafYUHGGiMp+9NT8B+gHakiGdSuiKdNv00BDijVeqZrLYbCs0aRoh1vaPpR
-	 VrHPk4M7xWcy6j448qhAsGkloNBr6ZCoe7AI3qFP7Sh4Er1Pt8tgXEGfy+euC7atG2LIa
-	 PKoIpXfPFc9C1LechpVG/6qnRJm7p6Qkc+Grbv3KdTRAY322IzLKGNcEKzB2VG4QFPKyp
-	 IJyUx4UVKs3H71c5U7PTp/k152lLKiWXdlqKma7OZly4nmSs4ttD+thFpIKhonJEsHvL9
-	 TR7VDg45MQ/+/GtCNwxqFqQ4P5Na3SkN+86QumFbGGfjabsJULHjPkGPrSAmZQDyQTA==
+	t=1796867946;
+	b=yNMWIc1GaZnyim9FC2Z3iJMH0OIG6UHAMGT7kDatgbrdP3P8hUUYqPXcVznGayr19E27
+	 p3+fs3/F+kJihbtBhSgJc+aJwQNYRrh6LVl1sOqbp/m6GvGYyPc7d2Y56MB9chx611cuV
+	 ml4YDmmTUjSFOL3fsNlK2kmaw4Br59OIhleWxFTsXKlRxaLcvQvuCNLEvceJJXJcWi07s
+	 b9LcmigqkTZnxq2v/d1O9o+pnADzQxX47jG1GgqZdUibnJuv5HL6Jcp7Nrqu9JUqUMjRz
+	 3RklekMf0wi/mitkdDyo1J34gQwnaYqugpGCMRJFIkhSSq9Yw/+xWsJ3fNahE85y6Vw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867946;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
 	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
 	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
@@ -26,51 +26,51 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-id:
 	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=v0JkO0/InlpWkKcHKHeRVaAe5s4Q2z/3bXsKS6Wpr+k=;
-	b=bY74MciG029vKO+pqVMVpIrtiUYqDoVaUhGCQDHjfQ7Llx9tHiC9beXz6TmvPZ5yxT/p
-	 cauAhXLFs6bDWy2+nuFwEFOoUvckLxN1qg+7C3ri83cnSkOC7XPG8BFXkUFYvMflmj66F
-	 ece7zpHEct+tJDkIcwckBvhG2Fo1C8Up2uTFRy8DuhYZPSjLORSHQM131tHTb1Zu1O+CY
-	 p3qGHuEUBOL4lncAe26QGslfQT4NfYdClpTtJ6NB+OUyduoH4/GxwYIFZ9Pp47m7ljZNH
-	 7jK8s2djJIThupxGJGm84xjlB7kcphRtovfEZvInKAqM4pR9dO0vXvIozEVc/Nqc+fQ==
+	bh=2P0AxV+FmZlgji8Ytf7PpVe6yuHoIdky9kPiWlzJM8s=;
+	b=sSM71RwBJlHTrjtDNZv9ZOPLk/nN7iNy/DHbyjrGugvM2OyxAmLDnrOAp04lREIrztrL
+	 s5MaBeSOLpHO4At5PBErPH1vT79xMdhNYSm/WYcC4rZf7Y5ySMshdlwwXLq7pWs1VkEe+
+	 hm6ajS49uN3FUFvKAEGfnvtqLji7qicn4obdutypRBOi7husxS+w3SPbcXmNJKkfnSrZi
+	 t19E1NeLvSrpzY6CwbA3UxkjaupMRcEQHUMONgSKalUehqT7pOsmG/PcpK85yDtVzEV/O
+	 kfgGETZArIWdkIYe8hE7s6rkt86aKVqEHVVOLSej9bWDEmR04R6p25V5fPTD5gNy3AA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=outlook.com;
 	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="O7YXX/ag";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.13.19
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazolkn19010019.outbound.protection.outlook.com [52.103.13.19])
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=H+3lbSYA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.22
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19010022.outbound.protection.outlook.com [52.103.23.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81140606A31A;
-	Thu, 10 Dec 2026 01:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81140606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB27606A323;
+	Thu, 10 Dec 2026 01:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB27606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=O7YXX/ag
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=H+3lbSYA
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rWoa1bAo0pOK9crbDPxOd9aEuX2T2HrKOn4qO7BOMQ+YzQVC33rAXlqykWInIJudt4V/PL02tbaEzAvpurG3pXwJaq5gvj7vAvhzS+PIWrCHBJMbb/dhWlidbS7cFUENv8zP1WUs7LNTEF/j/VC4TOdhyNjHXyFkZKOjy79bstiPsmP1pemACTLW+BZEsb9Xa7sZjVWZ9aKrfrLjHd/jaeVk1d9YuMdVXMEKKtCW310NYW2QNi2kPe5mBKISQvDILMDQ62kDE+ccnxTlkXTsMsVSMg+5PvaRvGL8xI/MTZeWT0oCJ1OpT8oiIF6aDpkounpseGtVBFpFj54sVxhcvw==
+ b=CICPbh2GKu9hfc+VotUfxvB85gGSri8XEtyMjB3TuNJaOZHTR5qdcC2OE+6+vfwHb96RExuDAV1xe38s9pyx8THVVE2pqNgmU3gmpFo0khckPVwTdP1LPCI+sLPyCzieRFV/xP7MK9f8mk43+AVreOFqRt+24RnyEcGN/rKM3k0D7sMFteJM4hKxE3UQFsA1CO3HcLbjbFGeFmdNSOBOrhcqNpJrhSEwDaODQvrd8KWQ0l+Hh483biXPAp+r71zzkLmVh+jQ4Udyv5kopheJI0JfSBdJOYz7Xd1NwMY7b/uDZuLPzgjzfAw8v9JkZOs+zjhv1MOLXFYR3+yZcRvekg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=v0JkO0/InlpWkKcHKHeRVaAe5s4Q2z/3bXsKS6Wpr+k=;
- b=CmJxEuw1WnmK13m0TBiUtZOUYbbhQLj8crMiNEhtrNfqDhoMc3/+yujNQPApPEVSgzDPMxajkGo0UkhBTe/nIarbUPEqnPXz+pI2H7Sq3UcOQw2jcxPliXCkgeUiA3uyPxQZsExB3iHwQaiXlqmS4jGuHT3r5WcUE0BfIHHkfvY95TdKeHsW5h3tM9AOa6cBjeNv6rREJBgcJCiRTRkZ3xEw9CERNL1tzJ6V3lVAJyJfi2Gtdu+nSSQja4YAZ9tRs1olmBw1YcOmvMRtd7CjeHZfOKd21vTZ36hVK7BlHYBwswJFP0eAjjPLgkBrtJEcwkuhNi0BKjl4SKTXbAquXA==
+ bh=2P0AxV+FmZlgji8Ytf7PpVe6yuHoIdky9kPiWlzJM8s=;
+ b=UoCZ9N9Z2akh9cnnVdH/c1EpDLGud+bfIIqljc1hzcATdFcTE6Ulia051avtPn4ssvsQcW9KPFcLIst0h26JYlAP3RvutqZkVpwPHZvOcFUyJsLjrklrPxBjKap3GZgQtkIke9pXT3MD+SPOEDoPKgTISdZXY7q4LftiZP8gys4AyMnoxlhbPhyYH0XghGVKOl9d+VTvlIUzueETG6C0N+XU6hLW2yYhS4HpaaVGvymAxl859/t9tsuS4aLMpl9Z+OrMMQR93rJM2NAzJ/EWdanPfgNh89x6k4KYugGy7cINRYOov0F1LZJz3eTPQQyKjxwZVUk8F+0wnHMnXGb3iQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v0JkO0/InlpWkKcHKHeRVaAe5s4Q2z/3bXsKS6Wpr+k=;
- b=O7YXX/agSE8p2x9K3apovL5ygu0ABUJ0DQQ/g7rhheayoZnxNh9QerehzI6F+AhLlQ/mWbeBY9+jOZ1Qy+HyWOjj3PIilPVXb3XCUmC9/usuiA50lz+rgMCajBnJlv4Rh2H+zzPprw5zbx9PNjRp9xvSRDNxNILDOgQVGS32v0hDEXTvwqCVgUCvj7iLJl2RteX0EcKC490Y3eI2wZzeybg/qghlaQvF84o4lMBNGKqI5gvWKH2jMnQvSwpbvOvmOggfHlQbkzKgA3DiVT2kBz1aJWMEDTgdSMYHVu2G9wUWXqUvr7DSsd10E+lUTazqgYoPP52esLLqhbllF7Lmzg==
+ bh=2P0AxV+FmZlgji8Ytf7PpVe6yuHoIdky9kPiWlzJM8s=;
+ b=H+3lbSYAJRhrEX+O1m1kx58/ccTSiz9xwNsFUe9udjHWSkdFsoqAD8l36dLYCmrtyVoukNbXRo6tI63el+YvizHdlO9Btw8kM+JH2ezWToaZak0eipAxqC+pM+8YdopEmmFiIg5ol6wHpKILmW/zjq1R/6qeMbg1+m2jqeBBeFazfufWwGDVwhiixgMmOII1vmjb4MRz6gkCSlNQbgdLSqbpeURwkB08uWaTN/uA+2RH9NbXQIJc7fkW/3Zg2FRtUkKgZXez/L+XcRrvlI1nqmSDTcYSR9rvdGyBYKTa43JX3SmgqQ8aovXJ/hT6pWKfl81Z8LkyMIYUUNQcHfffWw==
 Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
  by PH0PR02MB11653.namprd02.prod.outlook.com (2603:10b6:510:3bb::22) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 01:58:53 +0000
+ 2026 01:59:03 +0000
 Received: from MN2PR02MB6863.namprd02.prod.outlook.com
  ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
  ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 01:58:53 +0000
+ 01:59:03 +0000
 From: Michael Kelley <mhklinux@outlook.com>
 To: Mukesh R <mrathor@linux.microsoft.com>, "linux-hyperv@vger.kernel.org"
 	<linux-hyperv@vger.kernel.org>, "linux-kernel@vger.kernel.org"
@@ -78,71 +78,73 @@ To: Mukesh R <mrathor@linux.microsoft.com>, "linux-hyperv@vger.kernel.org"
 CC: "haiyangz@microsoft.com" <haiyangz@microsoft.com>, "wei.liu@kernel.org"
 	<wei.liu@kernel.org>, "decui@microsoft.com" <decui@microsoft.com>,
 	"kameroncarr@linux.microsoft.com" <kameroncarr@linux.microsoft.com>
-Subject: RE: [PATCH 2/3] Drivers: hv: Create REP_COUNT define
-Thread-Topic: [PATCH 2/3] Drivers: hv: Create REP_COUNT define
-Thread-Index: AQHdg5tmBALDWjak3U281JZoXifbGrdVjMog
-Date: Thu, 10 Dec 2026 01:58:53 +0000
+Subject: RE: [PATCH 3/3] x86/hyperv: Handle hypercall timeouts on hw
+ confidential VMs
+Thread-Topic: [PATCH 3/3] x86/hyperv: Handle hypercall timeouts on hw
+ confidential VMs
+Thread-Index: AQHdg5tnglWfK/+hBEeLioYn1Rg/L7dVjNew
+Date: Thu, 10 Dec 2026 01:59:03 +0000
 Message-ID:
- <MN2PR02MB6863142DEF50EFF2ECA8DC01D4542@MN2PR02MB6863.namprd02.prod.outlook.com>
+ <MN2PR02MB6863FF662BD4BD71FFE9A25BD4542@MN2PR02MB6863.namprd02.prod.outlook.com>
 References: <20261204025836.3855312-1-mrathor@linux.microsoft.com>
- <20261204025836.3855312-3-mrathor@linux.microsoft.com>
-In-Reply-To: <20261204025836.3855312-3-mrathor@linux.microsoft.com>
+ <20261204025836.3855312-4-mrathor@linux.microsoft.com>
+In-Reply-To: <20261204025836.3855312-4-mrathor@linux.microsoft.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach:
 X-MS-TNEF-Correlator:
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|PH0PR02MB11653:EE_
-x-ms-office365-filtering-correlation-id: 37dac01b-252f-487b-0ec6-08df5661244e
+x-ms-office365-filtering-correlation-id: ac2b008e-358c-48bd-6b1f-08df56612ab5
 x-ms-exchange-slblob-mailprops:
- AlkLxVwsndm0VyxXF8Qt58maZsxVls0aSc+Y86+dXwZ6bttcmJpSe9MFIXQcRQMLC2gkAq6/2sTuWYkEe3JexToNY5W4ly0pCCjkt5Y7DGR0MiWt/KZ/f273o+ClG2YXCGXBDmdDRskLHQnmOVqWKyEKVetGmbY72TT2Wey/O8NfdYyZS7xGzeRao6ZArsakEvWT3iIFrP26lnNpvcIkZ5PlFAjHSF3Ilt83mniwZ6mZSL185xR58a/ZVhz3k3a9w4NIamdd+FBW+WiDxVqst7tayiA+SfEcwRwkY/HqhmPvlPB2QrG66DZDHU34RUCV18AHNNLvO/728d/M/4/WWEtJyMVQ8dZ8a4KD6KkKcqdG66UuautbJ69jL76rq8EWuTpw1WQchJsaxqWIYWudkvnMhGP7l8z7ja24BytWPMtfi5kdaB9azfosnOYTjkhHmMLRTRNihAXfKcpafAB7Dgn41w/F5Zt5EnHpWRJUoZ9Gov4ImiNJF9VHeF3zMYpawd8jy4o8sQVOlDESSmM1RUmp8YTp4BmCLMRyiWCbLeUOSXSKo3eOxHNsVe6Yl7EuuFahj3p9N9gS4nDfUskJZVVXddRhp9cPcqxaE2Rnnmznq3T/Aifa0l3TP4rEF/RKZadIEiMtRnP63reP2SHDqRqdsIxkSYj63+IZMIU3xNmhxADwyttH7n/MwHeQ83/lO/ZUx0aW5yR9txUedKlG7ZZFp4ZQH62k84MDJN179OoBo24dBpzAuff+xuEv/CabUiXg+1UsX5CL6+BTfdnA9xQZ6/iq5tzi
+ 02NmSoc12Dcj/mAxI/NGvzdUkjNASRo/Hx4GG/vCN3C+hS+k8vyR+yiqK38lP9scciy3aGV62QVijYIQFQYZzdTGsaTJTKgL4INQcemUR20qkZT+x8qyp8+s/Jugy2LpCDQOIBy5n/ixFIGP+c/Rrgz3ngqgKtJmblIaACCHihWCQuQY/7d4yPYZsETXN+S57byFB7yAKkbYDfEysSE+dXqFCiR5iR3tpf2Lh0Us4I2b1sS9c+P2v2xR8q1BbSTFHaiy9qWennwJ/kf9vMD9VdpogE3wbi4jSEcNTZk7h6nB4T0BUfgN1fbjtCsS9KN2K0yAzyHIKxnzfEJ+hqaP+5yhM0sVf2VtYpj1SofbcOFGGtxUuuKP2o8TwYyq1x1O0DJ0c1tYPK+ZjjEpKS3ZWx1gWVq6JXW/094ilv2djs7AjQnptKt8m+h31EWlx/3BiMgbc8wi8KaSB60nUc1epYnhbxmQbhFsujDsuYN0LkPe8Vxu/bfhjPBZjZU2/jcot8kFMAhit4cc/4RdbY6HUBD/nMcPmw9Izsl0j+kayKqaOU+Im+nExx4jq7nmetrdBIsfxn2sB5Bb+SE4YRwE0jGwYTbZAMO+UManIsJERJt0cS9E++JBzmwLLGMOQq53o6Iu3GO+T3snkiKfCx9SBD2b+huNobSGJybfv7fGhMDSJeSGuBbmX3OXc4ZhKqk+zlCdvebO22jRfFY8j2kGEcJtQnYevS6Wb1BkPQzcw32kDsxK1fmgZcyyt1RLVUOE
 x-microsoft-antispam:
  BCL:0;ARA:14566002|25010399006|51005399006|31061999003|19110799012|8060799015|24021099003|13091999003|8062599012|15080799012|37011999003|41001999006|40105399003|440099028|3412199025|102099032;
 x-microsoft-antispam-message-info:
- =?us-ascii?Q?6NkrhicOQh0csUaX8WjF4gcIRNvDcOyzlNthc5umxFQGHlik5uFSS9wTGz4d?=
- =?us-ascii?Q?SLRZYrQeGZ5wgFyGhFgqV4q9esxrpk8C+gXENwufnoWMBZS2++zmYemngDxR?=
- =?us-ascii?Q?hwbhkHm8rzv+etUZ10edaF36pdW0XVeKhUnqv5YDAWjRNgRXE4NdVb9OjDQn?=
- =?us-ascii?Q?+5pb63DitzWkD0h2awoxFFrV+aW4xFBkJFQQPYLVz3XbdM8pY6S+DDHLPOyF?=
- =?us-ascii?Q?BDWqZRvcbAii8pxCARXk/AHuhhckl0QrmvJQTnjlI9vzDUzNUiQYKksfl4zy?=
- =?us-ascii?Q?MPYT3i8ff7aIzgBzuOS7MsWo1P+iGDG3zkqlTEipnSwSiArNNV9WPePzu7ge?=
- =?us-ascii?Q?SZtR+vbWOcnp1CynORagN34bZsI/0Od1Js5Ox/FszUIlylYfaJ6uzVycXRi9?=
- =?us-ascii?Q?oWFRnNdw9BXZ0sAxOFBY0H7r+jLEnbr2Aps4VW9+kIqxIjSmniZLAB6PnkMu?=
- =?us-ascii?Q?Ej9l44epv2hXJcDGCwaiBsQnALbwaQeHOmdNrgRXmkiCuPuXzKMD/3BCl/HO?=
- =?us-ascii?Q?7nez+sBcPm2NjE6dMYDtBCmDzgDESEay6/v+kk2o6gOBHX/v2trElliOXeSP?=
- =?us-ascii?Q?cWX/25zdgpbpXE2k49W3JZsmzcSc18Vre1Li8RMKkVYvmAwnCmSUIsxg9NOw?=
- =?us-ascii?Q?bkIzrfrk1BqVkWA1CmRTBrGTQAXN04CZo0hPyPueI30lX7AbknAgQmHb2oJr?=
- =?us-ascii?Q?mTLDKWBZIOmSrARP0ibiEw+N9BK8IJmVb2k0ZhY9Q0/nd/nbrl0lLhhnstyA?=
- =?us-ascii?Q?e9YAv3mqT4PDyDgw0Tw9L1IoAr/xXQN388WSc4BQjkDEp91CUAA1+a9tPCZb?=
- =?us-ascii?Q?n832hgHCYSyylBTfBiji3MZPKW//TQdl6crPuQK82nkms/yShd83bgCmq3r/?=
- =?us-ascii?Q?H6OOjA+fDav/1cVHMZEaVW8fC06prl1b5ny5Gg+JNxAeNe8b52MBylV+89ve?=
- =?us-ascii?Q?IJFCA1TB0t3wzohnzjOCbnSNikEX7ZW7256+YoaAZqzOzpRjTB3oUl082LGp?=
- =?us-ascii?Q?/nRNSMIneIivntX58HimIahM3Ikj9t3RrYtbcGIubJxmhyE=3D?=
+ =?us-ascii?Q?GKCCeIzpZRFjL21Fk1MWxYLIO8qdlPv9BCw3nEw2B23WZiackNuxqPze0IIH?=
+ =?us-ascii?Q?NHK1jfHaFSo5zdBesgNK9QRAeftPz5cBPeLAvQsaBT7GPohnrLVSGtBx2TQZ?=
+ =?us-ascii?Q?lTx75ICf708QV3lPzfUl1IOP5ciIlPNp75RURpJ4mNyrOvk6D5WJe0+gMi+y?=
+ =?us-ascii?Q?yn+gsaSz5Y5bOp7dvLV+OW8RNM4f/AP/GjPvVTFZa7qWqpHBgMKRv+r+D11J?=
+ =?us-ascii?Q?P3S+ki2fxoVgfBuMxhTfA0qlEzwqjIpwbtrVa+3Vz80bxpXtfFPbyqvdS3gw?=
+ =?us-ascii?Q?Bqva7DKkwpgTBSrzc6volj7qybSsr5SGDBUBQU7/x4FahlrLJBv1rMX2c4L6?=
+ =?us-ascii?Q?qJTEKXCx6ONI7ht9ej09yyNUB7JxIH7qF8JbOJEXVJqM5KhcVU7uccc8Daen?=
+ =?us-ascii?Q?KyAodRgFkISTfmorNSH192yAlqAy+h91V+ZjyTk7i3zR8yQza72fmenOaq3/?=
+ =?us-ascii?Q?OVIsO9g0Xjie2A5rKkzc2L8351SJLEoxzciELliceqCzKbcMoZed4MMkS9hS?=
+ =?us-ascii?Q?SXhTiZ0VMITdz0GK5IUy7K7oG3K9mQ/am2U/ysF77QH0BY0GMGEH21VPLG8p?=
+ =?us-ascii?Q?6lsOJMXdFXtvS3sl8D6jMYaM1gdJDAKZsUhZ8EbFBpdduBSIPvavznVdUtCg?=
+ =?us-ascii?Q?SKwGUg9+9yMDwmJmKdmFoZfsyYukTewLRy+HaDPNw/g6uGNfrTriK7yyepa2?=
+ =?us-ascii?Q?KniceRsMp+NGOVTv2fwFouMLUVq6MJqsh381lSmJol3qdvMrdHr43an5sVum?=
+ =?us-ascii?Q?4SeYO3Z2XnQoKaGNYyi/aYYtZyIVSrNd1jWn3EZdFtJAU0i5Dy7DdmrGPsZ+?=
+ =?us-ascii?Q?YSyQvSC7lSD6HneaIaBDnig6L27Kd7OdF3BWVgnYUpyKvK32ofrk36zBgX5e?=
+ =?us-ascii?Q?poKuPX0LAtamYBmdHPIrG8ma4T5aSNMerdyPKTeD59mmP4hik4hRxissvQnp?=
+ =?us-ascii?Q?b3fuOcoH371TsWeFeaYY3L0aI25YPrddNofT93g9U6xqIsKflOKMnaku6NKN?=
+ =?us-ascii?Q?ExXatMLItC7pxp06y0fEzN4FnSmJnkCAa192PDxCIs1TIck=3D?=
 x-ms-exchange-antispam-messagedata-chunkcount: 1
 x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?pqxNI/kztqlLhjD1kzZ8brDk/av9LUWpraybdi4bPH2N1BnBtDKdFdHLSH/h?=
- =?us-ascii?Q?/tr7hI4icDBkWu1G+QqIPDbZRkCJSTaVv19IFKy2G65/nRtYqHRvs/wtHFb1?=
- =?us-ascii?Q?191aLpZBl/tV9/td/QpCdjYW9hs2qG+5QRjgELjzAyUbTdbLD79PX0jsX1mU?=
- =?us-ascii?Q?gp+YYt/by5NXMdOtNOyn5UC9+EweCblBtS/hBZ8qh8TIDjv3Zp24J0UgFFwr?=
- =?us-ascii?Q?1v+MUz34lOFhyX77fTno8j25cjXhGSDGBM2oLjhYqxENBfM/75Oa6PS7D7I2?=
- =?us-ascii?Q?NrmmxPe1IfH8NQnDwwQOrdaUCpUc1+qbiiudff5YEL2PrYqEuVirsu84cos/?=
- =?us-ascii?Q?T8cEWTLgQqn/ed2d9mRL058MEveKjh3F0yASO6moDztEAc4k3hnsbwtsAhKz?=
- =?us-ascii?Q?yv7ngYh0WHe+fd2Jez1AZRXJzB0skpMuOQRfK8rev80COCq2oGftv8WHBNnb?=
- =?us-ascii?Q?+ti2ayQ3eeKdXNEDvLzD7sprbinwJAt59aOJiKQQ5YHHHV4CcMYYZSdYq9z/?=
- =?us-ascii?Q?7phvsZd/Hzp5/EazP7ZeTaZA5fCigJPQHHwUND6bppBhfvfEq/i5AnRpIT9n?=
- =?us-ascii?Q?HbQ4Hh0/haqDsywF9/ZOobwMNsZDloTY4qemB7x5+L11Dex6uQNu0ggh0hNI?=
- =?us-ascii?Q?xd4bTmQrl2VzPbS6E7EAd28Cnx8ZfG59n7Hb947aF6VnDbSn48BdNKQZKyOu?=
- =?us-ascii?Q?96Xjy288Ok9zq00KjvcKGBfd8sOpfrYYZ2N50GmRWOr9EoP2a81SjwHTbpGC?=
- =?us-ascii?Q?RLmQJPjJdBWyXAq2n0FVVteWVh+0W5bjx90QygAgu65gJaMcW6qy2C8qlsul?=
- =?us-ascii?Q?qJRpW9cVdDdeJGo0OsO2re1Q/ai5jJIY2tN9uum/PUS37BRgWGEB5nMgeKeN?=
- =?us-ascii?Q?seZpo2uXFY0wAtYKvlOOG4jYSOM3rCbMLvRpvz0MN9fCveeXGrJn/joZFQRz?=
- =?us-ascii?Q?/VmhR9OUIJ+M0zHxUsXbzFFotQSGUL60T8BPGGZ2vU3rbPLrCyNiSHQokGoI?=
- =?us-ascii?Q?PRN19U+gtFhUeiOQ6C55qfKgqUsjxm5kKouhKY+P1BqvMM7wBZ4h3KzC1dk4?=
- =?us-ascii?Q?Zpkr27uYb/FtgttPMGhqTSUina2g8R1xIpP7BMeA3Brko8qGYgxchrG15F5w?=
- =?us-ascii?Q?aS87Y/H4xZRBW6zknhoybd/xtzmOQfZrlC86jnzbLwJunIi14dtSXGQrujqt?=
- =?us-ascii?Q?Bkh07OL+Wzxy0NLSiRLJ2gr0bcWtPzjReCAYBxjvGbvJEMa/xMY1NipeqBXR?=
- =?us-ascii?Q?foTwGorL1Lf9pDZBcFsGDhvQyvGYxewwyHLRut60uvZF95BVgvF+/aRCfLIE?=
- =?us-ascii?Q?7cZDrRUADMdz0GxjCGdp9FXUAXUa+++ohCoSJzHV37zK4dZmfp0v+X5Le45H?=
- =?us-ascii?Q?FbGZFJk=3D?=
+ =?us-ascii?Q?B5i8oXEWVERVhWgAHcQ/800NkuCpHmy8otHuaa0uqcB/HW+siMuFwDYX0YWQ?=
+ =?us-ascii?Q?7dUjCGpw7nYjtb1y4S87ZSMklT0im4cuTdsGYhoq+ryRgBHcOV2TCDYFPH48?=
+ =?us-ascii?Q?JtWtduqnsexeQmGD3zREdQTi2vjK/F0EvXD9mTUoDzCLMT4CyXktnYHMLKZn?=
+ =?us-ascii?Q?BO2k0o4F3Oto4OId+/IWsv/BH7ZiHGiCPsNszg7DQJdKzu+giYxiDx4xdsZQ?=
+ =?us-ascii?Q?LGgnDPjf9mPslIdvOUjQoeIZgThzFx5JppkhNc0VMaLtSo49f3iQ0BdVZaqt?=
+ =?us-ascii?Q?+57lPRhRdCGyUxrDl/sqLlwqsu6UUK6UMQIsG/JoeyzoCxC8JjG6n0IvJZ8G?=
+ =?us-ascii?Q?jVtlXRgj+A+SLrJxJ+HPNLeV/Mpmy5hAueTKSs1//IfDvj8LH3FEiFXj2q/T?=
+ =?us-ascii?Q?FOAa9XUSLzlJT0iK3a6AC2gXS036rIXm3THx4Y3OSNqrPpDVBarfa9iZ035C?=
+ =?us-ascii?Q?P+U2adEzYocjzkfEgcpwtbLgqjHFd0XWxaxEcdFAyS3YCopsrRlOStFRX23F?=
+ =?us-ascii?Q?eiMJFWq3ZxINAEt9C8v959fy7YtCv2SibyTnoED5RDRAzgyVSCt5V4RhkwCB?=
+ =?us-ascii?Q?sIuQaJhSGoA0AJotGS+aZmdKUYgqOsSVKd9WhT9N9ZDj2zdz7pg7IUszverv?=
+ =?us-ascii?Q?Bcnbzbbdkd+MLrCjN5SnIDovKkN5OGaXfrQu4Hr/3xTzRpwvdBYN8RG5lPry?=
+ =?us-ascii?Q?ZLGDYfXjw4JZqlF4mPlvfu7w4q/8Jxk7z1Tvd/qQR7/6GmBfGD5daWOLe7YL?=
+ =?us-ascii?Q?e5A50CfmU4Eh3dWAecvIScyNxmK+8qZ4gw5RyEwTpBM53exRVIGD+5FP/onh?=
+ =?us-ascii?Q?+pLDV5p2mH6WlOO9nKxT+0KizOnLwDsCsykffM0lq7Cbpriyb4mYvsLaET8F?=
+ =?us-ascii?Q?MUq2lpMxudmp86Zya1fD/KqquimWKM0spQ8m519FqYEWSuOlk6iQFs5HPNxj?=
+ =?us-ascii?Q?mbc9Rubl/JORUrJgFF2Da5tIqofzOZ1NxTICpEJKc8CRRpO7sAGeRD4bFpV/?=
+ =?us-ascii?Q?2+fDt0qucUYNfDjW2eurUC2btZhhR1Tp5EC66dHTCSl7ju6J5m5knRr3vr4G?=
+ =?us-ascii?Q?LJQ2RfMwNCRyV0HqTcvf5puIbYYfasDERxCMa6XUbO51D9j1RjK86uJeQhx8?=
+ =?us-ascii?Q?QsXJv1cKX6fbi2BBZbQu4Xr1hcu1QXAmGaYgRn/kAeqxgUuJSQhtBRCWg+ct?=
+ =?us-ascii?Q?S9xqpFo1k5K7ULJfbW99blow1oFNGtQ/4LctLFBvFsVo5XJK8rU/kXN6ZVgw?=
+ =?us-ascii?Q?V/yAOLaqBi2kqEL6/WrQgluEIqc9TKs9aEgTJygmN8dAUQ+ti44FlCLGepbV?=
+ =?us-ascii?Q?mu65RNnYOmeMA0FbyOIKZ9WxJhX/9KdJkva9Td4feTI6NxycvvSf9zMVa++x?=
+ =?us-ascii?Q?vJ+rcrg=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -158,8 +160,8 @@ X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 37dac01b-252f-487b-0ec6-08df5661244e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 01:58:53.0776
+X-MS-Exchange-CrossTenant-Network-Message-Id: ac2b008e-358c-48bd-6b1f-08df56612ab5
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 01:59:03.7761
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
@@ -169,82 +171,171 @@ X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR02MB11653
 From: Mukesh R <mrathor@linux.microsoft.com> Sent: Thursday, December 3, 20=
 26 6:59 PM
 >=20
-> When a repeat hypercall completes, it returns completions as part of
-> the status in bits 43-32, and HV_HYPERCALL_REP_COMP_MASK is used to
-> extract and examine it. When issuing a hypercall, the actual repeat
-> count is part of the input struct at same bits. However, the same
-> COMP_MASK is used to set it. This maybe confusing for anyone reading
-> the code. Add HV_HYPERCALL_REP_COUNT_MASK and use it for counts
-> instead of REP_COMP.
+> On Hyperv when running on hw enabled confidential computing like TDX/SNP,
+> any hypercall can return with a timeout. In that case the hypercall must
+> be re-issued. If it is a repeat hypercall, then the caller is expected
+> to adjust the repeat start index in the input control parameter. Note,
+> this does not apply when running with paravisors. A paravisor will never
+> return with timeouts.
+>=20
+> Easiest is to modify the bottom most leaf function to handle the
+> timeouts with special handling for repeat hypercalls.
+
+The code in this patch looks good to me. I made one optional suggestion
+down in the code.
+
+Our earlier discussion about handling timeouts included a discussion
+of removing the looping behavior in hv_do_rep_hypercall(). If that
+loop stays, the added looping below means there's looping at two levels.
+I had sort of expected that this patch set would include an additional
+patch to do what we concluded about hv_do_rep_hypercall(). What
+are your plans in that regard?
+
+Separately, it seems like this is actually a bug fix, as heretofore
+hypercall timeouts on SNP and TDX with no paravisor have been
+incorrectly treated as errors. What do you think about a Fixes:
+tag for backporting? I don't know if that ever actually happens
+in the real world.
+
+Lastly, linux-next has the function hv_do_rsi_hypercall() for
+ARM64 CCA. hv_do_rsi_hypercall() presumably needs the same
+looping behavior that you've added below for SNP and TDX.
+
+Michael
+
 >=20
 > Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-
 > ---
->  arch/x86/kvm/hyperv.c          | 2 +-
->  include/asm-generic/mshyperv.h | 2 +-
->  include/hyperv/hvgdk_mini.h    | 8 ++++++--
->  3 files changed, 8 insertions(+), 4 deletions(-)
+>  arch/x86/hyperv/ivm.c          | 52 +++++++++++++++++++++++++++-------
+>  include/asm-generic/mshyperv.h | 12 ++++++++
+>  2 files changed, 53 insertions(+), 11 deletions(-)
 >=20
-> diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
-> index 5d2e3617c952..ce40bb48016b 100644
-> --- a/arch/x86/kvm/hyperv.c
-> +++ b/arch/x86/kvm/hyperv.c
-> @@ -2579,7 +2579,7 @@ int kvm_hv_hypercall(struct kvm_vcpu *vcpu)
->  	hc.code =3D hc.param & 0xffff;
->  	hc.var_cnt =3D (hc.param & HV_HYPERCALL_VARHEAD_MASK) >> HV_HYPERCALL_V=
-ARHEAD_OFFSET;
->  	hc.fast =3D !!(hc.param & HV_HYPERCALL_FAST_BIT);
-> -	hc.rep_cnt =3D (hc.param >> HV_HYPERCALL_REP_COMP_OFFSET) & 0xfff;
-> +	hc.rep_cnt =3D (hc.param >> HV_HYPERCALL_REP_COUNT_OFFSET) & 0xfff;
->  	hc.rep_idx =3D (hc.param >> HV_HYPERCALL_REP_START_OFFSET) & 0xfff;
->  	hc.rep =3D !!(hc.rep_cnt || hc.rep_idx);
+> diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
+> index 87857b2b2fdb..0cbfaf53d28c 100644
+> --- a/arch/x86/hyperv/ivm.c
+> +++ b/arch/x86/hyperv/ivm.c
+> @@ -365,7 +365,7 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_i=
+p, unsigned int cpu)
+>  	do {
+>  		ret =3D hv_do_hypercall(HVCALL_START_VP,
+>  				      start_vp_input, NULL);
+> -	} while (hv_result(ret) =3D=3D HV_STATUS_TIMEOUT && retry--);
+> +	} while (hv_result_timeout(ret) && retry--);
 >=20
+>  	local_irq_restore(flags);
+>=20
+> @@ -389,12 +389,26 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start=
+_ip, unsigned int cpu)
+>  u64 hv_snp_hypercall(u64 control, u64 param1, u64 param2)
+>  {
+>  	u64 hv_status;
+> +	bool rep_hcall =3D !!hv_repcount(control);
+>=20
+> -	register u64 __r8 asm("r8") =3D param2;
+> -	asm volatile("vmmcall"
+> -		     : "=3Da" (hv_status),
+> -		       "+c" (control), "+d" (param1), "+r" (__r8)
+> -		     : : "cc", "memory", "r9", "r10", "r11");
+> +	for (;;) {
+> +		register u64 __r8 asm("r8") =3D param2;
+> +		asm volatile("vmmcall"
+> +			     : "=3Da" (hv_status),
+> +			       "+c" (control), "+d" (param1), "+r" (__r8)
+> +			     : : "cc", "memory", "r9", "r10", "r11");
+> +
+> +		if (!hv_result_timeout(hv_status))
+> +			break;
+> +
+> +		if (rep_hcall) {
+
+You *could* always update the rep start mask, even
+for non-rep hypercalls. For non-rep hypercalls, the reps
+completed value will always be zero, and putting a zero
+in the rep start mask is fine. Timeouts on non-rep hypercalls
+should be very rare, so updating the rep start mask when it
+isn't strictly necessary won't add any noticeable overhead
+and makes the code marginally simpler.
+
+Michael
+
+> +			u16 rep_comp =3D hv_repcomp(hv_status);
+> +
+> +			control &=3D ~HV_HYPERCALL_REP_START_MASK;
+> +			control |=3D
+> +				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
+> +		}
+> +	}
+>=20
+>  	return hv_status;
+>  }
+> @@ -438,15 +452,31 @@ static void hv_tdx_msr_read(u64 msr, u64 *val)
+>=20
+>  u64 hv_tdx_hypercall(u64 control, u64 param1, u64 param2)
+>  {
+> +	u64 hv_status;
+> +	bool rep_hcall =3D !!hv_repcount(control);
+>  	struct tdx_module_args args =3D { };
+>=20
+> -	args.r10 =3D control;
+> -	args.rdx =3D param1;
+> -	args.r8  =3D param2;
+> +	for (;;) {
+> +		args.r10 =3D control;
+> +		args.rdx =3D param1;
+> +		args.r8  =3D param2;
+>=20
+> -	(void)__tdx_hypercall(&args);
+> +		(void)__tdx_hypercall(&args);
+> +		hv_status =3D args.r11;
+>=20
+> -	return args.r11;
+> +		if (!hv_result_timeout(hv_status))
+> +			break;
+> +
+> +		if (rep_hcall) {
+> +			u16 rep_comp =3D hv_repcomp(hv_status);
+> +
+> +			control &=3D ~HV_HYPERCALL_REP_START_MASK;
+> +			control |=3D
+> +				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
+> +		}
+> +	}
+> +
+> +	return hv_status;
+>  }
+>=20
+>  #else
 > diff --git a/include/asm-generic/mshyperv.h b/include/asm-generic/mshyper=
 v.h
-> index b9157ac8731c..9d4b4d1cdac3 100644
+> index 9d4b4d1cdac3..c59d8464ea77 100644
 > --- a/include/asm-generic/mshyperv.h
 > +++ b/include/asm-generic/mshyperv.h
-> @@ -143,7 +143,7 @@ static inline u64 hv_do_rep_hypercall_ex(u16 code, u1=
-6 rep_count,
->  	u16 rep_comp;
+> @@ -122,6 +122,11 @@ static inline bool hv_result_success(u64 status)
+>  	return hv_result(status) =3D=3D HV_STATUS_SUCCESS;
+>  }
 >=20
->  	control |=3D (u64)varhead_size << HV_HYPERCALL_VARHEAD_OFFSET;
-> -	control |=3D (u64)rep_count << HV_HYPERCALL_REP_COMP_OFFSET;
-> +	control |=3D (u64)rep_count << HV_HYPERCALL_REP_COUNT_OFFSET;
->  	control |=3D (u64)rep_start << HV_HYPERCALL_REP_START_OFFSET;
->=20
->  	do {
-> diff --git a/include/hyperv/hvgdk_mini.h b/include/hyperv/hvgdk_mini.h
-> index bec4e633e381..160d0813e598 100644
-> --- a/include/hyperv/hvgdk_mini.h
-> +++ b/include/hyperv/hvgdk_mini.h
-> @@ -521,9 +521,9 @@ union hv_vp_assist_msr_contents {	 /*
-> HV_REGISTER_VP_ASSIST_PAGE */
->  #define HV_HYPERCALL_VARHEAD_MASK	GENMASK_ULL(26, 17)
->  #define HV_HYPERCALL_RSVD0_MASK		GENMASK_ULL(31, 27)
->  #define HV_HYPERCALL_NESTED		BIT_ULL(31)
-> -#define HV_HYPERCALL_REP_COMP_OFFSET	32
->  #define HV_HYPERCALL_REP_COMP_1		BIT_ULL(32)
-> -#define HV_HYPERCALL_REP_COMP_MASK	GENMASK_ULL(43, 32)
-> +#define HV_HYPERCALL_REP_COUNT_OFFSET	32
-> +#define HV_HYPERCALL_REP_COUNT_MASK	GENMASK_ULL(43, 32)
->  #define HV_HYPERCALL_RSVD1_MASK		GENMASK_ULL(47, 44)
->  #define HV_HYPERCALL_REP_START_OFFSET	48
->  #define HV_HYPERCALL_REP_START_MASK	GENMASK_ULL(59, 48)
-> @@ -532,6 +532,10 @@ union hv_vp_assist_msr_contents {	 /* HV_REGISTER_VP=
-_ASSIST_PAGE */
->  					 HV_HYPERCALL_RSVD1_MASK | \
->  					 HV_HYPERCALL_RSVD2_MASK)
->=20
-> +/* Hypercall output status */
-> +#define HV_HYPERCALL_REP_COMP_OFFSET	32
-> +#define HV_HYPERCALL_REP_COMP_MASK	GENMASK_ULL(43, 32)
+> +static inline bool hv_result_timeout(u64 status)
+> +{
+> +	return hv_result(status) =3D=3D HV_STATUS_TIMEOUT;
+> +}
 > +
->  /* HvFlushGuestPhysicalAddressSpace hypercalls */
->  struct hv_guest_mapping_flush {
->  	u64 address_space;
+>  static inline unsigned int hv_repcomp(u64 status)
+>  {
+>  	/* Bits [43:32] of status have 'Reps completed' data. */
+> @@ -129,6 +134,13 @@ static inline unsigned int hv_repcomp(u64 status)
+>  			 HV_HYPERCALL_REP_COMP_OFFSET;
+>  }
+>=20
+> +static inline unsigned int hv_repcount(u64 control)
+> +{
+> +	/* Bits [43:32] of input control have 'Reps count' data. */
+> +	return (control & HV_HYPERCALL_REP_COUNT_MASK) >>
+> +					HV_HYPERCALL_REP_COUNT_OFFSET;
+> +}
+> +
+>  /*
+>   * Rep hypercalls. Callers of this functions are supposed to ensure that
+>   * rep_count, varhead_size, and rep_start comply with Hyper-V hypercall
 > --
 > 2.51.2.vfs.0.1
 >=20
