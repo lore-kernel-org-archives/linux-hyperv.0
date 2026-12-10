@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893330;
-	b=mHQdxYDha7jOFw0AhtAH9ZFkkNl9ZE7AG1IGpBwtrinzYZRUDfiuFsbObZkr/AYPBMqK
-	 EvKxKQ1RBR4wZEDjnpE8M7tR6UIb4wnmghvBkkacYeKI7giHJzHswvzJ6SFiUhZA1Hw5/
-	 KWE6y12l9Tc6khON46hqWdT9fglRg3WVVLpQbTBKErA3ws6rUKHESQXSjdpbXXXq2qnCI
-	 EcALUPVFkY0yLdKkRp6NvdGoNQkIkCuz2WjnVQBZvk3ULCCECvHEF4fB8WqC4XCCIJ1sQ
-	 40wD3kbFrUdLM+AE+9kmyQXdFkYBFvJqFOv+PDz5V8KuhJJhsM8NulDmaZIaV4TbMHw==
+	t=1796903718;
+	b=Wd2KLYEepQEDhxBvbkw+V/ksBtXsqZ4jMXqcQ6syPCRA/j7P9K/zqPZZV9KB1pWihwJW
+	 sDt/E8J1XuBRoNGsLtxoQ8FrkV9uRCArliaHNDTxb+bFUY0732hNYQkkYfz9f2qG9cyKP
+	 jPtllYCZHSKwX1sNkS4mK+ns/wkO496AIwZtnB2h8Qc0TflsiNpC20qz6rZQbmSBjy9kc
+	 YgLbUqG6bBtPNF3iii78uvsLOj9+8E2pwJBWiJl2++uIKcZvp28eVj+sks2A91yG7+SFD
+	 qR+ancGQevxQHAmWdwhd0cRAgEcOJ1ALI+LDxcHT7BJFN1hkndDhKK3KgxlmG5+TskA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893330;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=ebBcRQ8d3Qo3CgcKZS7JltJbckjYv2JR2aLT7mk9jOI=;
-	b=ZmCq8Jkkv3dMF913HAFsyDArfqW35nJlwU1GqxHWiQLlvmrE+FrRdsndzvLROQuvmRi4
-	 0Z5ek0QAORx9ZpioVi96/bI3UKdM9+yFjaSabNqlzoocYYr6dD2QQouUnXCnyI98xdhhY
-	 nYMr7JaouE09MZyP0+t/CjfaTCYQwukl6AOYVaDgP53T7CDw5QbGACkGiMnfleETCNq5T
-	 8XpHpA/4kCbzHjPq+KRXeC2ifak35K4s4tykwJUw6A4bCWkzEHeMlbqRORUHLRe7GwnZw
-	 jWxZCzjzdcdyvt6wi5ifceQApkzo++TgaYlqQsEccmOZVhwjhtoa2JFRXCgJpc/qM0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903718;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Y6T7og3QfTOfwaqSjJ5PQdMJYzoZtwJDNl9L+dmtWy4=;
+	b=uhfc8jGelPjC0/3/n880CiX2MCeujnp80cAfsipPwOMdXuVLylfGWDV38ImZHnLirxbz
+	 tYBfgFlFuy+rjni3vXa9PWw3gkOJL3RMps1a1XY6Bom3mmIoXhYh1ozt7MbaeEj1v/vHW
+	 lVWZTP9ejr89WlzbEdKJR+jdgrKHyhlo4Rt9FdeDu7xE4fBdgeVjb6OOoLJGcSWiBI0r8
+	 Kz/8ClJ9ClaFJ7u6bKm9GzZ5u7IJ2bFgJUGHBWsIsES3AlfrK9hm3yt78zaQgCFqStQKA
+	 cETDdcuUxDIfTPVdmLOWpv6oURdYdmzuzviKf5QRimxeBcmU5hfrriM4PQNcHg/x6fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=chinamailservice.com;
-	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
-	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b="qQnG/coh";
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=T4vpbsHn;
-	arc=none smtp.remote-ip=23.251.234.6
-Received: from e234-6.smtp-out.ap-northeast-1.amazonses.com (e234-6.smtp-out.ap-northeast-1.amazonses.com [23.251.234.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwtZeRvk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487DF606A31A
-	for <linux-hyperv@vger.kernel.org>; Thu, 10 Dec 2026 09:02:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 487DF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D10606A325;
+	Thu, 10 Dec 2026 11:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=qQnG/coh;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=T4vpbsHn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
-	t=1796893329;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
-	bh=ebBcRQ8d3Qo3CgcKZS7JltJbckjYv2JR2aLT7mk9jOI=;
-	b=qQnG/cohB7IQxlHi/10I24A/zupyRqdP8nwrHItP+Gkaj72lFa9gX6MFsZP0sJdS
-	H1z4VvcbgYMJ47+9IzBJhzWlKoigqX5Agyu02TfyDtKH/ZAcqLLacJob/TInDliCESu
-	4YYsQNjhtMa+IGUhDJ0vqgRZu0aTku/QFlnnu+F8YmVt4zUW3Bte84p36jsvRayHG2n
-	J6721+p4pvskKUqi1Nnnyd3qcvi6mpObyRUy3ajc7bbexTTeEkQYatIe1ODCqxqkZ2l
-	kmnpmOajWO92j4XVcprbKsynp3alQhZJeIwq+pFSjb/+VBs1mGL/vwf2VtnwCRMtjY5
-	zUPDewisqQ==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796893329;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=ebBcRQ8d3Qo3CgcKZS7JltJbckjYv2JR2aLT7mk9jOI=;
-	b=T4vpbsHnzKdhmLPedyidvSAblvraUcNQqJpynbbCn3Y4DwIYOH2qD3Zl+dz2OpG9
-	ksqdkpScB0j+EyHwtXqL3Eh15u1XXbecB5Cw4+uEmn4xUvs0Xciz7EX5XVFNkLbxR/a
-	zfeBFk4ofQUegHJ54uIvnIwZPfKPzZCOa5/ZxV0s=
-From: Customer Care <care@chinamailservice.com>
-To: linux-hyperv@vger.kernel.org
-Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8C=E2=80=8C?=
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LwtZeRvk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273BC1F00936;
+	Thu, 10 Dec 2026 11:55:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903718;
+	bh=Y6T7og3QfTOfwaqSjJ5PQdMJYzoZtwJDNl9L+dmtWy4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=LwtZeRvkf2YOHCek0BkqP7j7QUBpDR7cfp0/AqnvZ50fa5RvY/21CpaOw5dnhrl8k
+	 9OWX8R14xiZGq4W8eWL1daej56OsRQIaZY7Qif5WfmcTYewQYcwPJe93ycKX0sgf2G
+	 6JOUgKNh/Qob4CWgxDIY496Io7E1eSsaefi0modehYlPxu+bvAZH+eKTS2VQvxXH1Q
+	 hXOOTBzJzUk0TBwwklHFKgJT8dTR+53vLP5TStFqsrRTiNvQA7TMnyHLaAtFuiFp/W
+	 WucKXo1iYpJ84j23KFfnL0CC2igsWE74TsTDcJ5NNwttMu/0dEaQJNFeMesl17Mh4m
+	 HvU434X7J+TsA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA333811966;
+	Thu, 10 Dec 2026 11:55:18 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -65,24 +53,47 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010601a25f30468c-f71af2e3-6474-4a74-b667-aabd9262ff57-000000@ap-northeast-1.amazonses.com>
-Date: Thu, 10 Dec 2026 09:02:09 +0000
-Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
-X-SES-Outgoing: 2026.12.10-23.251.234.6
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] net: mana: Handle CPU-less NUMA nodes when assigning
+ IRQ
+ affinity
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179690371674.3049574.4888947113890167700.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 11:55:16 +0000
+References: <20261202030600.416477-1-thnkslprpt@gmail.com>
+In-Reply-To: <20261202030600.416477-1-thnkslprpt@gmail.com>
+To: Avi Weiss <thnkslprpt@gmail.com>
+Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com
 
-Hello,
+Hello:
 
-An unpaid balance on your AWS account has placed it in the suspension queue=
-. The suspension takes effect on 15 December 2026.
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Sign in to your AWS console to settle the balance and remove the account fr=
-om suspension.
+On Wed,  2 Dec 2026 05:06:00 +0200 you wrote:
+> mana_irq_setup_numa_aware() uses the device NUMA node as the starting
+> point for for_each_numa_hop_mask(). The scheduler only builds hop
+> masks for nodes containing CPUs. If the device is associated with
+> a memory-only node, the first mask is NULL, so the loop assigns no
+> IRQ affinities and the function still returns success.
+> 
+> For such a node, use numa_nearest_node() to select the closest node
+> with CPUs before iterating the hop masks. Leave CPU-bearing nodes,
+> NUMA_NO_NODE, and invalid node values on their existing paths.
+> 
+> [...]
 
-Kind regards,
-Customer Care
+Here is the summary with links:
+  - [net] net: mana: Handle CPU-less NUMA nodes when assigning IRQ affinity
+    https://git.kernel.org/netdev/net-next/c/74dc3c318989
 
-https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
-/suspension.html
-=E2=80=8B=E2=80=8D
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
