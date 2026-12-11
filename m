@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943769;
-	b=aVvYsRpj0ahx2XeRXJoQxoZOCH+kIcLmOHcFxt9aNOznCLEW2wlA2DT3JVYA2xdJJRWo
-	 pD9gV69pDx8UWkgdo972gBFc2Kite9KeZXmIWMAzsifGfj6POoyo8xbBfT8DSNRFbpbn+
-	 nksu158E2BNImAZaDL3uupsa1yG+p0xG/qD7/4Kv0i4MufAhUoBXPPyZR0Q7dY5YOWVDg
-	 O1ws219Xpa8dbxfx+qGHTm2lRcnAMAt6BFFQJiReVJfZ/sw0zsLvC4I5jWJzg6fzqA7az
-	 K80BPzX1tuEBe+96jiQUtKhegHoKEShYm6vkU2i3xabk+q3G6+tmOLwZVLmHNNoEv1Q==
+	t=1796949831;
+	b=NdgUqFudO8tl90HWxMggcgyqu8FDAXBDPkR2WUEh2xpxWZrrcQobCwKPrXWDzSI+Gsyd
+	 Q6HurkQQGdO2VbBMd+oCwwFsliaO2NxayEGgYqnv8C0mnRUUhLvR80ORow42t40hbiGsK
+	 KLF6fBV6Z9J4ahIHiETBGEN5CwYyHnKfFnYYI5yikaaB24kcjv10E+21yjJf/pUu3dYEh
+	 rlatcW3cLjLpOhbOhQr3qyt7C4lUQLQSiFd+a3Zc0gKrydwVuKpC445D3Rq0BW7pKqa2F
+	 QEJDvrJaqeeGvN0JRyL+xh2tNtR6f5Y+QmFmjVLz+RdJJKLx9ffaN9co30Irn4CbmaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943769;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uCvnHAHQma4kRLOruez/SswYo/aIfDYSIUmR/RqAqjg=;
-	b=xDlicw+gr23sECfFSaVdIUUYz5JhkRsMlAUJMV8qO9/PJVzX2S175whV5wIqec8PwWRb
-	 wt6xQmCDYBdjYeOSmGg9ziX9dJpjsk4CgkELsHZ6hRlxiOAbKykNnEIiQp7SsHawgYXBq
-	 OMU0WUq8BZNA0MV7B3t2BZbzNzesxzxbAfndOvNuSJ5jk/It6YwidiUYPyopqd24mmN2O
-	 GPRXt6rswPkav9o3QOT8ZQbuQg1o+UNZzE2uDNPGRK/5CshDFWwTJi7ANFh7tLEeTbdMu
-	 QwXNHn00pweAVSf56gcmqOzrAxy64S7A/MxlHFf+VrQ1qpxyfAZjYsy8Jomw3Evld4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796949831;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=gATCfxk9/lZPpP4Jx2hiBIIrufJiekvr4Gwmy743RYU=;
+	b=qaeeEFXMtaw9OWMCIknPjOzmDGJ8BfNbnTlcrdWB5u8yJo4fuU9ddkBLFFnxyk7Nf4BN
+	 JU4El4Y7UeWpvh/++mU60cuIXK/kZbcuMaDGSYz6NIWJKpjQfUEpXroQMWNUIgX7IOwsL
+	 SACMxXB86kSR//Ohqo9uHFfyWP8q6kI/IBOz8ZdrdCDYlW8RWdwhyxHYMHy3tq3PVVfKZ
+	 9E+wo7VfDvQ382kIImvdUWQerrSW+9n93NSkExAavmoCtg5ToYjYPsN8KiydJXxer4WYu
+	 Sp4/PQu6g481mSynzZP6/QE48q/obj1ySFoXjnrX/yCEaQWG92CPZ2K+XEpcFuONIng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMgJXg5X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E75606A31A;
-	Thu, 10 Dec 2026 23:02:48 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=tFPrghGT;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C2F66606A31A;
+	Fri, 11 Dec 2026 00:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2F66606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SMgJXg5X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3691F0092B;
-	Thu, 10 Dec 2026 23:02:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796943768;
-	bh=uCvnHAHQma4kRLOruez/SswYo/aIfDYSIUmR/RqAqjg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SMgJXg5XS0rkNap4F0bbEYhtEiZDq/hcjNiGXhUYe3srGl8g/vAbPX7hgU4WEruIQ
-	 uPkSZibuBGh9tXIksDDydWXdEco6+tFivvd+ufpmkvgVlcpyi8E75OfD/u3LGrV79N
-	 I8hIs9ihAIzqL7OeOw7JtpfvYRygTrjZdR/kilgQCqI1ZAhshrsB74rWn79ZaiXjC5
-	 X/Pi68hanmMeC2/Ygp+OitD+/Qn/nnvwnFsYoceSEGNCl9lLEKZvLClWuAP2RHQXBC
-	 etAVc5LYSviKheC+PHnNDXiixKbioTS+OukSQT63p4o5kDhKWGCHgA+b79AnP44yCT
-	 KdWe/GmVD8fFQ==
-Date: Thu, 10 Dec 2026 18:02:43 -0500
-From: Hamza Mahfooz <hamza@kernel.org>
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Wei Hu <weh@microsoft.com>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	linux-hyperv@vger.kernel.org, stable@vger.kernel.org,
-	Sashiko <netdev-bot+sashiko@kernel.org>
-Subject: Re: [PATCH net] net: mana: use software GSO for skbs that the
- hardware can't segment
-Message-ID: <de63d12e-bf6b-429b-8581-c3d9b57ddecf-hamza@kernel.org>
-References: <20261210224748.1299763-1-hamza@kernel.org>
- <179694310583.3307.12064244172570558577@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=tFPrghGT
+Received: from localhost (unknown [4.194.122.170])
+	by linux.microsoft.com (Postfix) with ESMTPSA id AA71020B7167;
+	Thu, 10 Dec 2026 16:43:38 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AA71020B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796949826;
+	bh=gATCfxk9/lZPpP4Jx2hiBIIrufJiekvr4Gwmy743RYU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=tFPrghGTc3cum0ABb3c1Ir8i2M2husW6tKlvsxMXJ15HssJZ6QC2ieY25cIpF1Kmt
+	 SLdotWrIKe0AubcF0huq0mbckdcsXfT/sBInyjltebSIKjU2UATcrE9PBXmBf2ejdI
+	 bq/7p7AfVHMBimxYuzFwNndA5bBgJbKMngJFdiEQ=
+Date: Thu, 10 Dec 2026 16:43:36 -0800
+From: Jacob Pan <jacob.pan@linux.microsoft.com>
+To: Mukesh R <mrathor@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arch@vger.kernel.org, jgg@nvidia.com,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+ joro@8bytes.org, will@kernel.org, robin.murphy@arm.com, arnd@arndb.de,
+ jacob.pan@linux.microsoft.com
+Subject: Re: [PATCH V4 5/5] x86/hyperv: Implement root partition IOMMU
+ kernel only driver
+Message-ID: <20261210164336.00001c6c@linux.microsoft.com>
+In-Reply-To: <61a85f4b-b2c9-1b31-b978-318d5c2b86b3@linux.microsoft.com>
+References: <20261105020106.3496339-1-mrathor@linux.microsoft.com>
+	<20261105020106.3496339-6-mrathor@linux.microsoft.com>
+	<20261110221905.000009e2@linux.microsoft.com>
+	<61a85f4b-b2c9-1b31-b978-318d5c2b86b3@linux.microsoft.com>
+Organization: LSG
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -69,41 +71,45 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179694310583.3307.12064244172570558577@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 10:51:45PM +0000, netdev-bot+sinfo@kernel.org wrote:
-> Hi!
+Hi Mukesh,
+
+On Wed, 9 Dec 2026 17:49:21 -0800
+Mukesh R <mrathor@linux.microsoft.com> wrote:
+
+> >> +static int hv_iommu_map_pages(struct iommu_domain *immdom, ulong
+> >> iova,
+> >> +			      phys_addr_t paddr, size_t pgsize,
+> >> size_t pgcount,
+> >> +			      int prot, gfp_t gfp, size_t *mapped)
+> >> +{
+> >> +	u32 map_flags;
+> >> +	int ret;
+> >> +	u64 status = 0;
+> >> +	ulong npages, sav_iova = iova, done = 0;
+> >> +	struct hv_iommu_domain *hvdom = to_hv_domain(immdom);
+> >> +	size_t size = pgsize * pgcount;
+> >> +
+> >> +	map_flags = HV_MAP_GPA_READABLE;	/* required */  
+> > Why required? If the core asks for write-only, this still grant read
+> > access? VT-d S2 PTE has separate R W bits.  
 > 
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
+> Hypervisor will fail the mapping hypercall if this is not set.
 > 
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+> > Maybe reject write-only if mshv cannot handle it.
+> > if ((prot & IOMMU_WRITE) && !(prot & IOMMU_READ))
+> >      return -EINVAL;  
 > 
+> That would require urgent addressing of the iommu core to pass R.
+> But, in general, if entry is writable, read has to be ok imo...
+> so i agree with hyp team that this should be ok.
+Actually, I think adding R=1 permission does not further violate DMA API
+expectations in that S1 PTE (when used for paging domain) has only 1
+bit for R/W, when write permission is given, read is already allowed by
+the HW. See vt-d spec 3.6.1 Access Rights, AMD v2 has similar rules
+Maybe just add the above as a comment.
 
-This was initally found by Sashiko, but I was able to reproduce the
-issue on actual hardware where it's symptoms range from stoping the SQ
-to dropping packets.
-
->  - What hardware the change was tested on. For driver fixes please
->    mention the device (and if relevant firmware version) used for
->    testing, or say that the change was not tested on real hardware.
-> 
-
-This was tested on a Azure Standard_E372is_v7 VM (with a MANA NIC
-attached by way of SR-IOV VF).
-
-Hamza
-
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
-> 
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> -- 
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+Thanks,
+Jacob
