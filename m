@@ -1,65 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796969936;
-	b=PjWSl91FVYMI+Vc5T4EAzs6xfrAVAx0Fgvm+sfkdm1z0FMd4BKspIsSwm4MvDMfRbUpb
-	 ZOVkJqHYN24WY+gOzC5VNlYi0DILPxClN2gmU/Ka4GXSHRf1ui/KrYu88Jef9BVtO1tUy
-	 xSQebyM2tQHjLyxUfrx3eA5qmD3OKvB2pJ+7znjrB8vlOnaMG/wDag+Lb4aNAixVVJGx8
-	 lAOu44925zT1dKBbQCKoAgqbX3ngFQbhzkMvRBQXjqtVhw6FZYPTWa3F6oE4kyo8XglFY
-	 57ta7rwUPIAdVTxueOx8XkBu+pHDJDet0asLjmfYytiwfyZxkbdepk247LVGmXSBAig==
+	t=1796974537;
+	b=n9UAQWzMpa9WCckmxOT7+v+DT6YB1QqYlmiP5pBmX1AAbSN3uHz0kDmhfzskm7fkIb/1
+	 fvSiSVhcPmltANIXgWHtIt9zsju4IW+Re/UFnDMdqaX6HxaIigwsxVuV55Ufjk5CL+dSd
+	 oWXeYE6iZq0ygiwwaHFTr98H6eLdEcyijuYgAy3/NnJfQCWk4MLfgy1WU0LEmuCl+JHRh
+	 1u/qkJdXheIiezIkw6UeTCe0vDTTHQRSjptuPgxsaWD3G8L4U5y/TMomW9Qz8avgYpZnf
+	 XtuGf/Zs3lwG+EEF8WN2OiHdCsGugjqFjaFt/3hpIJk+j48jncAlSOb7pDeHs0oAQrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969936;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XiEHwAnO4znb7JxBgZXB8VC0f2PeD6Ss0ulyI76cKHY=;
-	b=DOU+Z/OWOh47TMngmy2M5/qMU2qd/OEOnKtqOmM2xq39Nj1STEWZYjccowWoZ+ZtLCJQ
-	 ZTqEBHqXyQjamE3cIEV0jG9vVshQq0aAphC5vkIEMCXht6iN4VeN/w8UE9RRg2dIQHrTW
-	 WkD6iEUR1sEqE2cRDYSTZMEXJ8btlIYl85KdhRqmc/naqL0TGm5E8fL0zUj+m8ydkvuhL
-	 EzSi/1NQk5xEqG6j+JgbnHgsu9TmZZjhXsO4RdSSQV+hmBE+SXX/BSEa2qKJz8tRL0f50
-	 ixfFaYq8+JmVGKMWZYz1x+9smmAhKdk2SH2HHElQmpbkkiA23DwjgzpG061+0OXSqFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796974537;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=IoQRMsErM3LJCcykN1orDDu2J/GANn0MIdxg9V5dDXxVYHQfh86adcGuFnDXgqnVXciu
+	 AvGgC5yqkRH/G3L/AhKarOhOONUV5ELt3DrxILttrD4CpI2/Tvh+2cswVBiksoxY7nrWD
+	 DMXPaEwmiIrFOvHPhj4n4kKo2rDU48kfg6zzPm8SazLxevnXWrkzI2EP/ft3om+ypd4qh
+	 vnhsBGFWGPS3MSkonqdrZ2Wi3gpeStYYnm4LmRzbOE0OtLt61SgZ8fn0tNvSXmhA8bslv
+	 gUJlk91DHRLfSXFStnTKx1Awo4k73BRtnQR81iVC78+JaGj+aqPW4f2obzxpz9hGdSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZquAkS+A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33AB606A69E;
-	Fri, 11 Dec 2026 06:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF09606A31D;
+	Fri, 11 Dec 2026 07:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF09606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZquAkS+A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33801F0092B;
-	Fri, 11 Dec 2026 06:18:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969935;
-	bh=XiEHwAnO4znb7JxBgZXB8VC0f2PeD6Ss0ulyI76cKHY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZquAkS+A8TJrIxy4X42MRUpdI4yzOEjjk7VJG5FChRBV8O/IQXpWzQLKzQtU/qnqe
-	 8LEcSpaxQ9FY7RpVonS0xvTIc7AzzOlGLfmWa/j4pqk106vDlIPaFJZRd9rdHoxLpO
-	 aj8QafSVketOZz6Ak7PDq4eLENHmkdwj9cfpSdi+mWygaGWqZ4jvBA2bvDC++nlTQ8
-	 oHkOp3zw05mNR8+f2JRSNvcXy+oLflF8PwJGi2dWnTp0gjd7KhGNUnWZwEQZ9HWTeW
-	 gVMqYjob9OrO/KCwSKeSOHSKtq7n5puqvZvcUz0INcXpWFINFBxFY2+wwK6HYmC9MR
-	 6b1B3KHB8VRrQ==
-Subject:
- Re: [PATCH net-next v14 5/5] net: mana: use the reported HWC queue depth
-From: netdev-bot+sashiko@kernel.org
-To: weh@linux.microsoft.com
-Cc: longli@kernel.org, kotaranov@microsoft.com, kuba@kernel.org,
- davem@davemloft.net, pabeni@redhat.com, edumazet@google.com,
- andrew+netdev@lunn.ch, jgg@ziepe.ca, leon@kernel.org, haiyangz@microsoft.com,
- wei.liu@kernel.org, decui@microsoft.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, ernis@linux.microsoft.com, stephen@networkplumber.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
- linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
- gargaditya@linux.microsoft.com, kees+treewide@kernel.org, kees@kernel.org,
- mawasthi@linux.microsoft.com, weh@microsoft.com, edumazet@kernel.org
-Date: Fri, 11 Dec 2026 06:18:53 +0000
-Message-ID: <179696993353.3148.14612158623743931262@kernel.org>
-In-Reply-To: <hwc-v14.a50d19af5d5945c699eae0cbc4b94128.5@linux.microsoft.com>
-References: <hwc-v14.a50d19af5d5945c699eae0cbc4b94128.5@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=fn8Qmcm2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=VhtsQyE4
+Date: Fri, 11 Dec 2026 08:35:32 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796974534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=fn8Qmcm2qVsArY9Q0eDHjpZfun6kE1/GkyiuTbdRhO3GzOmyoEW20iwfL6SjbZopj6Z4/e
+	d8Svyz7Merpd+FkleCHg8fj2vX8DxNkydUS+NvKdZagl4uSEUB2HGF6SHl0Cp3/CJtgklP
+	pX+QxPzHrlqRG7v6RC6uDqgrg4jJRSSgDu86SOa+PKgCYGkjMWLgr/E/QIJXoy3VwzPpze
+	5mOqe415shQ/E+mfnlVHqgviqin91miu5q5fDuSRY59KT7v/jcyRMmoOF2qZc502FaKZpG
+	m2Frd3QNIA4hc0n/2xnYNGD21jdmyP2XA6tqOdO9ZNwI8FIgxIuuLeYTw1bK0A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796974534;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=v0eLoHY+lAY81aIkOxiMGUiOjA+89pmLnSMCmJAGBWM=;
+	b=VhtsQyE4BWE+ZJOf8Q3yhkgq3SJRqYbYcq6yL2R4BM4xAY23XbDfcNwQHB7x1qGS/SrHuY
+	c5yDM/hOjY41hRAQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Kris Pan <kris.pan@intel.com>
+Cc: florian.bezdeka@siemens.com, baolu.lu@linux.intel.com,
+	bhelgaas@google.com, bp@alien8.de, clrkwllms@kernel.org,
+	corbet@lwn.net, dave.hansen@linux.intel.com, davem@davemloft.net,
+	decui@microsoft.com, dwmw2@infradead.org, edumazet@kernel.org,
+	frederic@kernel.org, haiyangz@microsoft.com, hpa@zytor.com,
+	iommu@lists.linux.dev, jan.kiszka@siemens.com,
+	john.ogness@linutronix.de, joro@8bytes.org, juri.lelli@redhat.com,
+	kuba@kernel.org, linux-doc@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	longman@redhat.com, lpieralisi@kernel.org, maz@kernel.org,
+	mingo@redhat.com, netdev@vger.kernel.org, pabeni@redhat.com,
+	peterz@infradead.org, radu@rendec.net, robin.murphy@arm.com,
+	steve.wahl@hpe.com, suravee.suthikulpanit@amd.com, tglx@kernel.org,
+	tj@kernel.org, vasant.hegde@amd.com, vincent.guittot@linaro.org,
+	wei.liu@kernel.org, will@kernel.org, x86@kernel.org
+Subject: Re: [RFC PATCH 00/10] genirq/cpuset: Evict unmanaged IRQs from
+ runtime-isolated CPUs
+Message-ID: <20261211073532.KVnfCLxJ@linutronix.de>
+References: <20261130033709.2704805-1-kris.pan@intel.com>
+ <6335f0ae6c267abd28a5446f6a3b2d482206b496.camel@siemens.com>
+ <20261211022149.3041103-1-kris.pan@intel.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -69,130 +88,35 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211022149.3041103-1-kris.pan@intel.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 2026-12-11 10:21:49 [+0800], Kris Pan wrote:
+> Hi Florian,
+Hi Kris,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> Thanks for the LPC / RTL summary and the stmmac pointer!
+> 
+> Just a quick heads-up: this [00/10] thread was an accidental WIP
+> posting that I retracted.  The cleaner Phase-1 RFC was posted earlier
+> this week [1] (sorry for missing you, John, and Sebastian on Cc), and
+> Thomas just outlined a 9-step plan to rework the genirq / vector
+> foundation from scratch [2], which should address initial placement and
+> driver affinity hints centrally in the core.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks for the update.
 
-- [Medium] In drivers/net/ethernet/microsoft/mana/hw_channel.c, the two
-  depth-one paths handle the PF's init report differently.
+> I am reworking the series along [2] now and will make sure the three of
+> you are Cc'd on the next posting -- and please feel free to Cc me on
+> your /proc/irq timing RFC as well.
 
---
+Oki.
 
-net: mana: use the reported HWC queue depth
+> [1] https://lore.kernel.org/r/20261208064413.1613273-1-kris.pan@intel.com
+> [2] https://lore.kernel.org/r/87mrqei5u8.ffs@fw13
+> 
+> Thanks,
+> Kris
 
-The HWC now comes up at depth one. It is rebuilt at the PF-reported
-queue depth only if that depth fits the fixed 4 KiB rings and the
-reported message sizes match the bootstrap buffers. The patch also adds
-per-direction message size limits, enforced at send time and used to
-size GDMA and RDMA DMA region requests. If the rebuilt channel fails,
-it falls back to a depth-one channel.
-
-> diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> index bf0d2ba43a186..3b3b06b5b8216 100644
-> --- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> +++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
-
-[ ... ]
-
-> @@ -1115,32 +1166,178 @@ void mana_hwc_free_retained_channel(struct gdma_context *gc)
->  	gc->hwc.gdma_context = NULL;
->  }
->  
-> -static int mana_hwc_create_bootstrap_channel(struct hw_channel_context *hwc)
-> +static int
-> +mana_hwc_validate_report(struct hw_channel_context *hwc,
-> +			 const struct mana_hwc_init_report *report,
-> +			 u32 expected_depth, bool check_depth,
-> +			 bool require_exact_msg_sizes)
-> +{
-> +	if (!report->queue_depth || !report->max_req_msg_size ||
-> +	    !report->max_resp_msg_size) {
-> +		dev_err(hwc->dev,
-> +			"HWC: invalid maxima depth=%u req=%u resp=%u\n",
-> +			report->queue_depth, report->max_req_msg_size,
-> +			report->max_resp_msg_size);
-> +		return -EPROTO;
-> +	}
-
-[ ... ]
-
-> +static int
-> +mana_hwc_restore_bootstrap(struct hw_channel_context *hwc,
-> +			   struct mana_hwc_init_report *report)
-> +{
-> +	int err;
-> +
-> +	err = mana_hwc_build_channel(hwc,
-> +				     HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH,
-> +				     report);
-> +	if (err)
->  		return err;
-> -	}
->  
-> -	err = mana_hwc_test_channel(hwc);
-> +	err = mana_hwc_validate_report(hwc, report, 0, false, false);
->  	if (err)
-> -		dev_err(hwc->dev, "Failed to test HWC: %d\n", err);
-> +		return err;
-
-[Severity: Medium]
-Should this restore path handle an incomplete report the same way the
-first bootstrap in mana_hwc_prepare_channel() does?
-
-The first depth-one channel accepts a missing QUEUE_DEPTH. Depth 0
-passes mana_hwc_depth_fits() and skips both rebuild branches. Missing
-sizes are filled in:
-
-mana_hwc_prepare_channel() {
-    ...
-	/* A missing limit leaves that bootstrap buffer's size in effect. */
-	if (!report.max_req_msg_size)
-		report.max_req_msg_size = HW_CHANNEL_MAX_REQUEST_SIZE;
-	if (!report.max_resp_msg_size)
-		report.max_resp_msg_size = HW_CHANNEL_MAX_RESPONSE_SIZE;
-    ...
-}
-
-Here, mana_hwc_validate_report() rejects the same depth-one channel,
-with the same bootstrap buffers, with -EPROTO if queue_depth,
-max_req_msg_size or max_resp_msg_size is zero. No default is filled in
-first.
-
-mana_hwc_establish_channel() now resets hwc_init_q_depth_max and both
-size fields to 0 on every establish, so only the second report matters
-here.
-
-Suppose the first report was complete, so the rebuild was attempted.
-The rebuild then fails, and the second depth-one report leaves out one
-of these values. The error propagates:
-
-mana_hwc_create_channel()
-  mana_hwc_prepare_channel()
-    mana_hwc_rebuild_channel()
-      mana_hwc_restore_bootstrap()
-        mana_hwc_validate_report() -> -EPROTO
-
-HWC creation then fails. Under the first-bootstrap rule, the driver
-would have kept a working depth-one channel.
-
-Is the stricter check here intentional? If so, could a comment or the
-commit message say why? The commit message describes the default-size
-rule only for "the initial report".
-
->  
-> -	return err;
-> +	return mana_hwc_finish_channel(hwc, report);
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/hwc-v14.a50d19af5d5945c699eae0cbc4b94128.0%40linux.microsoft.com
+Sebastian
