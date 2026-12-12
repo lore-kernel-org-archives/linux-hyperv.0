@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071167;
-	b=ys7mLWcaHoXdlTiQMxGaFrsLKnFLnFJpGJen+or8biHJD3ynly+krYp3WnW1/7wTspeM
-	 3wkGeqfCJiWW7skr42i5MYp5PP4q11MXd1tP/048cOL7C7xmNLCNNFvZHU+1lUbc0c/if
-	 ZOuAsmN8nUnMTz68WU6AKPNYNa2MWXGUyRJfI+5I0K2MQhUseXf9ihvX4yidDQp+gN0G6
-	 cjNSdhT7BpvmmJFXCBIBovyEk+zKJ/FbPGMBLFcJM7qduUjxfTYdUniCK93O2tLJmDLqk
-	 ScZinwgf8y0ms42LlN3Re5XQhdyb+pnwzduTl4G3TEfjB54j9A1gr9rB1PVSYLorByg==
+	t=1797075536;
+	b=KoWBhoVbj7bbY4/f7b9Mie+sP7wP4yfjtK92UKxTAd2lUYprRuR7HV4DONtP1F0lcWlD
+	 FUvhgUFPvXYoTPHthOtanjC3uPRYv7gfVmt4nOXgzQI/E80Mbv3cVQ7Aj1GB2lFpzr4pU
+	 9O8rcel6bz8mdK6zlwljZkipMDVmrAxhf96ixsq7XkeNO38SsoD6gj/dpUmkqPhHRidWk
+	 zd7xxwH8ATB1aSl2IfKEPq2dZBdg4hutfQBO0HjavwTYcxiyiMfpPEhcg+vmWqGXeXWtq
+	 +oRbQ58dk0Yk9riXx4MCerhfs8RnN8T+JJ4IKCMplJEXIO5E4YKN2SFMazzgi9Ay9sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071167;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:Received:
-	 From:To:Cc:Subject:MIME-Version:X-Mailer:Date:Message-Id:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=Yi+d0Uta2LiiPBMX2Uict9OfLwDDHLpN2sg/tb/SI74=;
-	b=gNkq5jgFh1Lpit3Ol/0UDw5jx+6ZcQYQi77dy/eWTWamF2L3TpyF3IRMVTnNh9sIRcmn
-	 lr/jWwd4sDL1zI+qZUjRu/v541FuQK0oGyYhfxhVicw3ejeAyDZZY2BJgKSuMeb7lrWvN
-	 5VQZeJxg6206ptXC7X0Ud60oAtse+wxkCzTJCGfyyRATzkp/1HTDUdMkm2I4j8i1H6P0I
-	 5IGE9ZZAQXvQrQinX7zpMMjMBv76uD116H89m0ZZzHWUXEl+NW66aPjdTp9xGRMjAl8ED
-	 NWaFB1MMvrdT5W7Ttl9k+k+pMdLmi8pae1LDBeKpf0I9i09XnJCq23yA/XVldmxFFFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797075536;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HCiw9EuPCz1LDEhEUgA0WcN2YdE6E9gtzmiKxqcjqJk=;
+	b=VUtIl4GuEzoc5JXSEHb8VfysncnP+YSF7iBryekAknZFtkLXheAUF49GRXXenTBqf1mp
+	 Wnietg3auu+ly3bQUJ+B5/OCDDrMkv90kkwW/boGA8FJfTmYA5XEIYCWviux9/jpskO9u
+	 4OUaX7wsWBBhdTxuMncsyxoH8ey4MgKBbPX/Zs+mc1BhS8E6tMkxfD4UdcPRBQMY5Cj0F
+	 gwq87YYR4Q5sE22YUHiikmFLaYdpKm2jxt6UhOKmcT4bDOR1ZiFrdOOkAYl/zZviLLjV8
+	 xcHagpysEn0NDO1NZ9pyyJ60vtmFgPiaSHRc2qWM37pBOYzfk0LLzATvyIl3Tk5DF/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=b1BmFCfL;
-	arc=none smtp.remote-ip=51.250.60.162
-Received: from forward102d.mail.yandex.net (forward102d.mail.yandex.net [51.250.60.162])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSik7X6o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041B2606A31A
-	for <linux-hyperv@vger.kernel.org>; Sat, 12 Dec 2026 10:26:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 041B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95764606A31A;
+	Sat, 12 Dec 2026 11:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=b1BmFCfL
-Received: from mail-nwsmtp-mxback-production-main-52 (mail-nwsmtp-mxback-production-main-52.yp-c.yandex.net)
-	by forward102d.mail.yandex.net (postfix) with ESMTPS id CBB6FC0075;
-	Sat, 12 Dec 2026 13:25:55 +0300 (MSK)
-Received: from mail.yandex.ru
-	by mail-nwsmtp-mxback-production-main-52 with HTTPS id fPSGI9CVfOs0-rkt6lo5f;
-	Sat, 12 Dec 2026 13:25:55 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1797071155; bh=Yi+d0Uta2LiiPBMX2Uict9OfLwDDHLpN2sg/tb/SI74=;
-	h=Message-Id:Date:Subject:To:From:Cc;
-	b=b1BmFCfLEICIMsTsJHAmF6qrDZYpd1owdQHXX93LeWYdjYnChjs6UetTfgWYv6LBH
-	 hMjK3uYTz3ZvWXsndZc12rGnlz4U/E7LxIaiYBJT0D1E+GbghqobL0JVaqhEpiceEB
-	 w4wRS42cfJxAijMfgdp7WCqpiGTIgclepJnSXefA=
-Authentication-Results: mail-nwsmtp-mxback-production-main-52; dkim=pass header.i=@yandex.ru
-Received: by mail-sendbernar-production-main-71 with HTTPS id 49ab77b3944e814d795823398e17be03;
-	Sat, 12 Dec 2026 13:25:54 +0300
-From: =?utf-8?B?0J7Qu9C10LMg0KbQstC10YLQutC+0LI=?= <oleg-tsv@yandex.ru>
-To: linux-hyperv@vger.kernel.org
-Cc: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com
-Subject: Hyper-V on AMD Zen 5: AUTOIBRS and SRSO capabilities missing from CPUID
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSik7X6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D341F01562;
+	Sat, 12 Dec 2026 11:38:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797075536;
+	bh=HCiw9EuPCz1LDEhEUgA0WcN2YdE6E9gtzmiKxqcjqJk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WSik7X6oYMsHGd0z2Kc+/OUrlZC0qINEUS7mxW9J6CE2guVwFauKAUNaSPXVAUUGz
+	 5v1gs8uRR5OWTFFH7uQwPWZ85dP9Yv44gClP2IrzNY4yrhFM1zfculh3zuUnvq+l0w
+	 Us4o57I2XvXx306KvTlWccip0Hie5pTtVX6RUDPhEu4uKg72zEVS5E/vRDTi1zi+IR
+	 JRmj7RK0eVUknUTi8thZ0Nh1vypQZ6GitYXCbIZCRhgFX9uLVpNHwlPAuQEK9aleyC
+	 VmmpRBd/adpNtwSLkgVJEV3/xDsNULDmuDJrb/GofEw9xkKRgwdbg4xLfweOHNeSkR
+	 i59nmAXLxZJqg==
+Subject: Re: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table
+ across device recreation
+From: netdev-bot+sashiko@kernel.org
+To: gargaditya@linux.microsoft.com
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
+ horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
+Date: Sat, 12 Dec 2026 11:38:54 +0000
+Message-ID: <179707553484.3148.12194289387799578494@kernel.org>
+In-Reply-To: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
+References: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -64,151 +65,177 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: Yamail
-Date: Sat, 12 Dec 2026 13:25:54 +0300
-Message-Id: <390131797070971@mail.yandex.ru>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-I'm trying to understand how Hyper-V exposes AMD speculation
-mitigation capabilities to Linux guests on Zen 5.
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
 
-On a Ryzen 9 9900X, Linux running under Hyper-V selects retpolines
-for Spectre v2 and reports missing microcode for SRSO. Several
-relevant CPUID feature bits are clear in both the Linux guest
-and the Windows root partition.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I initially encountered this in WSL2 and have since reproduced
-it in a separate Hyper-V VM with a stock Arch Linux kernel.
+- [Medium] The patch marks 'not restored' by writing zeros into the live
+  RSS caches: ndev_ctx->rx_table and rndis_device->rss_key.
 
-My current configuration is:
+Pre-existing issues:
+- [Medium] In rndis_set_subchannel() (drivers/net/hyperv/rndis_filter.c),
+  the new rebuild of the table for the granted channel count happens…
 
-    CPU:         AMD Ryzen 9 9900X (Zen 5, family 1Ah, model 44h)
-    Windows:     11, build 26300.10251
-    Hyper-V:     10.0.26100.10248
-    WSL:         3.1.0.0
-    WSL kernel:  6.18.64.2-microsoft-standard-WSL2
-    Guest:       Arch Linux, x86_64
+--
 
-Reading CPUID leaf 0x80000021, subleaf 0, gives:
+net: hv_netvsc: Preserve RSS indirection table across device recreation
 
-                            EAX       EBX       ECX       EDX
-    Windows root partition  00000021  00000000  00000000  00000000
-    WSL2 guest              00000020  00000000  00000000  00000000
-    Standalone HCS VM       00000020  00000000  00000000  00000000
+This patch saves the user-configured RSS indirection table before the
+RNDIS device is torn down. After subchannel negotiation it restores the
+table if the table is still valid, and uses defaults otherwise. It also
+carries the cached RSS key across recreation and clears the table and key
+caches when RSS restoration fails.
 
-The maximum extended CPUID leaf is 0x80000027 in the root
-partition and 0x80000021 in both guests.
+Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
 
-In particular, the following bits of CPUID.80000021H:EAX are
-clear in all three environments:
+> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
+> index 1d43c73fd73f1..d2a1a38bd7441 100644
+> --- a/drivers/net/hyperv/netvsc_drv.c
+> +++ b/drivers/net/hyperv/netvsc_drv.c
 
-    Bit  8    AUTOIBRS
-    Bit 28    IBPB_BRTYPE
-    Bit 29    SRSO_NO
-    Bit 30    SRSO_USER_KERNEL_NO
+[ ... ]
 
-VERW_CLEAR (bit 5) is available in all three.
+> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
+>  		if (ret) {
+>  			nvdev->max_chn = 1;
+>  			nvdev->num_chn = 1;
+> +		} else {
+> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
+> +		}
+> +
+> +		if (ret) {
+> +			netdev_err(ndev,
+> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
+> +				   ret);
+> +			/* Do not report the saved parameters as restored. */
+> +			memset(ndev_ctx->rx_table, 0,
+> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
+> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
+> +			rss_failed = true;
+>  		}
+>  	}
 
-All 24 WSL2 vCPUs return identical results. The Windows values
-were obtained using System.Runtime.Intrinsics.X86.X86Base.CpuId
-with Hyper-V active.
+[Severity: Medium]
+Can these zeroed caches later be programmed into the host?
 
-To rule out WSL-specific kernel changes and userspace, I created
-a separate VM directly through the Windows Host Compute Service
-(HCS) API, using LinuxKernelDirect with two vCPUs, 1 GiB of RAM
-and a minimal initramfs.
+Suppose rndis_set_subchannel() succeeds and the next
+rndis_filter_set_rss_param() fails. That could be -ENOMEM from
+get_rndis_request(), a send failure, or a non-success host status. In
+that case num_chn stays above 1, and the real tx/rx queue counts were
+already set inside rndis_set_subchannel(). The device stays multi-queue,
+but ndev_ctx->rx_table and rndis_device->rss_key are now all zeros.
 
-I tested two different kernels in this configuration:
+The driver reads both caches later as the live configuration. For a
+partial ethtool -X, netvsc_set_rxfh() fills in the missing part from
+them:
 
-    6.18.67-1-lts (stock Arch Linux kernel)
-    6.18.64.2-microsoft-standard-WSL2
+	if (!key) {
+		if (!rxfh->indir)
+			return 0;
 
-Both were booted with default speculation mitigation settings.
-Both returned identical CPUID values on all vCPUs and reported
-the following:
+		key = rndis_dev->rss_key;
+	}
 
-    Spectre V2 : Mitigation: Retpolines
-    Speculative Return Stack Overflow: IBPB-extending microcode not applied!
+	return rndis_filter_set_rss_param(rndis_dev, key);
 
-The corresponding entries in /sys/devices/system/cpu/vulnerabilities/
-were:
+A key-only set does not touch ndc->rx_table. rndis_set_rss_param_msg()
+copies that table straight into itab[], so every bucket maps to queue 0.
 
-    spectre_v2:
-    Mitigation: Retpolines; IBPB: conditional; IBRS_FW;
-    STIBP: always-on; RSB filling; PBRSB-eIBRS: Not affected;
-    BHI: Not affected
+An indirection-only set, including ethtool -X equal N, uses the zero
+key. A zero key hashes every packet to 0, which selects itab[0].
 
-    spec_rstack_overflow:
-    Vulnerable: Safe RET, no microcode
+The zero key also carries over to the next recreation (MTU, ring or
+channel change, or suspend/resume):
 
-For completeness, my regular WSL2 environment currently boots
-with spec_rstack_overflow=off and reports "Vulnerable: No
-microcode" instead. This override was not used in either of
-the standalone VM tests.
+netvsc_devinfo_get()
+    memcpy(dev_info->rss_key, nvdev->extension->rss_key, ...)
+rndis_filter_device_add()
+    memcpy(rndis_device->rss_key, device_info->rss_key, ...)
+netvsc_attach()
+    rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key)
 
-I also observed the same CPUID values with WSL 3.0.5 and Linux
-6.18.58.1. The Hyper-V host build and guest kernel command line
-were unchanged across the WSL upgrade.
+That last call succeeds, so rss_failed stays false and no notification
+is sent. ethtool_rxfh_indir_lost() has already cleared
+rss_indir_user_size, and it never fires for devices without a custom
+table.
 
-Here is a minimal reproducer for the guest:
+Doesn't this bring back the symptom the patch is meant to fix, with all
+RX traffic on queue 0? netvsc_get_rxfh() would also report the zero key
+and the zero table as active.
 
-    #include <stdio.h>
-    #include <cpuid.h>
+The out: fallback in rndis_filter_device_add() zeroes the key in the
+same way, and netvsc_devinfo_get() carries it into later recreations:
 
-    int main(void)
-    {
-        unsigned int a, b, c, d;
+	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
 
-        __cpuid(0x80000000, a, b, c, d);
-        printf("Max extended leaf: 0x%08x\n", a);
+Before this patch, a device without a user-configured table kept the
+defaults computed in rndis_filter_device_add(), so a key-only set still
+spread traffic. The zero key carrying over after a failed set is partly
+older than this patch, because a newly allocated rndis_device never got
+a key. The patch now writes the zero value on purpose and carries it
+forward.
 
-        __cpuid_count(0x80000021, 0, a, b, c, d);
-        printf("EAX=%08x EBX=%08x ECX=%08x EDX=%08x\n",
-               a, b, c, d);
+On failure, could the caches be reset to netvsc_hash_key and to
+ethtool_rxfh_indir_default(i, nvdev->num_chn) instead? Nonzero netlink
+retries would still go through, and an all-zero key or table would never
+be programmed.
 
-        return 0;
-    }
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+> index 9622513275069..ea1e02f942fb0 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
 
-My concern is that the guest may be applying more expensive
-mitigations than necessary because it cannot discover the
-underlying processor's capabilities.
+[ ... ]
 
-I have a few questions:
+> @@ -1332,11 +1333,23 @@ int rndis_set_subchannel(struct net_device *ndev,
+>  	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
+>  		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
+>  
+> -	/* ignore failures from setting rss parameters, still have channels */
+> -	if (dev_info)
+> -		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
+> -	else
+> +	if (dev_info) {
 
-1. Is this the expected CPUID exposure on Zen 5 under Hyper-V?
-   In particular, is there a reason AUTOIBRS is unavailable
-   even in the Windows root partition?
+[ ... ]
 
-2. Does Hyper-V provide an alternative mechanism for Linux
-   guests to discover the applicable SRSO mitigation
-   capabilities?
+> +	} else {
+> +		/* Set initial RSS parameters; ignore failures to keep the channels. */
+>  		rndis_filter_set_rss_param(rdev, netvsc_hash_key);
+> +	}
 
-3. Is there a technical limitation preventing Hyper-V from
-   exposing these features to guests, or is support planned
-   for a future release?
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch. Should
+the probe path also rebuild the table for the granted channel count?
 
-4. Would a conventional VM managed through VMMS be expected
-   to see the same CPUID feature set as an HCS-created VM?
+netvsc_subchan_work() calls rndis_set_subchannel(rdev->ndev, nvdev,
+NULL), so it takes this else branch. That branch programs the
+ndc->rx_table that rndis_filter_device_add() filled in for the requested
+channel count:
 
-Another user has reported similar behavior on a Ryzen 7 7735HS
-and measured approximately 17% higher throughput in
-"perf bench sched pipe" with spec_rstack_overflow=off.
-Those measurements were taken on their system, not mine.
+	for (i = 0; i < ndc->rx_table_sz; i++)
+		ndc->rx_table[i] = ethtool_rxfh_indir_default(i, net_device->num_chn);
 
-The original WSL issue, including the additional measurements
-and earlier observations, is available here:
+The host can grant fewer subchannels than were requested. The code sets
+nvdev->num_chn = 1 + subchn_comp.num_subchannels and rejects only larger
+grants. Can the programmed table then point at channels that were never
+opened?
 
-https://github.com/microsoft/WSL/issues/41827
+There is a second case. When rndis_set_subchannel() fails,
+netvsc_subchan_work() forces num_chn to 1, but rx_table keeps its
+multi-queue defaults. ethtool -x then reports entries beyond the number
+of live queues.
 
-If this is primarily a host-side issue, I would also appreciate
-any guidance on how to bring it to the attention of the
-appropriate Hyper-V engineering team.
+Both branches programmed this stale table before the patch too, so the
+behaviour has not changed.
 
-I'd be happy to collect additional data or test proposed
-changes on this hardware.
-
-Thanks,
-Oleg Tsvetkov
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208111811.795852-1-gargaditya%40linux.microsoft.com
