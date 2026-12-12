@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080373;
-	b=dlzNBezWUpsQl+2Ulk88J0XvNtmlnhuM4i8Hg66wvznGna/N4rfe7G20ZIsjQjv4yQrf
-	 wnpVsoyZNz+GBbkEr4I+10oiXiKObSUDsf9vis7CknzQ+xG2oawRLKfbf0U3S4I6Dz0Wm
-	 cH2YSahXb1v5G0jvnRBR7BD4otxjzkGOBPnmqReA2BRlwd9DzwzWlbTrnuZzAEXdbiLLJ
-	 clWik2xAS/d6xCk4m8BaOTvagCIJCguQGWtHiBI52xjfI7kStBS1kKHrotLXSTDiRDc0k
-	 RwbKtKimF+DmFtDd6SsgkqD95P3cryN2bZqDRVlmdFW+yYePi2m5TqcEkrzoHjhsOhQ==
+	t=1797080467;
+	b=xdW7LVSIDI919yuX7H6oXBW8RtHzHksMZFexxVO7mSBRtAABDZXvSLNublYt9so3XBZE
+	 GqvFzDPKkWnYXKS90NAbTQyu9mGqv5uWFlis/WiaOpo9WisNLP/1FcVdPMNCeL6afQd5g
+	 7F2hQXj4Ycz7XGEoVTXFxiT494L2mT2zXNt1d1ZD38b9amj7sbHSth3XQIzC+XRiKV6F4
+	 Xr8UTdnWOa2u0xdjWFLTVPlI5ckyvQKxfo/OPxPeRxALI/6iJo5WpyDtTMDf4+Dubhn1O
+	 NllweRZrdCu2VmB2z9Tetjm1CL1CHEJ7M4iUewN+EYm0h4Hb8Mx3Q/bCxQWG5llr3NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080467;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xqUWOsi+ezulFpX4VEQ4hkkRXGNp9lqx9j9hRdxBskQ=;
-	b=dSndbcLWkkNNQ1rh4HbSbBsccwbyuYYQMAvUWev1qu6n+8cbKeTDv7fZX97bUZNwosyt
-	 xSZYCstXNaeogpb2Sd0Gk/j1iNOICjTpA5TAxTRb6vzEUY8luIrtSBcGt3o1EtR2lByI7
-	 GI4Rl37ST0iolpIOAw/vXvZAzbOI7VN6OVAU3O1vEYUiytICJo+bWPn5CTyAvMmVxHLPs
-	 ty++KWkDaC9w5dK7Y1n59TwjdayILGSJRtcYkWnnQgqM4f8cJthrbH4JEbCNqUguRB79q
-	 59RrnOPhewHpQPELIWrt8zvuHPx9zaDwGrNMdDlPq4+tqOiKEnge6mT8Bll6XQ/AQlA==
+	bh=jZmE+DHhVad0MVx3FHgJkC9N242l60n7vQ7iuPBAPuk=;
+	b=FOoONb9QqKfJK/e7xTGxFnNhj5BoQhPsXFPqWYp7RGKgBVNwFNTzw03fSEtR2XmFgqqC
+	 xaK4RlkBeKVKesZOQXvwmDgrx9a38FfQzYm9CSmymmtwJZCcGhlXwtAAf3/YucdKVapK/
+	 Hf0ReJi8oL0YHeIimvYPB2vt2NlHlcKq78D6G2GNpwpZoF8YEpF38yUdJGfZ+aakjEgXh
+	 Xg734/1F3wwuhArCof6t+5mMs4gPaSBfeqbMCigrWIs7cdAe30vxT6D5Nt6a/TUf7tUFf
+	 vpOCk8nhSr6v6AA+wQPXnVIVsX9Fv2JKoU7SC8s+Q1dWhA496wMWBhwm8CFoEJZF+lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1h1OzT8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBuokeHw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA03E606A31A;
-	Sat, 12 Dec 2026 12:59:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D5B606A31A;
+	Sat, 12 Dec 2026 13:01:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1h1OzT8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 614731F00936;
-	Sat, 12 Dec 2026 12:59:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBuokeHw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A461B1F00936;
+	Sat, 12 Dec 2026 13:01:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797080373;
-	bh=xqUWOsi+ezulFpX4VEQ4hkkRXGNp9lqx9j9hRdxBskQ=;
+	s=k20260515; t=1797080466;
+	bh=jZmE+DHhVad0MVx3FHgJkC9N242l60n7vQ7iuPBAPuk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j1h1OzT8WWxm+cdVqT7UvSvR0HTWXAHO8WlfmmHVY6cT3vlC7fIYe+e6/vyo7XVaF
-	 24RWcVfoOqhj56Hp/nrfZNEupy43g0n8e2dFRoWzfFiLwqnrptz5g+7r4l3KZQW/DP
-	 +xr2oJbt364mfRSIp7Vxsyd/EAYPsLUqvdmxUb26p8l2rSuf0scSxageVZDCzz0ntJ
-	 Y3Mk9I5mE8NMOqyGR1ncec1lGdg5N/fxaNOi3S5qI66mkNL7kSAi0OQ96RBVXWF/sv
-	 duI8gx/60IGbIWznU1i2PiC1HstLdYlWf+fCvCXz8BwkAU5A3RP7YqZSzADO5d2Ic7
-	 ar6IJhKjeaFmg==
-Message-ID: <sashiko-outbox-265559@kernel.org>
+	b=DBuokeHwvkB3gruWVQg4Ov4m/HMbmcg95viw6clZ1ANKW59T0yqp6ywpOaVqZqn2G
+	 OcEY26/3Al8F1eY45lTLth6ZjndR9JiYy13eD666bFTeIhR4wvL7oj20NXxEJVI5P0
+	 GiEN/Xjbfr1VEmvs6Z5nvP+i3WEcepKBiHVp/Eog4WjSGU7OyQGAWUsJQ52IDZ/Yj+
+	 YrspZq4upFqL1gVS30bIaFCK7FaA3RsdkG4asMoXap+60U49ospBWaZUI2QmVE49Lm
+	 FkCdJYgV5U5hC5J2l86mBkOnaPvEKPjHOY8+1u8iv/eKG51Vt2yAlaHFuHMIP/3g1v
+	 lA1LB3zJ++bgw==
+Message-ID: <sashiko-outbox-265560@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 5/7] x86/cacheinfo: Don't return the AMD L3
- attribute group before it is set up
+Subject: Re: [RFC PATCH 3/7] x86/mce: Set up the online hotplug state on
+ several CPUs at once
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Saurabh Sengar" <ssengar@linux.microsoft.com>
 Cc: linux-pci@vger.kernel.org, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261212124607.1623011-14-ssengar@linux.microsoft.com>
+In-Reply-To: <20261212124607.1623011-12-ssengar@linux.microsoft.com>
 References: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
- <20261212124607.1623011-14-ssengar@linux.microsoft.com>
+ <20261212124607.1623011-12-ssengar@linux.microsoft.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -61,52 +61,72 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 12:59:32 +0000
+Date: Sat, 12 Dec 2026 13:01:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] x86/cacheinfo: unnecessary dynamic attr allocation in
-  init_amd_l3_attrs()
+- [Medium] x86/mce: global threshold_mutex defeats parallel setup on AMD
+  systems
 --
 
-commit 9553feb8fdde1924a48e5087cb2907f3aae0db89
+commit ccc6c8bd407404a74d02b5aab34cf8d9a316b892
 Author: Saurabh Sengar <ssengar@linux.microsoft.com>
 
-x86/cacheinfo: Don't return the AMD L3 attribute group before it is set up
+x86/mce: Set up the online hotplug state on several CPUs at once
 
-This commit makes cache_get_priv_group() return NULL when
-cache_private_group.attrs has not been initialized yet, so that
-cache_private_group is not handed out before init_amd_l3_attrs()
-populates it.
+This commit switches mcheck_init_device() to cpuhp_setup_state_parallel()
+to run mce_cpu_online() on up to four CPUs at a time, and adds a global
+threshold_mutex in mce_threshold_create_device() to serialize AMD
+threshold bank setup.
 
-> diff --git a/arch/x86/kernel/cpu/amd_cache_disable.c b/arch/x86/kernel/cp=
-u/amd_cache_disable.c
-> index 9ab460bc11a25..df4c3689febca 100644
-> --- a/arch/x86/kernel/cpu/amd_cache_disable.c
-> +++ b/arch/x86/kernel/cpu/amd_cache_disable.c
-> @@ -280,6 +280,9 @@ const struct attribute_group *cache_get_priv_group(st=
-ruct cacheinfo *ci)
->  	if (nb && nb->l3_cache.indices)
->  		init_amd_l3_attrs();
+> diff --git a/arch/x86/kernel/cpu/mce/amd.c b/arch/x86/kernel/cpu/mce/amd.c
+> index 35c6fe4251124..e46ce1edff269 100644
+> --- a/arch/x86/kernel/cpu/mce/amd.c
+> +++ b/arch/x86/kernel/cpu/mce/amd.c
+
+[ ... ]
+
+> @@ -1273,11 +1282,13 @@ void mce_threshold_create_device(unsigned int cpu)
+>  	if (!bp)
+>  		return;
 > =20
-> +	if (!cache_private_group.attrs)
-> +		return NULL;
-> +
->  	return &cache_private_group;
+> +	mutex_lock(&threshold_mutex);
+>  	for (bank =3D 0; bank < numbanks; ++bank) {
+>  		if (!(this_cpu_read(bank_map) & BIT_ULL(bank)))
+>  			continue;
+>  		if (threshold_create_bank(bp, cpu, bank)) {
+>  			__threshold_remove_device(bp);
+> +			mutex_unlock(&threshold_mutex);
+>  			return;
+>  		}
+>  	}
+> @@ -1285,5 +1296,6 @@ void mce_threshold_create_device(unsigned int cpu)
+> =20
+>  	if (thresholding_irq_en)
+>  		mce_threshold_vector =3D amd_threshold_interrupt;
+> +	mutex_unlock(&threshold_mutex);
+>  	return;
 >  }
 
-[Severity: Low]
-Can init_amd_l3_attrs() be removed altogether instead of guarding
-cache_private_group.attrs at runtime?
+[Severity: Medium]
+Does holding threshold_mutex across the entire bank loop defeat the
+parallel setup on bare-metal AMD systems?
 
-cache_private_attrs_is_visible() already checks AMD_NB_L3_INDEX_DISABLE
-and AMD_NB_L3_PARTITIONING for all three attributes and hides unsupported
-ones.
+When per-CPU bank_map is populated, threshold_create_bank() ->
+allocate_threshold_blocks() performs the MSR accesses, kobject creation,
+and kobject_uevent() calls that dominate mce_cpu_online(), serializing
+all four active hotplug threads on one global lock.
 
-Using a static attribute array and a static const cache_private_group,
-with cache_get_priv_group() checking !nb->l3_cache.indices, removes the
-heap allocation, its failure path, and the mutable global state.
+Because cpuhp_invoke_parallel() reaps CPUs strictly in ascending order,
+a higher-numbered CPU acquiring threshold_mutex ahead of wait_cpu
+head-of-line blocks the sliding window from even starting
+mce_device_create() on the next CPU.
+
+The shared globals can be removed instead of locked: pass a stack buffer
+to get_name() instead of buf_mcatype[], replace the runtime mutation of
+default_attrs[2] with two static kobj_type definitions or an is_visible
+callback, and update mce_threshold_vector with WRITE_ONCE().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212124607.1623=
-011-9-ssengar@linux.microsoft.com?part=3D5
+011-9-ssengar@linux.microsoft.com?part=3D3
