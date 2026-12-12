@@ -1,61 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075536;
-	b=KoWBhoVbj7bbY4/f7b9Mie+sP7wP4yfjtK92UKxTAd2lUYprRuR7HV4DONtP1F0lcWlD
-	 FUvhgUFPvXYoTPHthOtanjC3uPRYv7gfVmt4nOXgzQI/E80Mbv3cVQ7Aj1GB2lFpzr4pU
-	 9O8rcel6bz8mdK6zlwljZkipMDVmrAxhf96ixsq7XkeNO38SsoD6gj/dpUmkqPhHRidWk
-	 zd7xxwH8ATB1aSl2IfKEPq2dZBdg4hutfQBO0HjavwTYcxiyiMfpPEhcg+vmWqGXeXWtq
-	 +oRbQ58dk0Yk9riXx4MCerhfs8RnN8T+JJ4IKCMplJEXIO5E4YKN2SFMazzgi9Ay9sA==
+	t=1797079588;
+	b=lGoSQAy6ONRqH5IjLxBwLe5lbgvkTbvGVfzCqA4jsgSvaRl/6ytqx53ydIYVpJ92ipdf
+	 mYNwBGb8x3xlX8Kb2X33W7GXFiKyxgtDvn06mBwpZ/yZ50JJQwMqL+11sQLh1bGiu5uG1
+	 QyC7pAyJFIATgvjmCZIi8HBmeXx+wQUHLWILOqmip16HVjzFsBVkaRvYe4cJf532eIFvL
+	 +8DfkeQH+85Taqj9zKmybViZUUBnbe86SJ5IXfBODAUHUeveWc1R8b5Z9tCvJUHyiZigO
+	 StNMeW8p4XhL0Pb9FnyHE5PrnRbeRqlZ4iaefHYk+1kiO3L96ATJWRRUcJwD4ZYF6NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075536;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HCiw9EuPCz1LDEhEUgA0WcN2YdE6E9gtzmiKxqcjqJk=;
-	b=VUtIl4GuEzoc5JXSEHb8VfysncnP+YSF7iBryekAknZFtkLXheAUF49GRXXenTBqf1mp
-	 Wnietg3auu+ly3bQUJ+B5/OCDDrMkv90kkwW/boGA8FJfTmYA5XEIYCWviux9/jpskO9u
-	 4OUaX7wsWBBhdTxuMncsyxoH8ey4MgKBbPX/Zs+mc1BhS8E6tMkxfD4UdcPRBQMY5Cj0F
-	 gwq87YYR4Q5sE22YUHiikmFLaYdpKm2jxt6UhOKmcT4bDOR1ZiFrdOOkAYl/zZviLLjV8
-	 xcHagpysEn0NDO1NZ9pyyJ60vtmFgPiaSHRc2qWM37pBOYzfk0LLzATvyIl3Tk5DF/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797079588;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=bYvROxE/a6XqO+pCE7zBRjgAdzRPCIMudT1bsLurEUA=;
+	b=JveNXiaf0S241KtWdeSHbUYyczJ5RYIUKvkozjuT5V2YACHNSTBcrhAyqp5DDjI10i/I
+	 VL4yLb1dHdWKTsxd/TJSBJ9aKGafn0D+oXJy2r4kLhJwkaGIMJiGswavpiSTlJjG1EQF6
+	 J5GFHbpnYQpmV8as0YdTZ13Q21+v8RL1UMFGn9EQdJW+ms+j9ymps6XSeD+OaruMinPL7
+	 6lzvu5HXnArV0ENcNewFWuurXgS62J3QXkFQV3zyB0vgM6SeDPCpyIUz2lJIzwQqKEg5E
+	 l61bHMkzMd+TThfujMrhcOkYKqt8MJekUdUEsQRfowJpo891homQG+/wYUpgl34qaMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSik7X6o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95764606A31A;
-	Sat, 12 Dec 2026 11:38:56 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=o0ob0Ex6;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98B16606A325;
+	Sat, 12 Dec 2026 12:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B16606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSik7X6o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D341F01562;
-	Sat, 12 Dec 2026 11:38:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797075536;
-	bh=HCiw9EuPCz1LDEhEUgA0WcN2YdE6E9gtzmiKxqcjqJk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WSik7X6oYMsHGd0z2Kc+/OUrlZC0qINEUS7mxW9J6CE2guVwFauKAUNaSPXVAUUGz
-	 5v1gs8uRR5OWTFFH7uQwPWZ85dP9Yv44gClP2IrzNY4yrhFM1zfculh3zuUnvq+l0w
-	 Us4o57I2XvXx306KvTlWccip0Hie5pTtVX6RUDPhEu4uKg72zEVS5E/vRDTi1zi+IR
-	 JRmj7RK0eVUknUTi8thZ0Nh1vypQZ6GitYXCbIZCRhgFX9uLVpNHwlPAuQEK9aleyC
-	 VmmpRBd/adpNtwSLkgVJEV3/xDsNULDmuDJrb/GofEw9xkKRgwdbg4xLfweOHNeSkR
-	 i59nmAXLxZJqg==
-Subject: Re: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-From: netdev-bot+sashiko@kernel.org
-To: gargaditya@linux.microsoft.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com
-Date: Sat, 12 Dec 2026 11:38:54 +0000
-Message-ID: <179707553484.3148.12194289387799578494@kernel.org>
-In-Reply-To: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
-References: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=o0ob0Ex6
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 780CE20B7167; Sat, 12 Dec 2026 04:46:22 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 780CE20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797079582;
+	bh=bYvROxE/a6XqO+pCE7zBRjgAdzRPCIMudT1bsLurEUA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=o0ob0Ex6VxFvIiLsDtOtfxpR35gowpH5U8QBknL7pUanKCz2RdCra1v3dWMFlzwh0
+	 nvW+vT24KQzs6MI6FosFQpxjKoIRTYqeRdw1X0Q945EnNovQAupAVg+mdkPgOOi0MJ
+	 6YKnii6mCv5rImdwzf5mNBzud4IVz9waMAD/+5EM=
+From: Saurabh Sengar <ssengar@linux.microsoft.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H . Peter Anvin" <hpa@zytor.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	ssengar@microsoft.com,
+	srivatsa@csail.mit.edu,
+	jloeser@linux.microsoft.com,
+	dwmw2@infradead.org,
+	epetron@amazon.de,
+	will@kernel.org,
+	tatashin@kernel.org,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Subject: [RFC PATCH 0/7] cpu/hotplug: Run ONLINE startup callbacks in parallel
+Date: Sat, 12 Dec 2026 04:46:08 -0800
+Message-ID: <20261212124607.1623011-9-ssengar@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -65,177 +87,148 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7234; h=from:subject; bh=3K28tS1M85MedYMp80xeLumYASqhY1Nn3vr/c3C24zw=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLJlnQRMPCeFMRf9Smk04frWNOsiryCr988LHW/fbzVOvKPb 6eDfUcrCIMbBICumyNK3MutMR+3/4qBTszxh5rAygQxh4OIUgIlMPMDwv+jef94El1ibHzm/Jk4pDv bc8SdC75iTcvrFo2wHixlj9Rj+2VVdcbmpmJ3ENW/6/sOyMyZHqqmzcMh/m/GL/dqnEzIbmQA=
+X-Developer-Key: i=ssengar@linux.microsoft.com; a=openpgp; fpr=3F2932AC0DF7420672238910E09B0C5566708427
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+When a state in the ONLINE section is set up with cpuhp_setup_state()
+after SMP bringup, e.g. from an initcall, the startup callback is
+invoked for one online CPU after the other, each time in the target
+CPU's hotplug thread. On systems with hundreds of CPUs this can add up
+to hundreds of milliseconds at boot, even though the invocations for
+different CPUs are often independent of each other.
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
+Drivers can avoid this on their own, and the Hyper-V VMBus driver does
+so today: it runs hv_synic_init() on all online CPUs at once with its
+own per-CPU work items, and then registers the hotplug state with
+cpuhp_setup_state_nocalls_cpuslocked(). Doing this in the CPU hotplug
+core instead has a few advantages. The callback runs in the hotplug
+thread of the target CPU, the same as when a CPU comes online later,
+rather than in a kworker. The number of CPUs running it at the same
+time can be limited where that helps. And the error handling is done
+in one place rather than in each driver.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Patch 1 adds cpuhp_setup_state_parallel(). While setting up the state,
+it starts the startup callback in the hotplug threads of all online
+CPUs that have reached the state, which are the CPUs cpuhp_setup_state()
+would invoke it on, without waiting for each CPU in turn. A max_active
+argument limits how many CPUs run the callback at the same time. If
+the callback fails on a CPU, no more CPUs are started once the failure
+is seen, the callbacks that are still running are waited for, the
+teardown callback is invoked on the CPUs where the startup callback
+succeeded, and the error from the lowest numbered CPU that failed is
+returned. CPU hotplug operations and state removal are not changed.
 
-- [Medium] The patch marks 'not restored' by writing zeros into the live
-  RSS caches: ndev_ctx->rx_table and rndis_device->rss_key.
+Patches 3 and 6 limit the concurrency to four CPUs. In a test module
+that created a similar sysfs layout for 640 CPUs, four threads were
+about 1.7 to 1.9 times faster than one, eight were no faster than four,
+and 32 were about as slow as one. Most of the extra time was spent
+waiting for kernfs_rwsem. Four is meant as a conservative limit rather
+than a tuned one, and I'm happy to change it if there is a better way
+to choose it. Patches 2, 4 and 7 don't set a limit, as their callbacks
+create at most one sysfs file per CPU.
 
-Pre-existing issues:
-- [Medium] In rndis_set_subchannel() (drivers/net/hyperv/rndis_filter.c),
-  the new rebuild of the table for the granted channel count happens…
+Patch 5 makes sure that the AMD L3 attribute group of the cache devices
+no longer changes once it is handed out, which patch 6 relies on.
 
---
+Patch 7 converts the VMBus driver to the new function. This replaces
+the open-coded version and avoids leaving the SynIC enabled when
+registering the hotplug state fails, but doesn't change the boot time.
 
-net: hv_netvsc: Preserve RSS indirection table across device recreation
+Results on a 640 vCPU Hyper-V guest (AMD EPYC 9965, SMT2, 10 NUMA
+nodes) with a v7.3 based kernel, mean of 3 boots each. The
+instrumentation used only reports initcalls that take 10 ms or
+more:
 
-This patch saves the user-configured RSS indirection table before the
-RNDIS device is torn down. After subchannel negotiation it restores the
-table if the table is still valid, and uses defaults otherwise. It also
-carries the cached RSS key across recreation and clears the table and key
-caches when RSS restoration fails.
+                                    before     after
+  amd_postcore_init()               ~38 ms    <10 ms
+  register_cpu_capacity_sysctl()    ~56 ms    <10 ms
+  mcheck_init_device()              ~91 ms    ~40 ms
+  cacheinfo_sysfs_init()           ~303 ms   ~228 ms
+  do_initcalls()                  ~1689 ms  ~1494 ms
 
-Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
+Overall, the series reduces the time spent in do_initcalls() by
+~195 ms, or about 11.5%.
 
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-> index 1d43c73fd73f1..d2a1a38bd7441 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
+An earlier version of patch 6 deferred updating the per-CPU data slice
+size and the scheduler's LLC size until all the CPUs were set up, which
+made cacheinfo_sysfs_init() about additional 54 ms faster than this
+version in my tests, but I went with the simpler locking for now.
 
-[ ... ]
+On the same guest, the series was boot tested on top of tip/master
+with CONFIG_PROVE_LOCKING=y, CONFIG_PROVE_RAW_LOCK_NESTING=y,
+CONFIG_PROVE_RCU=y and CONFIG_DEBUG_ATOMIC_SLEEP=y, and with the VMBus
+driver built in for patch 7. The cacheinfo in sysfs was the same as
+with the v7.3 based kernel without the patches, also after taking a
+few CPUs offline and back online. Nothing was reported, and lockdep
+was still active at the end.
 
-> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->  		if (ret) {
->  			nvdev->max_chn = 1;
->  			nvdev->num_chn = 1;
-> +		} else {
-> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
-> +		}
-> +
-> +		if (ret) {
-> +			netdev_err(ndev,
-> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
-> +				   ret);
-> +			/* Do not report the saved parameters as restored. */
-> +			memset(ndev_ctx->rx_table, 0,
-> +			       ndev_ctx->rx_table_sz * sizeof(*ndev_ctx->rx_table));
-> +			memset(nvdev->extension->rss_key, 0, NETVSC_HASH_KEYLEN);
-> +			rss_failed = true;
->  		}
->  	}
+With the same debug options, a test module, not part of this series,
+was run on a v7.3 based kernel with an earlier version of the series
+that has the same patch 1. The module sets up a dynamic ONLINE state
+with cpuhp_setup_state_parallel() on all 640 CPUs, with startup
+callbacks that sleep for up to 300 ms and fail on selected CPUs:
 
-[Severity: Medium]
-Can these zeroed caches later be programmed into the host?
+  - Each startup callback ran once, in the hotplug thread of its CPU,
+    and no more than max_active of them ran at the same time. Taking a
+    CPU offline and back online afterwards invoked the teardown and
+    startup callbacks once each.
+  - The startup callback on CPU 320 failed while those on 319 other
+    CPUs were still running. The error was returned, all the other
+    startup callbacks returned before the first teardown callback was
+    invoked, and the teardown callback was invoked exactly on the 639
+    CPUs where the startup callback had succeeded.
+  - With max_active set to 4, no more CPUs were started once the
+    failure was seen, also when it was the first CPU that failed. The
+    teardown callback was again invoked only where the startup
+    callback had succeeded.
+  - With the startup callback failing on two CPUs, the error from the
+    lower numbered CPU was returned, even though the other one failed
+    first.
+  - After a failed setup, taking a CPU offline and back online didn't
+    invoke the callbacks.
+  - With a startup callback that only sleeps for 1 ms, setting up the
+    state took 895 ms with cpuhp_setup_state(), 230 ms with
+    cpuhp_setup_state_parallel() and max_active set to 4, and 5 ms
+    without a limit.
 
-Suppose rndis_set_subchannel() succeeds and the next
-rndis_filter_set_rss_param() fails. That could be -ENOMEM from
-get_rndis_request(), a send failure, or a non-success host status. In
-that case num_chn stays above 1, and the real tx/rx queue counts were
-already set inside rndis_set_subchannel(). The device stays multi-queue,
-but ndev_ctx->rx_table and rndis_device->rss_key are now all zeros.
+Nothing was reported there either, and lockdep was still active at
+the end.
 
-The driver reads both caches later as the live configuration. For a
-partial ethtool -X, netvsc_set_rxfh() fills in the missing part from
-them:
+The guest has no MCA threshold banks and no AMD northbridges, so the
+threshold bank setup in patch 3 and the AMD L3 attribute group
+handling in patches 5 and 6 have not been tested.
 
-	if (!key) {
-		if (!rxfh->indir)
-			return 0;
+The series is based on tip/master and also applies to v7.4-rc6.
 
-		key = rndis_dev->rss_key;
-	}
+I'm sending this as an RFC to get feedback on the approach, mainly on
+whether a parallel variant of cpuhp_setup_state() is acceptable, and
+whether max_active is the right way to limit the concurrency.
 
-	return rndis_filter_set_rss_param(rndis_dev, key);
+Saurabh Sengar (7):
+  cpu/hotplug: Add cpuhp_setup_state_parallel()
+  x86/PCI: Enable IO ECS on all CPUs in parallel
+  x86/mce: Set up the online hotplug state on several CPUs at once
+  topology: Add the cpu_capacity attribute on all CPUs at once
+  x86/cacheinfo: Don't return the AMD L3 attribute group before it is
+    set up
+  cacheinfo: Set up the online hotplug state on several CPUs at once
+  Drivers: hv: vmbus: Use cpuhp_setup_state_parallel()
 
-A key-only set does not touch ndc->rx_table. rndis_set_rss_param_msg()
-copies that table straight into itab[], so every bucket maps to queue 0.
+ Documentation/core-api/cpu_hotplug.rst  |  15 ++
+ arch/x86/kernel/cpu/amd_cache_disable.c |   3 +
+ arch/x86/kernel/cpu/mce/amd.c           |  12 +
+ arch/x86/kernel/cpu/mce/core.c          |   8 +-
+ arch/x86/pci/amd_bus.c                  |   5 +-
+ drivers/base/cacheinfo.c                |  45 +++-
+ drivers/base/topology.c                 |   6 +-
+ drivers/hv/vmbus_drv.c                  |  39 +---
+ include/linux/cpuhotplug.h              |   4 +
+ kernel/cpu.c                            | 282 +++++++++++++++++++++---
+ 10 files changed, 331 insertions(+), 88 deletions(-)
 
-An indirection-only set, including ethtool -X equal N, uses the zero
-key. A zero key hashes every packet to 0, which selects itab[0].
 
-The zero key also carries over to the next recreation (MTU, ring or
-channel change, or suspend/resume):
-
-netvsc_devinfo_get()
-    memcpy(dev_info->rss_key, nvdev->extension->rss_key, ...)
-rndis_filter_device_add()
-    memcpy(rndis_device->rss_key, device_info->rss_key, ...)
-netvsc_attach()
-    rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key)
-
-That last call succeeds, so rss_failed stays false and no notification
-is sent. ethtool_rxfh_indir_lost() has already cleared
-rss_indir_user_size, and it never fires for devices without a custom
-table.
-
-Doesn't this bring back the symptom the patch is meant to fix, with all
-RX traffic on queue 0? netvsc_get_rxfh() would also report the zero key
-and the zero table as active.
-
-The out: fallback in rndis_filter_device_add() zeroes the key in the
-same way, and netvsc_devinfo_get() carries it into later recreations:
-
-	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
-
-Before this patch, a device without a user-configured table kept the
-defaults computed in rndis_filter_device_add(), so a key-only set still
-spread traffic. The zero key carrying over after a failed set is partly
-older than this patch, because a newly allocated rndis_device never got
-a key. The patch now writes the zero value on purpose and carries it
-forward.
-
-On failure, could the caches be reset to netvsc_hash_key and to
-ethtool_rxfh_indir_default(i, nvdev->num_chn) instead? Nonzero netlink
-retries would still go through, and an all-zero key or table would never
-be programmed.
-
-> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-> index 9622513275069..ea1e02f942fb0 100644
-> --- a/drivers/net/hyperv/rndis_filter.c
-> +++ b/drivers/net/hyperv/rndis_filter.c
-
-[ ... ]
-
-> @@ -1332,11 +1333,23 @@ int rndis_set_subchannel(struct net_device *ndev,
->  	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
->  		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
->  
-> -	/* ignore failures from setting rss parameters, still have channels */
-> -	if (dev_info)
-> -		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
-> -	else
-> +	if (dev_info) {
-
-[ ... ]
-
-> +	} else {
-> +		/* Set initial RSS parameters; ignore failures to keep the channels. */
->  		rndis_filter_set_rss_param(rdev, netvsc_hash_key);
-> +	}
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. Should
-the probe path also rebuild the table for the granted channel count?
-
-netvsc_subchan_work() calls rndis_set_subchannel(rdev->ndev, nvdev,
-NULL), so it takes this else branch. That branch programs the
-ndc->rx_table that rndis_filter_device_add() filled in for the requested
-channel count:
-
-	for (i = 0; i < ndc->rx_table_sz; i++)
-		ndc->rx_table[i] = ethtool_rxfh_indir_default(i, net_device->num_chn);
-
-The host can grant fewer subchannels than were requested. The code sets
-nvdev->num_chn = 1 + subchn_comp.num_subchannels and rejects only larger
-grants. Can the programmed table then point at channels that were never
-opened?
-
-There is a second case. When rndis_set_subchannel() fails,
-netvsc_subchan_work() forces num_chn to 1, but rx_table keeps its
-multi-queue defaults. ethtool -x then reports entries beyond the number
-of live queues.
-
-Both branches programmed this stale table before the patch too, so the
-behaviour has not changed.
-
+base-commit: 0a6b0352b5e3c35c4267b7956f044decbb47647a
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208111811.795852-1-gargaditya%40linux.microsoft.com
+2.43.0
+
