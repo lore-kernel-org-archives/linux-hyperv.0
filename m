@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081626;
-	b=yEfa6pZsbntPMMsyIPcB1c2bK5p64CsKgwhm5oTfF4GHQURAQOiOcCO2abn+mEzhyJvj
-	 RybobPemTd56izy8SE6hZ4kLrj3o10r3/aonmZfop68hRm9RYm8Q6Dkkd+hdjJg6LcC9e
-	 UH79yx1WJyDrp9kpS3nPNpJc2d9rVbWjtLTVibwbu5OfOpf5LvwVFmjdT1NumHL8A++DE
-	 0GO7dRl0jSIgslhrCwOMQJ41pqJde4s5CkbmTbDO5stBoKI+xhuEJ8LqrT9cnWYn6rO+V
-	 cIi49V1wy9rzgRTTAVAkjoOhdAOpAT1mKwa5ATJz//ADcAdD9gIe+w93qtWjl+egxWA==
+	t=1797087282;
+	b=g4awkSTBsM2X7w94ZcYFsW9cpjKATuyB4sc/nDXPG2C6i84BUNkNUM8darRxgIAhbxjI
+	 J8DIOMHvV8P2KqUcv09yRUeJ2tcZJa+gPSzxDN71hllnXWd5nZmhp4gnwz8FWcf+et/uZ
+	 Jm9D5zagCuddna5fpebmbuXXl1TGbRoEb1D700a9WLwIC52trSlHzbaHwIwnG/5VxPn7r
+	 PVSeYYsBrULwERk4sB7EEj7pTMP7rZCl8CgCB3Rm7wDW6EnJza7/a4Z2dg+sSus6UpMdB
+	 8p7jlfspWbmPZXSD7yGbLZ2d0/+QdM0OceLPFKGtiYWEWBvuWSTT36iHJyVfFEoNx0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081626;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Sn9EF2GCd2/li2C5oryGE58DwUwtzBu/mvB/SrU6YFU=;
-	b=JT+W7kT9gNpfc+kkW/w1fhxKSmThOpz5NVh4BJZjf54luykttVwZvVcy0stS/w27DQUD
-	 M9XcfKsGAkZMjQnEqja88NQfjY6qDpAM4vXoBnyMgaNZZkPUSwuZaXOh+teDCWP4DZS+J
-	 jnAuVKsSAnxJhzs8sWIcKNuuMnXj5YzbbMpBAQrg+mD7PTjb+SZiiSgS9SGy76nRX2tkk
-	 RLbrKA7jQbAMBt6rt42IREJCkdw3L7Yd5b3Ao1qFoCZoAWa5ea5IccnFerOKapzt/pl3/
-	 m4t50IqB/gdpNPM5XTIyOLSuV7+r932Kwf/HpJUcCS9AGfkI+YVeE3puvfdOeaL/m6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087282;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=jhlRBlKXd9v+rjaIIGpZIvA6LrJtWV9FjElVCjPnPbs=;
+	b=TvMNJ7E0IRMqMm7Ca1xTuFpBVWbKeFB0my5ZROU5WYZ7YRisyIwBMClUXyutNsBkZKs6
+	 G/a7HvE5cYWvam5WwAr1GZI84UgHFrNRcboxnubYtbSXpynJnrC2dTY+JOlzXMkSZYj4P
+	 ImOjOFbCdbtQ78frnLGKNJ0N8LEDgnEG6eYWhO2Q318/U3A85Zki357JibL7B5eX+lsX0
+	 4z/SL6pd76z1dyk0HuzpyQYuK0C9pmDzMUXxZ2R2C9YJjgQYk1Zp6poewESHexnBrA9FT
+	 4aFk4BHwAzWHXKxvJRtsNFea2mb5ikvUySiBfLPmTcEoxaJ4yE02SHmmredWJB8YruQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XW0nG/QH";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NCw4OkE+;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1523A606A31D;
-	Sat, 12 Dec 2026 13:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA68A606A31D
+	for <linux-hyperv@vger.kernel.org>; Sat, 12 Dec 2026 14:54:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA68A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XW0nG/QH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8918D1F01564;
-	Sat, 12 Dec 2026 13:20:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797081625;
-	bh=Sn9EF2GCd2/li2C5oryGE58DwUwtzBu/mvB/SrU6YFU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XW0nG/QH3AjPKvlx6illfw4dGA9kOp1JnBUjsIPOA8kWP0s+ZSF4vbcqW1XVJyS8z
-	 Z/Vbs/Tou3j1qOcNsMy7zP6kJGnb059QPIzgz4HyDpEsVc+B2CebQ8a2AagtAYbTRg
-	 bkf8vHR+jFROU5dkTiUxPE3xjMWdsDg4Wr8CmxNl+JVPSwWxiE4CjQU/me7JzPZNML
-	 utiN674fydcCtVS9d7Kxo/8ZFVh9bNyoCAQ85xWUQZnhTS7MMcjXUm+m8ASZg9FLwz
-	 WU5tIx1UUQt2Y3K1sjikv/oOSWcmMQFziKn/koJUViywqn/jm2j5jUk4QCAAQRRKrO
-	 DhIQ2Lc0P+91Q==
-Subject:
- Re: [PATCH net] hv_netvsc: fix dma_range use-after-free and SWIOTLB leak
-From: netdev-bot+sashiko@kernel.org
-To: pointerliu@126.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, linux-hyperv@vger.kernel.org,
- netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 12 Dec 2026 13:20:24 +0000
-Message-ID: <179708162402.3148.11220909681408291923@kernel.org>
-In-Reply-To: <20261208130836.3872274-1-pointerliu@126.com>
-References: <20261208130836.3872274-1-pointerliu@126.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NCw4OkE+
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c526cd606f0so277823366b.3
+        for <linux-hyperv@vger.kernel.org>; Sat, 12 Dec 2026 06:54:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797087280; x=1797692080; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jhlRBlKXd9v+rjaIIGpZIvA6LrJtWV9FjElVCjPnPbs=;
+        b=NCw4OkE+d9TV5xFTokXWdKuC72tXBhRqMQojcW+APPZHjQIN+GIBiPUt/ndv3B2Xsa
+         obxMFZZoTMC+0j4/IecHAC6I+IW8g5hy/TKWQvlQtlz//s7dH9CAAQfsrWOx62nyc0ty
+         dTsNg4ccMwxVj5qXo9Z7JGiQDUI+a7eD9isqyU8MNY4E/YAor2gdLMcECyFSVF0sTJM3
+         U+8FJA5eE4CiT7iKgtAo97snMHIgiwXS6oqbzNyDshL9KdyRvG5aeRE7mNGxCJR0TgdE
+         d5vhx6ivWOIig7zp68eoEY0fAmycoD2qImz9FT9ujdZxX9YqItXOikAcf9bnJflK9sTG
+         SrSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797087280; x=1797692080;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jhlRBlKXd9v+rjaIIGpZIvA6LrJtWV9FjElVCjPnPbs=;
+        b=Ngjcz6ITMsf18m7plKY4WwdUkjsBQQtZAOk6Be592heA1o1eqEObFkfoM/FSLgF7zO
+         fnOtcJcGw8jrBaSv0q9Xt1ClBUsM1Oe73jUK1pVEUTjRzdYkrfZ7QGvNTo9k8OvepSvx
+         MAoW51Co6HQEhtBErIkITiYOUdbwnS/+ThF4iIimmqa7QeGOovkk87qA/BjdpW13PFJ2
+         CZHYD5MAnfOU57LAQ3e3MUkBcqh/8Yyu2lDS0CrOjLNy47jjjwSTRSc+gPhSOeIqpdul
+         kg6fVyx0KOU3WBIe9+5lJw0z0zBULc8BSLO4YcJj6dixOiiRLpcawYjHJou+qcFQ64jO
+         4l8Q==
+X-Gm-Message-State: AB4q+uGDY4q6IfJgWa0TMhdcrftR+N9x7gQHQsI8JhoUko1x0pIeR92o
+	Qdq0KtsE+9q+nFYWNw1uC8hHKH78b7+dlrwBFbWgN9q23ASjrGgiV19FCKplUszOvGO5y/OzaSt
+	cbNCzlw==
+X-Gm-Gg: AZFdTZfJUziZ/bWYq9xBXMl03JPXp0Vin08UnaSTfC7lnhmYkRTEgSp+KRA9hdesvgi
+	rvPUSidN1BnlEwnhlJUOZolqogGlkthWaGkWJF9nKPvSqm8aebXyuZdC1sizYcPzW7lGlXptDKG
+	wQy7sDFUGgj4Y3JqdDxViX5s2HD+OnHJvO8McaOvRA9yE4VENlawfHViTTHcMVfn2VyS+bWAqgR
+	yAa4q/VnIAQzfHczNuuZRF7/9x8qaA8JA/WgUKY45tQfTo69eRLkNfjTuwEqcbK0fbmAVEf06s0
+	h5RK5rfPng2Ax8FcFg06h1jxSs4N5ZvXk9WcEQoEApi7fgV7XY5vi60ihtHqtLqnplwJho+P8mc
+	QibagTYNqu5+uFpmmoES4Cv29ZvulAQRdPAk8bTjirIsUtce6gk1/959meC9kcrBA9gAs83qjA/
+	x13fouRRCPCKncAcoO4rbmiNHlc4S9oBrTL903U+XtBhGEPIj8jJxUaO4vV+Luiik/oj67TaDW/
+	mMmXJDkCBBlYFM4ylJbF/MvTFxDfAE9dpCkMGLhQZKTxgec66n54gIoAu9cS6ZMMVIZr5OEav7o
+	7kEy5VWdayfVQIEycPeg1JuXj/ikA0knNF7X6ZI+tqXNMtAJyKJEIKuwsQti3Vaxh4f4tthBZpX
+	WSdsbyjjuQmad6Er6Inky2Xi1wSdOeY4GNUkCRJpaY59lJVnOqVmHJgA38F9WVeOOqd1v5DD2jM
+	TmqmgsmWZugV3cLj1A5NTtH5E8Wt2Qw0vNvWfCiGql9anChxzj7yTZoAGDHEEQV+WEQhQSBElj8
+	7qb0ZNmrhzm/6Bk10ZyGS9bfZWFSkpJU7UsXdVbDpSfF3DfjnDFRZ7zg+B68ExEwLf9eafbzKv7
+	vBJSA4SwdYW/6enR9t8tn4GruXPe0LmOlqB76Z3qmA==
+X-Received: by 2002:a17:907:9414:b0:c4d:18e2:e66c with SMTP id a640c23a62f3a-c55f396ebc0mr69276166b.18.1797087279856;
+        Sat, 12 Dec 2026 06:54:39 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513e7a.dip0.t-ipconnect.de. [217.81.62.122])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40d04b04fsm189184a12.13.2026.12.12.06.54.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 06:54:38 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: linux-hyperv@vger.kernel.org
+Cc: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Stephen Hemminger <stephen@networkplumber.org>,
+	Miaoqian Lin <linmq006@gmail.com>,
+	Juan Vazquez <juvazq@linux.microsoft.com>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] Drivers: hv: vmbus: channel setup error path fixes
+Date: Sat, 12 Dec 2026 15:54:35 +0100
+Message-ID: <cover.1797087109.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -64,196 +106,68 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+When vmbus_add_channel_work() fails to set up a channel, the error path
+can free the channel while a vmbus_onoffer_rescind() for the same relid
+still uses it, free it twice, or hit BUG_ON(!channel->rescind) in
+hv_process_channel_removal() through vmbus_device_release(). Each path
+needs an allocation failure in the setup (vmbus_device_create(),
+device_register(), kset_create_and_add(), kobject_add() or
+sysfs_create_group()) to be reached. I found them while reading the
+sub channel offer path for a netvsc fix.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Patch 1 leaves a failed channel to a rescind handler that has claimed
+it, for primary channels and sub channels. Patch 2 fixes the kobject
+and device lifetimes of a channel whose setup fails.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Erni's series "Hyper-V: VMBus and netvsc hot-remove fixes" [1] touches
+the same error path: its patch 1/9 makes the same
+vmbus_add_channel_kobj() change as patch 2 here, and its patch 2/9
+hands a failed sub channel to the rescind handler as patch 1 here does.
+It leaves out the primary channel, the paths where the channel's
+kobject was never initialized, and the vmbus_device_register() failure.
+The two series conflict in vmbus_add_channel_work() and
+vmbus_add_channel_kobj().
 
-- [High] The patch does not close the duplicate-completion use-after-free
-  that its commit message describes.
-- [Medium] The patch does not make an "early" completion safe, which the
-  commit message lists as a trigger.
+Tested on QEMU's VMBus host (KVM, -device vmbus-bridge -device
+hv-balloon, KASAN), with a test-only change that fails
+vmbus_device_create(), kset_create_and_add() or sysfs_create_group()
+for the balloon's primary channel at boot, optionally with a rescind of
+its relid queued while the error path sleeps. On hyperv-next the
+kset_create_and_add() and sysfs_create_group() cases hit the BUG_ON
+at channel_mgmt.c:453 and the vmbus_device_create() case warns about
+an uninitialized kobject and leaks the channel; v1 reports a
+slab-use-after-free in kobject_get() when the rescind comes in after
+either of the latter two failures. With
+this series all seven cases (including no failure) free the channel
+once and the rescind completes, 3 boots each.
 
---
+Changes in v2:
+- Patch 1 is new: Sashiko found that the error path frees a channel a
+  waiting rescind handler goes on to use.
+- Patch 2: the device holds a reference on its channel instead of v1's
+  clearing of hv_dev->channel, which vmbus_match() can still
+  dereference (Sashiko).
+- Rebased onto hyperv-next.
+- v1: https://lore.kernel.org/all/20261206230514.631151-1-julius@bairaktaris.de/
 
-hv_netvsc: fix dma_range use-after-free and SWIOTLB leak
+[1] https://lore.kernel.org/all/20261207060510.511998-1-ernis@linux.microsoft.com/
 
-This patch changes netvsc_dma_map() to build the dma_range array in a
-local variable. On dma_mapping_error() it unwinds the entries that were
-already mapped, and it only publishes packet->dma_range once every entry
-is mapped. It also changes netvsc_dma_unmap() to claim and clear
-packet->dma_range with xchg(), so that a duplicate or early RNDIS
-completion will not unmap and free the array twice.
+I used Claude (Anthropic) to help write these patches.
 
-> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-> index fc6548b16c91e..f90845472cd0d 100644
-> --- a/drivers/net/hyperv/netvsc.c
-> +++ b/drivers/net/hyperv/netvsc.c
-> @@ -1007,20 +1007,22 @@ static void netvsc_copy_to_send_buf(struct netvsc_device *net_device,
->  void netvsc_dma_unmap(struct hv_device *hv_dev,
->  		      struct hv_netvsc_packet *packet)
->  {
-> +	struct hv_dma_range *dma_range;
->  	int i;
->  
->  	if (!hv_is_isolation_supported())
->  		return;
->  
-> -	if (!packet->dma_range)
-> +	dma_range = xchg(&packet->dma_range, NULL);
-> +	if (!dma_range)
->  		return;
+Julius Bairaktaris (2):
+  Drivers: hv: vmbus: leave a failed channel to the rescind that claimed
+    it
+  Drivers: hv: vmbus: free a channel once when its sysfs setup fails
 
-[Severity: High]
-Does this close the duplicate completion use-after-free that the commit
-message describes? The xchg() protects the dma_range pointer. It only
-does so while the struct rndis_request that embeds the hv_netvsc_packet
-is still allocated.
+ drivers/hv/channel_mgmt.c | 73 +++++++++++++++++++++++++++------------
+ drivers/hv/hyperv_vmbus.h |  2 ++
+ drivers/hv/vmbus_drv.c    | 47 +++++++++++++++++--------
+ 3 files changed, 85 insertions(+), 37 deletions(-)
 
-rndis_filter_receive_response() looks up the request under
-dev->request_lock. It then drops the lock without unlinking or claiming
-the request:
 
-drivers/net/hyperv/rndis_filter.c:rndis_filter_receive_response() {
-    ...
-	spin_lock_irqsave(&dev->request_lock, flags);
-	list_for_each_entry(request, &dev->req_list, list_ent) {
-		...
-		if (request->request_msg.msg.init_req.req_id == *req_id) {
-			found = true;
-			break;
-		}
-	}
-	spin_unlock_irqrestore(&dev->request_lock, flags);
-
-	if (found) {
-		...
-			memcpy(&request->response_msg, resp, ...);
-		...
-		netvsc_dma_unmap(((struct net_device_context *)
-			netdev_priv(ndev))->device_ctx, &request->pkt);
-		complete(&request->wait_event);
-    ...
-}
-
-After the first completion, the waiter wakes up and calls
-put_rndis_request(), which does list_del() and then kfree(req). Examples
-of such waiters are __rndis_filter_set_packet_filter() and
-rndis_filter_query_device().
-
-If the host sends two responses with the same req_id, can the following
-happen?
-
-NAPI (CPU0)                          waiter (CPU1)
-rndis_filter_receive_response()
-  complete(&request->wait_event)
-                                     wait_for_completion() returns
-rndis_filter_receive_response()
-  finds request under request_lock
-  spin_unlock_irqrestore()
-                                     put_rndis_request()
-                                       list_del(&req->list_ent)
-                                       kfree(req)
-  memcpy(&request->response_msg, ...)
-  netvsc_dma_unmap(..., &request->pkt)
-    xchg(&packet->dma_range, NULL)
-  complete(&request->wait_event)
-
-If so, the memcpy() writes host data into the freed object, and the
-xchg() both reads and writes freed memory. If the slab object has been
-reused, the xchg() could return a garbage pointer that is then passed to
-dma_unmap_single() and kfree(). The last complete() would also run on a
-freed completion.
-
-The commit message names the root cause: rndis_filter_receive_response()
-does not unlink the request. That code is unchanged by this patch.
-
-Could the request be claimed inside the request_lock critical section
-instead, for example with list_del_init() or a completed flag checked
-under the lock? A duplicate response would then never find it, and the
-xchg() would no longer be needed.
-
-[ ... ]
-
-> @@ -1065,18 +1067,25 @@ static int netvsc_dma_map(struct hv_device *hv_dev,
->  		dma = dma_map_single(&hv_dev->device, src, len,
->  				     DMA_TO_DEVICE);
->  		if (dma_mapping_error(&hv_dev->device, dma)) {
-> -			kfree(packet->dma_range);
-> +			while (--i >= 0)
-> +				dma_unmap_single(&hv_dev->device,
-> +						 dma_range[i].dma,
-> +						 dma_range[i].mapping_size,
-> +						 DMA_TO_DEVICE);
-> +			kfree(dma_range);
->  			return -ENOMEM;
->  		}
->  
->  		/* pb[].offset and pb[].len are not changed during dma mapping
->  		 * and so not reassign.
->  		 */
-> -		packet->dma_range[i].dma = dma;
-> -		packet->dma_range[i].mapping_size = len;
-> +		dma_range[i].dma = dma;
-> +		dma_range[i].mapping_size = len;
->  		pb[i].pfn = dma >> HV_HYP_PAGE_SHIFT;
->  	}
->  
-> +	packet->dma_range = dma_range;
-> +
->  	return 0;
->  }
-
-[Severity: Medium]
-Is an early completion safe with this ordering? For RNDIS control
-requests, get_rndis_request() adds the request to dev->req_list before
-rndis_filter_send_request()->netvsc_send()->netvsc_send_pkt() maps it.
-The NAPI response path can therefore find the request at any point
-while it is being mapped.
-
-netvsc_send_pkt() clears the field with a plain store:
-
-	packet->dma_range = NULL;
-	if (packet->page_buf_cnt) {
-		...
-		ret = netvsc_dma_map(ndev_ctx->device_ctx, packet, pb);
-		...
-		ret = vmbus_sendpacket_mpb_desc(out_channel, ...);
-
-netvsc_dma_map() now publishes the array with another plain store at
-the end. Meanwhile netvsc_dma_unmap() uses xchg() from NAPI on another
-CPU.
-
-Suppose a response for the predictable req_id arrives before the
-publish. The xchg() returns NULL, the unmap is skipped, and complete()
-is called. The sender then publishes dma_range and wait_for_completion()
-returns immediately. put_rndis_request() then frees the request while
-pkt.dma_range is still set.
-
-netvsc_send_tx_complete() only calls netvsc_dma_unmap() when skb is
-non-NULL, so nothing else unmaps control packets. Does this leak the
-SWIOTLB slots and the hv_dma_range array?
-
-Now suppose the response arrives after the publish but before
-vmbus_sendpacket_mpb_desc(). NAPI unmaps and releases the bounce-buffer
-slots, and the sender then gives the host PFNs for slots that are
-already freed. Can another mapping reuse those slots at that point?
-
-Separately, one side accesses the field with xchg() and the other side
-uses plain stores, with no WRITE_ONCE() or smp_store_release(). Would
-KCSAN report this? Is anything stopping the compiler from reordering the
-dma_range[i] stores past the publish?
-
-Would it help to keep the request unreachable by the response path until
-it has been mapped and sent? Serializing the publish against the lookup
-under request_lock should also close this window.
-
+base-commit: 5195e9cbd13d14fc0ae29b4ae57399b690caa7fa
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208130836.3872274-1-pointerliu%40126.com
+2.53.0
+
