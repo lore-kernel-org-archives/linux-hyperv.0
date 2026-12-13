@@ -1,104 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797087540;
-	b=zEhnIrMcV5ltvkTnWCb/DWFZrnClZ6y8+PrWeIQlXtDQrqRhnhPIccm3d7/91HMH/N/d
-	 4WHqzBwoUQTYriEN+gK73SHxcnlQY07OOeHCqPmygh8YW11ioK4fTvIdPEjNUvKw9Xi8l
-	 NI51JCe6rCh3PeefVuilpOy5My2eKUTHdxOWVx1S/GMqYxHeH3fvhwN/dEZE6BBgovjyT
-	 gfLTDPHVtBepNW1FJEMRRbzp7hEf9TWZh2jiEeQJatJBvZpCR8Awl/Pqk/rQGZpMwb86x
-	 MdYAPiRn0dpedHXCG96c+yu4laIV4kWGNSKUUn4bw97dal+pIkLWlr9HzTBrY1BZqkw==
+	t=1797124263;
+	b=m8oS2A73hz26n1Ie7RxfMfCwZililqZXTEt+jxSWac38qTM+fTG96F3dtBbwws+ZyHp8
+	 rwdm0VqOu3DWLGQk2+Xtx5vfJYgG5UVMB6eBazBJnRPdTwcHlOW+jgMyw0uo2afXD4R/H
+	 TCkemKdt6w8MZ1p7E35T4pYtVfiKNDN8ip037O97EK72yNU4eSJsvOQTie06yMLYY5a8h
+	 qDL1VQKGWyjiih2eZLGmlrBovkEpAQfrRXPiWw4UmdJr62MCi/O+hjjkVwxAVp7k38w0Z
+	 3+IbavwTNBlCZOFI8aOHa2qeO10bj7/cPmX1tiy6t7hKiftvc6PxmFnrcNOPTI2xE2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797087540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GCC6y1XtcImGZuE+A7+RNiSD54m/tgQ7Tj2xcFV7KHw=;
-	b=rP930FyjEcdfibBWqPcigct4SUIsq2ssRnQjdM+jFiMxeMMACI/OnRsvGRaSkVhe2EuM
-	 Wom2zwaNshvaIXxpqfweXCZDPN4aP2//QYc3VH2vkrUAibW62vTB3NhdrRG9rXP0f2mHp
-	 76Ltrg55pXAwcyjZFEprRTg59h4a5oL9bsRAvtud+DyDMwSQQNH6z2SZU998Y/+jHLL2q
-	 Sc9uXmcpAWvuuhBv7RKXHMNpqcZHJExhFH6aQ53SQH03FhQwisRm9Y2LtbagX7YdZX0w7
-	 evA1uesvGcHyYox3NaM19zftngRR/AGv1aBxQkzUE8WmLwORnHyaQ/Adf4GgY1SDqbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797124263;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Rf+cl96esiy+k27W3BaTCuU+5saUUDAjz/Y38+RCYZA=;
+	b=M/+a8JQ5W4f4MQXcaGuIxAa3OVe/Xa3qUlfr6DiHK9DOrGaAOS38eD0yqhg7+RUuYHZZ
+	 mtIeL7mVDRH5jAPURmVTQPvQ0ruD8G/RKulUDhpVAVYwwDdEah88FJWCyq7VSJbZcBzmV
+	 ZqTfPsUPwVjw1as+GI2NL1Z4aVbzdpyutC6yAywbEqMIXBW+p5AlHRC7upKs+IEBguWI/
+	 xzWa/SNd5LpkxTnEu31XyrHHjOKE0sgRCks6BVuLdbW+p5B56r2cfzcwtnIZ1aDaTHc0Z
+	 oj0evvpPn8AJ/o4cgiNP3z/dXoZsZckYnIl9Ie7kZuWGgqlhQFVIC6TFn6V5vjk7gwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fe+YFp5K;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG8J3Q+L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A235606A325
-	for <linux-hyperv@vger.kernel.org>; Sat, 12 Dec 2026 14:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A235606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA8660A2604;
+	Sun, 13 Dec 2026 01:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fe+YFp5K
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ee895fc8so60187966b.0
-        for <linux-hyperv@vger.kernel.org>; Sat, 12 Dec 2026 06:59:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797087539; x=1797692339; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GCC6y1XtcImGZuE+A7+RNiSD54m/tgQ7Tj2xcFV7KHw=;
-        b=fe+YFp5KJVozmfX8kBarKBZMPkdCTx4VH5faaLaMAtqEpWIdurR6eh754KZJUxPcnF
-         FK7tLuyod1/ZTNPY/Eg0if+JSxT6chFw6HA002EIMofU4bX11iPkiI+CIXGbLJEa93hn
-         oX30WK7qLnUE4lrUfyJ89SnsZIXC1nzsn6VgnzOeTMlXczNA65u78+9MaYY1HSAe3mum
-         /L9W6PvuhuBmCMXXeL3iV+gLJNiepiIfqRfMHcKAWoabJUT9PpK3JxE7PALB9Ud1HpSw
-         1ZfZjN0oEJ5ipq7DtyUAJkuY3/dahqjs3e+ksK1xYLTPB377fz2pIlAjm416K3MEpenc
-         0uLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797087539; x=1797692339;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GCC6y1XtcImGZuE+A7+RNiSD54m/tgQ7Tj2xcFV7KHw=;
-        b=OMRFip0o+G1vpvagyEPELuKMoMIbFAdFLxbJhBmFcEPouVbIdjtLuRbGNW6+sp3e2N
-         Y4iFHJx2Je7hLDPdf39dtkq5RmN9rP3+7PxFm8DuyyeJoUkwFe27MoAI5cDEWXP6spcQ
-         5rfSd6XskLUNd68vrqilfP+VPQLBHPEEqr3Rp7gZj4f0yvXsjsWHMV/3i+ysZxJI/6bW
-         R3eDHV9mJe/d9PloYRqKdBsxbWG3xW6h+YWXdFk2Azn4+TPNn7D5rilK7wKgRGewfBWQ
-         7JUKmAYOmop05/RQ8PHiIXvdp5BemFPiFwfczwKk7F+KmLySwrht4ZXKVJlFQIf3fKRP
-         JL6g==
-X-Gm-Message-State: AB4q+uGRC2yMTfanxiCM2zCuGR2vCxiPF1RNy96RAPf64u0Cre352aH3
-	jL8upgefBmTkwumFirI/w6Vm3YTZvCLWkDG2cJdgxzfrcdphWa7YUd4CARSU3w42Cg==
-X-Gm-Gg: AZFdTZc9A6s1VHO5n85Ost/cKkyhEC9142c65kRiSqKCbsl19rMyNj09yfCSCpS27C7
-	JMJlWggxFW88t0gE8okADBViyIQNdYc90tK69AInh78vQGert/kXG1towRod0xnK10yIGDmUoC+
-	DxOiht+jVwH//Zn+3WajhTq+wc8IyW3U9GsqfyYc9EUmrBJIjyeU6VGKmp/0QBjdvjmtr+5eeRs
-	2s6TBuNJwbkkgTV3Kb4n+FXZN01yOwb22E0yn9tH7uyWK+SLNAPkupERDv1Dofq4+ntI/OZ93AQ
-	xXnZoOM7C4Gun4d4gzWQ0MzQx1qO3+D9P1Y9ZsJFL245t8cjLZ/S92WDdpRWNqdNd4QYw1A7+SX
-	oFbl1iB62JsWp+amQvUGlEfXAcp9YILz1p7ZrdleAioXlCjYdc+n6Kv7DqH83FmFv7Wxgs3loVV
-	C3XdSqTX4GeJqrfxIOkFQ4lwlyvFksxkMjXn73O7YX4LHa3XmlGasTMRfIjB6jjs+Gy1EvzVGyO
-	+wKOuftVuV2qDGJ9OyyJ6BIutCxMFhFNTPYqWmZ+4bGvkYxPuwnRYb9AxnIStaOOHMGgaktwbr9
-	EdTptuHn8+La+W5ri6linNYh4+clrqIPMtJZ654HDypBk05H4BgMdgaIKds9I5c4bE6o+G6eZSb
-	8XjyhPIXg92aoUE9X//QKQl8R6r0NOeO4IgzHYStpohUx3ZFPzazve5mQ5Fak/9kuYsosnXbhPI
-	72+jjeetMHw1D2b3zgKJDMoKNhhGIRiGofnOGBHg/x+kWXHulP+nvCSOOknMx8SuEVNhvfa9fgg
-	4mJDhS3S7e+4QqUOwHie6HvwH1SdIgk9Z2givqvd5SogVcYgaQ1QfzXwcdT9mWcIxi6KK9zxHYx
-	W/RsCUMeZsqo9wUGtTO/xlRuxZIENOWCjSNRXI82/g==
-X-Received: by 2002:a17:907:7285:b0:c55:a0c8:f8fa with SMTP id a640c23a62f3a-c55f39a641emr68958066b.44.1797087538802;
-        Sat, 12 Dec 2026 06:58:58 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513e7a.dip0.t-ipconnect.de. [217.81.62.122])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d06564c1sm201538766b.3.2026.12.12.06.58.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 06:58:58 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: namjain@linux.microsoft.com
-Cc: linux-hyperv@vger.kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	kys@microsoft.com,
-	stephen@networkplumber.org,
-	gregkh@linuxfoundation.org,
-	juvazq@linux.microsoft.com,
-	linmq006@gmail.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Drivers: hv: vmbus: free a channel once when its sysfs setup fails
-Date: Sat, 12 Dec 2026 15:58:56 +0100
-Message-ID: <20261212145856.462711-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <f47ff465-f923-4a20-b207-437bcf6740df@linux.microsoft.com>
-References: <20261206230514.631151-1-julius@bairaktaris.de> <f47ff465-f923-4a20-b207-437bcf6740df@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG8J3Q+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5577D1F0156B;
+	Sun, 13 Dec 2026 01:11:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797124263;
+	bh=Rf+cl96esiy+k27W3BaTCuU+5saUUDAjz/Y38+RCYZA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dG8J3Q+LC6MSs2zc+4ZxReyQdjy605klVCnJN42H8PSIy3nQPl5NHEXA95aNzjr9o
+	 tg+/Ia0jj/1O/TS8KkwOzqTcoBWFtSNzhQkSICwaIsP4WuYE1NqLT0fu1b8+2ghiwQ
+	 2X5y0Kh74hep3wF8WrAxdUkGpG+9DJpmBAgbvYZCn5NHMEVeuo8W+WskLHkE5soZ+f
+	 vm2oLPifqQue89T0kDiEvq2l7u2CCUFo6NcLcvBY/VVMArWI627ROo0WTi0FIuv7Nb
+	 J3zFsMhemEqWmXL6J5zCl5ixBbkjQ4pw3mqjVth7BaMS/33E9lEGI+IWtWYzvviQrT
+	 EqK+H+VHUGfuA==
+Subject: Re: [PATCH net v2] net: mana: use software GSO for skbs that the
+ hardware can't segment
+From: netdev-bot+sashiko@kernel.org
+To: hamza@kernel.org
+Cc: netdev@vger.kernel.org, haiyangz@microsoft.com, wei.liu@kernel.org,
+ decui@microsoft.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
+ kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
+ stephen@networkplumber.org, linux-hyperv@vger.kernel.org,
+ linux-rdma@vger.kernel.org, stable@vger.kernel.org,
+ netdev-bot+sashiko@kernel.org
+Date: Sun, 13 Dec 2026 01:11:01 +0000
+Message-ID: <179712426177.3136.15594188673367406776@kernel.org>
+In-Reply-To: <20261212010807.1539551-1-hamza@kernel.org>
+References: <20261212010807.1539551-1-hamza@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -108,26 +67,129 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On 12/7/2026 2:22 PM, Naman Jain wrote:
-> Sashiko's comments looks genuine to me. You may need to fix these in the
-> next version.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-They were. v2 hands a failed channel to a rescind handler that has
-claimed it, for primary and sub channels, and lets the device hold a
-reference on its channel instead of clearing hv_dev->channel.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-> Meanwhile, please look at this ongoing series as well,
-> which has some things common to what you are proposing.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Erni's 1/9 makes the same vmbus_add_channel_kobj() change as v2's patch
-2, and 2/9 covers the sub channel half of v2's patch 1. It leaves out
-the primary channel, the error paths where the channel's kobject was
-never initialized, and the vmbus_device_register() failure, which hits
-BUG_ON(!channel->rescind) in hv_process_channel_removal(). The cover
-letter says where the two conflict.
+- [Medium] The new MSS guard in mana_features_check()
+  (`skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu)`) only stops the…
 
-v2: https://lore.kernel.org/all/cover.1797087109.git.julius@bairaktaris.de/
+--
 
-Julius
+net: mana: use software GSO for skbs that the hardware can't segment
+
+This patch clears the GSO features in mana_features_check() when an skb's
+gso_size is above the MTU. For skbs that aren't IPv4/IPv6, or that carry a
+VLAN tag the device can't insert, it clears both the GSO and checksum
+offload features. It also builds mana_features_check() unconditionally and
+advertises a new GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION capability to the
+PF.
+
+Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> index 95bf153c3e1a8..4c61b89b258ad 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+
+[ ... ]
+
+> @@ -612,10 +612,29 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
+>  		 */
+>  		features &= ~NETIF_F_GSO_MASK;
+>  	}
+> -	return features;
+> -}
+>  #endif
+>  
+> +	/* The HW stops the SQ if the MSS is larger than its maximum payload
+> +	 * size. The MTU never exceeds that.
+> +	 */
+> +	if (skb_is_gso(skb) &&
+> +	    skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
+> +		features &= ~NETIF_F_GSO_MASK;
+
+[Severity: Medium]
+Does this check fully cover the 14-bit MSS truncation described in the
+commit message?
+
+The commit message says:
+
+    The MSS field is also only 14 bits wide, so a gso_size of 16384 is
+    sent as an MSS of 0.
+
+and:
+
+    The MTU never exceeds the hardware limit, so it works as the gso_size
+    limit
+
+The MTU ceiling, however, comes from a PF-reported value that is only
+checked against a lower bound. mana_query_device_cfg() accepts any
+resp.adapter_mtu that is at least ETH_MIN_MTU + ETH_HLEN:
+
+drivers/net/ethernet/microsoft/mana/mana_en.c:mana_query_device_cfg() {
+    ...
+		} else if (resp.adapter_mtu < ETH_MIN_MTU + ETH_HLEN) {
+			dev_err(dev, "Adapter MTU too small: %u\n",
+				resp.adapter_mtu);
+			return -EPROTO;
+		} else {
+			gc->adapter_mtu = resp.adapter_mtu;
+		}
+    ...
+}
+
+mana_probe_port() then sets the ceiling directly from that value, and so
+does mana_bpf.c:
+
+	ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
+
+On the xmit side, __mana_start_xmit() passes gso_size through without a
+mask:
+
+	pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
+
+mana_gd_post_work_request() then stores it in the 14-bit field of
+struct gdma_wqe:
+
+	header->client_data_unit = wqe_req->client_data_unit;
+
+	u32 client_data_unit	:14;
+
+Suppose the PF reports adapter_mtu >= 16398. The MTU can then be set to
+16384 or more. A GSO skb with a gso_size of 16384, 32768 or 49152 would
+pass this check and reach the hardware with an MSS of 0. Any other
+gso_size of 16384 or more would wrap to a small, wrong MSS.
+
+This needs the PF to report an L2 MTU above the 9K jumbo limit the commit
+message mentions, so it may not be reachable with current firmware.
+
+The comment on the new capability flag in include/net/mana/gdma.h also
+tells the PF:
+
+    Driver never posts an LSO WQE with an MSS of 0 or above the MTU
+
+Could gso_size also be bounded by the field width, for example by checking
+it against min(mtu, GENMASK(13, 0))? Clamping max_mtu at probe time would
+also work. Either way, the guarantee would no longer depend on the adapter_mtu
+value the firmware supplies.
+
+> +
+> +	/* __mana_start_xmit() can only offload checksums and segmentation
+> +	 * for IPv4 and IPv6 skbs. That rules out an skb with a tag that the
+> +	 * device can't insert, which validate_xmit_vlan() pushes into the
+> +	 * packet after this.
+> +	 */
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212010807.1539551-1-hamza%40kernel.org
