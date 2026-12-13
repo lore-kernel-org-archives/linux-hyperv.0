@@ -1,101 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179197;
-	b=NrmGvBwgtcmluqa+iW6VANP3K7WnEgAUas7XhA0hsNF2WkBe57u0ptHmjPi57W+hHieb
-	 LIrY/8I5Q+a4d+nv+b7dDOkUUygyOXVNhaNrfxdNAkOzR2GlwZGHt+ewrXCG3GTRGKTXu
-	 uV2QGBOJ+bvAIicEeYm+M5D3WzE478abMJZOAWtxcyiu3z/DnjPZgYvhd7qUc29mWICwt
-	 xOUntIVO8YztgUblpBVfd/s6pwIRpXhfwGV3QyjYVW8tmp1vbTwzCGxyiskO7WM4nwtul
-	 JCcyu4xteQaFhvLbZQiQFuw+YA+wHNv9zwRZkkyDqPeRKR7HH5X0Y75uva7nmCjS+yQ==
+	t=1797179251;
+	b=FpcAD9OzGY2iifelyjnhEWLOfClylUUEtvV5XsmNzytYvjrrXhIQn6vhVEDJEHt7yiAI
+	 rfIInpaXsUBp+8Asvmjh2MudiwqSGsWGphxC6QPZpayhRWfVNPJtQaHwhb+ZyUDHfb5yF
+	 PtitICPD30QvxkPL4MPUReeqaafP6KnfVJVEn5TG0f7gTkeB9wALZYsGNh04C2Qe731cg
+	 XTtBcQ0wPtqwxnipbK48Oa2slmAZc6wgTmN0QZhdXc+EjSVZrViG67DwnVPCbtr2ZIQXc
+	 qtuVxggOUc8E85/PbxGFbzZIobVFKUPrff6toftWQPrf+zpaUJ2wnLgfYvic1tzlfDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797179251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Pu9kcNlQ55o5/8brccg7+yaa5yfXnrwNO4BlEbjdvo8=;
-	b=R2lhT59VyRCTDePkq6+AIVE+3alezVopVFrCrT1ApCjKL4bp/ovVUfLLYSYZFg4kueLF
-	 z5LVRzI1o4xJHHXi6LFToUewFQtCm7rVpqZDfBHC4QOU1A1/T+KuYnCbhZz8d63rnPUmY
-	 ESluJDUPBEmWVn+/z7c6YCYtla3oLD+eyNQsQkPlNcqZ31RbXJrTjvQeOxomOLy/9iidN
-	 OATVT1cjX4slmJd4DubSiOVCLYVlbsRQgeHzg1adpznBxdaYY2DFV0wlXSAwjb36NgR6P
-	 OhrCgaeKJf5BQVGld6QKhMHEmkLPhJPcPLaoRhL+XtG7TOBZSFaAcgT7UBVUIW3m0gw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=gBZwA9B2iD6UgkTR24QcQo6IKuctjZA1c8pEQ2mstQc=;
+	b=QuTZR4RH8vaNcemxl/Z1Wm9UN6Bga753F+q/neks/pQD6KuNtIk6L9TY8yZGW16muhBW
+	 TCiu912TkHiWuTFTud/Zs2ApDYug/erwxsMZCCOCeRMf0V/2wsO8Yg8MBcrXp4SDhDExb
+	 yCdciWDrk9MwTxbBiyjwQJZwV/XE4YDZyxvizrGfGpfFvzxf4ZjgJSkj7W2iVzqDjzjRt
+	 FJZxwdWhx0/C/3tKYXBwRAt7wrLMzKJpQl2XcdaDKuJS1jxvwlBowzng3oYJJa68RcDXK
+	 jSy4YeuPfP5IVcVnEFfniIiVB3aZLcH9NnZRdLRVyNNGIfUbdSqNBFLijzwv7KlilCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bg7OX+Zj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mowJvEgE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC249606A327;
-	Sun, 13 Dec 2026 16:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205D5606A31D;
+	Sun, 13 Dec 2026 16:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bg7OX+Zj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABF5A1F01562;
-	Sun, 13 Dec 2026 16:26:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mowJvEgE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A541F01562;
+	Sun, 13 Dec 2026 16:27:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179197;
-	bh=Pu9kcNlQ55o5/8brccg7+yaa5yfXnrwNO4BlEbjdvo8=;
-	h=From:To:Cc:Subject:Date;
-	b=Bg7OX+ZjSVswHEbGWjiWN2qrnXmQjtifNCAvktWCditz7KYN5VvdhtY5vXE9KHN3g
-	 ZWOyg5BTTulRGIeSKSehlmW2M11QB7kxL2gA032ekEMFfMVkaezgHbd29QyeyBdGuQ
-	 39kw/xxnKyGEXSqxFalZLU0UDFxZxRnuOg29VxKQ6dKWzS3MmDb1/TMDn1hK8EzH68
-	 gpfAP/ujXpKyqrfMaxjB7/Nq30WiFN+QVeiljr+PborEBKxHv7jEnU3r5dxV3VjAyZ
-	 H19ZLQiMMGf+Q/ldKbzGURz0UzIF/YnFDx2rYtjf/wEYMrnnn0IruFEzgVRAPrr5hg
-	 iaXvADeKywrUQ==
+	s=k20260515; t=1797179250;
+	bh=gBZwA9B2iD6UgkTR24QcQo6IKuctjZA1c8pEQ2mstQc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mowJvEgE1j74n6RaWE6k5MqSfEm6k4iE5AJ3isXEhvgKNDHVKAwsLj8ypnnxSDXcr
+	 XhOwDs2tQNjsN4rXeel8Vh4EHYIL3dbPq9fc61ESbUUCeapuAVcaxG4KfKXBOl8Vea
+	 G6JwYQLwR8MtI3gBjcKLh+NSwNuyuJtw591Tl4MyjiMN/yN7VtkG6cKK7LEVgR5vA4
+	 oS4577iNuEFEX4DaII2qhMChyJVSmtAwTcvIb/szOO7ItbC4cDCf13BBqGKBxr038k
+	 7akiVdJXLvXFCH40teK4bOvIl0JKBKsdM7BlPxb7fVyjoao/YIJ7zabYWEPUAY5vZh
+	 iFGr1Bq7vmLsw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: =?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Allen Hubbe <allenbh@gmail.com>,
-	Alyssa Rosenzweig <alyssa@rosenzweig.io>,
-	Andy Gospodarek <andrew.gospodarek@broadcom.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Dexuan Cui <decui@microsoft.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Gustavo Pimentel <gustavo.pimentel@synopsys.com>,
 	Haiyang Zhang <haiyangz@microsoft.com>,
-	Honghui Zhang <honghui.zhang@mediatek.com>,
-	imx@lists.linux.dev,
-	Jake Oshins <jakeo@microsoft.com>,
-	Jingoo Han <jingoohan1@gmail.com>,
-	Jon Derrick <jonathan.derrick@intel.com>,
-	Jon Mason <jdmason@kudzu.us>,
-	Jonathan Derrick <jonathan.derrick@linux.dev>,
-	Keith Busch <kbusch@kernel.org>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	Koichiro Den <den@valinux.co.jp>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Mark Kettenis <kettenis@openbsd.org>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Minghuan Lian <minghuan.Lian@nxp.com>,
-	Mingkai Hu <mingkai.hu@nxp.com>,
-	Nirmal Patel <nirmal.patel@linux.intel.com>,
-	ntb@lists.linux.dev,
-	Rob Herring <robh@kernel.org>,
-	Roy Zang <roy.zang@nxp.com>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Somnath Kotur <somnath.kotur@broadcom.com>,
-	Sunil Muthuswamy <sunilmut@microsoft.com>,
-	Szymon Durawa <szymon.durawa@linux.intel.com>,
-	Van Tassell <Eric.VanTassell@amd.com>,
-	Wei Huang <wei.huang2@amd.com>,
 	Wei Liu <wei.liu@kernel.org>,
-	Ye Bin <yebin10@huawei.com>
-Subject: [PATCH v2 00/11] PCI: Fix IRQ domain, endpoint lifecycle, overflow, and teardown bugs
-Date: Sun, 13 Dec 2026 16:24:56 +0000
-Message-ID: <20261213162627.3282537-1-lee@kernel.org>
+	Dexuan Cui <decui@microsoft.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jake Oshins <jakeo@microsoft.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Sunil Muthuswamy <sunilmut@microsoft.com>,
+	linux-hyperv@vger.kernel.org,
+	linux-pci@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 05/11] PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on error
+Date: Sun, 13 Dec 2026 16:25:01 +0000
+Message-ID: <20261213162627.3282537-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261213162627.3282537-1-lee@kernel.org>
+References: <20261213162627.3282537-1-lee@kernel.org>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -105,114 +72,103 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+When hv_pci_vec_irq_gic_domain_alloc() fails on the first vector
+(i == 0), irq_domain_set_hwirq_and_chip() has not yet populated
+d->hwirq, so hv_pci_vec_irq_free() computes a negative bitmap offset
+(0 - HV_PCI_MSI_SPI_START) and writes out of bounds in
+bitmap_release_region().  Additionally, if irq_set_type() fails inside
+hv_pci_vec_irq_gic_domain_alloc(), the parent domain IRQ allocated for
+that vector is leaked.
 
-This series addresses eleven Critical and High severity reports across
-PCI core, host controller, and endpoint function drivers, rebased onto
-linux-next.  The fixes cover scratchpad bounds and BAR allocation
-overflow in pci-epf-vntb, cmd_handler ordering and unbind guards in
-pci-epf-ntb, hwirq teardown in pci-hyperv, unsigned index checks in
-PCI/TPH, OF phandle parsing in layerscape, MSI chained handler
-synchronisation in pcie-designware-host, MSI parent IRQ domain error
-unwind in pcie-apple, port IRQ teardown in pcie-mediatek, and MSI-X/SRCU
-teardown order in vmd.
+Pass hwirq explicitly to hv_pci_vec_irq_free(), skip
+irq_domain_free_irqs_parent() when nr_dom_irqs is zero, and free the
+parent IRQ if irq_set_type() fails.
+
+Fixes: d9932b469156 ("PCI: hv: Add arm64 Hyper-V vPCI support")
+Closes: https://sashiko.dev/#/bug/linux-e7b00021-4b71-4531-869b-f635766fca8a
+Cc: stable@vger.kernel.org
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Tested-by: Michael Kelley <mhklinux@outlook.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v1 => v2:
+ - Fold Reviewed-by and Tested-by from Michael Kelley
  - Rebase onto latest linux-next
- - Drop pcie-dw-rockchip patch (already fixed upstream in commit
-   cc744aa829fa ("PCI: rockchip-dw: Fix potential stale INTx handler on
-   probe failure"))
- - pci-epf-ntb (patch 3): remove redundant cancel_delayed_work_sync() in
-   epf_ntb_epc_cleanup_interface() and update stale kernel-doc on
-   epf_ntb_epc_init_interface()
- - PCI: hv (patch 5): fold Reviewed-by and Tested-by from Michael Kelley
- - pcie-apple (patch 9): store msi_domain in struct apple_pcie and call
-   irq_domain_remove() explicitly only on pci_host_common_init() failure
-   rather than via devm, keeping older Stable trees safe from unload UAF
 
-Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-Cc: Allen Hubbe <allenbh@gmail.com>
-Cc: Alyssa Rosenzweig <alyssa@rosenzweig.io>
-Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Dave Jiang <dave.jiang@intel.com>
-Cc: Dexuan Cui <decui@microsoft.com>
-Cc: Frank Li <Frank.Li@kernel.org>
-Cc: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>
-Cc: Honghui Zhang <honghui.zhang@mediatek.com>
-Cc: imx@lists.linux.dev
-Cc: Jake Oshins <jakeo@microsoft.com>
-Cc: Jingoo Han <jingoohan1@gmail.com>
-Cc: Jon Derrick <jonathan.derrick@intel.com>
-Cc: Jon Mason <jdmason@kudzu.us>
-Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
-Cc: Keith Busch <kbusch@kernel.org>
-Cc: Kishon Vijay Abraham I <kishon@kernel.org>
-Cc: Koichiro Den <den@valinux.co.jp>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-hyperv@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org
-Cc: linux-pci@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>
-Cc: Mark Kettenis <kettenis@openbsd.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Michael Kelley <mhklinux@outlook.com>
-Cc: Minghuan Lian <minghuan.Lian@nxp.com>
-Cc: Mingkai Hu <mingkai.hu@nxp.com>
-Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
-Cc: ntb@lists.linux.dev
-Cc: Rob Herring <robh@kernel.org>
-Cc: Roy Zang <roy.zang@nxp.com>
-Cc: Ryder Lee <ryder.lee@mediatek.com>
-Cc: Somnath Kotur <somnath.kotur@broadcom.com>
-Cc: Sunil Muthuswamy <sunilmut@microsoft.com>
-Cc: Szymon Durawa <szymon.durawa@linux.intel.com>
-Cc: Van Tassell <Eric.VanTassell@amd.com>
-Cc: Wei Huang <wei.huang2@amd.com>
-Cc: Wei Liu <wei.liu@kernel.org>
-Cc: Ye Bin <yebin10@huawei.com>
+ drivers/pci/controller/pci-hyperv.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-Lee Jones (11):
-  PCI: endpoint: pci-epf-vntb: Cache spad_offset in epf_ntb and
-    bounds-check scratchpad index
-  PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad
-    BAR allocation
-  PCI: endpoint: pci-epf-ntb: Order cmd_handler start and stop across
-    both EPC interfaces
-  PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or
-    duplicate unbinds
-  PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on
-    error
-  PCI/TPH: Use unsigned index in write_tag_to_st_table()
-  PCI: layerscape: Read populated phandle argument instead of
-    uninitialised stack slot
-  PCI: dwc: Synchronise in-flight MSI handlers after clearing chained
-    handlers
-  PCI: apple: Remove MSI parent IRQ domain on probe failure
-  PCI: mediatek: Tear down port IRQs and domains on probe failure
-  PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
-
- drivers/pci/controller/dwc/pci-layerscape.c   |  6 +--
- .../pci/controller/dwc/pcie-designware-host.c | 13 +++++-
- drivers/pci/controller/pci-hyperv.c           | 23 ++++++----
- drivers/pci/controller/pcie-apple.c           | 11 ++++-
- drivers/pci/controller/pcie-mediatek.c        | 41 ++++++++++++------
- drivers/pci/controller/vmd.c                  | 20 +++++++--
- drivers/pci/endpoint/functions/pci-epf-ntb.c  | 28 +++++++++---
- drivers/pci/endpoint/functions/pci-epf-vntb.c | 43 ++++++++++++-------
- drivers/pci/tph.c                             |  5 ++-
- 9 files changed, 136 insertions(+), 54 deletions(-)
-
+diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
+index f3567c81fcfb..e899dc1ba322 100644
+--- a/drivers/pci/controller/pci-hyperv.c
++++ b/drivers/pci/controller/pci-hyperv.c
+@@ -769,12 +769,13 @@ static unsigned int hv_msi_get_int_vector(struct irq_data *irqd)
+  */
+ static void hv_pci_vec_irq_free(struct irq_domain *domain,
+ 				unsigned int virq,
++				irq_hw_number_t hwirq,
+ 				unsigned int nr_bm_irqs,
+ 				unsigned int nr_dom_irqs)
+ {
+ 	struct hv_pci_chip_data *chip_data = domain->host_data;
+-	struct irq_data *d = irq_domain_get_irq_data(domain, virq);
+-	int first = d->hwirq - HV_PCI_MSI_SPI_START;
++	int first = hwirq - HV_PCI_MSI_SPI_START;
++	struct irq_data *d;
+ 	int i;
+ 
+ 	mutex_lock(&chip_data->map_lock);
+@@ -783,19 +784,21 @@ static void hv_pci_vec_irq_free(struct irq_domain *domain,
+ 			      get_count_order(nr_bm_irqs));
+ 	mutex_unlock(&chip_data->map_lock);
+ 	for (i = 0; i < nr_dom_irqs; i++) {
+-		if (i)
+-			d = irq_domain_get_irq_data(domain, virq + i);
++		d = irq_domain_get_irq_data(domain, virq + i);
+ 		irq_domain_reset_irq_data(d);
+ 	}
+ 
+-	irq_domain_free_irqs_parent(domain, virq, nr_dom_irqs);
++	if (nr_dom_irqs)
++		irq_domain_free_irqs_parent(domain, virq, nr_dom_irqs);
+ }
+ 
+ static void hv_pci_vec_irq_domain_free(struct irq_domain *domain,
+ 				       unsigned int virq,
+ 				       unsigned int nr_irqs)
+ {
+-	hv_pci_vec_irq_free(domain, virq, nr_irqs, nr_irqs);
++	struct irq_data *d = irq_domain_get_irq_data(domain, virq);
++
++	hv_pci_vec_irq_free(domain, virq, d->hwirq, nr_irqs, nr_irqs);
+ }
+ 
+ static int hv_pci_vec_alloc_device_irq(struct irq_domain *domain,
+@@ -851,7 +854,11 @@ static int hv_pci_vec_irq_gic_domain_alloc(struct irq_domain *domain,
+ 	 */
+ 	d = irq_domain_get_irq_data(domain->parent, virq);
+ 
+-	return d->chip->irq_set_type(d, IRQ_TYPE_EDGE_RISING);
++	ret = d->chip->irq_set_type(d, IRQ_TYPE_EDGE_RISING);
++	if (ret)
++		irq_domain_free_irqs_parent(domain, virq, 1);
++
++	return ret;
+ }
+ 
+ static int hv_pci_vec_irq_domain_alloc(struct irq_domain *domain,
+@@ -870,7 +877,7 @@ static int hv_pci_vec_irq_domain_alloc(struct irq_domain *domain,
+ 		ret = hv_pci_vec_irq_gic_domain_alloc(domain, virq + i,
+ 						      hwirq + i);
+ 		if (ret) {
+-			hv_pci_vec_irq_free(domain, virq, nr_irqs, i);
++			hv_pci_vec_irq_free(domain, virq, hwirq, nr_irqs, i);
+ 			return ret;
+ 		}
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
