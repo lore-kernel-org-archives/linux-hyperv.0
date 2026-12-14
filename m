@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289445;
-	b=Kq+VhdStkXlY8Ndg4WUI6IBMSvBjq2p1zLs3LKDKBNPY9wJOtPOsFSESKjALFR5H9kl8
-	 DRUFoMXK6X3Og9U7R0WZjiESyxqjDFcGO5uhXhAWnetfwYn9WUYbh+1pUs8B45jayBTYF
-	 PRGY4MhUKehW16QlcKW1ezbugOpnh2/VuFpGLc3OyHePQKNwuCZ4uk/wsUDHje7sVJ1+7
-	 j0Kyl9YvKOE9kg8BBHOZIEIK4POiBbiU5/PxK0vmxZ/vbvAHGMM4dBGkYUViOsb4etp0u
-	 UFQz/6xaSYHn6oQYeJjqzn8sLX5l0LyRdahlkvxFI8GMNPYovceUyGtegjdvxsGV+vQ==
+	t=1797289447;
+	b=GeBlsigXNZwulXt8xITbYxp9dnLDFeQmr/pT5If/dGpG53zv6HhHvvV97yS9VNr/6jMs
+	 J0aa16ykwif0wl7pyLvJl9KztSKhCUgk+5WTfNhMlI8oxcG49X8aSRCXGTt467/vXYqIc
+	 BP525ciXIGQKIKuzXvECCRcSN7Bw0F3l9aMOvHcfDo+Xm+AezLK5LMEm16Ie4EAmtwpgI
+	 qjkH5dKYX8YvR/itO7ZuyRQwAR8mRmSMwYJlm3nbTncmLgBRQOnT8MDCTDmHOH1OUO5PD
+	 zgK5PajhWtQAAfyAHA0L9L0eTs9fqZyr59543abv3iH0ox/xW8ytqeta25SJMMWje2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797289447;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-Spam-Status:X-Spam-Checker-Version;
-	bh=6HsIhmchY12ws0j1Nx97HfsgkPyC00dguWKsrezCMYI=;
-	b=GabJujBec7OYuX7G+eBKBOxaPmovaspV1SqKV9R5Qspps1NPfh2jgaBI7gsu5f3W5NA6
-	 5QfXiP8tBcKzFfp7chPgBXqdXOEdaplE2oJ6qifkTqVt1XcjwFjgY0tCyCZyQE6+dGv0B
-	 CbgIsb1DLJf5TC9fB+Syi8AwR2W/E9koC8R6S+zbKJ3GkTQXpmX/3eKoHch9ze9cd5IcS
-	 SxFuOm45eB4DzEGhonySddKqOGjwlQyjhdJwMOGejj8n2wFs+X6F7sRdSF2kmbNU5TjJs
-	 vEvcjhO2rW51PCdgnBqb3zfg9JlTYYDwfApupkbBjCeNWSp/rmZiREO9+frljyzC9kQ==
+	bh=Yj3rlzCvpNRo9ak4HWf6LHfnGsj+kvFQdxVp7Xh+sik=;
+	b=DUwlZQANTafhgKBHa4nj0vmbW/qoR7QfCH+8o8N5CVGgAIjzAG9aSo9ADCaDao2wDp3Z
+	 /pKpLM74fl4Tvp/RHcBUfMmGxNxB8bDlUCg0KgGn/1QrIrP6kqnbvnZPJfFM0XU9AIzae
+	 F2+pK50QmCuwQuwBUpdbTy21QAwPPpCkyRRUPjtW07zY9WjeI+HgYb7lxpT1cZpbuaxeE
+	 iOEekqkSgo5pVkaT6VaUehwPotaUvmrrDw0SjkYRXPsNMZYCS2pQpREPuYZG8zypvPRdB
+	 EIM8FB1jCmyVnigN+0BZZAKa7poUg5FmRcv5ckYNryxRtmKOGD3jP6iD4OcDsM8WS9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SetBC2N9;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZmlNoy+W;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 667FC606A329;
-	Mon, 14 Dec 2026 23:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667FC606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 78A28606A327;
+	Mon, 14 Dec 2026 23:04:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A28606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=SetBC2N9
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZmlNoy+W
 Received: from tdc1963028431.internal.cloudapp.net (unknown [4.206.51.9])
-	by linux.microsoft.com (Postfix) with ESMTPSA id EBC2B20B716C;
-	Mon, 14 Dec 2026 15:03:55 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com EBC2B20B716C
+	by linux.microsoft.com (Postfix) with ESMTPSA id 63DA820B7175;
+	Mon, 14 Dec 2026 15:03:59 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 63DA820B7175
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797289436;
-	bh=6HsIhmchY12ws0j1Nx97HfsgkPyC00dguWKsrezCMYI=;
+	s=default; t=1797289440;
+	bh=Yj3rlzCvpNRo9ak4HWf6LHfnGsj+kvFQdxVp7Xh+sik=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=SetBC2N9XC53XtgqOI0hjMMXvSejdjHDgdyp9seStCSuTohNwIE8f+vx7r2QffTlN
-	 tqlWEpY2wQ5+oBJ4glI1VYQvpqkyCyW4h55Er4I+XF73ksUV305Xc6WU1M6a2ZJKcQ
-	 XCSuVDA8t6qMhgPzZ8Za0n0iYShfD4a1rmbQvkkM=
+	b=ZmlNoy+W/QARWnb3xzp+/tUpMzvNbn+hXSNWmKFm/epNUJss6K3kXGKqCJKrl7RBR
+	 4PIdczH9gehs8i1Mk09SiOi6bkLfAtANunbAjZB6y79482+v4XFrkZZ17WDaxaa9vs
+	 wydFUU2uqy/3RsIAqRvgJoDjFdo7z85rNZOR2sk4=
 From: Kameron Carr <kameroncarr@linux.microsoft.com>
-Date: Mon, 14 Dec 2026 23:03:13 +0000
-Subject: [PATCH 1/2] arm64: hyperv: Use a single helper for all hypercalls
- in CCA Realms
+Date: Mon, 14 Dec 2026 23:03:14 +0000
+Subject: [PATCH 2/2] arm64: hyperv: Handle hypercall timeouts in CCA Realms
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -57,7 +56,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-hv-rsi-hypercall-timeout-v1-1-28251500a552@linux.microsoft.com>
+Message-Id: <20261214-hv-rsi-hypercall-timeout-v1-2-28251500a552@linux.microsoft.com>
 References: <20261214-hv-rsi-hypercall-timeout-v1-0-28251500a552@linux.microsoft.com>
 In-Reply-To: <20261214-hv-rsi-hypercall-timeout-v1-0-28251500a552@linux.microsoft.com>
 To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
@@ -68,99 +67,78 @@ To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
 Cc: linux-hyperv@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797289440; l=2813;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797289440; l=2203;
  i=kameroncarr@linux.microsoft.com; s=20260918; h=from:subject:message-id;
- bh=97phXP2xWIWkRIx9h2wdQnDFRZQs2wua4Brxt0FwYQY=;
- b=u5steN2KQUxgdb6PWLDkROO9ktlbClXFJge44brctZhVLZAzl+v801Bm3rWA24M6Yf+6aNc0u
- AicGwsA2aQaBrzmtup/8cF2ANDXTck1KfdDgvtclGxGdu7lSn0DqS0R
+ bh=JxjYY9XaHpBlrSTsZpRuwJSn49JnIccxVXmbQDieYvI=;
+ b=N0jxJe6Ieyzn05IlXzDCYQgGsoiRuuWDwxNXS6bEJ6hx9EOgKtK9IschTftehiBNrvlOyicgr
+ jfXQQ82E0CwC1x1iXYER0A/9OBSk/qnWbsca4r0b4YCO20L/UfBNIru
 X-Developer-Key: i=kameroncarr@linux.microsoft.com; a=ed25519;
  pk=koyQZrf1YWnqoNpw6BC3YdQv4sDWYNgQ+5NFCk56aQk=
 
-Consolidate all Hyper-V RSI hypercalls through a single helper function.
-This will allow the next patch to add timeout handling logic in a single
-place.
+Typically when a hypercall runs for too long, Hyper-V returns to the
+guest without advancing the guest's program counter. The guest
+re-executes the hypercall after handling any pending interrupts, and the
+hypercall continues where it left off.
 
-No functional change intended.
+This is not possible in CoCo VMs, where Hyper-V cannot control the
+guest's program counter. Hyper-V instead returns HV_STATUS_TIMEOUT, and
+the guest must reissue the hypercall. Currently, hv_rsi_host_call()
+returns the timeout to its caller as an error which could result in a
+BUG_ON(), etc.
 
+Make hv_rsi_host_call() implement the same timeout handling logic as TDX
+and SEV-SNP hypercalls. Interrupts must be disabled, because the caller
+is using the CPU's rsi_host_call structure.
+
+Suggested-by: Michael Kelley <mhklinux@outlook.com>
 Suggested-by: Mukesh R <mrathor@linux.microsoft.com>
 ---
- arch/arm64/hyperv/hv_core.c | 42 +++++++++++++++++++++++++++---------------
- 1 file changed, 27 insertions(+), 15 deletions(-)
+ arch/arm64/hyperv/hv_core.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
 diff --git a/arch/arm64/hyperv/hv_core.c b/arch/arm64/hyperv/hv_core.c
-index 2f6fc14..b8eff75 100644
+index b8eff75..f041a2f 100644
 --- a/arch/arm64/hyperv/hv_core.c
 +++ b/arch/arm64/hyperv/hv_core.c
-@@ -19,6 +19,28 @@
- #include <hyperv/hvhdk.h>
- #include <asm/mshyperv.h>
+@@ -29,16 +29,35 @@
+  * Must be called with interrupts disabled, so that @hostcall cannot be
+  * reused by an interrupt handler on this CPU.
+  *
++ * Hyper-V may return HV_STATUS_TIMEOUT, then the hypercall must be
++ * reissued.
++ *
+  * Return: the hypercall status
+  */
+ static u64 hv_rsi_host_call(struct rsi_host_call *hostcall)
+ {
++	u64 control = hostcall->gprs[1];
++	u64 status;
++
+ 	lockdep_assert_irqs_disabled();
  
-+/*
-+ * hv_rsi_host_call - Invoke a hypercall from a Realm using
-+ * RSI_HOST_CALL
-+ *
-+ * @hostcall: This CPU's entry in hv_hostcall_array, holding the
-+ * hypercall registers. Updated with the registers returned by Hyper-V.
-+ *
-+ * Must be called with interrupts disabled, so that @hostcall cannot be
-+ * reused by an interrupt handler on this CPU.
-+ *
-+ * Return: the hypercall status
-+ */
-+static u64 hv_rsi_host_call(struct rsi_host_call *hostcall)
-+{
-+	lockdep_assert_irqs_disabled();
+-	if (rsi_host_call(virt_to_phys(hostcall)) != RSI_SUCCESS)
+-		return HV_STATUS_INVALID_HYPERCALL_INPUT;
++	for (;;) {
++		if (rsi_host_call(virt_to_phys(hostcall)) != RSI_SUCCESS)
++			return HV_STATUS_INVALID_HYPERCALL_INPUT;
+ 
+-	return hostcall->gprs[0];
++		status = hostcall->gprs[0];
++		if (!hv_result_timeout(status))
++			return status;
 +
-+	if (rsi_host_call(virt_to_phys(hostcall)) != RSI_SUCCESS)
-+		return HV_STATUS_INVALID_HYPERCALL_INPUT;
++		if (hv_repcount(control)) {
++			control &= ~HV_HYPERCALL_REP_START_MASK;
++			control |= (u64)hv_repcomp(status) <<
++				   HV_HYPERCALL_REP_START_OFFSET;
++		}
 +
-+	return hostcall->gprs[0];
-+}
-+
++		hostcall->gprs[0] = HV_FUNC_ID;
++		hostcall->gprs[1] = control;
++	}
+ }
+ 
  /*
-  * hv_do_rsi_hypercall - Helper function to invoke a hypercall from a
-  * Realm world using the RSI interface.
-@@ -40,10 +62,7 @@ static u64 hv_do_rsi_hypercall(u64 control, u64 input1, u64 input2)
- 	hostcall->gprs[2] = input1;
- 	hostcall->gprs[3] = input2;
- 
--	if (rsi_host_call(virt_to_phys(hostcall)) == RSI_SUCCESS)
--		ret = hostcall->gprs[0];
--	else
--		ret = HV_STATUS_INVALID_HYPERCALL_INPUT;
-+	ret = hv_rsi_host_call(hostcall);
- 
- 	local_irq_restore(flags);
- 	return ret;
-@@ -134,10 +153,7 @@ void hv_set_vpreg(u32 msr, u64 value)
- 		hostcall->gprs[4] = msr;
- 		hostcall->gprs[6] = value;
- 
--		if (rsi_host_call(virt_to_phys(hostcall)) == RSI_SUCCESS)
--			status = hostcall->gprs[0];
--		else
--			status = HV_STATUS_INVALID_HYPERCALL_INPUT;
-+		status = hv_rsi_host_call(hostcall);
- 		local_irq_restore(flags);
- 	} else {
- 		arm_smccc_1_1_hvc(HV_FUNC_ID,
-@@ -186,13 +202,9 @@ void hv_get_vpreg_128(u32 msr, struct hv_get_vp_registers_output *result)
- 		hostcall->gprs[3] = HV_VP_INDEX_SELF;
- 		hostcall->gprs[4] = msr;
- 
--		if (rsi_host_call(virt_to_phys(hostcall)) == RSI_SUCCESS) {
--			status = hostcall->gprs[0];
--			result->as64.low = hostcall->gprs[6];
--			result->as64.high = hostcall->gprs[7];
--		} else {
--			status = HV_STATUS_INVALID_HYPERCALL_INPUT;
--		}
-+		status = hv_rsi_host_call(hostcall);
-+		result->as64.low = hostcall->gprs[6];
-+		result->as64.high = hostcall->gprs[7];
- 		local_irq_restore(flags);
- 	} else {
- 		args.a0 = HV_FUNC_ID;
 
 -- 
 2.45.4
