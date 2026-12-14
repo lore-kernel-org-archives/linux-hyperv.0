@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268718;
-	b=MpkzY42AV5HuzujyV9BpG0MVvB8nMZ0Wu3/XKn9O9R1P0YKDergRZiGwLpZstf3sdxZy
-	 QJOMoqP2XHrv14rdQQTZWbM/A7X1xHIUGmecQ09cOfE05Rgtw+9F34MxM4mBv+9E/5AM0
-	 hbvXQhkR4kU9bhrVVAvyyWVQgdvN4cEAIfMHhXB5oSDLw3Q6czXqj3OzKvonjvNpjAJyG
-	 2yr621nsH3az821N1kY8D1r1zfDd8WrxhxzY8ztU0box6Uzul9AiISiubrFReZ0M0WMiN
-	 djScWl6w7+BbZ3HcXzKjpGt560jWHcYB03+f9vPAZCM4mrP05OH6MZqSnSLfJh7iYug==
+	t=1797270055;
+	b=07ooyzppSVhzhObYhJxzTbTjEpWgpmNSCb/161o5xjpEC6mWMwqYKOqo+6WYpIgUFHTv
+	 fTTLhNp7TmAI21h4FJEAmRhDctv6BrH1NVWAQQ7dg7h1nVh/dHeJNRdPPEEKZw4SlfAVk
+	 FOgA2jzIclZo8Jp7y7hTBJKYJz1vWfHW10yhAtqCIZQ8jr8DMfNjUYGfj9r1mplayxfV4
+	 wbBJ0hTw5LmTHGnlQOW/zN9pKK5dF0ADR+VRdAGToumwxm2MTRLosynA8m3gqKlPqV1cu
+	 wgRpC9Q5QnteYLwb4kLeLC2WOWW1dF/Dsr4qHfxXsvuWvw4Ur9YqRb/NLDGQHF3/H1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268718;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=piIQHco/72FL/3WIuW0/feMe5S+orQE6oBD440cLErM=;
-	b=lVpURLfMfh9uROZmE/wgeUS8J0wYn42HgX6UALoXu0izJm5SQhFxJlTHwEoLDhsQuLG9
-	 XlSKpgq3q/7h2fpkh177NzgRJL4wIWwItX4j1//2smeFPNZzuxYHZPomr55tlgQ172tFR
-	 cmGzNUtYUxCtGw97MsNJ1LES4EnwzNtihwwA31ae+S+qIX1wSRiLH2evXLrbXChqViQYZ
-	 WAQR4Z3FtNH30zVs3yaJ//4NklkP7pXnjZohI7jwZV5MUSjHqVxahv+D29+CaTHA7WKE9
-	 xBJGEespWEJwJOt1/jh5IkFdBPBUpk+KOb/2dLT9gASDOVtBR1bAs592sP2i7Er6ECQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270055;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=k23OtExMvXjDQCpfFhf6uo7lyl3JVKvWi4yD+3qYE1s=;
+	b=vEXMJVeeAgea3SYUSj1qBOldWUL1TbCNqEALMpuPacsBUPFjIJ/ZBwZmiS1NG/p7kEfh
+	 ETfyfFJnaQeu6lL+EWI3FD5u3lOdCRIPh6IRJPfvOusTUbD4rl8/epwVmAggBg4OUyet7
+	 tyo5FUD8/xrUrTz2MrZQrmrJl6Dq4hGEDaw+EfP0a5g+SjVe7aY5J0CdQP/TwdinGqYTW
+	 xW2fVUXuvGAwmQ4UPI6tNNGrOT9ju0/txKmnuii1+sywpMiRaBYLHHh6ya3OxT4t380wy
+	 6gEs0t7f+2LACGIqiPJtndWr2Bs+r8z+9Bk9NVn3kspsLYyHJ08Wo/c0I4UsaU/wtsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Y43ntomO;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0DDEE606A31D;
-	Mon, 14 Dec 2026 17:18:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DDEE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ET60ipDX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A71606A31D;
+	Mon, 14 Dec 2026 17:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Y43ntomO
-Received: from localhost (unknown [167.220.232.102])
-	by linux.microsoft.com (Postfix) with ESMTPSA id C45CF20B7168;
-	Mon, 14 Dec 2026 09:18:30 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com C45CF20B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797268711;
-	bh=piIQHco/72FL/3WIuW0/feMe5S+orQE6oBD440cLErM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Y43ntomOsaNYOO+7+S1AdH0h5roubRDz4KprRHfiaxe7Eb48esJZ2NEql1GTknwd0
-	 Q4CI+Rj2ORcEt8C+O/R7G5f+Jy4dzp5MNcZ3J6dl6WTycW+QRzG37tcZdlcCxIb1ps
-	 2P9IJhWQD1VdV6vfbPZ8UCOhF4pGRoO+X1ER2ifQ=
-Date: Tue, 15 Dec 2026 01:18:34 +0800
-From: Yu Zhang <zhangyu1@linux.microsoft.com>
-To: Mukesh R <mrathor@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arch@vger.kernel.org, jgg@nvidia.com, 
-	jacob.pan@linux.microsoft.com, haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
-	tglx@kernel.org, mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, 
-	x86@kernel.org, hpa@zytor.com, joro@8bytes.org, will@kernel.org, 
-	robin.murphy@arm.com, arnd@arndb.de
-Subject: Re: [PATCH V5 5/5] x86/hyperv: Implement root partition IOMMU kernel
- only driver
-Message-ID: <awo7im5i36tpiykbpwupsiabn4zxlilu4sm2zjysyklyzzxn6a@ii6p7dluonyq>
-References: <20261211014556.972667-1-mrathor@linux.microsoft.com>
- <20261211014556.972667-6-mrathor@linux.microsoft.com>
- <h3sn6752hs7sszg4g25e3k2iwnrlkxslzjp7v4irshbx3xin3r@rx5eillllrtr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ET60ipDX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEFE1F00936;
+	Mon, 14 Dec 2026 17:40:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797270055;
+	bh=k23OtExMvXjDQCpfFhf6uo7lyl3JVKvWi4yD+3qYE1s=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ET60ipDXdeXwKG2AkpY8+cvv4b7squMKIw87T15TTXviNpe7BxlHaNhT8t+ECak25
+	 fWJH5kfIoWbFkmHgPwE2gAgP4xwDcebVdSym427x4DYug6FHZa5ZyREd86siECFFOD
+	 eohL+/AJCCTVgY3WHkh9Xey8OOE1YLwyo2a5jYPi4W+2qhsZDT+PZq4TfRCYjbSgOV
+	 OriukwA/Z/WmqlThW7mEvYJ3+KkthjT2uPCx25DSjBPkCQpWqYDDH8/aomEOKUcs0c
+	 Rl91BOQB8EIDDPVvIcCUH7Lo5KNW5nBzalMfuABxhiuXABoHtCghFosEW8t4fO81bz
+	 EDQq/XtiSPsfg==
+From: Hamza Mahfooz <hamza@kernel.org>
+To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Dexuan Cui <decui@microsoft.com>, Naman Jain <namjain@linux.microsoft.com>
+Cc: Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, linux-hyperv@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261210083725.430000-1-namjain@linux.microsoft.com>
+References: <20261210083725.430000-1-namjain@linux.microsoft.com>
+Subject: Re: [PATCH] mshv_vtl: Recheck pending work with interrupts
+ disabled
+Message-Id: <179727005486.891772.17538047665878716288.b4-ty@b4>
+Date: Mon, 14 Dec 2026 12:40:54 -0500
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -65,70 +61,27 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <h3sn6752hs7sszg4g25e3k2iwnrlkxslzjp7v4irshbx3xin3r@rx5eillllrtr>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Tue, Dec 15, 2026 at 12:18:46AM +0800, Yu Zhang wrote:
-> On Thu, Dec 10, 2026 at 05:45:56PM -0800, Mukesh R wrote:
-> > Add a new file to implement a kernel only virtual IOMMU that works
-> > on Microsoft Hyper-V hypervisor (aka MSHV) in privileged VMs aka
-> > root VMs. The hypervisor claims the IOMMU upon boot, and this driver
-> > communicates with it for creating and deleting paging domains, attaching
-> > of devices, mapping and unmapping of pages, etc. During boot, hypervisor
-> > automatically creates identity and blocked domains, so there is no need
-> > to do hypercalls to create them. This is a kernel only driver and only
-> > supported on baremetal root (and not L1VH root) without any guest passthru
+On Thu, 10 Dec 2026 08:37:25 +0000, Naman Jain wrote:
+> mshv_vtl_ioctl_return_to_lower_vtl() checks for pending work with
+> __xfer_to_guest_mode_work_pending() before disabling interrupts, and
+> does not check again afterwards. A signal or reschedule IPI that
+> arrives between that check and local_irq_save() is missed, and the CPU
+> switches to VTL0 with the work still pending. The work is not handled
+> until the next return to VTL2, which can delay signal delivery and
+> rescheduling.
 > 
-> Nit: "baremetal root" sounds a bit contradictory since the root partition
-> still runs on top of Hyper-V. Could we just use "root partition (and not
-> L1VH)"?
-> 
-> > support. Support for guest device passthru will be added incrementally.
-> > 
-> > Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-> > Reviewed-by: Jacob Pan <jacob.pan@linux.microsoft.com>
-> > ---
-> >  arch/x86/kernel/pci-dma.c            |   2 +
-> >  drivers/iommu/hyperv/Kconfig         |  13 +
-> >  drivers/iommu/hyperv/Makefile        |   1 +
-> >  drivers/iommu/hyperv/hv-iommu-root.c | 620 +++++++++++++++++++++++++++
-> >  include/asm-generic/mshyperv.h       |   3 +
-> >  include/linux/hyperv.h               |   6 +
-> >  6 files changed, 645 insertions(+)
-> >  create mode 100644 drivers/iommu/hyperv/hv-iommu-root.c
-> > 
-> > diff --git a/arch/x86/kernel/pci-dma.c b/arch/x86/kernel/pci-dma.c
-> > index 75cf8f6ae8cd..560d8a4f6e1d 100644
-> > --- a/arch/x86/kernel/pci-dma.c
-> > +++ b/arch/x86/kernel/pci-dma.c
-> > @@ -8,6 +8,7 @@
-> >  #include <linux/gfp.h>
-> >  #include <linux/pci.h>
-> >  #include <linux/amd-iommu.h>
-> > +#include <linux/hyperv.h>
-> >  
-> >  #include <asm/proto.h>
-> >  #include <asm/dma.h>
-> > @@ -103,6 +104,7 @@ void __init pci_iommu_alloc(void)
-> >  	gart_iommu_hole_init();
-> >  	amd_iommu_detect();
-> >  	detect_intel_iommu();
-> > +	hv_root_iommu_detect();
-> >  	swiotlb_init(x86_swiotlb_enable, x86_swiotlb_flags);
-> >  }
-> 
-> IIUC, on Intel platforms, even if "intel_iommu=off" is used,
-> detect_intel_iommu() eventually will read the intercepted DRHD
-> register in dmar_validate_one_drhd(), which returns all 0xFFs
-> in the root partition). So "intel_iommu = off" does not really
-> matter.
-> 
-> And for AMD platforms, amd_iommu_detect() only checks the ACPI
-> IVRS table without probing its registers, so  "amd_iommu=off"
-> may be useful - but still not kinda annoying.
+> [...]
 
-Sorry for the typo. I meant still kinda annoying. :( 
+Applied to hyperv/linux.git (hyperv-fixes), thanks!
 
-B.R.
-Yu
+[1/1] mshv_vtl: Recheck pending work with interrupts disabled
+      https://git.kernel.org/hyperv/linux/c/68d04e92670e
+
+Best regards,
+-- 
+Hamza Mahfooz <hamza@kernel.org>
+
