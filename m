@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270055;
-	b=07ooyzppSVhzhObYhJxzTbTjEpWgpmNSCb/161o5xjpEC6mWMwqYKOqo+6WYpIgUFHTv
-	 fTTLhNp7TmAI21h4FJEAmRhDctv6BrH1NVWAQQ7dg7h1nVh/dHeJNRdPPEEKZw4SlfAVk
-	 FOgA2jzIclZo8Jp7y7hTBJKYJz1vWfHW10yhAtqCIZQ8jr8DMfNjUYGfj9r1mplayxfV4
-	 wbBJ0hTw5LmTHGnlQOW/zN9pKK5dF0ADR+VRdAGToumwxm2MTRLosynA8m3gqKlPqV1cu
-	 wgRpC9Q5QnteYLwb4kLeLC2WOWW1dF/Dsr4qHfxXsvuWvw4Ur9YqRb/NLDGQHF3/H1Q==
+	t=1797272303;
+	b=3Mk8jjt/vkHEIQ80+yCh0bRrfGPknakW9VoAfcA4wETU7KN0tA8vrdgIdf/tzZuWhsCc
+	 bAwY3XdnFBSQogr8Iry/HfpBbdeaSR0iZwR2EDgnIQnG308PvChqEpVHCeXGW5TzcUAH8
+	 Yv8rSY1k/bAbV4fRoI+mR2Cs+MfBfUBev3lR14jSNRfIMRb5JdpPkWAUFEZfLwjQ6yJxo
+	 JVaOIp5NKZgh5HEZjrTHVdJ6aKG8i9bjerjSrzfCwSua7KMH0i8GA2kqykOuxn1lSGMwy
+	 z4V9bgXSRXKJqxYmAzI+FIEQHa9KJLUslVswTtFinkm+KYg7XLHIqxA+GuUwoO1SPSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272303;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=k23OtExMvXjDQCpfFhf6uo7lyl3JVKvWi4yD+3qYE1s=;
-	b=vEXMJVeeAgea3SYUSj1qBOldWUL1TbCNqEALMpuPacsBUPFjIJ/ZBwZmiS1NG/p7kEfh
-	 ETfyfFJnaQeu6lL+EWI3FD5u3lOdCRIPh6IRJPfvOusTUbD4rl8/epwVmAggBg4OUyet7
-	 tyo5FUD8/xrUrTz2MrZQrmrJl6Dq4hGEDaw+EfP0a5g+SjVe7aY5J0CdQP/TwdinGqYTW
-	 xW2fVUXuvGAwmQ4UPI6tNNGrOT9ju0/txKmnuii1+sywpMiRaBYLHHh6ya3OxT4t380wy
-	 6gEs0t7f+2LACGIqiPJtndWr2Bs+r8z+9Bk9NVn3kspsLYyHJ08Wo/c0I4UsaU/wtsw==
+	bh=5idVf7xKU1vrXoXI7QZTIfIEhC16Z6GQYqgfpdGGt28=;
+	b=iUXORhBL5eQrSW0kv/hy+IE77UqSCClLDVdAB4uhzOPvkva5KwwW273V5lOMqjboMw0o
+	 bt+gfLFdkLcihD1skWPTiIxsZlyPPdVBZ2S1BI6waF7PkfPGzW4MiwBFnLEVxX5BK3Gmj
+	 5M13zcHezDdl6Zn28IDulBluXi3nrxdMQGMXYRcKz/xs5afXM6+LZCgPYNAiW8Owezp1s
+	 XhhImH5+Bis87pviO/BpT/+i7r2dhdYS8EoGgrb52slTinSESbSE2Gx5pD6CyUnzi6Ef8
+	 YZrkGtcy4wjTj+HPLqT6m87s+krs/blfWBTLqoibN+NTjk52nx4LP8cGXW10p2udcPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ET60ipDX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DKtx/4fR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A71606A31D;
-	Mon, 14 Dec 2026 17:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D1D606A31D
+	for <linux-hyperv@vger.kernel.org>; Mon, 14 Dec 2026 18:18:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ET60ipDX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEFE1F00936;
-	Mon, 14 Dec 2026 17:40:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DKtx/4fR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084891F01569;
+	Mon, 14 Dec 2026 18:18:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797270055;
-	bh=k23OtExMvXjDQCpfFhf6uo7lyl3JVKvWi4yD+3qYE1s=;
+	s=k20260515; t=1797272303;
+	bh=5idVf7xKU1vrXoXI7QZTIfIEhC16Z6GQYqgfpdGGt28=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ET60ipDXdeXwKG2AkpY8+cvv4b7squMKIw87T15TTXviNpe7BxlHaNhT8t+ECak25
-	 fWJH5kfIoWbFkmHgPwE2gAgP4xwDcebVdSym427x4DYug6FHZa5ZyREd86siECFFOD
-	 eohL+/AJCCTVgY3WHkh9Xey8OOE1YLwyo2a5jYPi4W+2qhsZDT+PZq4TfRCYjbSgOV
-	 OriukwA/Z/WmqlThW7mEvYJ3+KkthjT2uPCx25DSjBPkCQpWqYDDH8/aomEOKUcs0c
-	 Rl91BOQB8EIDDPVvIcCUH7Lo5KNW5nBzalMfuABxhiuXABoHtCghFosEW8t4fO81bz
-	 EDQq/XtiSPsfg==
+	b=DKtx/4fRd4F39Tku74tXm+lAM2YlADWi9YfKRrW7VKkiL7AEybiLe3cviom6rYvsn
+	 n/EbeZUlMx0DgpMIqh2DWv9qhnO/2FQufT3PNq+LUUzW/8Y8kn5ibMjiE7x2GpP4Wn
+	 iSw2pMcU/H5siSEr5MHBN+WC9mYWeCeaxr9MzxWF+gCJFxPq0ZiyMswhfdZ6nR2GUC
+	 zKrukvPeJLe392tXrZyoxCo2cjGYIHBY6b8O1va2GEgWwHsmpkv4Rivk9AEfEtZQ42
+	 j3zXf5BqBuG+cMGjyczIjM0IWeci89ZZtJDzq767CMogk9XQcyHXltsvpwz9l3Y4+o
+	 ySnBv0gC9Q2qA==
 From: Hamza Mahfooz <hamza@kernel.org>
-To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Dexuan Cui <decui@microsoft.com>, Naman Jain <namjain@linux.microsoft.com>
-Cc: Saurabh Sengar <ssengar@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, linux-hyperv@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261210083725.430000-1-namjain@linux.microsoft.com>
-References: <20261210083725.430000-1-namjain@linux.microsoft.com>
-Subject: Re: [PATCH] mshv_vtl: Recheck pending work with interrupts
- disabled
-Message-Id: <179727005486.891772.17538047665878716288.b4-ty@b4>
-Date: Mon, 14 Dec 2026 12:40:54 -0500
+To: linux-hyperv@vger.kernel.org, Hamza Mahfooz <hamza@kernel.org>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Dexuan Cui <decui@microsoft.com>, Michael Kelley <mhklinux@outlook.com>, 
+ Muminul Islam <muislam@microsoft.com>, 
+ Anatol Belski <anbelski@linux.microsoft.com>, 
+ Will Wright <wwright@microsoft.com>, Chris Oo <cho@microsoft.com>
+In-Reply-To: <20261202221340.334560-1-hamza@kernel.org>
+References: <20261202221340.334560-1-hamza@kernel.org>
+Subject: Re: [PATCH] mshv: add ioctl to get hypervisor system properties
+Message-Id: <179727230293.979864.3164666819462915922.b4-ty@b4>
+Date: Mon, 14 Dec 2026 13:18:22 -0500
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -65,21 +65,22 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
-On Thu, 10 Dec 2026 08:37:25 +0000, Naman Jain wrote:
-> mshv_vtl_ioctl_return_to_lower_vtl() checks for pending work with
-> __xfer_to_guest_mode_work_pending() before disabling interrupts, and
-> does not check again afterwards. A signal or reschedule IPI that
-> arrives between that check and local_irq_save() is missed, and the CPU
-> switches to VTL0 with the work still pending. The work is not handled
-> until the next return to VTL2, which can delay signal delivery and
-> rescheduling.
+On Wed, 02 Dec 2026 17:13:40 -0500, Hamza Mahfooz wrote:
+> VMMs need to know about some of the host capabilities before deciding
+> how to configure their guests. For instance, before creating SEV-SNP
+> isolated partitions, a VMM has to know whether the hypervisor supports
+> them, which the hypervisor reports through the SNP status dynamic
+> processor feature system property. However, there is currently no way
+> for userspace to get hypervisor system properties. So, VMMs have to
+> have to resort to probing (e.g. by trying to create an SEV-SNP
+> partition).
 > 
 > [...]
 
-Applied to hyperv/linux.git (hyperv-fixes), thanks!
+Applied to hyperv/linux.git (hyperv-next), thanks!
 
-[1/1] mshv_vtl: Recheck pending work with interrupts disabled
-      https://git.kernel.org/hyperv/linux/c/68d04e92670e
+[1/1] mshv: add ioctl to get hypervisor system properties
+      https://git.kernel.org/hyperv/linux/c/5195e9cbd13d
 
 Best regards,
 -- 
