@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289697;
-	b=yTe5fwtUNhttPN3PkEw/6LVkJ0mV5Nr2cRdp9o2hunTmPkEi78sphtWrBe3yG4Hce64c
-	 xhCMO6CwfkRgoZqwVeR20drtBT7R/CBK/liR6J96Ud+bV9hfhsikdYQbKPPIfDW60a98+
-	 UH0MGFnkVky7xLiIMF0ObmEpZ3eEPw99Mv5LffjMnjmZyaAUEZkpHQz5vXilZFQppSLvK
-	 YAOEIA1/DXIGEJ/o/Tl+YGi7zuGrg9HvXIhsaBeTJZEegurmgwku9/HOoBSrTXWfD18cE
-	 up8PTZujg8fTuwvA0LwiKlJ29QsgRwqrdItc8CXwYD/SDek6Wb5zmCAfa4FfU0aEpiA==
+	t=1797290023;
+	b=4bzEFIBXu762fFtKooi4sDYid6ranXsgxE4r2lr0JlgPp3JCOu4NPmbU9jaF8EYnyG+s
+	 HalXW8OZgmck5HpAXvjWsRADcFqS90eRVbRDEKG2OsSNXY7YzkH8drmG4njYIwHU4DHCW
+	 WAux0P3+IrqcJMCbjPuAWcOnq2fZC6L3eUP9JmvVwaO7poCX6dab7gV3tWf9rAgr1lDDF
+	 88LtloUdtbGDG0PYrXmD0u3OyeXEd0AYsspNmwc5QIAtEFseyDTOh6qZTCDa5EMaAI9d0
+	 pcGicklvHii21JCFf70iyZm3hOpNmmB4uH21MXLdl5Gv+FRoel0RSu0LNbIeKnpserg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289697;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ahxinjF+rdAmVE3SqVxhZCfXa4jSCsc4NmnFfwwC/dc=;
-	b=Y/jrcY1NeCzhbk+vxMi/AIdyJhxhz7n9vRHrtIBGlW6NDR0oZqjXcaV+/xLjeJyQU2rc
-	 ATSRqxrxFv2x1XoJqsd5pRMP4S38MBTdnho9pGvI2UJXcsBIWo/2n6b+L2RmF2rGMrxSp
-	 EDcMN286Oms+qmgtaFwQd55jEbaZVmNYjjXeh5wPRwuJ+TVFespD3IqbKLsmW0N2EP/KP
-	 mL3ntwBzJJMmFjTepbGOR1Wuyhvr5fOpnOwaw8qKzRMeZFSyhgRbptrQ/VSBAUz0OciHv
-	 Ns7MAtxifE69ze9jPQAroUjMwodrCWKa2BFMYb9zwWjUeHj3Z05cV5NsfcDf8ylPTGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797290023;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TZg2yKV7DjH/CO++GJVb94MsOpE3vzYpfTLhHf4uUmE=;
+	b=kkhcx25wIRD2JTpAXkUsOBSQw+YFtoasPBYn2bWQc33CntX0UbpeDoZOsDi784vLi7LZ
+	 bOW0JnpmlUk5h9EpgIUGP5KDQG4epyhta0PaVvxfHILmd5J3urr2KToNHmAyke+LHEN/K
+	 3PoHIMbr78Gu5k0k8kMTyMMLg3VdTcn1VjGUkqFxwecHr30SRyEkMPJDQpk39WTALGxm6
+	 WUpaXSHKM2ZD23I1dyOTTiRStnID6yVHu4NAb9h1jDRcI/X+119ckRGw1j0Hj5Lg48YnZ
+	 RNndBOmfiZNHMMOnayIz9KJMg0RCCtXWruEgqQadKPozJ/YmieyInhcc5fA0gI6Ciiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8IM3klq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/kPPNnb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BD4606A31D;
-	Mon, 14 Dec 2026 23:08:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DABB0606A329
+	for <linux-hyperv@vger.kernel.org>; Mon, 14 Dec 2026 23:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8IM3klq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5712F1F00936;
-	Mon, 14 Dec 2026 23:08:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/kPPNnb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3931F01569;
+	Mon, 14 Dec 2026 23:13:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797289697;
-	bh=ahxinjF+rdAmVE3SqVxhZCfXa4jSCsc4NmnFfwwC/dc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=c8IM3klqE7vG+tm+5NjXaioI1Ak8M29I2MJIpaQXOCSJT6HO+w+owoIJ0Ol72EvYY
-	 GBtYVCaiwvHsKdIgDxaf/b8PwWVG+CFKTdB6/DmGYWPE7vF0JABcKw5MHLkjatP8bl
-	 9kKOgiWGXR8P2rqfwT16iRNcoUdkN7pJW0UEqnFmSBzhyhH24rD52/HYsSA5iz1w//
-	 asftPdxrWgbKaXK+Su6oEKPXzbQUMgEI2W5xpvgKwpxRZ/PF9pLSCludEeA906Emam
-	 h4A2y9KFoc9HD+raIzaG637g80YiHOcyrjC4KQLylRGTGDsB+m5yP7ZPTyRMqts/69
-	 RVbpwwF0Opsjg==
-Subject: Re: [PATCH net] net: mana: use software GSO for skbs that the
- hardware can't segment
-From: netdev-bot+sashiko@kernel.org
-To: hamza@kernel.org
-Cc: netdev@vger.kernel.org, haiyangz@microsoft.com, wei.liu@kernel.org,
- decui@microsoft.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, weh@microsoft.com,
- kotaranov@microsoft.com, willemb@google.com, horms@kernel.org,
- stephen@networkplumber.org, linux-hyperv@vger.kernel.org,
- stable@vger.kernel.org, netdev-bot+sashiko@kernel.org
-Date: Mon, 14 Dec 2026 23:08:15 +0000
-Message-ID: <179728969587.3136.9243439041606385382@kernel.org>
-In-Reply-To: <20261210224748.1299763-1-hamza@kernel.org>
-References: <20261210224748.1299763-1-hamza@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797290023;
+	bh=TZg2yKV7DjH/CO++GJVb94MsOpE3vzYpfTLhHf4uUmE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c/kPPNnb3/88uDmMsg7s//mOB/0IELd7GUR4M0UDukdWxGNdrxI+9KM4PEiPUq5Ah
+	 5c0SjwlIZV5Fto/S6X94i2TfrPs4M7lg+nXZ+VsUnBFBbzdTFcRseUxdFtX5wI8Xis
+	 mKvmtwzTAl3eaIQvpvLSbbXS1uCU52PH8g0IZXhaEs1eC3Z7/noTZC33GfTveEDfLQ
+	 lK3wZQvv2HSx2cYFFJjewIXUZYS3C2QPnKHSzT2RBScrYa340e6ChYig/t7tfbWmAB
+	 bS5skuL8oU18m/+gfKqH9dodbbg8IdWgqPuR72x7OndDMxmzdOTq6b7rlsHM0JZsFZ
+	 oDzVCWWDqNOWw==
+Message-ID: <sashiko-outbox-269607@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] arm64: hyperv: Use a single helper for all
+ hypercalls in CCA Realms
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kameron Carr" <kameroncarr@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org
+In-Reply-To: <20261214-hv-rsi-hypercall-timeout-v1-1-28251500a552@linux.microsoft.com>
+References: <20261214-hv-rsi-hypercall-timeout-v1-0-28251500a552@linux.microsoft.com>
+ <20261214-hv-rsi-hypercall-timeout-v1-1-28251500a552@linux.microsoft.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -66,159 +61,30 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Mon, 14 Dec 2026 23:13:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] net: mana: mana_features_check() leaves CSUM offload set for
-  non-IP VLAN GSO
-- [Medium] In drivers/net/ethernet/microsoft/mana/mana_en.c,
-  mana_features_check() prevents LSO WQEs with an invalid MSS only by…
-
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] arm64: hyperv: missing Signed-off-by trailer in commit message
 --
 
-net: mana: use software GSO for skbs that the hardware can't segment
+commit 102858ab7c3349e18f34f82b87b8e43e9bfe3838
+Author: Kameron Carr <kameroncarr@linux.microsoft.com>
 
-This patch clears the GSO features in mana_features_check() for skbs
-the hardware can't segment. These are skbs whose gso_size is larger
-than the MTU, and skbs that won't be IPv4 or IPv6 once
-validate_xmit_vlan() has pushed any tag the device can't insert. It
-also builds mana_features_check() unconditionally, makes it call
-vlan_features_check(), and advertises a new driver capability flag,
-GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION, to the PF.
-
-Closes: https://lore.kernel.org/r/179633972649.3146.6197822221634880833@kernel.org/
-
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 95bf153c3e1a8..0a25539c1f372 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-
-[ ... ]
-
-> @@ -612,10 +614,32 @@ static netdev_features_t mana_features_check(struct sk_buff *skb,
->  		 */
->  		features &= ~NETIF_F_GSO_MASK;
->  	}
-> -	return features;
-> -}
->  #endif
->  
-> +	if (skb_is_gso(skb)) {
-> +		/* The HW stops the SQ if the MSS is larger than its maximum
-> +		 * payload size. The MTU never exceeds that.
-> +		 */
-> +		if (skb_shinfo(skb)->gso_size > READ_ONCE(ndev->mtu))
-> +			features &= ~NETIF_F_GSO_MASK;
+> arm64: hyperv: Use a single helper for all hypercalls in CCA Realms
+>
+> Consolidate all Hyper-V RSI hypercalls through a single helper function.
+> This will allow the next patch to add timeout handling logic in a single
+> place.
+>
+> No functional change intended.
+>
+> Suggested-by: Mukesh R <mrathor@linux.microsoft.com>
 
 [Severity: High]
-When the protocol after validate_xmit_vlan() is ETH_P_8021AD or
-ETH_P_8021Q, this clears NETIF_F_GSO_MASK but leaves NETIF_F_IP_CSUM
-and NETIF_F_IPV6_CSUM set. Can __mana_start_xmit() handle the
-software-segmented packets that this produces?
+This commit is missing a Signed-off-by trailer, which is required to
+certify the Developer Certificate of Origin before it can be merged.
 
-vlan_features_check() only masks features for multi-tagged skbs.
-Both harmonize_features() and skb_segment() look through the VLAN
-header with skb_network_protocol():
-
-skb_segment()
-    proto = skb_network_protocol(head_skb, NULL);
-    ...
-    csum = !!can_checksum_protocol(features, proto);
-
-So csum is true, and the segments come out as CHECKSUM_PARTIAL. Their
-page frags (and SKBFL_SHARED_FRAG) are intact, and skb->protocol is
-still the VLAN ethertype.
-
-In __mana_start_xmit() each segment then misses both the ipv4 and the
-ipv6 check. mana_checksum_info() also looks at skb->protocol, so it
-returns 0, and the skb goes to skb_checksum_help(). For an skb with
-shared frags (sendfile(), splice(), MSG_ZEROCOPY), skb_checksum_help()
-calls __skb_linearize(), and nr_frags drops to 0. However,
-pkg.wqe_req.num_sge was already computed from the old nr_frags:
-
-    pkg.wqe_req.num_sge = 1 + skb_shinfo(skb)->nr_frags;
-
-mana_map_skb() then only fills in the head SGE.
-mana_gd_post_work_request() posts a WQE whose trailing SGEs are
-either all-zero (pkg.sgl_array) or uninitialized heap memory from
-kmalloc_objs() (pkg.sgl_ptr). Wouldn't the hardware then reject the
-WQE or DMA from bogus addresses?
-
-The stale num_sge after skb_checksum_help() might already be
-reachable with non-GSO in-band VLAN traffic. With this patch, though,
-every segment of a TSO flow over 802.1ad, or over 802.1Q without
-tx-vlan-offload, takes that path. That is exactly the traffic the
-patch is trying to fix. Even without shared frags, every segment
-now pays for a software checksum in the driver.
-
-Should this also clear NETIF_F_CSUM_MASK when proto isn't ETH_P_IP
-or ETH_P_IPV6, for non-GSO skbs too? Then skb_segment() and
-skb_csum_hwoffload_help() would finish the checksum before the
-driver sees the skb. Separately, should __mana_start_xmit() recompute
-num_sge after skb_checksum_help() linearizes the skb?
-
-[Severity: Medium]
-Is the MTU actually guaranteed to stay below the hardware MSS limit? The
-comment and the commit message both say it never exceeds that limit,
-but the driver doesn't seem to enforce this anywhere.
-
-ndev->max_mtu comes straight from the adapter_mtu that the PF reports:
-
-mana_probe_port()
-    ndev->max_mtu = gc->adapter_mtu - ETH_HLEN;
-
-mana_bpf.c sets max_mtu from the same value. mana_query_device_cfg()
-only rejects values that are too small:
-
-    } else if (resp.adapter_mtu < ETH_MIN_MTU + ETH_HLEN) {
-        dev_err(dev, "Adapter MTU too small: %u\n",
-            resp.adapter_mtu);
-        return -EPROTO;
-    } else {
-        gc->adapter_mtu = resp.adapter_mtu;
-    }
-
-So it accepts any u16 value up to 65535.
-
-Suppose the PF reports an adapter_mtu above the 9K jumbo limit and the
-MTU is raised. Could a GSO skb with a gso_size between 9K and the MTU
-then pass this check and stop the SQ? tun, or a packet socket with a
-vnet header, can produce such a gso_size.
-
-If adapter_mtu is 16398 or more, the MTU can be set to 16384.
-__mana_start_xmit() then does:
-
-    pkg.wqe_req.client_data_unit = skb_shinfo(skb)->gso_size;
-
-and the value is written into the 14-bit client_data_unit field of
-struct gdma_wqe. A gso_size of 16384 would still be sent as an MSS of
-0, which is the case the commit message describes.
-
-The new GDMA_DRV_CAP_FLAG_1_LSO_MSS_VALIDATION comment says the driver
-"never posts an LSO WQE with an MSS of 0 or above the MTU". That
-promise also seems to hold only if the PF reports a correct
-adapter_mtu.
-
-Could gso_size also be bounded by the hardware limit, or by the field
-width (GENMASK(13, 0))? Another option is to clamp adapter_mtu to the
-hardware maximum in mana_query_device_cfg().
-
-> +
-> +		/* __mana_start_xmit() can only segment IPv4 and IPv6 skbs.
-> +		 * validate_xmit_vlan() runs after this, and pushes a tag the
-> +		 * device can't insert into the packet.
-> +		 */
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210224748.1299763-1-hamza%40kernel.org
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-hv-rsi-hyp=
+ercall-timeout-v1-0-28251500a552@linux.microsoft.com?part=3D1
