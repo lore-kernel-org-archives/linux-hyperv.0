@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797268046;
-	b=q+EF2jKnOUTdnN3zMHrIPBTWgPe4OV43omO5IWtWHyWd7UBgeOwPaMPq8xQBH6KvDTfm
-	 htFs88l5m97L8kMlPIS5Z/n0X+vbEEIqb2/GCyXWGqho2RP60s0KHf+yVn7WZQ0N/DOKq
-	 Ml58bQJQPORA/BvLhPJdAtGWx/kW+IXYmak2PwF6z5iY5aW+a4wxrptVgV/MEcGmeaBia
-	 4Ast2Rqbblp4UODYcn0MPQvPOKzntTlC5t/jUc0AHBJi1OHKK5ZS0RsmHW5gQiMt7sWGk
-	 S46UPlcLEHWo5h/2bQp4Fynz9bl8pZcIXfNyL+fvsX9poBVB7M2qjylD9x0+kKlyu5g==
+	t=1797268077;
+	b=lT8chLCxPqTNV+xS4Yl5QXM4qdxb3oDs7MITZFVika8IzU/aNeyXqkDIIMdDT/ga+anu
+	 vi8OST195jVhUy7bGdhXpwe+OQuqj12FtJE8tBMJG1dbLXQamO0kOZqPyt2f5yrqV8s4R
+	 rQR/GFxNzDCCp7k4BkuoqNqRvYUJHgOhAs58PpZnR/PXrWUlkenRGG2YtZfC5tYKfZ15e
+	 J3UllMFPFHQIlWnrw5o0ARi4ILTfBiuCoWBmffmoSvNMAypMYOhf5j44t0YW4MLBA+tPB
+	 Wlcb6gN30QqU9UmQFOs4CcAHbWcMoB/XDzNK+fdomYmFnxhbb45CU8zlzlGChZBKpCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797268046;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LmQolexs2Bnq70aIgCNpnX9O6+KJEnrU3qunucv3x5A=;
-	b=dekiUK+miZbxwYmQufMxyT9ldml8fmoB6681uzuzg36+2wJznRY0ymDH+iViZ0YPkUi1
-	 5zN/Qt6TjHya80h5FkWuTU9IxQaRNfu7nzAIysaVw7Ugb3NDAyOtAm4SmpEO7aRutAftq
-	 Rns0MsehiJjv1socAkvvHaPad54qINGWl5wfKMOlzixaEK95OhWdXAttmFPNYm/m9SH2L
-	 2NYctYJykL2KnzUwsFE51m4iOXbKjTlNtbO+qMs98iXDQhTMxS72VJoutEHW4KvwzcjWt
-	 euoA9QneHEw7PFSvAeMgFpuarSmQ7WH+jKvir68M3ztU06VcaBpWMaWPcSRS079wzRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268077;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=KFMXd07HR/fJkYsmTHMK5ntKHwJOjUCDUYOCrBhk3rU=;
+	b=wIiXlbRHYgB32GIfOP5Z0qel3lJjvEz97FErSeDpJ/icGITEy2t4RVXmZlU29VKtHVnu
+	 zUctpciiDDININ5N69rgaMaTj+vDv2cX27vLRwfYuXnm3ZtkJUi3N28oBu1p6MUQdjjFu
+	 xN7WFfY6o7EfDStf+YondTfE3OhI0b7XuVYapkcBmxrQy+ailEK4vyEj9uaQkdacdzLWW
+	 LFSJZMKPvskKe5R8Sgcflh3+mzMbfoeZM2Nghuljib7PWLUrdaWq3Ayzb0iffMR2eqi/c
+	 1OQ84okwTwTjzw5s6PERtMHAn/WmplarROZjUjjpPwzFZGdj0tncyByTeks1253qcvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot0xFcWC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD741606A32C
-	for <linux-hyperv@vger.kernel.org>; Mon, 14 Dec 2026 17:07:26 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NQI6aJz2;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DD627606A327;
+	Mon, 14 Dec 2026 17:07:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD627606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot0xFcWC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 458381F01564;
-	Mon, 14 Dec 2026 17:07:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797268046;
-	bh=LmQolexs2Bnq70aIgCNpnX9O6+KJEnrU3qunucv3x5A=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=Ot0xFcWCj+yMGuOOe+JxAn0wPAWZOoJT3fD0EGzIQvA/KWg8jyVCHmVtdMJQsoyqV
-	 REhuLiR8ttWFDrat78J72HCjtPNIMRcIM9wSWpdhxUo5pzGpSdkxRGSPPcIgbI+RID
-	 lVZbDlyKglqJvHFNcga6CrwUr6GFNnjpHDKu8zE703bWpeM2wmCwTab2FiIqS7Xs6c
-	 WME/4vdO2wx2ZpOIADqoR2xxGuHyIUphjwfkJMsCu9/yJfOXt2CwjWOY8sWJO15L/y
-	 mIQIX/IJUUNkurbiJGhrErSgeS04OH/nQYocMZ1aRykvAr33S/qRZG2DqX/PX6cmG6
-	 dPUMpcvoLvgrg==
-Message-ID: <sashiko-outbox-269112@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v2] mshv: add an ioctl to scrub partition state
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hamza Mahfooz" <hamza@kernel.org>, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261214164858.861149-1-hamza@kernel.org>
-References: <20261214164858.861149-1-hamza@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NQI6aJz2
+Received: from [10.0.0.239] (unknown [4.194.122.170])
+	by linux.microsoft.com (Postfix) with ESMTPSA id BE3DC20B716A;
+	Mon, 14 Dec 2026 09:07:46 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com BE3DC20B716A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797268070;
+	bh=KFMXd07HR/fJkYsmTHMK5ntKHwJOjUCDUYOCrBhk3rU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NQI6aJz2uu3xSzOTNrio1Z0qEpiHhTibV8qKbfO6jBF5Yd9QkYteiXD4bKuFb0jef
+	 Dekh2CYCSiamlxn7cl7ao/GuSJg1kARS6k9Quhb1haOwb1bFop5bsuiLPS33TKX1Gv
+	 zd2G2uDcq8TtrszjbMmiMiKr54Hikj5bqHRzVrOQ=
+Message-ID: <2ece3d51-15b7-467b-8e56-2a997a209da7@linux.microsoft.com>
+Date: Mon, 14 Dec 2026 09:07:48 -0800
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -58,125 +53,67 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 17:07:25 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mshv_vtl: Recheck pending work with interrupts disabled
+To: Naman Jain <namjain@linux.microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>
+Cc: Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>, linux-hyperv@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261210083725.430000-1-namjain@linux.microsoft.com>
+Content-Language: en-US
+From: Hardik Garg <hargar@linux.microsoft.com>
+In-Reply-To: <20261210083725.430000-1-namjain@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mshv: keeping root_sched_blocked across scrub may hang
-  MSHV_RUN_VP
-- [Medium] mshv: user-triggerable WARN_ONCE in
-  mshv_run_vp_with_root_scheduler()
-- [Low] mshv: undocumented UAPI ioctl gap 0x08..0x0A for
-  MSHV_SCRUB_PARTITION
---
 
-commit a6d7d2a9c5de36ea87f28464ecec6b729954d0bb
-Author: John Starks <jostarks@microsoft.com>
 
-mshv: add an ioctl to scrub partition state
-
-This patch adds the MSHV_SCRUB_PARTITION partition-fd ioctl to invoke
-HVCALL_SCRUB_PARTITION while holding the partition and VP mutexes, and
-tracks expected explicit suspend per VP in mshv_run_vp_with_root_scheduler(=
-).
-
-> diff --git a/drivers/hv/mshv_root_main.c b/drivers/hv/mshv_root_main.c
-> index cc2cfce2aefdb..21419bca2d53e 100644
-> --- a/drivers/hv/mshv_root_main.c
-> +++ b/drivers/hv/mshv_root_main.c
-> @@ -570,14 +570,14 @@ static long mshv_run_vp_with_root_scheduler(struct =
-mshv_vp *vp)
->  				 * TODO: remove the warning once VP canceling
->  				 *	 is supported
->  				 */
-> -				WARN_ONCE(atomic64_read(&vp->run.vp_signaled_count),
-> +				WARN_ONCE(!vp->run.flags.explicit_suspend,
->  					  "%s: vp#%d: unexpected explicit suspend\n",
->  					  __func__, vp->vp_index);
-
-[Severity: Medium]
-Can userspace trigger this WARN_ONCE() directly, causing a panic on systems
-with panic_on_warn=3D1?
-
-mshv_passthru_hvcalls[] allows HVCALL_SET_VP_REGISTERS via MSHV_ROOT_HVCALL
-without filtering register names.  After a VP has run once (clearing
-explicit_suspend), userspace can set HV_REGISTER_EXPLICIT_SUSPEND and call
-MSHV_RUN_VP to hit this warning.
-
-It is also reachable after a failed MSHV_SCRUB_PARTITION if the hypervisor
-leaves a VP suspended without rollback, since mshv_partition_ioctl_scrub()
-skips setting explicit_suspend on error.  Could this use vp_warn_once() or
-omit the warning?
-
-[ ... ]
-
-> @@ -1648,6 +1653,55 @@ mshv_partition_ioctl_initialize(struct mshv_partit=
-ion *partition)
->  	return ret;
->  }
-> =20
-> +static int mshv_partition_ioctl_scrub(struct mshv_partition *partition)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * Scrub clears intercept suspend and sets explicit suspend.
-> +	 * Retain deferred waits and lifetime notification accounting.
-> +	 */
-> +	for (i =3D 0; i < MSHV_MAX_VPS; i++) {
-> +		struct mshv_vp *vp =3D partition->pt_vp_array[i];
-> +
-> +		if (vp) {
-> +			vp->run.flags.intercept_suspend =3D 0;
-> +			vp->run.flags.explicit_suspend =3D 1;
+On 12/10/2026 12:37 AM, Naman Jain wrote:
+> mshv_vtl_ioctl_return_to_lower_vtl() checks for pending work with
+> __xfer_to_guest_mode_work_pending() before disabling interrupts, and
+> does not check again afterwards. A signal or reschedule IPI that
+> arrives between that check and local_irq_save() is missed, and the CPU
+> switches to VTL0 with the work still pending. The work is not handled
+> until the next return to VTL2, which can delay signal delivery and
+> rescheduling.
+> 
+> The generic guest entry code expects a final check with
+> xfer_to_guest_mode_work_pending() after interrupts are disabled, just
+> before entering the guest.
+> 
+> Fix this by checking xfer_to_guest_mode_work_pending() after
+> local_irq_save(). If work is pending, restore interrupts and go around
+> the loop again, so the work is handled with interrupts and preemption
+> enabled. Keep the earlier check so that interrupts are not disabled
+> needlessly when work is already known to be pending.
+> 
+> Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> ---
+>  drivers/hv/mshv_vtl_main.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+> index 4cbb17a2a6402..8b7c1e3ecd3d0 100644
+> --- a/drivers/hv/mshv_vtl_main.c
+> +++ b/drivers/hv/mshv_vtl_main.c
+> @@ -761,6 +761,10 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
+>  		}
+>  
+>  		local_irq_save(irq_flags);
+> +		if (xfer_to_guest_mode_work_pending()) {
+> +			local_irq_restore(irq_flags);
+> +			continue;
 > +		}
-> +	}
+>  		if (READ_ONCE(mshv_vtl_this_run()->cancel)) {
+>  			local_irq_restore(irq_flags);
+>  			preempt_enable();
 
-[Severity: Medium]
-Does retaining vp->run.flags.root_sched_blocked across a scrub risk hanging
-the next MSHV_RUN_VP?
+Reviewed-by: Hardik Garg <hargar@linux.microsoft.com>
 
-Under HV_SCHEDULER_TYPE_ROOT, a halted VP enters mshv_vp_wait_for_hv_kick()
-with root_sched_blocked set.  When userspace signals that thread to stop it
-before calling MSHV_SCRUB_PARTITION, wait_event_interruptible() returns
--EINTR with root_sched_blocked still 1 and kicked_by_hv 0.
 
-On the subsequent MSHV_RUN_VP, mshv_run_vp_with_root_scheduler() checks
-root_sched_blocked and blocks in mshv_vp_wait_for_hv_kick() before the
-dispatch loop, so mshv_vp_clear_explicit_suspend() never runs.  Unless
-HVCALL_SCRUB_PARTITION unconditionally clears the blocked state and sends a
-SynIC kick while setting explicit suspend, MSHV_RUN_VP will hang until
-signaled (especially on arm64 where mshv_vp_interrupt_pending() is 0).
-
-[ ... ]
-
-> diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
-> index 32ff92b6342b2..7681e3c73a7ad 100644
-> --- a/include/uapi/linux/mshv.h
-> +++ b/include/uapi/linux/mshv.h
-> @@ -255,6 +255,17 @@ struct mshv_root_hvcall {
->  /* Generic hypercall */
->  #define MSHV_ROOT_HVCALL		_IOWR(MSHV_IOCTL, 0x07, struct mshv_root_hvcal=
-l)
-> =20
-> +/*
-> + * Scrub a partition's guest state; takes no arguments.
-> + * Stop all VP run threads first: a busy VP causes -EBUSY without issuing
-> + * the hypercall. On success, the VPs are explicitly suspended.
-> + *
-> + * Kernel resource registrations and VP fd/mmap lifetimes are preserved.
-> + * Userspace must quiesce its devices and restore guest execution state.
-> + * Failure does not imply successful reset or guaranteed rollback.
-> + */
-> +#define MSHV_SCRUB_PARTITION	_IO(MSHV_IOCTL, 0x0B)
-
-[Severity: Low]
-Is the gap between 0x07 (MSHV_ROOT_HVCALL) and 0x0B intentional?  The header
-comment specifies monotonically increasing per-fd ioctl numbers, so this
-should either use 0x08 or document 0x08..0x0A as reserved to avoid future
-ABI collisions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214164858.8611=
-49-1-hamza@kernel.org?part=3D1
+Thanks,
+Hardik
