@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797210506;
-	b=v6FhF+0X6gcLyAdt+kxuJf9UaqLW2FrNgptjxg4mF1siH9qWg9AcK4sFworBp25TyFTo
-	 Ef6GdBmxX/+OZouJvTLrfqjoVllwMXmGO1kIYIeRzIYZskszhLBdhApvL5XwIDVDFE7wn
-	 xVNZKR92eXmh9e0fGN2dDRYzJ1f6GpOMUigjjsYSwB8ytn+OS7BHAClcfwVWsdJQUsrMP
-	 1Egs6N/MpfzYIgz/kn1Qrml24zkPxlwPsWzkviW4AmwykTFJfdnNHvq7ytxvp1oypYDSj
-	 2kB/MGsYGbTXmoZ5x8aYvPk4btcpHbVIxLbSGGwTmWkXfTG2jgzbrApxVSXe7G5LyxQ==
+	t=1797210604;
+	b=FHB1xpFWMxb/XmzuNEKlt9CaJXh5w1/nVpocI9Ntl83SigWvwLCN2hFlHZ8R7u/y7ZyD
+	 ch718IhCX1CaRovFZnSuyDbCYuNAuUcpStI5cjDMwRFxytlkAQ1lFBekZ5BeEikHiCIsS
+	 lqIy8qfXWWaUvP0kCBs4aUT3jkmjIEQJgDICG+vsWLHKc/ttUSHqW2FPgOsHuUjPKPOFK
+	 ZUsmHjv0RTS8QNqT8ydPmmI4oBNKqJCIdwQBrbsXHWAxXS1+EpNepP1xnHCenW7U+BPyH
+	 gdoHP1iRCPXAzGO2s+uzlPJ39nUWZUjsqakUUefUgDzqqZRaxm5129c85rLQwu+a+0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797210506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797210604;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MxTTgD740Ll3jtkmha1q/sJNfxRGHE6jUAfyfRQ5Q0k=;
-	b=Oq++FttXIJbunbBwPDyMmpRtP/3NsvSSybTBEbYeMcuA0GNylhfHk4Ver51kN/BDzgM0
-	 qQtKWfmdwA8FHZasa+Anpyr1OKsTI/W3CleUYmPL6rFX63EIm5WYZuethAf5tFWvwVTn7
-	 F9U+CCmswdp0Nosl2ZkORMJpcMOt9ZbsOk2lpkHNOtHNTYqzRYufFTPQgToklShi/XpS9
-	 do/LaNS/cELHVvStXp3k40hAhOCyhG0NC1MtA4Ph6G48FRNMlMofeu2rZ1iivVqth13sF
-	 hVlay7oSckAI24vFY67hRdCJ9V+2OcPi58ohWj9Yg9ihUC1iQpJ57wQhzJiMjyj8eXQ==
+	bh=oEqBMYKC0Ab6EVQbOgbLefhsIAOyWxTsRvXPPLYQf0c=;
+	b=YJpcwy1i8hcBRf4v1PrxmK9NRHxafOpTQ3mdncFmHCWzVknPBbdfSnVxVRbu2TJMwWm6
+	 H6XVhBuoRbOiTJZnAusEGMCaIiRdIGwVSqys6GN/p+vsarI/poaSaoFBypkes9bvJwCGZ
+	 wWm5ZE/Qw7IvscgxAyQoTDgK5N74+0HK2lWMqiLQx6RgIkhExwAzsGKGhFNdSke0sB/n2
+	 mzq0DMSax/nSbDhGzbG7H++5Kpd/bPZBJLR7IaUOEY7j2OliiwvwYlOK8L4vPvZD5gB+L
+	 ObMttarFrqL1JX2bV+FX4u86fQzr6+bRd2TAGd79vUG0CwUzeDtBFXNf0sWHWkWicAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMkP9+yK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UceL+pKk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF69B606A31D;
-	Mon, 14 Dec 2026 01:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A85606A327;
+	Mon, 14 Dec 2026 01:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMkP9+yK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346181F00936;
-	Mon, 14 Dec 2026 01:08:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UceL+pKk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CBC1F00936;
+	Mon, 14 Dec 2026 01:10:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797210506;
-	bh=MxTTgD740Ll3jtkmha1q/sJNfxRGHE6jUAfyfRQ5Q0k=;
+	s=k20260515; t=1797210603;
+	bh=oEqBMYKC0Ab6EVQbOgbLefhsIAOyWxTsRvXPPLYQf0c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XMkP9+yKkF2AEXTKbsVEG7vRdy4hJcFvshb41MMfDhScX0CyCKYRHyMl2S0esSXBq
-	 CWcBQeY2es3AnNdxxs67/dNx26eL6+nCNJ0GoaOgRTsEH3Q+C5rEnei1ubFhcUhWCB
-	 rOiatT2QUXKI3uemR5AdTbpaPF8RyjN196cqQ09fzHqNWIWgbkZYOVyZQ6jkDKJG2y
-	 CoNvpiK5fAEL1IkIjCp5J3glo4WemvskamVGbSGDPt1DVRYxOQV3nXy/XYazew+/Wv
-	 jsdaQ1ievG6cyHbc2UtgMC4j7GSbUYfYRxWKTa0TgeqipP5EWzoIp5ExRJrnerSR8A
-	 Z19yToTlV0XXg==
-Date: Sun, 13 Dec 2026 17:08:25 -0800
+	b=UceL+pKk5Nmr4JZhE2175eVqsFva9hZKJR5jG5MuWuEWV/N0/kWAIStD4uL00QcRF
+	 yUL4pe+Rv5349mMel7X7mH0T2RD483oXG4/HrUx+RUrSKelzI9W0wmqLg+dGikyK4p
+	 b3pBhte1Qo4oMGcQert+ehR37A42I/oiOhIYj1cFvvUQYnSWfW5xVZJWCI3CrDc12f
+	 FJYAM7Y6ySguTLOedoDNVhlBLg9Fi35j7QRYKuDuvYAu0GykWQWyd7+AJdPVTP6cSB
+	 gJJCc5PXmpjt0MiH/lQ5si+mcdr2r7yrQbN+Rc8G/TflvtIX7KzA0p+aBeugN22w0l
+	 XEJbDelucgdbw==
+Date: Sun, 13 Dec 2026 17:10:02 -0800
 From: Wei Liu <wei.liu@kernel.org>
-To: Magnus Kulke <magnuskulke@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org, Wei Liu <liuwe@microsoft.com>,
-	"K. Y. Srinivasan" <kys@microsoft.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Mukesh R <mrathor@linux.microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Magnus Kulke <magnuskulke@microsoft.com>,
-	Anirudh Rayabharam <Anirudh.Rayabharam@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	linux-kernel@vger.kernel.org,
-	Souradeep Chakrabarti <schakrabarti@microsoft.com>,
-	Long Li <longli@microsoft.com>, Dexuan Cui <decui@microsoft.com>,
-	Arnd Bergmann <arnd@arndb.de>, linux-arch@vger.kernel.org
-Subject: Re: [PATCH v5] mshv: remove deposited pages from direct map
-Message-ID: <20261214010825.GA2764453@liuwe-devbox-debian-v2.local>
-References: <20261103152416.404545-1-magnuskulke@linux.microsoft.com>
+To: Naman Jain <namjain@linux.microsoft.com>
+Cc: mhklinux@outlook.com, haiyangz@microsoft.com, wei.liu@kernel.org,
+	decui@microsoft.com, corbet@lwn.net, skhan@linuxfoundation.org,
+	rdunlap@infradead.org, linux-kernel@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: Re: [PATCH v2 1/1] Documentation: hyperv: Update docs for PCI
+ pass-thru device support
+Message-ID: <20261214011002.GB2764453@liuwe-devbox-debian-v2.local>
+References: <20261105180922.69256-1-mhklinux@outlook.com>
+ <1a768ba9-5848-49d0-b842-b3de2b3e4503@linux.microsoft.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -68,78 +62,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261103152416.404545-1-magnuskulke@linux.microsoft.com>
+In-Reply-To: <1a768ba9-5848-49d0-b842-b3de2b3e4503@linux.microsoft.com>
 
-On Tue, Nov 03, 2026 at 04:24:16PM +0100, Magnus Kulke wrote:
-> hv_call_deposit_pages() donates pages (deposit) to hypervisor for L2
-> guest on L1VH systems via HVCALL_DEPOSIT_MEMORY. The hypervisor takes
-> ownership of those pages and per contract revokes root partition
-> access to them, raising a #GP on access from the L1VH root partition.
+On Fri, Nov 06, 2026 at 11:11:20AM +0530, Naman Jain wrote:
 > 
-> However, the pages remain mapped in the kernel direct map, so kernel
-> code may still access them even though the hypervisor has revoked
-> access.
 > 
-> Helpers such as "load_unaligned_zeropad()" deliberately read past the
-> end of a buffer and across page boundaries. A read into an unmapped
-> page is tolerated and triggers a #PF, for which the kernel executes
-> a fixup in the exception table.
+> On 11/5/2026 11:39 PM, Michael Kelley wrote:
+> > Add a section to the documentation describing the IRQ domain and IRQ chip
+> > hierarchy that is created for virtual PCI devices, including the
+> > differences on x86 and arm64, and the reasons for those differences.
+> > 
+> > In the context of the IRQ domain and chip hierarchies, describe how the
+> > CPU selected for effective affinity is spread across CPUs in the affinity
+> > masks. Again, account for the differences in x86 and arm64.
+> > 
+> > Finally, rework existing text on how MSI messages are composed. Provide
+> > an expanded section on the overall approach that Hyper-V takes to MSI
+> > messages. The section provides more context on the handling of MSI messages
+> > in the Hyper-V vPCI driver, and why it is structured the way it is.
+> > 
+> > Signed-off-by: Michael Kelley <mhklinux@outlook.com>
+> > ---
+> > This doc update assumes that the patch to implement effective
+> > affinity spreading for arm64 SPIs [1] is accepted.
+> > 
+> > [1] https://lore.kernel.org/linux-hyperv/20261101021928.52649-1-mhklinux@outlook.com/
+> > 
 > 
-> If such a call steps into a page that has been deposited, the access
-> raises a #GP by the hypervisor from which the above handler cannot
-> recover and the kernel panics:
-> 
->   Oops: general protection fault, maybe for address 0xff1100941a3dfffc
->   RIP: 0010:csum_partial+0xe5/0x110
-> 
-> This condition will appear on L1VH system that have created L2
-> partitions (and hence deposited pages) and exercise networking code
-> paths such as csum_partial() can trigger this condition when a buffer
-> ends close to a page boundary (e.g fffc in the above example).
-> 
-> The fix is to remove the deposited pages from the direct map before
-> they are passed to the hypervisor, and restore them when the hypervisor
-> returns them again.
-> 
-> We want to avoid flushing the TLB in the loop, so we use
-> set_direct_map_invalid_noflush() when marking a deposited page invalid
-> and flush the affected page ranges in one go ourselves. In the opposite
-> direction this is not required:
-> 
->   > If a paging-structure entry is modified to change the P flag from
->   > 0 to 1, no invalidation is necessary. This is because no TLB entry
->   > or paging-structure cache entry is created with information from a
->   > paging-structure entry in which the P flag is 0.
-> 
-> (Intel SDM Vol. 3, 4.10.4.3)
-> 
-> Signed-off-by: Magnus Kulke <magnuskulke@linux.microsoft.com>
-> 
-> Changes since v4:
-> 
-> - Adjusted for set_direct_map_{default,invalid}_noflush() signature
->   changes
-> - Stop direct-map removal at first failure, restore/free supplied
->   pages within the helper
-> - Leak only pages that cannot be restored
-> - Extract contiguous pfn-run detection into helper
-> 
-> Changes since v3:
-> 
-> - Batch contiguous pages in the restore path
-> - Adjusted comment about failure modes
-> 
-> Changes since v2:
-> - Checkpatch format fix
-> 
-> Changes since RFC:
-> - Handle direct-map restoration failures without returning unmapped
->   pages to the allocator.
-> - Move freeing of withdrawn pages into the restoration helper.
-> ---
->  drivers/hv/hv_proc.c           | 112 +++++++++++++++++++++++++++++++--
->  drivers/hv/mshv_root_hv_call.c |   4 +-
->  include/asm-generic/mshyperv.h |   4 ++
->  3 files changed, 112 insertions(+), 8 deletions(-)
+> Subject to above patch going in first.
+> Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
 
-Queued to hyperv-next.
+There is a pending comment on the prerequisite patch so I'm holding off
+applying this.
+
+Wei
