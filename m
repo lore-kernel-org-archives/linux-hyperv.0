@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294333;
-	b=ihtV5FSiT87SxT4uVAGn4U1Z6V+eXzIiSHQDND4ocNVcHr/BKIXCRg6sDGAAY8h6jFtM
-	 hhJaqhpqnWotjiAF6RQdyu3cca2EeRT6IRr9V/3HZ8Dti9ecsDsLKKLbMly7jFILyWJLj
-	 Dg6eVQKQqlry/BjoxPrH0cKo8UARJSxOL4udDsrXEwkIZTGOnZHqHgUAFQlrW9EyHc/oG
-	 GGJgGZPXNBFUPb3XcW+trsHELNn02Rlr+/+nGuHCXo5MiSvfIo8nw7QAbl89G2gGDGyek
-	 Dc9HPXGK1QcdYeB6jUzwQjWyz1fYFFbINkgXW8dtoYKCmdmfh+N9Ms5l/+6CrFBy6Tg==
+	t=1797294824;
+	b=T4K4ODbJtPVGjx54kNB4TonMWtbCyvk0WIzMDUg73XtFRVIAugXYU8q9dFStsAs9e33J
+	 ydrVK+yyoBkisbPNgI6gu1zLRA9iUQc7x7eHMBPtqSYlnkisDAnThVOloVdG5K/SgIe2c
+	 i5LgBsG8BxiEcvdk58wrN2uCYCp9cH3ZsqHjcptOlrDsQmGTB5ukdf4yn9QrwBc7kjH2o
+	 GyTizHY3f46fKOLxT4eDhtFSlYsxgVbKB78G5meZ7uoWzwCDEEaXWIRuDRwHihdn3b7Cq
+	 +fPV//Yk3wodi/te4T+QZCDzIK6j/gTMYw3P74iTXB4JW4OtbnPlzBVNC3suyyz0OtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294824;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=VcR1NT3ykEy3opmxxQL84/LKGZDeZEESVgx2pzxnO68=;
-	b=pkYwjsw+XXxUjljnbqo1U/sAI/2IUYOkRakdVGdl2S7xbTDJ+Zvig15RRII7jnv7WlqS
-	 nnwT5WkgEKWVTANi5qQcm9kv+tfCE6kv0Gwr2Y04sglqncGab5laHQjSwCMR8xUhJkFYi
-	 /WdtuVRsjFGtfNxulM2/omn0MJMHrVUxff2c2dG8Znh5wESvEpFHMgAX6vUOOC2j1lBm3
-	 yeiin9aWcoLAVQyJh3MlYBba88ZjCkyGRwhjFItz2RdE6wKQbkXuDgySIsk0XsMaZtvsr
-	 gFbo7fAUyqY24ueLgc64nkdRxIKbv++Gqf8OnNHO+qVfo4PAnHfDv4I4Ew5w+XvyTWA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2Fi0iT7HgnjNqV+EB5RDfE2kjM5nvw1Gws5KmBUBWv0=;
+	b=YiEkP6bC3kcasxYrMgWh7WecMlSeI5kbzIpAEA/Ok9tn4gdP5sRNk/Xg9fzYvcM5Cr3z
+	 N9ukQkSn/P8EDaFIaytNf1WQmuSx1XY0VCGMEoscV1eqKDXvEdVwKtjB+g7enLqwBU6+B
+	 3e/6JvGKeLbplej/2ZyKfees3mBQ/yPfLOvnVMM9iurstlraSipvRVBZBdAhGc8IPAofC
+	 x4tHISjDAfKp2OsOCusMjNZEr+QMU5j5mIYvM1T3FPjwVdDwuRnYAj+UiKSyw41B+IW4m
+	 cKORhQAWvCOdbrVqE1uft5a0OBcHcXecgVQLgVfmB49sXC93qD3+JSHO4pamV0+qA7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0DRZGZv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fC267imF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D94C606A31D;
-	Tue, 15 Dec 2026 00:25:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5578D606A31D;
+	Tue, 15 Dec 2026 00:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0DRZGZv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 726BE1F00936;
-	Tue, 15 Dec 2026 00:25:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fC267imF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6AAB1F01565;
+	Tue, 15 Dec 2026 00:33:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294332;
-	bh=VcR1NT3ykEy3opmxxQL84/LKGZDeZEESVgx2pzxnO68=;
+	s=k20260515; t=1797294824;
+	bh=2Fi0iT7HgnjNqV+EB5RDfE2kjM5nvw1Gws5KmBUBWv0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e0DRZGZvNrWPQAUwf1yhLR6rl5Zazh2GVi8jaD7fnNwC6j7tw6V+7xO3GNeDUU/4D
-	 3Unk5V6IU6NLL1N3Fn9QC4Hi5rilU9WQBgkYuFSCYv/AIHjBFKlcy3QpxgYHUfOxaH
-	 +RQbMd0uFr79iothpm5w/03nBtPALnjQIcXDRcFXlKZxdZ7gVyxbrF118GF+TVk9fD
-	 SryIvTOyOwYddQIgw4Pf6URs0SR0HCzRRlGRHcKr6y8Bty3D8/ZZUGTVvENK4obWeT
-	 H5K4eD2iRXlQsSuesGtegSHg5KuqwHVc5APKPK6OB5zHwY52ufmqzWtC2Qy7GNwS+C
-	 scat1BGbJiEVA==
-Date: Mon, 14 Dec 2026 16:25:31 -0800
+	b=fC267imFpRyyj0k8kgQiAvOEiavciBe8C3NofxNDbCiPJowWLDtUwPeDdlvqjdvfp
+	 0EfPo7w+mUgT0Pn7z/S10cr0rLnVWEwfpgBqIHQL4JLweVkqp3yN2uJkMveorWVydP
+	 4vQy2C+vfcDv7vz3gtVHlwy0Z8XCxxkM9kDDMF07NTy0+ENda3vt5eipQwwy9M2PBM
+	 fCDSbcrSVZ109k8FmAg41QoWRbf3I0siikXhsUjvMQhK4ZEDKNpPTAGLsDsYDD/Uls
+	 I7MoOZJSRsfRPrI3U3EXtjNpRXx/DAQD9L9ULSD97rxjUnS56tyXhR21U8zjmH8UfA
+	 iAxg/9G1iJkqQ==
+Date: Mon, 14 Dec 2026 16:33:42 -0800
 From: Wei Liu <wei.liu@kernel.org>
-To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <thomas.weissschuh@linutronix.de>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
+To: Hamza Mahfooz <hamza@kernel.org>
+Cc: linux-hyperv@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
 	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org
-Subject: Re: [PATCH] clocksource: hyper-v: Drop the non-x86 compatibility code
-Message-ID: <20261215002531.GB2903366@liuwe-devbox-debian-v2.local>
-References: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Jake Oshins <jakeo@microsoft.com>, linux-pci@vger.kernel.org,
+	Michael Kelley <mhklinux@outlook.com>,
+	Laurence Oberman <loberman@redhat.com>, stable@vger.kernel.org,
+	Asher Kariv <askariv@microsoft.com>,
+	Mukesh R <mrathor@linux.microsoft.com>
+Subject: Re: [PATCH v3] PCI: hv: Hardwire PCI_INTERRUPT_LINE and
+ PCI_INTERRUPT_PIN to 0
+Message-ID: <20261215003342.GC2903366@liuwe-devbox-debian-v2.local>
+References: <20261202144345.275647-1-hamza@kernel.org>
+ <94e5647d-3ea0-47e1-9482-a3b1c84fbfe5-hamza@kernel.org>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -63,19 +67,30 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
+In-Reply-To: <94e5647d-3ea0-47e1-9482-a3b1c84fbfe5-hamza@kernel.org>
 
-On Fri, Dec 04, 2026 at 08:20:50AM +0100, Thomas Weiﬂschuh wrote:
-> The clocksource can only be built on x86.
+On Mon, Dec 14, 2026 at 04:39:23PM -0500, Hamza Mahfooz wrote:
+> On Wed, Dec 02, 2026 at 09:43:45AM -0500, Hamza Mahfooz wrote:
+> > Hyper-V Discrete Device Assignment (DDA) does not support legacy (INTx)
+> > interrupts.
+> > 
+> > The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
+> > reads and forces a zero value, but only for 8 bit reads. If a 16 or 32
+> > bit read overlaps these fields, they may be returned as a non-zero
+> > value. Fix this by recognizing such overlap, and forcing the
+> > PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while retaining
+> > the adjacent bytes returned by the host/HW.
+> > 
+> > Cc: stable@vger.kernel.org
+> > Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for Microsoft Hyper-V VMs")
+> > Co-developed-by: Asher Kariv <askariv@microsoft.com>
+> > Signed-off-by: Asher Kariv <askariv@microsoft.com>
+> > Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+> > Signed-off-by: Wei Liu <wei.liu@kernel.org>
+> > Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
 > 
-> Drop the unnecessary compatibility infrastructure.
-> 
-> Also drop the now unused driver-specific define from
-> the architecture headers.
-> 
-> Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
+> Ping?
 
-Applied to hyperv-next. Thanks.
+Applied to hyperv-fixes.
