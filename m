@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447293;
-	b=itvxJ3BOdVe5VmcP5PxpMJCN9ylCvoPoNjyr/fAbjVYsuTbeVyWXG87tYo4UIuOwlwic
-	 8NdinD7ygqsuOLGBLi5Krs7Jckwh1eLKhvnjeE+MpVu89cagak3XGeu9XI9DUjVuSGfri
-	 eKbTan4f67Jzr55oje6WsFLzlGiHvZTorYOKMIaGQIFdGkkw3mIAxBlORmk5TZl8X0L61
-	 o0zp/7nXVsZLodl1d8aR4O4iCn+gcC6Tjk0lSBuO1zCQdMSiBlp2WNNacGyiOirA2s+/O
-	 EPIG4wFwpAp4238awY6zbVb3cuBwnurALNO1DB3nE8WQEvJBfQfbHj17L2SWwJ13FnA==
+	t=1797448092;
+	b=wC6v7a12VzMOjSeTmugaEhbfMvzHHoE4hhSWut0p1+fWYMSCZdnyeIZtjcBVqhr80uPW
+	 4pMxALXNW1YYyOoeZU1fsRZZao6wES1133lPkzxXQVdxFgbLPToh7NP+okc3JgqRd8XOi
+	 Y1NS5Mm7HdKNTYKvdersqMGorQIBWKouqJiOE6p8HYolZ/aBnvyeWNILTEQ1KuMYE/ERs
+	 fGlGE33tcX8bH/NpPe95glX05u8DCowFmkIOHSz4nihIAHpBj24t2L322zOpp1gekBmpC
+	 qtoAfLQCnErCIRqLGGZTgCGhZoT3OgTaWBzLdgIMZ6oXAEcBHNhxYxfk6ItaMOxwDLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448092;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kCF7h3uCyrHmyEwQ8ylmQvI1MfK94BCPYXCmgjjzZGo=;
-	b=nyePPq9IJ0pDa7WZpQF3eGpmDQzAvAjoPZ0qJN8aW3xnZeox/w0mECLEKkKC9YutVFHq
-	 q5u3486rfbsPN2hHmh+/K1nTxaJzhfiAKXvYHcNaksOKgqvgNajuQUCjhwkUwCdmXzSbS
-	 ToE2NuVX2bCIv5OMx33iBqdLxtYiFUCA/drE5ZQw58HeQgS8oqNdyf0lYRtDQVPY0oS2d
-	 Wd3SCaeFS5rH4Nbkh5V7Q4roGskLKt2GrTuQ1ZxucAWbVe+GZ8xbkzQfyHyt29/5sde8G
-	 Q17LSB3SlHVfOyCOB7oYJfmGdBLtOzEsMmThs6sH2OI/TXtuwtKQXorY1U5EvtUXFDA==
+	bh=yNJfKiQa9e8HM3MW5pqlOZA91aHlBJH9OvcAjZCOMjY=;
+	b=PbZSUBnn8V7w9TmiiWjuszKydou0xqjKUAvwRYsjwIfmH0hq14J2cg1ERB5uajKOUXsG
+	 kgud+8XX7U6ckdEXPnqtbLwgZYh7n5jLMmPGqu1ImHCKcWXzbYwJZaTwCitQVG6Ztz2k4
+	 7H3gnw4ZAvQfAYuWwuK5QltqnQQ3QRoEQ76/UVvB4MThxoHor6I6zE5SBR8aoaR4SKxxG
+	 0kD9Qq9Y2B6ostqZRkY9oBP2/1R8LyOE5UEcnrDZuY07IZHoZsdHhITNXvW9VQlyPgF+V
+	 ndnN3c1sp0j/M84kj6rRvsn7njW9UuTwkB0cx5oUKL5NYKwJ+BrrQdZ16yApcrPqVsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GPJqUNZH;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c5VsOEIN;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F892606A322;
-	Wed, 16 Dec 2026 18:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F892606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F6C606A32E;
+	Wed, 16 Dec 2026 19:08:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31F6C606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GPJqUNZH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c5VsOEIN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797447292; x=1828983292;
+  t=1797448092; x=1828984092;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=kCF7h3uCyrHmyEwQ8ylmQvI1MfK94BCPYXCmgjjzZGo=;
-  b=GPJqUNZH2cXjJ/d3tRoOjGM22lqlTzebEFtzQHf8LA4dtJNTXDY2FIp4
-   h8TRIIVR6liFc/wpTEPAnKXiilxOKdYh0eghs/zp56VSdBoT1h0zuHP82
-   NSMksYqse3PeKxokl29SxGm0hiypuJIsMVbEHwbumqJjwuAmm3GdYDF9R
-   h89b5/MSlyT/fu9/+7EciQfmrswNfc/AVi2Q1xPsARfsNW+FwZTU4a++Y
-   Pp7QKSQBxM9PoIYbNMgR/NHsvvaeYCtgSAfAJvv0gvwiZS2EyD0BHLnIs
-   xypbjZCjUwRHIDFpnDjX2Big8SXNFzxLDT/ktww2o6u2YgSGcvMtu7Qyq
-   g==;
-X-CSE-ConnectionGUID: k+fKTCISQ5K3mvFkaQARIg==
-X-CSE-MsgGUID: SePb+HS7TDymxCJyH/P2VQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6593474"
+  bh=yNJfKiQa9e8HM3MW5pqlOZA91aHlBJH9OvcAjZCOMjY=;
+  b=c5VsOEIN2Va7o4gBC4uUk2JCJ+UX1lEHQTVZ2WMt/AoCGFMWkymsHX9p
+   mgngBt94Z+Ix+0at4Qc7fcHOymzavcySzvug1rT9A9oMMERvWlOMqOqGq
+   fNfpecpdt5y5G1TRcBr/TsJTH9NnfS75A9q5QJXBZD5wKo9yBZYvIzscW
+   yhOAWB1LYpAEKDrEFFOgIZWgO2/7QUXDfOJV1nUoi1hnOl2vWLLygm8gM
+   I34/e79NLx6QNI00HEiUudpylbwKs6ow+lZ+272ylGg+mOL1RiJ98fzW1
+   BBjVyDYwuLos6PTjDsgFxkDbJSHq9/ExnGGM+UpMoUafK/53E6PCNU1qI
+   A==;
+X-CSE-ConnectionGUID: xBX7SuD2S4KzYOSw+xnzAA==
+X-CSE-MsgGUID: glaBljvjQc+TzugGPA83sA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6428697"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6593474"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:54:51 -0800
-X-CSE-ConnectionGUID: kNhLx0wpSM+Ug2xvcOnUEA==
-X-CSE-MsgGUID: awcEldPpSSGiehdCKNNbSg==
+   d="scan'208";a="6428697"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:08:11 -0800
+X-CSE-ConnectionGUID: p1SDvqSFQ+yzVExVM/dlCw==
+X-CSE-MsgGUID: fL/iwwXnSxe1dumiIMGJBA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17948193"
+   d="scan'208";a="17293173"
 Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:54:49 -0800
-Message-ID: <8757a2da-e320-427c-aae5-334d30f97109@intel.com>
-Date: Wed, 16 Dec 2026 10:54:44 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 11:08:09 -0800
+Message-ID: <17e4a8d3-a25e-4939-b3cc-9ac82bce9aa1@intel.com>
+Date: Wed, 16 Dec 2026 11:08:06 -0800
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -74,8 +74,8 @@ List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 03/51] x86/tsc: Ensure that TSC recalibration doesn't
- run if TSC frequency is known
+Subject: Re: [PATCH v6 10/51] x86/tdx: Force TSC frequency with CPUID-based
+ info provided by the TDX-Module
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
  Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
@@ -101,7 +101,7 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
  David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
  Thomas Gleixner <tglx@linutronix.de>
 References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-4-seanjc@google.com>
+ <20260806233609.212337-11-seanjc@google.com>
 From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
 Autocrypt: addr=dave.hansen@intel.com; keydata=
@@ -147,32 +147,40 @@ Autocrypt: addr=dave.hansen@intel.com; keydata=
  MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
  hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
  vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
-In-Reply-To: <20260806233609.212337-4-seanjc@google.com>
+In-Reply-To: <20260806233609.212337-11-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 8/6/26 16:35, Sean Christopherson wrote:
-> When attempting TSC recalibration post-boot, which is only done for ancient
-> CPUS (P4 and K7) on SMP=n kernels, assert that the TSC frequency isn't
-> known (explicitly provided by hardware) by way of MSR or CPUID, and bail if
-> the impossible happens.  In practice, recalibration and TSC_KNOWN_FREQ are
-> mutually exclusive, as TSC_KNOWN_FREQ will only be set when running on
-> hardware that was released decades after recalibration was obsoleted, but
-> but it's hard to see that, especially when looking at just the TSC code.
-> 
-> Note, the WARN can likely be tripped by running in a virtual machine and
-> concocting an impossible CPU model, e.g. by combining a P4 signature with
-> CPUID 0x15.  This is working as intended, as such a virtual CPU model is
-> wildly out-of-spec and is not supported.
+> +unsigned int __init tdx_tsc_init(void)
+> +{
+> +	struct cpuid_tsc_info info;
+> +
+> +	if (WARN_ON_ONCE(cpuid_get_tsc_info(&info) || !info.crystal_khz))
+> +		return 0;
+> +
+> +	apic_set_timer_frequency_khz(info.crystal_khz, "TDX-Module via CPUID");
+> +
+> +	/* TSC is the only reliable clock in TDX guest */
+> +	setup_force_cpu_cap(X86_FEATURE_TSC_RELIABLE);
+> +	setup_force_cpu_cap(X86_FEATURE_TSC_KNOWN_FREQ);
+> +
+> +	return info.crystal_khz * info.numerator / info.denominator;
+> +}
 
-Wow. recalibrate_cpu_khz() is a real gem.
+Never hide critical actions inside conditionals. Remember, critical code
+flow belongs at the lowest level of indentation. There better be a
+really good for it not to be there.
 
-So, practically, this code isn't even *compiled* on UP builds. If
-killing recalibrate_cpu_khz() broke anything, any SMP=y kernel would be
-broken on this hardware.
+It's more lines of code, but I massively prefer this style:
 
-The history also makes it sounds like this may have all been to work
-around buggy BIOSes.
+	err = cpuid_get_tsc_info(&info);
 
-How about we just remove recalibrate_cpu_khz() entirely? It seems
-awfully like effectively dead code anyway.
+	if (err || !info.crystal_khz) {
+		WARN_ON_ONCE(1);
+		return 0;
+	}
+
+I'll also freely admit I'm resorting to bikeshedding because I don't
+deeply understand the claims in the changelog here. I need to spend some
+more quality time with it.
