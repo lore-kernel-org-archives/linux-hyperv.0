@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446353;
-	b=pFhsMxXhLedeN77tK/HcC0g0UTDa++dMr+k16RTKKIYhCuEqqZEQKH4gA/cwZPyRotBE
-	 QU6OsGcV4vveInYYQLLNh8kLJJqczoX2fuYOZpcyZUkkWzGZKJtBnuQqRaVs6easjP07e
-	 C+a6W8kdsLX6TqUnHF+KgNvdwb5ZHeuYRdD7eR6CfBePx8o3juV/1Z/7Xe3qlvlvQkkR/
-	 n9g2PXnH2KTxP2eGneUnSSLS+Y6gj9sRvxt3YMgpXdm6hzV9B96bW+uQ1sbTHwAHoR6CL
-	 3CT2i0O4RFYN1sr62fIEWIzilgWUSouBeLaTKqojpsWlh8sfiFA80ODiem2jDpB++dw==
+	t=1797447293;
+	b=itvxJ3BOdVe5VmcP5PxpMJCN9ylCvoPoNjyr/fAbjVYsuTbeVyWXG87tYo4UIuOwlwic
+	 8NdinD7ygqsuOLGBLi5Krs7Jckwh1eLKhvnjeE+MpVu89cagak3XGeu9XI9DUjVuSGfri
+	 eKbTan4f67Jzr55oje6WsFLzlGiHvZTorYOKMIaGQIFdGkkw3mIAxBlORmk5TZl8X0L61
+	 o0zp/7nXVsZLodl1d8aR4O4iCn+gcC6Tjk0lSBuO1zCQdMSiBlp2WNNacGyiOirA2s+/O
+	 EPIG4wFwpAp4238awY6zbVb3cuBwnurALNO1DB3nE8WQEvJBfQfbHj17L2SWwJ13FnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447293;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=qnp/y1VrcQ1c4Q+tSjEpMkKNEYT3DbSs4IbyooY/Vlw=;
-	b=WALNv11+Qyqcp+4Q2MnEWLXSTX9JDD5EGoj7jENHDLZaD7cI3s4QJMa4oqYo7KfLkQyi
-	 3t2JI1/kASQfIN3HyfDw+WJ+W+/klX4F0khqNp7ORbSMz5YygPCV+pIR9lZLEZ2AmoufR
-	 3FXFE5RmLXbfYSxgch6pmOnM9Qs72VCo/GEuNjaQwhTDqcFYJBZ34OGA0Cqsp2qQMwkU1
-	 iorlDczvfOp/TzKzhSaz0/AEK3b1TtBsmtH387YL2SiYcREjdM/3SYMMahI94va/f5+Gr
-	 Me5IbYd/27Csvd9UZ3bAEpWCPYl14ajdbdmtv+AneczitBMylSoEqUhTPkh3iH3ISdA==
+	bh=kCF7h3uCyrHmyEwQ8ylmQvI1MfK94BCPYXCmgjjzZGo=;
+	b=nyePPq9IJ0pDa7WZpQF3eGpmDQzAvAjoPZ0qJN8aW3xnZeox/w0mECLEKkKC9YutVFHq
+	 q5u3486rfbsPN2hHmh+/K1nTxaJzhfiAKXvYHcNaksOKgqvgNajuQUCjhwkUwCdmXzSbS
+	 ToE2NuVX2bCIv5OMx33iBqdLxtYiFUCA/drE5ZQw58HeQgS8oqNdyf0lYRtDQVPY0oS2d
+	 Wd3SCaeFS5rH4Nbkh5V7Q4roGskLKt2GrTuQ1ZxucAWbVe+GZ8xbkzQfyHyt29/5sde8G
+	 Q17LSB3SlHVfOyCOB7oYJfmGdBLtOzEsMmThs6sH2OI/TXtuwtKQXorY1U5EvtUXFDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnD6KpgB;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GPJqUNZH;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33AA606A320;
-	Wed, 16 Dec 2026 18:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C33AA606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F892606A322;
+	Wed, 16 Dec 2026 18:54:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F892606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnD6KpgB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GPJqUNZH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797446353; x=1828982353;
+  t=1797447292; x=1828983292;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=qnp/y1VrcQ1c4Q+tSjEpMkKNEYT3DbSs4IbyooY/Vlw=;
-  b=PnD6KpgBLBr/4kRDEAZ/7lLsPygZw0lvVqykLDgoqbKmFqKjd7cW0Mm3
-   mkHrtflK5ydU1i8n5qw0bNRKavj5yZemnirwi6m/VU7t18Wk9MBEVOyvu
-   Pk229r/ne6rb40A1w2F8Udjqc5gFK4AJj0SvlnFtnsgUvwK8eaWIGOpX/
-   Mky/v37yZaGyrg1c1RKmJPWetWoJks+AIGRZ0kEvdOKEfCZdCfv3GgK8S
-   PjKM44xGACK0HREPvw+C0NQ9JEfDvrjA1lIbfg97KLLyQEGjIaWk3bh2G
-   aTmCK9JU+7wod6c0k5cCkbbMTHLI7pemQgS+Vjicy1d5ijUztFYPWZRaw
-   A==;
-X-CSE-ConnectionGUID: poTt9M6GSiK6STThggts6w==
-X-CSE-MsgGUID: TYzyITzkTO6tXnB6ZJxVKA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6571239"
+  bh=kCF7h3uCyrHmyEwQ8ylmQvI1MfK94BCPYXCmgjjzZGo=;
+  b=GPJqUNZH2cXjJ/d3tRoOjGM22lqlTzebEFtzQHf8LA4dtJNTXDY2FIp4
+   h8TRIIVR6liFc/wpTEPAnKXiilxOKdYh0eghs/zp56VSdBoT1h0zuHP82
+   NSMksYqse3PeKxokl29SxGm0hiypuJIsMVbEHwbumqJjwuAmm3GdYDF9R
+   h89b5/MSlyT/fu9/+7EciQfmrswNfc/AVi2Q1xPsARfsNW+FwZTU4a++Y
+   Pp7QKSQBxM9PoIYbNMgR/NHsvvaeYCtgSAfAJvv0gvwiZS2EyD0BHLnIs
+   xypbjZCjUwRHIDFpnDjX2Big8SXNFzxLDT/ktww2o6u2YgSGcvMtu7Qyq
+   g==;
+X-CSE-ConnectionGUID: k+fKTCISQ5K3mvFkaQARIg==
+X-CSE-MsgGUID: SePb+HS7TDymxCJyH/P2VQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6593474"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6571239"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:39:11 -0800
-X-CSE-ConnectionGUID: VJ9w5zFSSjqTo+gKTAaHTQ==
-X-CSE-MsgGUID: keG7Jx1LSt61EzgSgv+nDA==
+   d="scan'208";a="6593474"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:54:51 -0800
+X-CSE-ConnectionGUID: kNhLx0wpSM+Ug2xvcOnUEA==
+X-CSE-MsgGUID: awcEldPpSSGiehdCKNNbSg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17491233"
+   d="scan'208";a="17948193"
 Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:39:04 -0800
-Message-ID: <bba6a9d5-55ee-4511-9eb5-25184d896f31@intel.com>
-Date: Wed, 16 Dec 2026 10:38:59 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:54:49 -0800
+Message-ID: <8757a2da-e320-427c-aae5-334d30f97109@intel.com>
+Date: Wed, 16 Dec 2026 10:54:44 -0800
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -74,8 +74,8 @@ List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 02/51] x86/apic: Add CONFIG_X86_LOCAL_APIC=n stubs for
- APIC timer frequency APIs
+Subject: Re: [PATCH v6 03/51] x86/tsc: Ensure that TSC recalibration doesn't
+ run if TSC frequency is known
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
  Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
@@ -101,7 +101,7 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
  David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
  Thomas Gleixner <tglx@linutronix.de>
 References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-3-seanjc@google.com>
+ <20260806233609.212337-4-seanjc@google.com>
 From: Dave Hansen <dave.hansen@intel.com>
 Content-Language: en-US
 Autocrypt: addr=dave.hansen@intel.com; keydata=
@@ -147,18 +147,32 @@ Autocrypt: addr=dave.hansen@intel.com; keydata=
  MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
  hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
  vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
-In-Reply-To: <20260806233609.212337-3-seanjc@google.com>
+In-Reply-To: <20260806233609.212337-4-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 8/6/26 16:35, Sean Christopherson wrote:
-> Add stubs for the apic_set_timer_frequency_{,k}hz() APIs when the kernel is
-> built without support for a local APIC, and drop #ifdefs in callers that
-> don't need to check CONFIG_X86_LOCAL_APIC for other reasons.
+> When attempting TSC recalibration post-boot, which is only done for ancient
+> CPUS (P4 and K7) on SMP=n kernels, assert that the TSC frequency isn't
+> known (explicitly provided by hardware) by way of MSR or CPUID, and bail if
+> the impossible happens.  In practice, recalibration and TSC_KNOWN_FREQ are
+> mutually exclusive, as TSC_KNOWN_FREQ will only be set when running on
+> hardware that was released decades after recalibration was obsoleted, but
+> but it's hard to see that, especially when looking at just the TSC code.
 > 
-> No functional change intended.
+> Note, the WARN can likely be tripped by running in a virtual machine and
+> concocting an impossible CPU model, e.g. by combining a P4 signature with
+> CPUID 0x15.  This is working as intended, as such a virtual CPU model is
+> wildly out-of-spec and is not supported.
 
-I love me some #ifdef removals.
+Wow. recalibrate_cpu_khz() is a real gem.
 
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
+So, practically, this code isn't even *compiled* on UP builds. If
+killing recalibrate_cpu_khz() broke anything, any SMP=y kernel would be
+broken on this hardware.
 
+The history also makes it sounds like this may have all been to work
+around buggy BIOSes.
+
+How about we just remove recalibrate_cpu_khz() entirely? It seems
+awfully like effectively dead code anyway.
