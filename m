@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459295;
-	b=b0Mc0xWGac+BJsOFr/2Y8OkwX5jWu4I77I6Kl1TArxzMzFAeruyaoBDWRqPVSvJkBpgZ
-	 T9rOMCTeAx3eXyWELTWq2hp4McZ1tF468fSt2Bq+8STiJ6AWUWLPTu3Pf6nz64hDJ7WBN
-	 oqguGwbSciBMTmPLOoohb4lrbnXlqYy3fWiJ4jEQxaEkju80vOTac79lZ3m64HrRcU819
-	 W4qppvEvNID6AXVXwub6qzEZ/aoMEAhxruLigAyVnCuriB4rZJ6ohbAT5a+vr+1uzjEPH
-	 ud1EfO5wDz5rT6rlCVUZ1GpalLZ8UiJYsgYWu9mxM17a6Nfq4wk1F358Sx6GmQBx41Q==
+	t=1797459296;
+	b=YSaoBhAXl2KFL46Kgki2LvqwL0GnAqalnhZZ49RsjOTM5zavgtkNPv8ZBs0/2Hlw6YmY
+	 Rnx2Skbohsm1M1uB+BmAmaToo1UrkW9kd3d+MT5n1rN+y1D4MprmQ4rRQfTDz53ptL6U9
+	 pewTRU3sBrhmRQjQTbW6s0D/TwAQCmrPZfyR7wBhav/eo6B01fHOJmFlH/AS6IQPavUGy
+	 65Un2RVghVw08huuRvBMjMxDlNhyoUXjPc8/2IO8gS/tJsdc7Hx5lgoz0oJM/pwF30z0O
+	 pzF9+Wzn1IaY0oCDkkmzowasWWPs4BsNzj8lvTF7qOyb1f8VL67G6u8vtCUOB+8iXHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459296;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=0wg4qZFWtguzdgFj6Yw5vGkFMH6rJwzuXt+uqJZvu+w=;
-	b=PcIHp2mocmlAEhASX5sA6ZA1iTD0kPrc7thvwUdrsvI+f2zQat/EG6FLRP87DkXX9dE/
-	 Atmzo5uGj5ohPcbCPfEDQQGe7wAt5ETVeWRR+KlAcyEbvOEFFQmKxBdHi+HqG6NqP6TGI
-	 3VgViKbEHx/Cd+v0bjhca+aKO4sIoYTaYqRdpE9qDFOT4xuTUIAAeECu8CaNwmko2UBWl
-	 6gY7f9MBJ5lSitIxt414npl4IABl/Hh7nT0Wqz0QZsNv0cBaC72A5I4bJaTy9BpSVE7eo
-	 5LjcnZH4fXtBajNm+E/6pwfbIlG9uMPn3U7yoT7jZeCfy1VscQrmbVJsVTID+j7b/Vw==
+	bh=VJCgYQxO1y2LbfQbOVhRtxqBrvJbczZPqC54q2AFYcc=;
+	b=kVpHOSZQVM6OgMN2as7hwKBbZh4CztbbHRPH5sK0ije/xb1AmUDb6RR16ZmrxL8rqOe1
+	 u4xzq3u/PrwpJ1b1eAlMTJNdQxtmGgkzgYuWno5ItCkz4e8UumgR+wOF00PSI1g1wPt1r
+	 hJCITR9lSk7oGjfAvNLoo90a/OR4/3ubDRNUUuNMB6CQTqat89/BxDQh0x1Lqw4NKZHD+
+	 fvCPeuoYMfB18y3hAJe/pYJTQ0QLcyMPJLDU8VhyGQbGnzXvguxnVyUiO37i87VwsKE3i
+	 ms1N5LCA7SRKymcOz7ZNusVWLV6XokzuOOTQnmFohNr32kG5KlUmhtlufSXllkNOCDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Mw8paLzT;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bk0vD2Jq;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02D2B606A336;
-	Wed, 16 Dec 2026 22:14:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D2B606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DC30E606A33F;
+	Wed, 16 Dec 2026 22:14:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC30E606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Mw8paLzT
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bk0vD2Jq
 Received: from mrdev.corp.microsoft.com (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 645B720B718A;
-	Wed, 16 Dec 2026 14:14:53 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 645B720B718A
+	by linux.microsoft.com (Postfix) with ESMTPSA id 55C3220B7193;
+	Wed, 16 Dec 2026 14:14:54 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 55C3220B7193
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797459293;
-	bh=0wg4qZFWtguzdgFj6Yw5vGkFMH6rJwzuXt+uqJZvu+w=;
+	s=default; t=1797459294;
+	bh=VJCgYQxO1y2LbfQbOVhRtxqBrvJbczZPqC54q2AFYcc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Mw8paLzTaoFqvIDTs+pXpmZD9aJ8BStSq2Qru2t152CdN/6kVrgm1Jt5+Ia3hN+Ru
-	 jUU4se7hzgxhEviFld2UCiuY8E+iL8rLUMKb0mlp47BZRNB2Fbg+H0+8+HFnvfs71P
-	 XXoOHn+HH/AlPnVnwxbpl/HzFsw4h8s1Ft9KwG00=
+	b=bk0vD2JqeXv1Y9JmCivvJ1gzRwCJijSM3uwDs/WWOYBgojUJdQarxjDJ2bFX8bI9/
+	 nBASs9NMlBEnQw46k6T17yeD4pW24xezrG60XoBrl38/MOWB3mIEKJuCdO8jzsm1a2
+	 q3kYnuXs903I5rEz7EFSO9gfrp97QcVvD7prnUQE=
 From: Mukesh R <mrathor@linux.microsoft.com>
 To: linux-hyperv@vger.kernel.org,
 	linux-kernel@vger.kernel.org
@@ -49,9 +49,9 @@ Cc: haiyangz@microsoft.com,
 	decui@microsoft.com,
 	mhkelley58@gmail.com,
 	kameroncarr@linux.microsoft.com
-Subject: [PATCH V1 2/3] Drivers: hv: Create REP_COUNT define
-Date: Wed, 16 Dec 2026 14:14:42 -0800
-Message-ID: <20261216221443.1983133-3-mrathor@linux.microsoft.com>
+Subject: [PATCH V1 3/3] x86/hyperv: Handle hypercall timeouts on hw confidential VMs
+Date: Wed, 16 Dec 2026 14:14:43 -0800
+Message-ID: <20261216221443.1983133-4-mrathor@linux.microsoft.com>
 X-Mailer: git-send-email 2.51.2.vfs.0.1
 In-Reply-To: <20261216221443.1983133-1-mrathor@linux.microsoft.com>
 References: <20261216221443.1983133-1-mrathor@linux.microsoft.com>
@@ -66,75 +66,147 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a repeat hypercall completes, it returns completions as part of
-the status in bits 43-32, and HV_HYPERCALL_REP_COMP_MASK is used to
-extract and examine it. When issuing a hypercall, the actual repeat
-count is part of the input struct at same bits. However, the same
-COMP_MASK is used to set it. This maybe confusing for anyone reading
-the code. Add HV_HYPERCALL_REP_COUNT_MASK and use it for counts
-instead of REP_COMP.
+On Hyperv when running on hw enabled confidential computing like TDX/SNP,
+any hypercall can return with a timeout. In that case the hypercall must
+be re-issued. If it is a repeat hypercall, then the caller is expected
+to adjust the repeat start index in the input control parameter. Note,
+this does not apply when running with paravisors. A paravisor will never
+return with timeouts.
 
+Easiest is to modify the bottom most leaf function to handle the
+timeouts with special handling for repeat hypercalls.
+
+Fixes: d6e0228d265f ("x86/hyperv: Support hypercalls for fully enlightened TDX guests")
 Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Reviewed-by: Roman Kisel <vdso@mailbox.org>
 ---
- arch/x86/kvm/hyperv.c          | 2 +-
- include/asm-generic/mshyperv.h | 2 +-
- include/hyperv/hvgdk_mini.h    | 8 ++++++--
- 3 files changed, 8 insertions(+), 4 deletions(-)
+ arch/x86/hyperv/ivm.c          | 54 ++++++++++++++++++++++++++--------
+ include/asm-generic/mshyperv.h | 12 ++++++++
+ 2 files changed, 53 insertions(+), 13 deletions(-)
 
-diff --git a/arch/x86/kvm/hyperv.c b/arch/x86/kvm/hyperv.c
-index 5d2e3617c952..ce40bb48016b 100644
---- a/arch/x86/kvm/hyperv.c
-+++ b/arch/x86/kvm/hyperv.c
-@@ -2579,7 +2579,7 @@ int kvm_hv_hypercall(struct kvm_vcpu *vcpu)
- 	hc.code = hc.param & 0xffff;
- 	hc.var_cnt = (hc.param & HV_HYPERCALL_VARHEAD_MASK) >> HV_HYPERCALL_VARHEAD_OFFSET;
- 	hc.fast = !!(hc.param & HV_HYPERCALL_FAST_BIT);
--	hc.rep_cnt = (hc.param >> HV_HYPERCALL_REP_COMP_OFFSET) & 0xfff;
-+	hc.rep_cnt = (hc.param >> HV_HYPERCALL_REP_COUNT_OFFSET) & 0xfff;
- 	hc.rep_idx = (hc.param >> HV_HYPERCALL_REP_START_OFFSET) & 0xfff;
- 	hc.rep = !!(hc.rep_cnt || hc.rep_idx);
+diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
+index 87857b2b2fdb..9c8316a9a00d 100644
+--- a/arch/x86/hyperv/ivm.c
++++ b/arch/x86/hyperv/ivm.c
+@@ -298,7 +298,7 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
+ 		__get_free_page(GFP_KERNEL | __GFP_ZERO);
+ 	struct sev_es_save_area *cur_vmsa;
+ 	struct desc_ptr gdtr;
+-	u64 ret, retry = 5;
++	u64 ret;
+ 	struct hv_enable_vp_vtl *start_vp_input;
+ 	unsigned long flags;
+ 	int vp_index;
+@@ -362,10 +362,7 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
+ 	start_vp_input->target_vtl.target_vtl = ms_hyperv.vtl;
+ 	*(u64 *)&start_vp_input->vp_context = __pa(vmsa) | 1;
  
+-	do {
+-		ret = hv_do_hypercall(HVCALL_START_VP,
+-				      start_vp_input, NULL);
+-	} while (hv_result(ret) == HV_STATUS_TIMEOUT && retry--);
++	ret = hv_do_hypercall(HVCALL_START_VP, start_vp_input, NULL);
+ 
+ 	local_irq_restore(flags);
+ 
+@@ -389,12 +386,26 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
+ u64 hv_snp_hypercall(u64 control, u64 param1, u64 param2)
+ {
+ 	u64 hv_status;
++	bool rep_hcall = !!hv_repcount(control);
+ 
+-	register u64 __r8 asm("r8") = param2;
+-	asm volatile("vmmcall"
+-		     : "=a" (hv_status),
+-		       "+c" (control), "+d" (param1), "+r" (__r8)
+-		     : : "cc", "memory", "r9", "r10", "r11");
++	for (;;) {
++		register u64 __r8 asm("r8") = param2;
++		asm volatile("vmmcall"
++			     : "=a" (hv_status),
++			       "+c" (control), "+d" (param1), "+r" (__r8)
++			     : : "cc", "memory", "r9", "r10", "r11");
++
++		if (!hv_result_timeout(hv_status))
++			break;
++
++		if (rep_hcall) {
++			u16 rep_comp = hv_repcomp(hv_status);
++
++			control &= ~HV_HYPERCALL_REP_START_MASK;
++			control |=
++				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
++		}
++	}
+ 
+ 	return hv_status;
+ }
+@@ -438,15 +449,32 @@ static void hv_tdx_msr_read(u64 msr, u64 *val)
+ 
+ u64 hv_tdx_hypercall(u64 control, u64 param1, u64 param2)
+ {
++	u64 hv_status;
++	bool rep_hcall = !!hv_repcount(control);
+ 	struct tdx_module_args args = { };
+ 
+-	args.r10 = control;
+ 	args.rdx = param1;
+ 	args.r8  = param2;
+ 
+-	(void)__tdx_hypercall(&args);
++	for (;;) {
++		args.r10 = control;
++
++		(void)__tdx_hypercall(&args);
++		hv_status = args.r11;
+ 
+-	return args.r11;
++		if (!hv_result_timeout(hv_status))
++			break;
++
++		if (rep_hcall) {
++			u16 rep_comp = hv_repcomp(hv_status);
++
++			control &= ~HV_HYPERCALL_REP_START_MASK;
++			control |=
++				(u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
++		}
++	}
++
++	return hv_status;
+ }
+ 
+ #else
 diff --git a/include/asm-generic/mshyperv.h b/include/asm-generic/mshyperv.h
-index 3d737d51da3b..279db07aefe1 100644
+index 279db07aefe1..b2cc84a18eee 100644
 --- a/include/asm-generic/mshyperv.h
 +++ b/include/asm-generic/mshyperv.h
-@@ -143,7 +143,7 @@ static inline u64 hv_do_rep_hypercall_ex(u16 code, u16 rep_count,
- 	u16 rep_comp;
+@@ -122,6 +122,11 @@ static inline bool hv_result_success(u64 status)
+ 	return hv_result(status) == HV_STATUS_SUCCESS;
+ }
  
- 	control |= (u64)varhead_size << HV_HYPERCALL_VARHEAD_OFFSET;
--	control |= (u64)rep_count << HV_HYPERCALL_REP_COMP_OFFSET;
-+	control |= (u64)rep_count << HV_HYPERCALL_REP_COUNT_OFFSET;
- 	control |= (u64)rep_start << HV_HYPERCALL_REP_START_OFFSET;
- 
- 	do {
-diff --git a/include/hyperv/hvgdk_mini.h b/include/hyperv/hvgdk_mini.h
-index c7ab9e50ef6b..948f09bb4bdd 100644
---- a/include/hyperv/hvgdk_mini.h
-+++ b/include/hyperv/hvgdk_mini.h
-@@ -522,9 +522,9 @@ union hv_vp_assist_msr_contents {	 /* HV_REGISTER_VP_ASSIST_PAGE */
- #define HV_HYPERCALL_VARHEAD_MASK	GENMASK_ULL(26, 17)
- #define HV_HYPERCALL_RSVD0_MASK		GENMASK_ULL(31, 27)
- #define HV_HYPERCALL_NESTED		BIT_ULL(31)
--#define HV_HYPERCALL_REP_COMP_OFFSET	32
- #define HV_HYPERCALL_REP_COMP_1		BIT_ULL(32)
--#define HV_HYPERCALL_REP_COMP_MASK	GENMASK_ULL(43, 32)
-+#define HV_HYPERCALL_REP_COUNT_OFFSET	32
-+#define HV_HYPERCALL_REP_COUNT_MASK	GENMASK_ULL(43, 32)
- #define HV_HYPERCALL_RSVD1_MASK		GENMASK_ULL(47, 44)
- #define HV_HYPERCALL_REP_START_OFFSET	48
- #define HV_HYPERCALL_REP_START_MASK	GENMASK_ULL(59, 48)
-@@ -533,6 +533,10 @@ union hv_vp_assist_msr_contents {	 /* HV_REGISTER_VP_ASSIST_PAGE */
- 					 HV_HYPERCALL_RSVD1_MASK | \
- 					 HV_HYPERCALL_RSVD2_MASK)
- 
-+/* Hypercall output status */
-+#define HV_HYPERCALL_REP_COMP_OFFSET	32
-+#define HV_HYPERCALL_REP_COMP_MASK	GENMASK_ULL(43, 32)
++static inline bool hv_result_timeout(u64 status)
++{
++	return hv_result(status) == HV_STATUS_TIMEOUT;
++}
 +
- /* HvFlushGuestPhysicalAddressSpace hypercalls */
- struct hv_guest_mapping_flush {
- 	u64 address_space;
+ static inline unsigned int hv_repcomp(u64 status)
+ {
+ 	/* Bits [43:32] of status have 'Reps completed' data. */
+@@ -129,6 +134,13 @@ static inline unsigned int hv_repcomp(u64 status)
+ 			 HV_HYPERCALL_REP_COMP_OFFSET;
+ }
+ 
++static inline unsigned int hv_repcount(u64 control)
++{
++	/* Bits [43:32] of input control have 'Reps count' data. */
++	return (control & HV_HYPERCALL_REP_COUNT_MASK) >>
++					HV_HYPERCALL_REP_COUNT_OFFSET;
++}
++
+ /*
+  * Rep hypercalls. Callers of this functions are supposed to ensure that
+  * rep_count, varhead_size, and rep_start comply with Hyper-V hypercall
 -- 
 2.51.2.vfs.0.1
 
