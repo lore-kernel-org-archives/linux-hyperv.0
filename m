@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418657;
-	b=13+x6PW3/T7onR/TTmKArl7ksP+oa150RPD+M/aQvWjGf6vLZCLG7xRUZRUwF4Zd4K/I
-	 3vRMDUFF6a4QyE1oARh2bL+rjLqy1nomDWCEfpx5TAml1RvqW2xjkJq6wbWqqHkgiPsaN
-	 Vqez5y9iUl1b5H1YdxbMqkK6rVWSUbVMmu6lDRqw7FvNvmnOYQf4Kj1Fcf3cNAPkTQkZV
-	 c97dZaE53DMS4tAEFOsoaaxrDxc8OmNARopxG5g1aKjMOJUcWGlvi+UIeTpDnNvTGtGOF
-	 2TgdzYpDjoCDgtibJw6SISvlG09ZDFCvWYONPYo84F8XHI/0m4yx1oJfKFYUaJs26Tg==
+	t=1797425568;
+	b=JXK+PZbpk0JLDd7La6kt0pii+QKc4DXTg28ZTfn6q6s4op2loPsl6H6xd92SWkWGEVDu
+	 jcodkxCTp8AWu10DY1l88U/lbLZEBQzvyYtQLNedjnq+tIODrB1IHhHhtMB+qHPVBCNn/
+	 NvDHM5NimhUq3NCu9hnwL79+PEGJ+W7gHdQ39oR1ARDFr2I5UNkxnnEXMO2vgHgk/3ipK
+	 tsFAOV8iGIEWDutAYUvrP7eE7sOeBx6Ra8c2+waUREl6JPW89lpIm7vxwDKZNw9b0UBpd
+	 ErH8tXOzS/ciM4WQG6B6yY9pVOQPlqChWYTmGkmrDqIUd+9r7GaymMRZe9CJWHlZ83w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418657;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=Dn+M5bd272gVUDBraZTUy1Xvv1yPGlmnvZZbbf8EwHM=;
-	b=ITG/LfsJeIKmZZhtO/RY0fkqZyzKNHHwXpQ6VbXHSuPlepmXND4Y/dX/tFyPPn/Df0Q4
-	 GRyexBEodcSlWQ+rOaqSjTpsn7C5uHMqcMyF6CCMUsJBzobe5WdJTqWw5VnlFuelSquhj
-	 VuB0bNRq8OzhSVsi0hnFjV/aLPurM21UUpcewHwMdtU2PT135K2EXIH1tPOeIVGsTLGAF
-	 tkmWjxWy1AkNvDwueBDCkq5tYKyIoJo8aEAIZm3NF+9JPwMFRqh54UqjLJROf0blBy0ON
-	 9fawKnyPeZe+qBj7Fg6eGtvBvVRjWZiuJvNe8ozFDpj75e6ognQ+0SP414jyHMBs+YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425568;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=o491QUwbGked0HqzqQdIbCxutTeloMczqdZiHLiw5y8=;
+	b=EPQEPCk/7ALDygmtiNyIvL/Kq5jNWDd6mcBJaZAil2P4OCNAu82e5hFYF9u0RYVSpNYr
+	 iID/XFOjX7wKN8yV8LMkFs/4OOXIwt7TzNBDgBy2U6OTf3H/xnTmkWKVhnPz3m4djDpqI
+	 GV7gCHfqdPFyWDRuGjUk/wWaHqlEGgPSXf4OJQMvMzGAaNfBv3M44neFgUNlQAUre05xU
+	 RCaVPm8rIm0y8hKUMkfnbKk4FOOOGB7/k84PD+OSASJbw2FPq2uhg42658RaQuXXETxHr
+	 lD/uMUYQt9ZoT8i5QhUCmPThvJ3XSBI/TQXJ9vRrpsocn8AEcv6lpbQc+zRCWY1G5Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=SAjEWg6H;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROKDkZtp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3122D606A320;
-	Wed, 16 Dec 2026 10:57:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3122D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0680D606A324;
+	Wed, 16 Dec 2026 12:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=SAjEWg6H
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jq9qH14C4zMlwy;
-	Wed, 16 Dec 2026 11:57:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797418651;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Dn+M5bd272gVUDBraZTUy1Xvv1yPGlmnvZZbbf8EwHM=;
-	b=SAjEWg6HtsIcAzviKTBgLCVX9ZPtNNIXK+a5qTmpRFkuojcd/u4npUY83gYMt8V15YZvJ5
-	PYy1eCfL5AH4qtbbFHmX30YAATatApXpeYf6zRruCfpSqVn0dM0OWZDYh4xYnGOfj2k60+
-	O2PmhXe2rWbRFYFnaGktQdTRoMmS7pJY0oKbmur7B33ckx5AhmOxJMgWsG99K8mMxdAYSg
-	T8DXO60lgwqVNxxWdqb6tRmQHIfRzZvKqB06fP1WOTAIKXnH41FE1gnPfeQ2G8GciaETm0
-	K9XWqZn05jyzkMyBgoxjDtdi5cLO99Y+r4DtRNFBJrDxD6gZp7qaIUYnLrqPCg==
-From: Roman Kisel <vdso@mailbox.org>
-To: akpm@linux-foundation.org,
-	linux-kernel@vger.kernel.org
-Cc: namjain@linux.microsoft.com,
-	linux-hyperv@vger.kernel.org,
-	Roman Kisel <vdso@mailbox.org>
-Subject: [PATCH v2] mailmap: add entry for Roman Kisel
-Date: Wed, 16 Dec 2026 02:56:48 -0800
-Message-ID: <20261216105648.3962183-1-vdso@mailbox.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROKDkZtp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C93C1F01562;
+	Wed, 16 Dec 2026 12:52:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797425567;
+	bh=o491QUwbGked0HqzqQdIbCxutTeloMczqdZiHLiw5y8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ROKDkZtpmT67Ne/DFoI7uvblvPUll61u36p9rsWAT+EUMDqfsdq66rL/bM7A8nfl0
+	 9OmNfx23mOUN941C6O0kzKF3IoNQfDPWrTCr8XdIEzj9SgIBY9M9mD5bIBs6fxlzyk
+	 ROymktt0Dk8qzvgBy4Yrr1PDRuAh7/8McQe5zOwnRgvcYptbMwny6bhLMEOZ+5jWwT
+	 rpqFNKfqdg0bSulEJWFJRRS0v0nHWFlgZ/gZOZIQ0SNYSqSUaTxvJpE9eAknBhLrfR
+	 uzM6pZxcveix56wqilEXnUxrnmgg6PUDNzhaOujVAj3NAObD4n7X/SXxD4a6C97eBS
+	 P9L8pJXhNgAvg==
+From: Hamza Mahfooz <hamza@kernel.org>
+To: akpm@linux-foundation.org, linux-kernel@vger.kernel.org, 
+ Roman Kisel <vdso@mailbox.org>
+Cc: namjain@linux.microsoft.com, linux-hyperv@vger.kernel.org
+In-Reply-To: <20261216105648.3962183-1-vdso@mailbox.org>
+References: <20261216105648.3962183-1-vdso@mailbox.org>
+Subject: Re: [PATCH v2] mailmap: add entry for Roman Kisel
+Message-Id: <179742556734.1554621.13528535274313383126.b4-ty@b4>
+Date: Wed, 16 Dec 2026 07:52:47 -0500
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -69,35 +58,19 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: c7cefcb8c2a18d1acaf
-X-MBO-RS-META: xftk5uerqjrzhd8jzq53sc1prcrkmfbe
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Map my personal email to my business email (now defunct).
+On Wed, 16 Dec 2026 02:56:48 -0800, Roman Kisel wrote:
+> Map my personal email to my business email (now defunct).
 
-Signed-off-by: Roman Kisel <vdso@mailbox.org>
-Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
----
-v1: https://lore.kernel.org/linux-hyperv/20261216053633.3889036-1-vdso@mailbox.org/
+Applied to hyperv/linux.git (hyperv-next), thanks!
 
-Changes since v1:
- * Maintain rows alphabetically sorted (thank you, Naman!)
----
- .mailmap | 1 +
- 1 file changed, 1 insertion(+)
+[1/1] mailmap: add entry for Roman Kisel
+      https://git.kernel.org/hyperv/linux/c/47010d47026b
 
-diff --git a/.mailmap b/.mailmap
-index 3b79640629dd..f40c4cbb3143 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -846,6 +846,7 @@ Rodrigo Siqueira <siqueira@igalia.com> <Rodrigo.Siqueira@amd.com>
- Roman Gushchin <roman.gushchin@linux.dev> <guro@fb.com>
- Roman Gushchin <roman.gushchin@linux.dev> <guroan@gmail.com>
- Roman Gushchin <roman.gushchin@linux.dev> <klamm@yandex-team.ru>
-+Roman Kisel <vdso@mailbox.org> <romank@linux.microsoft.com>
- Ronak Doshi <ronak.doshi@broadcom.com> <doshir@vmware.com>
- Muchun Song <muchun.song@linux.dev> <songmuchun@bytedance.com>
- Muchun Song <muchun.song@linux.dev> <smuchun@gmail.com>
+Best regards,
 -- 
-2.56.1
+Hamza Mahfooz <hamza@kernel.org>
 
