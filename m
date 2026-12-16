@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459784;
-	b=d+SAoByy9YLCdVrPS+VoKD81yoRCvydy1rZFlbW/KA1VIBer5zEKZQ5oHxBfLJ+MeueR
-	 WQAudY94RodkrZJTkVbkOi1GHXea/V7tvlxADR6hFoY2pDogZra83DenZNFIALcxGn1GQ
-	 qbWkZTXAErJ7LurYMFGpieD6wEFuh3esMfH6wHrqOhht6HZyzzwzMqbTkCyEhGU6vyMFH
-	 1+mbyu4iXvKY5BIUAZtvIT6DNnd1QW0Ef8BPy/cICYZY9/FR99Wt7vqgj+jn58OexUHOu
-	 hKBH0wZlHJ2aBaf2off8NncAvlB5qS5FKZ606WRcOhcCt10IEVHXcvhC8Yjtnb0Fz5Q==
+	t=1797460869;
+	b=bZfgWEkGtgi7kbBLPwXRktGGVGGmMdhGWJnMqZQNsiTqI5ZhAUGbiVqJ+lJbDnAhrPhQ
+	 0iWFEjetJOsYX0K8OcqKu9aPZNhQrkp+ywSNYdSHhP8GlKMUiw0D/bClOzTb9QGoMyVIN
+	 mDEBX5zYchUKmr8rhyGjQkHcYg3OpuIsFsbzJP47OV9heRMm/tBFwHYtJU6ZvEIzhKpF7
+	 t/+SoxdGO8rMxBM6udXUrEuIIr9ludCjtHFpkl/tpC7EllFBN7Pvy8aWlJSapAdPqsrXt
+	 ZBv9UPvUcnrTyY/Nf/EMMaZjH0lpu3dbdcHI32ymBhumvMB6kRKPzuj8QAB98o/Ya8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459784;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=8L1YeTSMh/RkAMQrvGnDKTlycWY3yWOskiwTUba63Wk=;
-	b=uKI9Xr5gsc408cMlTXYfW4h6H+jFses45WnaQnzTNf+YMXx5dmpaYxnFN3cJTXD+UcVw
-	 n4lfUW3pdgNJcPd7TWqnRPXTneavoCwr7vTKS9WOb4lO4t9I0lWyvS3XJJL9Xujbwq1xe
-	 TivNla5HeSGZj2EeL2FhmUevdLykqRtWdi9TrVpdCrHwsdwsszjzLco05BTLcZCExTaoR
-	 9r3bQQW08zQRf++DethCQJBN414MnWJQpRd2gPzSWuTIaTtKlR4FGhS3X0Mht5oRlXfiC
-	 pB5aAyoBGRhKXDi3mqSRS67Nl+Y8XMDfb7fjBFCR/IWpLTshcGQicGq8RahhYn1Uxog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460869;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=mviH9+ypXSwQZa2+mQDoLJiQd7jnUzgQrfhMm8SKY8E=;
+	b=EZ0vhYP6Sy7llJhOgP40JrhXRT/pIekQOrzQWSrLP2kG0OA45ZcfHDDhaYrv4sMWkKRg
+	 E7luhNL3tJoKp29P0IR86WfsddU512j7MiKRodcFr8ilKxAQxaSS6RzFr+kXtD9ig18u4
+	 2IkN9aFnoPfyxK0AfabXz89HiVawb3jtTd99b5m8eI9vQOoU//IMkX7Vg4L2RsneMutXt
+	 M9CiAcUqZG/Icx/eFJD+ljKZTfgbVRVygCa6VDCqVU6BZXIIUy41sK9ICjrQGzt6alLhN
+	 Cu5KNOEQvkczS7SdFpgEglm3PwAX6kTeb09J9ieDf1yAn+N6YcsguDmFrlwcfHdvJiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/LfnK2J";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC82606A31D
-	for <linux-hyperv@vger.kernel.org>; Wed, 16 Dec 2026 22:23:04 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V0ElGV32;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1E20606A31D;
+	Wed, 16 Dec 2026 22:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E20606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/LfnK2J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 600C31F00936;
-	Wed, 16 Dec 2026 22:23:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797459784;
-	bh=8L1YeTSMh/RkAMQrvGnDKTlycWY3yWOskiwTUba63Wk=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=S/LfnK2JsUgqVB5g6s+miI0v+1xKkmb1aWlYF63x0beQlB540zbvYXUFrFZdwuB2y
-	 GBSNLtRZakZgFmGQLUIiLy46bIF7VYOBjHmQW7vi2jIaZ4IaxF7dQyD6NS74f7V/JK
-	 jLUKydMGL4ZotLZBefF03YpAcqJYM5JOsge9587kavTCoHaDsuJANmT+E+2MGBa14t
-	 nMyE4XBc5R54KtN0Nv22eIBLTJvHeByF0AWWimL5Ckb8zenXhxdCSH0RABnansJC71
-	 iwOjqOyPOtaULVk2CxaVd8VqW+CLBjhfHETJ/NoEMqMbHpdXNF2AsbWjwG6sgQeeER
-	 WdGsCV52HKQFg==
-Message-ID: <sashiko-outbox-274115@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V1 2/3] Drivers: hv: Create REP_COUNT define
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mukesh R" <mrathor@linux.microsoft.com>, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261216221443.1983133-3-mrathor@linux.microsoft.com>
-References: <20261216221443.1983133-1-mrathor@linux.microsoft.com>
- <20261216221443.1983133-3-mrathor@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=V0ElGV32
+Received: from mrdev.corp.microsoft.com (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 11E0F20B7169;
+	Wed, 16 Dec 2026 14:41:07 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 11E0F20B7169
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797460867;
+	bh=mviH9+ypXSwQZa2+mQDoLJiQd7jnUzgQrfhMm8SKY8E=;
+	h=From:To:Cc:Subject:Date:From;
+	b=V0ElGV32fmw8PPSiSZeF8BwBdjDidI/V9QQwuXI/UtLyR1vIdhjlwtPJpgSiBxopK
+	 KRV50HkuenLgqHixNhAmPVED+HZWdxIMmbYvrcNkqcB8sSKRTdxV1dsMCJ2UNFeR+g
+	 kHgGQrDgTvqS88V6kTFs2X3G/+6574pCA+vQXH30=
+From: Mukesh R <mrathor@linux.microsoft.com>
+To: linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	mhkelley58@gmail.com,
+	kameroncarr@linux.microsoft.com
+Subject: [PATCH] Drivers: hv: Remove loop from hv_do_rep_hypercall_ex()
+Date: Wed, 16 Dec 2026 14:40:47 -0800
+Message-ID: <20261216224047.1992027-1-mrathor@linux.microsoft.com>
+X-Mailer: git-send-email 2.51.2.vfs.0.1
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -59,69 +62,55 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 22:23:03 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] hv: HV_HYPERCALL_REP_COMP_1 left unrenamed under
-  HV_HYPERCALL_INPUT
-- [Low] hv: commit message contradicts diff on REP_COUNT macro usage
---
+While a rep hypercall on HW confidential VMs (aka CVMs) returns back when
+timeouts occur, on regular VMs it returns only on success or failure. Upon
+success, the rep comp is guaranteed to be same as the rep count.
+So remove the unnecessary loop. Since, historically a loop has always
+existed for the repeat hypercalls, add a WARN() to catch any issues.
 
-commit f90f61f7053cb60b708d2a0358dc56490a58c56d
-Author: Mukesh R <mrathor@linux.microsoft.com>
+Also, nmi intervals are rather large, in seconds. Any hypercall that
+is stuck for that long is unacceptable. Remove touch_nmi_watchdog()
+to catch such bugs.
 
-Drivers: hv: Create REP_COUNT define
+Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+---
+ include/asm-generic/mshyperv.h | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-This commit adds HV_HYPERCALL_REP_COUNT_OFFSET and
-HV_HYPERCALL_REP_COUNT_MASK for hypercall inputs, moves the existing
-HV_HYPERCALL_REP_COMP_* macros under an output status comment, and
-updates hv_do_rep_hypercall_ex() and kvm_hv_hypercall() to use
-HV_HYPERCALL_REP_COUNT_OFFSET.
+diff --git a/include/asm-generic/mshyperv.h b/include/asm-generic/mshyperv.h
+index b2cc84a18eee..a1a4fe071707 100644
+--- a/include/asm-generic/mshyperv.h
++++ b/include/asm-generic/mshyperv.h
+@@ -152,24 +152,14 @@ static inline u64 hv_do_rep_hypercall_ex(u16 code, u16 rep_count,
+ {
+ 	u64 control = code;
+ 	u64 status;
+-	u16 rep_comp;
+ 
+ 	control |= (u64)varhead_size << HV_HYPERCALL_VARHEAD_OFFSET;
+ 	control |= (u64)rep_count << HV_HYPERCALL_REP_COUNT_OFFSET;
+ 	control |= (u64)rep_start << HV_HYPERCALL_REP_START_OFFSET;
+ 
+-	do {
+-		status = hv_do_hypercall(control, input, output);
+-		if (!hv_result_success(status))
+-			return status;
+-
+-		rep_comp = hv_repcomp(status);
+-
+-		control &= ~HV_HYPERCALL_REP_START_MASK;
+-		control |= (u64)rep_comp << HV_HYPERCALL_REP_START_OFFSET;
+-
+-		touch_nmi_watchdog();
+-	} while (rep_comp < rep_count);
++	status = hv_do_hypercall(control, input, output);
++	if (hv_result_success(status))
++		WARN_ON_ONCE(hv_repcomp(status) != rep_count);
+ 
+ 	return status;
+ }
+-- 
+2.51.2.vfs.0.1
 
-> When issuing a hypercall, the actual repeat
-> count is part of the input struct at same bits. However, the same
-> COMP_MASK is used to set it. This maybe confusing for anyone reading
-> the code. Add HV_HYPERCALL_REP_COUNT_MASK and use it for counts
-> instead of REP_COMP.
-
-[Severity: Low]
-Is the commit message accurate about which macros were used and updated?
-
-HV_HYPERCALL_REP_COMP_MASK was only used in hv_repcomp() for output
-status; hv_do_rep_hypercall_ex() and kvm_hv_hypercall() used
-HV_HYPERCALL_REP_COMP_OFFSET.
-
-This patch adds both HV_HYPERCALL_REP_COUNT_OFFSET and
-HV_HYPERCALL_REP_COUNT_MASK, and updates those callers to
-HV_HYPERCALL_REP_COUNT_OFFSET rather than HV_HYPERCALL_REP_COUNT_MASK.
-
-[ ... ]
-
-> diff --git a/include/hyperv/hvgdk_mini.h b/include/hyperv/hvgdk_mini.h
-> index c7ab9e50ef6b5..948f09bb4bddc 100644
-> --- a/include/hyperv/hvgdk_mini.h
-> +++ b/include/hyperv/hvgdk_mini.h
-> @@ -522,9 +522,9 @@ union hv_vp_assist_msr_contents {	 /* HV_REGISTER_VP_=
-ASSIST_PAGE */
->  #define HV_HYPERCALL_VARHEAD_MASK	GENMASK_ULL(26, 17)
->  #define HV_HYPERCALL_RSVD0_MASK		GENMASK_ULL(31, 27)
->  #define HV_HYPERCALL_NESTED		BIT_ULL(31)
-> -#define HV_HYPERCALL_REP_COMP_OFFSET	32
->  #define HV_HYPERCALL_REP_COMP_1		BIT_ULL(32)
-> -#define HV_HYPERCALL_REP_COMP_MASK	GENMASK_ULL(43, 32)
-> +#define HV_HYPERCALL_REP_COUNT_OFFSET	32
-> +#define HV_HYPERCALL_REP_COUNT_MASK	GENMASK_ULL(43, 32)
-
-[Severity: Low]
-Should HV_HYPERCALL_REP_COMP_1 also be renamed to match the new
-HV_HYPERCALL_REP_COUNT_* definitions?
-
-Every in-tree caller, such as hv_apicid_to_vp_index() and get_vtl(),
-uses it to set an input repeat count of 1 rather than output
-completions.  Leaving a REP_COMP macro under HV_HYPERCALL_INPUT leaves
-the naming cleanup incomplete.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216221443.1983=
-133-1-mrathor@linux.microsoft.com?part=3D2
