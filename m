@@ -1,110 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452350;
-	b=TzPSGqo0w+TmydHNAkcTGlLAoydcp0uwWve+D4Ra3tLwPGz1ybz4pUb12TSQm2vwawd4
-	 +IKG9q7wK9b2EVZlMVrMx/EKSwxmuML2X08yzeAl3rHQMQmtNLR5I3egnanvK3ellFqZe
-	 xHCme2claLwirKPglNdJfUFzTwyqC37/ns+39n4Pk3XivCVeWSgLFKdqv0ssaucD6MUvy
-	 pZkas9BXo9iNVl2lVmULP3D1F3ayZNDzt/6z072KzKSFRA662m4dJR3lVQ7kqOPiofgmv
-	 TWc+78mmZmDOCEJme7WixJp6UcBcmvBQQI38iFquNA6pHLB1YirTYUpbf7TgAFH+VAw==
+	t=1797452713;
+	b=T7x/alNMTS2srdq2j5TN39925GbAZ+Tge+7vnvPy1EYeauAjpg+WntQN+szND0FCuUY+
+	 gTCMo8lIRj62YcYPvmgGY0V9HpetrnNbDYVJ0FFpEJxkR0ASRsc0EdXZl0RJSWdkdg+qx
+	 qPDohbpA3AZcFtivf3scZTMa7dY80XkhSREzb6v+8HvMvKqK7LlPu3fc6buh54AgJ/UIF
+	 lKLZEENWYuAMipb/F0sj3nhtDCadR8jDPeURP6oqO1WNj/KWAYFA6l99YZPrvv4dzyQEg
+	 vW90a8dsqfEGmGZIoP5Sizj3cEvoBwZaAKTr1FIw0fsyIU/+exNRrMNPItAPTpPslxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452350;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NX/2URPB61JtzOAK83ILTxD1DRg3yP5tjzBHAvv6Oqc=;
-	b=nCMFYuilkDybCc3H1dK9R8J4x0r1l+We4fxKLyt6Kiadft5EIZKJCmC7teoKyGMr0+vk
-	 FYavnEjwMybiRwwk9SdIEzFfiHQpMbEILkxJ4Xwx8+NXAny8n91PkZclRDp42LWgFFgip
-	 30iUJcg09rGt/nGzQ+O1BtNws2GXaeRlo8qL/WGrDxkYTVlZal+WAqnVSgHX0YB4RhQsC
-	 S8IsAAWhpcKbcTbBspEt/2gbn4iB95/VMqLxwrBi3l6hIIs9DprMoktIFhif6EIFU0zgC
-	 65Vm7xbzT+8KnNQCIUfqtA+QitUfUrs3rPJ8cVVsfTovSSgj0IgGX+w0g/gek9chJOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452713;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=URVNjfsls3XjTxIp1pnnRZ+pLrdUPwcc5tJ5h1ix+3Q=;
+	b=BsH/3lUrcIv1iF35uGxdOIWsVSttoOmFBvM8BjXXNzWgWOP2ufzdA9zXO29LGNy/wTRU
+	 f33mB1Tgk6S5O3sEn5ojxlJb0j7WFtuAnOiQFeZa+04fPJyEleCRxrOChGuBu1rzXbGNT
+	 Z4pbPoOLfwnUXlX6aAhoWhQoqswtfQ3Ja/QxCRJNabz36ovU47claUcSG53GBHq+scvP5
+	 SMYafSnR2npdJmCw4hEfnLOu95VrPuhsH5NrDSUko86BPswuzu2NJ5ybsxHU/Ybtfb3fG
+	 aMHxwVtkw78vufjFx04VZxr2OkdsDSQzodcpVXKronajkMx/5Z+SS4xBWdIwXr0jPrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=oHodhT7+;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fmi3d81l;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bQykF0hW;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6606606A68B
-	for <linux-hyperv@vger.kernel.org>; Wed, 16 Dec 2026 20:18:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6606606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAA9606A691;
+	Wed, 16 Dec 2026 20:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EAA9606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=oHodhT7+;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fmi3d81l
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id C952A130065E
-	for <linux-hyperv@vger.kernel.org>; Wed, 16 Dec 2026 15:18:58 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:18:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797452338; x=1797455938; bh=NX
-	/2URPB61JtzOAK83ILTxD1DRg3yP5tjzBHAvv6Oqc=; b=oHodhT7+b3AXzZyni6
-	9Bjc+7q3qdHDlPlzGD/0Mg2xd6Cf07OJqBrpq6wF6AMynw3NHUdMVDHCG9icjZU2
-	l1ixTXX0mzROZdpJLAJoTRO+5ZY01ZQI9QKIzssJZhYemeEH1ouxn0ZBNqLSeyPv
-	bVnNU6PUcylAK8fbI9Ojd/5J8RBjNY0fCgBmaDuaybFaUsK+pkckqt0H5K4LbNYn
-	DuLD+tR2Zmuirc/V/J/kX2IIV4Hn6mJ3hptaqDTwKlWtpRGdtPdzoaVsiIaLMDxJ
-	/fI5RnOEK/b/hOtnN3ttUivmTWgV4bhOChmgL/nEVmRrhyqi1WyhCrxPqFvAbwX8
-	q5pg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797452338; x=1797455938; bh=NX/2URPB61JtzOAK83ILTxD1DRg3
-	yP5tjzBHAvv6Oqc=; b=fmi3d81lSqsBqvr49Ux6Ukr5354Py1qrPE5e6IKgYE7J
-	wn+Nd0HAb5tz/SS7sdqYA5b8Tm/IHx9ycAb7Mqz76QqoOAvBX8VEp7prQa87yeox
-	A4dvRcod/LPR+0T7DKsUC9NebVgIEzEdvRip80q1dwAiG2nu5HJxaMav4cxq/VjJ
-	9wBhcjGYWjpwur1eu94codj67a10fRLCuZ4m375m1KSGMBQIRWfG6o8QxYxLsR6E
-	HYfhW/seLCraphaEF4HT+4UbeyPw+DHrYKhYAGt1RraP5HTUbshnBFuoE9Jye7Yf
-	UwUCZHtzH5FjNhYTwVWHoNrd6BVwJrZWanMMKGgyxw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452338; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWh5cGVydkB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:SChdf8ZUacsDm1Tr7g2fyK/N4ncLOPJsuGCBBXGebpS0qVn
-	utQyqoQQvLbvgcUhJMolULaAJ/ABTgBbJGUfllc993rgpO6CxYz/wAHRftDxDUVB
-	a3mfU+4GBQqY7TNMNhw888Q/Rbsz/3nkcIXbti7I4NwvUr9/6nE7RdLpT199Lu3q
-	0XcF8kkGbc+T8LnwLCzN52ZXblrMDzex+1ifVNuKEZF8efgOTRvIzE2jq5ymwgoa
-	FzjxauFey5zTvdZkdgQDUcUNz2GvVlcFmlJFNEzE9CPD8ztev07iRXmenT0tI4gX
-	kqg9FGRvDdUNSim3IKAtxk+j02fUuof9lQCV98w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:J+IXkr1CcLKq8v7psJ3QQuYBKbsC+ewHYb5xFdUXXEg=:v92TTFqgTtkIzdaPMhDR4/0E2Ii5RVbezmR4UK6xhm8=;
-X-ME-Sender: <xms:MfIiaxvwH7tyaW5xWcBHT8811ezffYafkVJ8Js2jqANxwqBUXD6wAQ>
-    <xme:MfIia1RRxPyqpJWOLHRfuC5t_bWvHfGYDY9djFVmT-y57_Hy57Sz0pbx_BBx35C5D
-    J4GyUAHr6BTLyr_dEV_lq-VBA94uuKR9CH0MedXsSEy6VQx7rqzPPk>
-X-ME-Proxy-Cause: dmFkZTGUNjEhEX67Nd2+lAnlBkUcSbjbTh6clYKx1XcSqTGuSS738oK2n174DKAY/Ke3Su
-    KDltJB/epDzzZsQgFuBGYJb2OLomH9e/JLAsXqzGDAD1lc5etjP2whL9OJA0LfXhrA8y5E
-    G4Xr1AAEnPEx55bdylJFum9yCxrvWtYykZc0N6vmsgrcN61mH5zQudWJKYA08ei3c3Sjcz
-    OUh3HIXmrlczS5swklyZzdhPiDw31ozIt6STyyiwNBNcyYbK68BDlOHqUUk5j1MyXhLg2E
-    3ZcGuNUrSix7QzwNnt5Hvqii5AA+l6nXwpeCm3iW/ffmH38SZxbm6+MC/tp9kY31zwe/DM
-    nEJ0RsE0q3gAD4f2/MVVDuD8KomO+TQ/EK9DbskAk9KblNmrWzNKNF1VqTRImdtE5vbqm6
-    O/yKQVwc1akbjK8PuuhFw041gPFO8mcVA5/CK4FYAwFRTYnGrpVLdac9YDZwmLuPyXLA8D
-    7/+9ZWxdLZtUQKPth7Fqhc2vJcy9r9e/yh29IaMeZO5aq+8zEurSfkhsY7qSWwy5vcuOen
-    BScRX7Ce/l0b+VE2xBaE4KU+1J2Mz3kRX2MhN2wvm1FMlVXZhYeCUuuCtOjjBK6z6Dg/sT
-    26zvxDhw7JcA9z3brtS1DzXmksiCghY6Ve+lyh6+Ynoo9brsp2y4tI1gFsmw
-X-ME-Proxy: <xmx:MfIia1O9fcTeqEjBg_4we_I2xzMMqoJR7fLtKo0SOiyu4owsCyak7Q>
-    <xmx:MfIiay5NVrPUEz_LDarqKA6B1NQ1lDfBMo2Zm2ufOX2CQQxMY4HFeA>
-    <xmx:MfIiazSnhv0lmc-bKvkv1_-6NYBAuTHO2lqwV_UslguB39OeaaWkMA>
-    <xmx:MfIia3DtSye99g4sIAuDCu2OFbcQdQZt0winAs_RLnbdC0Pd2YkVFA>
-    <xmx:MvIia8eA2-6IsKWhA91_YaSsqI4eSKbOjy0t4DVUACw92AP3lGgyw3SO>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id D31F4B6006E; Wed, 16 Dec 2026 15:18:57 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bQykF0hW
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 0C9A240E01B4;
+	Wed, 16 Dec 2026 20:25:04 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id UNUHZ9G92FbN; Wed, 16 Dec 2026 20:25:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797452701; bh=URVNjfsls3XjTxIp1pnnRZ+pLrdUPwcc5tJ5h1ix+3Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bQykF0hWMtUegribgsqZrxKqbr0ESks+9puDTCKcu0K4RVYtpDn6EY/Hjnp5Ktf40
+	 iLiKRrZSkZ0q9RyyOHDqtt3Jjl3irAyv0iMW/Y+rBXLdnYQbMFzzjf6OGwr1V9t78Z
+	 nN37rQkZeXc8YbzyEuBJ7aB2FjEZzJtBzgl/WE07oxOeye+Q7xhPhUxDfColMAW6Qm
+	 DInZ7AcS+w3UX0NKit4gQVmONNaAXfPEt+wQ2bru6a1UQ1Q3qRaqUtZ7vdxm4WPPCb
+	 KGq581bAaIpMFHwXW8TJnfnj0l2CQxyEXeEkrdw2ZjAiwRkvaq1pYPUPcIFrFonUHt
+	 lcHBnD89UIuNUWbPLtF72tYnkZF69/H3rSD3N21/ILX+dFtpj2PrPUBtWiw0CuNYIm
+	 CnECfrTyrIvM2rYRQ7+pCZuANOgdLWedU4PjNrf9/LwhuHdZPzbig6fGjcLW9TasgV
+	 f8ig+hfMuDlbWUzp7m4qHKuTZQ52L/C1oVl67K6CsqTyBoRqqFa6jpQ0ydjNm/9cCL
+	 XmpnS7yG7PVQr70+uCRhBwZ1Un1gcF/NDpEJF70vXZdPbwZAqHsxcZF9LHsS2+ksNs
+	 +mv0XA6mbhQsUWVVtPUIqm9w/om0BMTml/R2KrWPk2yatWeswzwLWXfqcvd9N1FdGZ
+	 hB25SgDFNXc4Rvro+LvxGZP4=
+Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
+	id 00BA840E021D; Wed, 16 Dec 2026 20:25:00 +0000 (UTC)
+Date: Wed, 16 Dec 2026 20:25:00 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Sean Christopherson <seanjc@google.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	"K. Y. Srinivasan" <kys@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	Ajay Kaher <ajay.kaher@broadcom.com>,
+	Alexey Makhalov <alexey.makhalov@broadcom.com>,
+	Jan Kiszka <jan.kiszka@siemens.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juergen Gross <jgross@suse.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
+	Vitaly Kuznetsov <vkuznets@redhat.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Boris Ostrovsky <boris.ostrovsky@oracle.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+	Michael Kelley <mhklinux@outlook.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Nikunj A Dadhania <nikunj@amd.com>,
+	Thomas Gleixner <tglx@linutronix.de>
+Subject: Re: [PATCH v6 00/51] x86: Try to wrangle PV clocks vs. TSC
+Message-ID: <20261216202500.GAayLznB8JjUQS647o@fat_crate.local>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <aqLv9GwBNymyHs8q@google.com>
+ <c9a6455eb88c24d4271b7a7c86f7a4e90799e40a.camel@infradead.org>
+ <auuJjiowddGlysWI@google.com>
+ <852ea35e-5db8-4527-a7c3-4c14b9fbd4da@intel.com>
+ <ayLiXZFkDS5UXYvW@seanjc-mac.roam.internal>
+ <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -114,41 +109,16 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AkfZJQjw_VWF
-Date: Wed, 16 Dec 2026 15:18:37 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Wei Liu" <wei.liu@kernel.org>, "Dexuan Cui" <decui@microsoft.com>,
- "Haiyang Zhang" <haiyangz@microsoft.com>
-Cc: "Alexander Mikhalitsyn" <alex@amutable.com>, linux-hyperv@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261215-b4-mshv-vtl-uid-v1-1-ef0046e0f8aa@bacik.io>
-Subject: [PATCH] mshv_vtl: don't print the raw value of a kuid_t
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <b3dcdaa7-abe4-45d9-a155-6e7d77c4d01e@intel.com>
 
-mshv_vtl_low_open() prints the raw value of a kuid_t, which only happens
-to be the uid in the initial user namespace.
+On Wed, Dec 16, 2026 at 11:32:05AM -0800, Dave Hansen wrote:
+> I honestly can't think of another way forward. Maybe Thomas or Boris has
+> some other ideas.
 
-Use from_kuid() instead.  No functional change.
+Looking at how overworked we all are, I don't see any solution besides
+splitting this. I have had Sean's series on my to-review list for a while now
+and it just keeps getting pushed back by other urgent sh*t.
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- drivers/hv/mshv_vtl_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
-index 2d4fe24cecbff..c64899cea28d1 100644
---- a/drivers/hv/mshv_vtl_main.c
-+++ b/drivers/hv/mshv_vtl_main.c
-@@ -1257,7 +1257,7 @@ static struct miscdevice mshv_vtl_hvcall_dev = {
- static int mshv_vtl_low_open(struct inode *inodep, struct file *filp)
- {
- 	pid_t pid = task_pid_vnr(current);
--	uid_t uid = current_uid().val;
-+	uid_t uid = from_kuid(&init_user_ns, current_uid());
- 	int ret = 0;
- 
- 	pr_debug("%s: Opening VTL low, task group %d, uid %d\n", __func__, pid, uid);
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261215-b4-mshv-vtl-uid-a993908b8bed
+Unfortunately, I don't have a better idea here...
