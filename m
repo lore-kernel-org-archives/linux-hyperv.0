@@ -1,86 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515905;
-	b=ai5jbxoWysQkKQGijwv0gRalaMQudpUkUQKuGdq5oAFztJA+aDdfWTQGpBZfAaUcsW9G
-	 6qpDaBy0f0Mw1XN1WzOGF1FnE2HVd6ppUihAlVQhWDAns2HXaUCPSKbSfqYgFIYl83veO
-	 lKOvJsyA433HvFMW6Kf5Ni1GcFNeLBZ45mSFhfswrsE832Yi6+4vw16z+FqpQjcLXLh56
-	 DtVs5IKkao+4SgnzR2hwMb9TDuLj8dDv4yGnHZgS6pyTswoQHAV+cdHJerYboG9vIrKa0
-	 tYzW5aoaXjP8fqm/C5Nemu8lW2vmPhdjp/rw6Uxh8VZpL1ydiRtlncg1wrcNzR6GvsA==
+	t=1797518425;
+	b=aC6ta8n62SVGvunkGVLgoynhOsW+mz26V+wGuuFcVTPcjX9nC+XbEu4Zej4S3eJ4P7vi
+	 e6wNm24oNlOKKuU/Dr0sequEUYngKMoBqhTMrQUP/Dvsqxtv8Gm5lfnlGyFMSokDV7k6D
+	 ZNSQ7aS8kkftXot9O71Gik+7CfKSqsMY9yIBd28v2puRs35+o/apsR/le82FFkMJk9pZM
+	 APWk+6eXcqceqxE8pnd080V+6vqqkbGz6x6n6HNPvOqEaxpBUUR+Do6PdpLnIoW+1ai2D
+	 00/2SsmRfu9sHY9x8vtRCkBmovTSED0ZJWCDbZx9PxvsYq6gzCymPmKhWK/DmI3VkeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515905;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
-	b=VvZrgA44Cz8TqpxRyYd/27R4v/aDVSLhMoGAa6M4QsD2UKujuk+fuxcPlCr5V+tHblfD
-	 ERU2vB0ATV+DdTUlDic3XCROhrDodWFZ9MVDNNGMO2JhqsQqAHbPXDp1UwWsiRMtSGn4h
-	 XnOFEX3gfJZ6u+9cQGJNptceTQin5rWql36kPAsA8QakXDU1p8PUktEMu16E33tWM+SO8
-	 Ylt/rbWnuAmZgL7Dh9UzZZ8yfbz8SWlB0IlxYM/yI7QadkHA0r6/CSItrEOpgMCW+1KRs
-	 6u8imDRfws9O7XWQMGsFlvIQoawPT3x1OUnvfzyQS25Alk91fKwaHRHUWykOODQo/2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518425;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=gdPVKCL8OTTGWvq44IeO0egkeFQOvr/FdcrlK60CJ3M=;
+	b=HQPtfBLtgCbsyfNwY+dAfTcLlrbMMXA7BJHK4Vu5HCFOdcxQvvSyISJWNagPANg5STOS
+	 Y2FB85L+3rDQhl8x65twsGOZPWNBXkmZ9h5/RKMC6LZ0ksKKl7QGLM19eHomLkt8wWamn
+	 kVgvNBjTO1/kxFIjsI5u9LfZFN07EuALFD1pVN35rI2ORGvOUTgwPbf6F40Iup/xrUVMw
+	 4Og3rVrY5neS9n1E+E1BMgSZIMvaddlExvrh/AFwC7jeDoWYKqMVNLpcR9GNB3qk3hKQO
+	 urdRKLou9p21nbvT1E4kPrf2oOgRuj/POJHcS+y07HrIR5s3H4FzXCOkNdU4rKN6H3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C560A606A31D;
-	Thu, 17 Dec 2026 13:58:25 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=R4v2pNoA;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D663F606A323;
+	Thu, 17 Dec 2026 14:40:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D663F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E3B1F00936;
-	Thu, 17 Dec 2026 13:58:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515905;
-	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dxMgYG2s1pJCEf5W/CuLN6Wzcd5afbwyiyyrKb0uJl0D8pemQuuoViaetLiLpzldI
-	 /uPq1QKWYN7K31fuXx4hZwn6AvE0sk3wv+z8sHwZ07PokEShwjRhrq3W4FCwNEtnnB
-	 yEpUyoRYPPMhh4OHW1aXdpzmaHUROl1hOcxRn5tsvepyR4C6WxvV0Ba7UI1LyH5HXI
-	 c+c7R6UZLAHBkYuNgi+CgUmi5TZLbn8Gsak5iW7VNVwh8II60+7AXDN9fnyADmxRbB
-	 Pk/M4DNwwkfr1ZFh81bB0GQUCzVNolsZ5FxBi75oB2DPTQl98t+HDkAlXG8TwOvE62
-	 ZvbLufgHh8cxw==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
-Cc: =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Ajit Khaparde <ajit.khaparde@broadcom.com>, Allen Hubbe <allenbh@gmail.com>, 
- Alyssa Rosenzweig <alyssa@rosenzweig.io>, 
- Andy Gospodarek <andrew.gospodarek@broadcom.com>, 
- Arnd Bergmann <arnd@arndb.de>, Bjorn Helgaas <bhelgaas@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Dexuan Cui <decui@microsoft.com>, 
- Frank Li <Frank.Li@kernel.org>, 
- Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
- Haiyang Zhang <haiyangz@microsoft.com>, 
- Honghui Zhang <honghui.zhang@mediatek.com>, imx@lists.linux.dev, 
- Jake Oshins <jakeo@microsoft.com>, 
- Jeff Barnes <jeffbarnes@linux.microsoft.com>, 
- Jingoo Han <jingoohan1@gmail.com>, Jon Derrick <jonathan.derrick@intel.com>, 
- Jon Mason <jdmason@kudzu.us>, Jonathan Derrick <jonathan.derrick@linux.dev>, 
- Keith Busch <kbusch@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
- Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk@kernel.org>, 
- linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Marc Zyngier <maz@kernel.org>, Mark Kettenis <kettenis@openbsd.org>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Minghuan Lian <minghuan.Lian@nxp.com>, Mingkai Hu <mingkai.hu@nxp.com>, 
- Nirmal Patel <nirmal.patel@linux.intel.com>, ntb@lists.linux.dev, 
- Peter Geis <pgwipeout@gmail.com>, Rob Herring <robh@kernel.org>, 
- Roy Zang <roy.zang@nxp.com>, Ryder Lee <ryder.lee@mediatek.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, Simon Xue <xxm@rock-chips.com>, 
- Sunil Muthuswamy <sunilmut@microsoft.com>, 
- Szymon Durawa <szymon.durawa@linux.intel.com>, 
- Van Tassell <Eric.VanTassell@amd.com>, Wei Huang <wei.huang2@amd.com>, 
- Wei Liu <wei.liu@kernel.org>, Ye Bin <yebin10@huawei.com>
-In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
-Subject: Re: (subset) [PATCH 00/12] PCI: Fix endpoint, IRQ teardown, and
- bounds issues
-Message-Id: <179751588800.107834.4784085495114646201.b4-ty@b4>
-Date: Thu, 17 Dec 2026 19:28:08 +0530
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=R4v2pNoA
+Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6431720B716C;
+	Thu, 17 Dec 2026 06:40:22 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6431720B716C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797518423;
+	bh=gdPVKCL8OTTGWvq44IeO0egkeFQOvr/FdcrlK60CJ3M=;
+	h=From:To:Cc:Subject:Date:From;
+	b=R4v2pNoAz57Zge5e57T1e8krCFf5fmzbEyU79udiiqWOs16ja2qPVdybP7JZrahdt
+	 0iRrTAaxPCDlSSBV2ylZZfuTsxHvXlOqTZowkjrUMKWwqAILc5SNKZR8KXCd6NPqJs
+	 3BzxBtdX8St2+lb4hbbUC8FATlsODlMUstIkFMTI=
+From: Wei Hu <weh@linux.microsoft.com>
+To: longli@kernel.org,
+	kotaranov@microsoft.com,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	shradhagupta@linux.microsoft.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com
+Cc: netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	weh@microsoft.com
+Subject: [PATCH net-next v17 0/4] net: mana: concurrent HWC requests
+Date: Thu, 17 Dec 2026 14:40:16 +0000
+Message-ID: <hwc-v17.47d894491436d81db492091cf21791e8.0@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -90,94 +76,81 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+
+The MANA hardware channel currently operates at queue depth 1 even when
+the PF advertises a larger depth. Reinitialize the HWC at the reported
+depth and allow callers to submit HWC requests concurrently without
+waiting for prior replies.
+
+Changes since v16:
+- Patch 1: Have mana_gd_deregister_eq_irq() report whether it already
+  completed an RCU grace period, collapse HWC teardown in
+  mana_hwc_destroy_channel() to a single synchronize_rcu() (running a
+  fallback grace period only if EQ IRQ deregistration did not already
+  run one), and tighten the teardown comment and commit message so they
+  do not claim synchronize_rcu() covers an early-return EQ unlink
+  failure.
+- Patch 2: Clarify the commit message to distinguish timeout handling
+  (which still accepts a racing reply) from post failure (which
+  withdraws the caller buffer and returns the transmit error).
+- Patch 3: Keep healthy FIFO slot waiters waiting unboundedly
+  (schedule()) while hwc->abandoned_msgs == 0 instead of failing with
+  -EBUSY after a single hwc_timeout window, avoiding spurious -EBUSY
+  under normal contention and after late-reply recovery when
+  hwc_timeout has been reduced to 1 ms. Wake all queued waiters when
+  abandoned_msgs transitions from 0 to non-zero so they switch
+  immediately to bounded schedule_timeout() (-ETIMEDOUT), and return to
+  unbounded waiting if a late reply brings abandoned_msgs back to 0.
+  Have mana_hwc_set_timeout() return whether the timeout was actually
+  updated so mana_gd_verify_vf_version() logs dev_dbg() only when the
+  value changed.
+- Patch 4: Reuse Patch 1's single-RCU teardown path in
+  mana_hwc_teardown_queues(). Guard mana_ib_gd_create_dma_region()
+  against a PF-reported max_req_msg_size smaller than a single-page
+  CREATE_DMA_REGION or ADD_DMA_REGION_PAGES request header so unsigned
+  subtraction cannot underflow.
+- Rebase onto current net-next (e88a6476165f).
+
+Built all four commits across the MANA Ethernet (gdma_core, mana,
+mana_cdx) and RDMA (mana_ib) modules with GCC 13.3.0 and Clang 18.1.3
+(W=1, full modpost, zero warnings), verified strict 80-column checkpatch
+(0 errors, 0 warnings, 0 checks) and KBUILD_EXTRA_WARN=2
+scripts/misc-check (0 MANA warnings across all four commits). Bounded
+host ASan/UBSan tests (14 suites on both GCC and Clang) covered SMC
+ownership/teardown, single-RCU EQ/CQ teardown, per-slot completion,
+concurrent FIFO handoff (including unbounded healthy waits across long
+contention and after late-reply recovery at hwc_timeout == 1, immediate
+transition to bounded -ETIMEDOUT on abandonment, and return to
+unbounded waiting on late reply), mana_hwc_set_timeout() update
+reporting, RX WQE setup/post lock serialization, deferred EQ IRQ
+registration and init-event gating, doorbell bounds, omitted-size
+normalization, depth-1 fallback recovery and timeout preservation, and
+mana_ib_gd_create_dma_region() minimum-size underflow rejection. No new
+hardware or performance testing is claimed.
+
+Previous revision:
+https://lore.kernel.org/all/hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.0@linux.microsoft.com/
+
+Long Li (4):
+  net: mana: track when the HWC has been handed to the PF
+  net: mana: give each HWC message slot its own completion state
+  net: mana: support concurrent HWC requests
+  net: mana: add dynamic HWC queue depth with reinit path
+
+ drivers/infiniband/hw/mana/main.c             |   16 +-
+ .../net/ethernet/microsoft/mana/gdma_cdx.c    |    2 +
+ .../net/ethernet/microsoft/mana/gdma_main.c   |  204 +++-
+ .../net/ethernet/microsoft/mana/gdma_pci.c    |   10 +-
+ .../net/ethernet/microsoft/mana/hw_channel.c  | 1008 ++++++++++++++---
+ .../net/ethernet/microsoft/mana/shm_channel.c |   25 +-
+ include/net/mana/gdma.h                       |   11 +
+ include/net/mana/hw_channel.h                 |   35 +-
+ include/net/mana/shm_channel.h                |    2 +-
+ 9 files changed, 1075 insertions(+), 238 deletions(-)
 
 
-On Fri, 11 Dec 2026 16:26:09 +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This series fixes twelve endpoint NTB/vNTB, chained-IRQ and domain
-> teardown, MSI-X SRCU ordering, and bounds bugs across PCI core and
-> controller drivers.
-> 
-> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-> Cc: Ajit Khaparde <ajit.khaparde@broadcom.com>
-> Cc: Allen Hubbe <allenbh@gmail.com>
-> Cc: Alyssa Rosenzweig <alyssa@rosenzweig.io>
-> Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
-> Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> Cc: Arnd Bergmann <arnd@arndb.de>
-> Cc: Bjorn Helgaas <bhelgaas@google.com>
-> Cc: Dave Jiang <dave.jiang@intel.com>
-> Cc: Dexuan Cui <decui@microsoft.com>
-> Cc: Frank Li <Frank.Li@kernel.org>
-> Cc: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
-> Cc: Haiyang Zhang <haiyangz@microsoft.com>
-> Cc: Heiko Stuebner <heiko@sntech.de>
-> Cc: Honghui Zhang <honghui.zhang@mediatek.com>
-> Cc: imx@lists.linux.dev
-> Cc: Jake Oshins <jakeo@microsoft.com>
-> Cc: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-> Cc: Jingoo Han <jingoohan1@gmail.com>
-> Cc: Jon Derrick <jonathan.derrick@intel.com>
-> Cc: Jon Mason <jdmason@kudzu.us>
-> Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
-> Cc: Keith Busch <kbusch@kernel.org>
-> Cc: Kishon Vijay Abraham I <kishon@kernel.org>
-> Cc: Koichiro Den <den@valinux.co.jp>
-> Cc: Krzysztof Kozlowski <krzk@kernel.org>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-hyperv@vger.kernel.org
-> Cc: linux-mediatek@lists.infradead.org
-> Cc: linux-pci@vger.kernel.org
-> Cc: linux-rockchip@lists.infradead.org
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Cc: Manivannan Sadhasivam <mani@kernel.org>
-> Cc: Marc Zyngier <maz@kernel.org>
-> Cc: Mark Kettenis <kettenis@openbsd.org>
-> Cc: Matthias Brugger <matthias.bgg@gmail.com>
-> Cc: Michael Kelley <mhklinux@outlook.com>
-> Cc: Minghuan Lian <minghuan.Lian@nxp.com>
-> Cc: Mingkai Hu <mingkai.hu@nxp.com>
-> Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
-> Cc: ntb@lists.linux.dev
-> Cc: Peter Geis <pgwipeout@gmail.com>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: Roy Zang <roy.zang@nxp.com>
-> Cc: Ryder Lee <ryder.lee@mediatek.com>
-> Cc: Sascha Hauer <s.hauer@pengutronix.de>
-> Cc: Simon Xue <xxm@rock-chips.com>
-> Cc: Sunil Muthuswamy <sunilmut@microsoft.com>
-> Cc: Szymon Durawa <szymon.durawa@linux.intel.com>
-> Cc: Van Tassell <Eric.VanTassell@amd.com>
-> Cc: Wei Huang <wei.huang2@amd.com>
-> Cc: Wei Liu <wei.liu@kernel.org>
-> Cc: Ye Bin <yebin10@huawei.com>
-> 
-> [...]
-
-Applied, thanks!
-
-[02/12] PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad BAR allocation
-        commit: 5389d5aca3a40d278e101b84ea9f59f86ddfc629
-[04/12] PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or duplicate unbinds
-        commit: 1f46854a35a93f0722c7f8937a4e92f0030b8539
-[05/12] PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on error
-        commit: e6d1f3449423ecf9d2e86f909754ff8bd35b1334
-[08/12] PCI: dwc: Synchronise in-flight MSI handlers after clearing chained handlers
-        commit: ea1523b95aef84076fcd674a6254cfa2626ba1fe
-[10/12] PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
-        commit: 0ca5dc515c77d71b17c8e02cca8c4744e96ec444
-[11/12] PCI: mediatek: Tear down port IRQs and domains on probe failure
-        commit: 051f418924f472ff800425829889f63ad4fec694
-[12/12] PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
-        commit: 73337f2518143ade25f94c63b4329fe2f1f31d45
-
-Best regards,
+base-commit: e88a6476165f448f65b13e6a849fe1ff71779c40
 -- 
-மணிவண்ணன் சதாசிவம்
-
+2.43.0
 
