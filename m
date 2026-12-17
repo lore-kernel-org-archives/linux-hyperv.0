@@ -1,55 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513077;
-	b=OW4bzooTc0he4qaYSuAmve11F764CaBRYOUFVbZmaoLkCYY+iiTjYNSPbhtPnsfevF9z
-	 QXRn3PGCiHzi2tCFkpFjQojvQAzwR4/hBYNAvqETZj6YvBr2m7GnyQv2rV71afVwhX0bG
-	 ppdW+Bk1NR5FQ6XT6cyQJtggUpPVl9Ik8vBY0Ud/qapZVh8KT7AYA+2Y3BrgPeG9uzx4O
-	 83eykPiU6B/rYRRGmFQ8tMrx4nhc+YVz4H65COLzbyWhWDTeu6i///jiqdnGz5oJE92tR
-	 AYqyDPhOiHtR6mlrRj3YTjgANK+2VCCcWTDiSYHJalI88jkFWlfV7Lucti6xHSG4ILg==
+	t=1797515905;
+	b=ai5jbxoWysQkKQGijwv0gRalaMQudpUkUQKuGdq5oAFztJA+aDdfWTQGpBZfAaUcsW9G
+	 6qpDaBy0f0Mw1XN1WzOGF1FnE2HVd6ppUihAlVQhWDAns2HXaUCPSKbSfqYgFIYl83veO
+	 lKOvJsyA433HvFMW6Kf5Ni1GcFNeLBZ45mSFhfswrsE832Yi6+4vw16z+FqpQjcLXLh56
+	 DtVs5IKkao+4SgnzR2hwMb9TDuLj8dDv4yGnHZgS6pyTswoQHAV+cdHJerYboG9vIrKa0
+	 tYzW5aoaXjP8fqm/C5Nemu8lW2vmPhdjp/rw6Uxh8VZpL1ydiRtlncg1wrcNzR6GvsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513077;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hd2e6gFl/wA/JSjezOadsXRMYoriijY4IO0FB1OqqCI=;
-	b=m2JAaapH/AqaJCKjObnufJSOvH9WqYOb5j5iOt96W6MX1hrAJHSpEUNJ5a/Vdo6jF8Fc
-	 znwvHfOKRjACZ/ovrujHGOdphO1oyhLiSKv/geA+8S0fEQBmq/zgIAkyRyAZ6KPnxFzS+
-	 IRNWKpUpwVKRC77k8IH7uJ3QZcAnwNsbPRtlg5c8GeIknHLoeokN/gHDRJtYkU2QJz+MC
-	 t5I+EZEmg4SSsjUP94q6c+sYdzCKgEOQc63nYPtW27moftvNbVH7+3w2MX5ru3zlx9yd0
-	 mRbzAg0SQIhk0r7EDJVFBXuJzYXB95DE9CLBi9+ox19DQVbwk8LMXUVAbsJmweB+Ctw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515905;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
+	b=VvZrgA44Cz8TqpxRyYd/27R4v/aDVSLhMoGAa6M4QsD2UKujuk+fuxcPlCr5V+tHblfD
+	 ERU2vB0ATV+DdTUlDic3XCROhrDodWFZ9MVDNNGMO2JhqsQqAHbPXDp1UwWsiRMtSGn4h
+	 XnOFEX3gfJZ6u+9cQGJNptceTQin5rWql36kPAsA8QakXDU1p8PUktEMu16E33tWM+SO8
+	 Ylt/rbWnuAmZgL7Dh9UzZZ8yfbz8SWlB0IlxYM/yI7QadkHA0r6/CSItrEOpgMCW+1KRs
+	 6u8imDRfws9O7XWQMGsFlvIQoawPT3x1OUnvfzyQS25Alk91fKwaHRHUWykOODQo/2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1GSmDYI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC94606A31D;
-	Thu, 17 Dec 2026 13:11:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C560A606A31D;
+	Thu, 17 Dec 2026 13:58:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1GSmDYI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80D141F00936;
-	Thu, 17 Dec 2026 13:11:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxMgYG2s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E3B1F00936;
+	Thu, 17 Dec 2026 13:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513076;
-	bh=hd2e6gFl/wA/JSjezOadsXRMYoriijY4IO0FB1OqqCI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S1GSmDYI3kQ1hiFMwGmUEMKEsxRCNd4MKA7Squf8gGxpY2J6ytMZgnCaqxJ/d/7PK
-	 Y+CkijIMqVdBUc6vTSwT5UrP/ipVVKj5M3krGEi0xV3SdFU5Ppe5xXSpJ2L9c0Fb1I
-	 +bBfzY1DAxuPE8zI3CiASRz2G8+xe8317ijyubkK2ztDo12VoShcsWaS+zoANJ15R8
-	 iarqjjFifHgQzzcpDZfaBmTcWuLDH3N7Dt9b8KklfHXcu10La8CbBKg4CM+tQj4lvW
-	 rvHgi9I5Axvy40VbgSbT7c2F8MwIn2WnSye66s2yWbME/w8oRLUh3MF7xe/vrYQila
-	 TeUcXvVFJTQeg==
-Date: Thu, 17 Dec 2026 08:11:14 -0500
-From: Hamza Mahfooz <hamza@kernel.org>
-To: wei.liu@kernel.org
-Cc: Linux on Hyper-V List <linux-hyperv@vger.kernel.org>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	open list <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] MAINTAINERS: Add more Hyper-V maintainers
-Message-ID: <841ccdcb-ac4f-4215-9043-c182a28a50d4-hamza@kernel.org>
-References: <20261217010404.12683-1-wei.liu@kernel.org>
+	s=k20260515; t=1797515905;
+	bh=iqehyZmBtmEzmeN0413dRVBgpFPPCmLUMNWneDq6Z+0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=dxMgYG2s1pJCEf5W/CuLN6Wzcd5afbwyiyyrKb0uJl0D8pemQuuoViaetLiLpzldI
+	 /uPq1QKWYN7K31fuXx4hZwn6AvE0sk3wv+z8sHwZ07PokEShwjRhrq3W4FCwNEtnnB
+	 yEpUyoRYPPMhh4OHW1aXdpzmaHUROl1hOcxRn5tsvepyR4C6WxvV0Ba7UI1LyH5HXI
+	 c+c7R6UZLAHBkYuNgi+CgUmi5TZLbn8Gsak5iW7VNVwh8II60+7AXDN9fnyADmxRbB
+	 Pk/M4DNwwkfr1ZFh81bB0GQUCzVNolsZ5FxBi75oB2DPTQl98t+HDkAlXG8TwOvE62
+	 ZvbLufgHh8cxw==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
+Cc: =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Ajit Khaparde <ajit.khaparde@broadcom.com>, Allen Hubbe <allenbh@gmail.com>, 
+ Alyssa Rosenzweig <alyssa@rosenzweig.io>, 
+ Andy Gospodarek <andrew.gospodarek@broadcom.com>, 
+ Arnd Bergmann <arnd@arndb.de>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Dexuan Cui <decui@microsoft.com>, 
+ Frank Li <Frank.Li@kernel.org>, 
+ Gustavo Pimentel <gustavo.pimentel@synopsys.com>, 
+ Haiyang Zhang <haiyangz@microsoft.com>, 
+ Honghui Zhang <honghui.zhang@mediatek.com>, imx@lists.linux.dev, 
+ Jake Oshins <jakeo@microsoft.com>, 
+ Jeff Barnes <jeffbarnes@linux.microsoft.com>, 
+ Jingoo Han <jingoohan1@gmail.com>, Jon Derrick <jonathan.derrick@intel.com>, 
+ Jon Mason <jdmason@kudzu.us>, Jonathan Derrick <jonathan.derrick@linux.dev>, 
+ Keith Busch <kbusch@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
+ Koichiro Den <den@valinux.co.jp>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ linux-hyperv@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Marc Zyngier <maz@kernel.org>, Mark Kettenis <kettenis@openbsd.org>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Minghuan Lian <minghuan.Lian@nxp.com>, Mingkai Hu <mingkai.hu@nxp.com>, 
+ Nirmal Patel <nirmal.patel@linux.intel.com>, ntb@lists.linux.dev, 
+ Peter Geis <pgwipeout@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Roy Zang <roy.zang@nxp.com>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Simon Xue <xxm@rock-chips.com>, 
+ Sunil Muthuswamy <sunilmut@microsoft.com>, 
+ Szymon Durawa <szymon.durawa@linux.intel.com>, 
+ Van Tassell <Eric.VanTassell@amd.com>, Wei Huang <wei.huang2@amd.com>, 
+ Wei Liu <wei.liu@kernel.org>, Ye Bin <yebin10@huawei.com>
+In-Reply-To: <20261211162734.32596-1-lee@kernel.org>
+References: <20261211162734.32596-1-lee@kernel.org>
+Subject: Re: (subset) [PATCH 00/12] PCI: Fix endpoint, IRQ teardown, and
+ bounds issues
+Message-Id: <179751588800.107834.4784085495114646201.b4-ty@b4>
+Date: Thu, 17 Dec 2026 19:28:08 +0530
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -59,47 +90,94 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217010404.12683-1-wei.liu@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On Wed, Dec 16, 2026 at 05:04:03PM -0800, wei.liu@kernel.org wrote:
-> From: Wei Liu <wei.liu@kernel.org>
-> 
-> Sort the list alphabetically while at it.
-> 
-> Signed-off-by: Wei Liu <wei.liu@kernel.org>
 
-Acked-by: Hamza Mahfooz <hamza@kernel.org>
-
-> ---
-> Cc: Allen Pais <apais@linux.microsoft.com>
-> Cc: Hamza Mahfooz <hamza@kernel.org>
-> Cc: Naman Jain <namjain@linux.microsoft.com>
-> Cc: Saurabh Sengar <ssengar@linux.microsoft.com>
-> ---
->  MAINTAINERS | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
+On Fri, 11 Dec 2026 16:26:09 +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 38fdab4554c6..d0b3680c676c 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -12440,9 +12440,13 @@ S:	Maintained
->  F:	drivers/media/i2c/hi847.c
->  
->  Hyper-V/Azure CORE AND DRIVERS
-> -M:	Haiyang Zhang <haiyangz@microsoft.com>
-> -M:	Wei Liu <wei.liu@kernel.org>
-> +M:	Allen Pais <apais@linux.microsoft.com>
->  M:	Dexuan Cui <decui@microsoft.com>
-> +M:	Haiyang Zhang <haiyangz@microsoft.com>
-> +M:	Hamza Mahfooz <hamza@kernel.org>
-> +M:	Naman Jain <namjain@linux.microsoft.com>
-> +M:	Saurabh Sengar <ssengar@linux.microsoft.com>
-> +M:	Wei Liu <wei.liu@kernel.org>
->  L:	linux-hyperv@vger.kernel.org
->  S:	Supported
->  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/hyperv/linux.git
-> -- 
-> 2.53.0
+> This series fixes twelve endpoint NTB/vNTB, chained-IRQ and domain
+> teardown, MSI-X SRCU ordering, and bounds bugs across PCI core and
+> controller drivers.
+> 
+> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
+> Cc: Ajit Khaparde <ajit.khaparde@broadcom.com>
+> Cc: Allen Hubbe <allenbh@gmail.com>
+> Cc: Alyssa Rosenzweig <alyssa@rosenzweig.io>
+> Cc: Andy Gospodarek <andrew.gospodarek@broadcom.com>
+> Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+> Cc: Arnd Bergmann <arnd@arndb.de>
+> Cc: Bjorn Helgaas <bhelgaas@google.com>
+> Cc: Dave Jiang <dave.jiang@intel.com>
+> Cc: Dexuan Cui <decui@microsoft.com>
+> Cc: Frank Li <Frank.Li@kernel.org>
+> Cc: Gustavo Pimentel <gustavo.pimentel@synopsys.com>
+> Cc: Haiyang Zhang <haiyangz@microsoft.com>
+> Cc: Heiko Stuebner <heiko@sntech.de>
+> Cc: Honghui Zhang <honghui.zhang@mediatek.com>
+> Cc: imx@lists.linux.dev
+> Cc: Jake Oshins <jakeo@microsoft.com>
+> Cc: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+> Cc: Jingoo Han <jingoohan1@gmail.com>
+> Cc: Jon Derrick <jonathan.derrick@intel.com>
+> Cc: Jon Mason <jdmason@kudzu.us>
+> Cc: Jonathan Derrick <jonathan.derrick@linux.dev>
+> Cc: Keith Busch <kbusch@kernel.org>
+> Cc: Kishon Vijay Abraham I <kishon@kernel.org>
+> Cc: Koichiro Den <den@valinux.co.jp>
+> Cc: Krzysztof Kozlowski <krzk@kernel.org>
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: linux-hyperv@vger.kernel.org
+> Cc: linux-mediatek@lists.infradead.org
+> Cc: linux-pci@vger.kernel.org
+> Cc: linux-rockchip@lists.infradead.org
+> Cc: linuxppc-dev@lists.ozlabs.org
+> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> Cc: Manivannan Sadhasivam <mani@kernel.org>
+> Cc: Marc Zyngier <maz@kernel.org>
+> Cc: Mark Kettenis <kettenis@openbsd.org>
+> Cc: Matthias Brugger <matthias.bgg@gmail.com>
+> Cc: Michael Kelley <mhklinux@outlook.com>
+> Cc: Minghuan Lian <minghuan.Lian@nxp.com>
+> Cc: Mingkai Hu <mingkai.hu@nxp.com>
+> Cc: Nirmal Patel <nirmal.patel@linux.intel.com>
+> Cc: ntb@lists.linux.dev
+> Cc: Peter Geis <pgwipeout@gmail.com>
+> Cc: Rob Herring <robh@kernel.org>
+> Cc: Roy Zang <roy.zang@nxp.com>
+> Cc: Ryder Lee <ryder.lee@mediatek.com>
+> Cc: Sascha Hauer <s.hauer@pengutronix.de>
+> Cc: Simon Xue <xxm@rock-chips.com>
+> Cc: Sunil Muthuswamy <sunilmut@microsoft.com>
+> Cc: Szymon Durawa <szymon.durawa@linux.intel.com>
+> Cc: Van Tassell <Eric.VanTassell@amd.com>
+> Cc: Wei Huang <wei.huang2@amd.com>
+> Cc: Wei Liu <wei.liu@kernel.org>
+> Cc: Ye Bin <yebin10@huawei.com>
+> 
+> [...]
+
+Applied, thanks!
+
+[02/12] PCI: endpoint: pci-epf-vntb: Prevent integer overflow in scratchpad BAR allocation
+        commit: 5389d5aca3a40d278e101b84ea9f59f86ddfc629
+[04/12] PCI: endpoint: pci-epf-ntb: Guard epf_ntb_unbind() against partial or duplicate unbinds
+        commit: 1f46854a35a93f0722c7f8937a4e92f0030b8539
+[05/12] PCI: hv: Pass hwirq to hv_pci_vec_irq_free() and unwind parent IRQ on error
+        commit: e6d1f3449423ecf9d2e86f909754ff8bd35b1334
+[08/12] PCI: dwc: Synchronise in-flight MSI handlers after clearing chained handlers
+        commit: ea1523b95aef84076fcd674a6254cfa2626ba1fe
+[10/12] PCI: apple: Remove MSI parent IRQ domain on probe failure or removal
+        commit: 0ca5dc515c77d71b17c8e02cca8c4744e96ec444
+[11/12] PCI: mediatek: Tear down port IRQs and domains on probe failure
+        commit: 051f418924f472ff800425829889f63ad4fec694
+[12/12] PCI: vmd: Free MSI-X IRQs before cleaning up SRCU in vmd_remove()
+        commit: 73337f2518143ade25f94c63b4329fe2f1f31d45
+
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
+
+
