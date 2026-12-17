@@ -1,67 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500766;
-	b=EeLt+/91Mo9n4Qdsrmvqt0fZxgBN/1bwYgnNCPDVeL6OaWG3uBnHmVPICY2cDm2HXKq/
-	 0tCD+QV9SknJFis/vfrVj/IkcVzHg5qKOJnT6sFU2tDMke9bTVi2KIfDnvM5wZxFHSGqL
-	 eqkI9I2P28WuwzYaBCT1o+4eJU0YCYYJKl1MHFNLVguwNVEBmHO4BBHmAuJcavHPPAL1A
-	 CaY2/UjJh9NKhhjkmkVOGx0vHG0H1aYP8BOs66tYveOWG+/GApHCJQm7HRbI8d1eCORPP
-	 5xAJOUdWj6SSA/VHMsN9ODft9EmzPrA+3XKtkxKElyxDlZ8+fOIlE30dEmEcwDzGRSg==
+	t=1797513077;
+	b=OW4bzooTc0he4qaYSuAmve11F764CaBRYOUFVbZmaoLkCYY+iiTjYNSPbhtPnsfevF9z
+	 QXRn3PGCiHzi2tCFkpFjQojvQAzwR4/hBYNAvqETZj6YvBr2m7GnyQv2rV71afVwhX0bG
+	 ppdW+Bk1NR5FQ6XT6cyQJtggUpPVl9Ik8vBY0Ud/qapZVh8KT7AYA+2Y3BrgPeG9uzx4O
+	 83eykPiU6B/rYRRGmFQ8tMrx4nhc+YVz4H65COLzbyWhWDTeu6i///jiqdnGz5oJE92tR
+	 AYqyDPhOiHtR6mlrRj3YTjgANK+2VCCcWTDiSYHJalI88jkFWlfV7Lucti6xHSG4ILg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513077;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0+eeIrlammgwThgo1s7/Q0qlSjDOGng30kzmftUgmAU=;
-	b=JRMIYNTt1lWTmqRi+dqAs7RPuUmiKYZiWB2KDZnU6YZh58uo8iRs21LwED2IW39u0AUi
-	 /UlSAfS2s3zeN2OyUnGtK1byOEbHgpgucjGX/xBL1EVuAJXrmevCxR3lMCNsaZ+yTT1W3
-	 ig+TFyw8x0j+VzilXFrN/gjVKASUIdumbfx7aPxatOef0jkrLjl6vIQd0lLKto8Y/n8bP
-	 u9WgQuhzKVXtroLD9Au0GURkxOk0kECIEKwdL5Qc7flGaqf9x+JJggcBbKml6nOe1U1E6
-	 WV0ngCRdetC/S47d8EI7DW6iURb0dJOux6pKPyJ3jilhHosZQlxScYQdk1i61YpwTeQ==
+	bh=hd2e6gFl/wA/JSjezOadsXRMYoriijY4IO0FB1OqqCI=;
+	b=m2JAaapH/AqaJCKjObnufJSOvH9WqYOb5j5iOt96W6MX1hrAJHSpEUNJ5a/Vdo6jF8Fc
+	 znwvHfOKRjACZ/ovrujHGOdphO1oyhLiSKv/geA+8S0fEQBmq/zgIAkyRyAZ6KPnxFzS+
+	 IRNWKpUpwVKRC77k8IH7uJ3QZcAnwNsbPRtlg5c8GeIknHLoeokN/gHDRJtYkU2QJz+MC
+	 t5I+EZEmg4SSsjUP94q6c+sYdzCKgEOQc63nYPtW27moftvNbVH7+3w2MX5ru3zlx9yd0
+	 mRbzAg0SQIhk0r7EDJVFBXuJzYXB95DE9CLBi9+ox19DQVbwk8LMXUVAbsJmweB+Ctw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8vn7Of;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1GSmDYI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55692606A31D;
-	Thu, 17 Dec 2026 09:46:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC94606A31D;
+	Thu, 17 Dec 2026 13:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8vn7Of
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7991F00936;
-	Thu, 17 Dec 2026 09:46:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1GSmDYI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80D141F00936;
+	Thu, 17 Dec 2026 13:11:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500766;
-	bh=0+eeIrlammgwThgo1s7/Q0qlSjDOGng30kzmftUgmAU=;
+	s=k20260515; t=1797513076;
+	bh=hd2e6gFl/wA/JSjezOadsXRMYoriijY4IO0FB1OqqCI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fO8vn7OfWmNPEHVGw/phiwWzbhv0JhXaKhTenAuVWOjC3y+9Ds+pTIjkgkyntXzYe
-	 WIhbVIoEjW/hHBUiV3NLu1L/F4+7Z/yCZxGFzKiIbtyTkTfaXqtpTbO6V1alNhK4+h
-	 Fk8F7KQkhWIj4kT6eKNdAOLr9PiB3/7mdIGoWUu8jeosztZ2E90gbtfgalrn9LAdJJ
-	 8uCJ/+sLLSliDotw0xk55BjeJSzfCaO+ouVcETh0MYJa9UnyYRJAvSD7EJX7dRhb9k
-	 QAJZK+u27WDEbwyv4heaCzVb8Rw6+c8uh/5vAxrTLEbsYzhSJ43w2vojG6jFBANTmy
-	 hu7CUlUeqXr8g==
-Date: Thu, 17 Dec 2026 11:46:02 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Zhiyue Qiu <zhiyueqiu@microsoft.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Konstantin Taranov <kotaranov@microsoft.com>,
-	Wei Hu <weh@microsoft.com>,
-	Snehal Sanghvi <snsanghvi@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <DECUI@microsoft.com>,
-	Manish Awasthi <mawasthi@linux.microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	"linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>,
-	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH rdma-next v5] RDMA/mana_ib: Enable RDMA devices on the
- CDX bus
-Message-ID: <20261217094602.GP32164@unreal>
-References: <DS4PR21MB5909E155F5458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com>
+	b=S1GSmDYI3kQ1hiFMwGmUEMKEsxRCNd4MKA7Squf8gGxpY2J6ytMZgnCaqxJ/d/7PK
+	 Y+CkijIMqVdBUc6vTSwT5UrP/ipVVKj5M3krGEi0xV3SdFU5Ppe5xXSpJ2L9c0Fb1I
+	 +bBfzY1DAxuPE8zI3CiASRz2G8+xe8317ijyubkK2ztDo12VoShcsWaS+zoANJ15R8
+	 iarqjjFifHgQzzcpDZfaBmTcWuLDH3N7Dt9b8KklfHXcu10La8CbBKg4CM+tQj4lvW
+	 rvHgi9I5Axvy40VbgSbT7c2F8MwIn2WnSye66s2yWbME/w8oRLUh3MF7xe/vrYQila
+	 TeUcXvVFJTQeg==
+Date: Thu, 17 Dec 2026 08:11:14 -0500
+From: Hamza Mahfooz <hamza@kernel.org>
+To: wei.liu@kernel.org
+Cc: Linux on Hyper-V List <linux-hyperv@vger.kernel.org>,
+	Allen Pais <apais@linux.microsoft.com>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	open list <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] MAINTAINERS: Add more Hyper-V maintainers
+Message-ID: <841ccdcb-ac4f-4215-9043-c182a28a50d4-hamza@kernel.org>
+References: <20261217010404.12683-1-wei.liu@kernel.org>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -73,39 +61,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DS4PR21MB5909E155F5458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com>
+In-Reply-To: <20261217010404.12683-1-wei.liu@kernel.org>
 
-On Fri, Dec 11, 2026 at 05:13:09AM +0000, Zhiyue Qiu wrote:
-> Enable MANA RDMA on CDX by depending on the shared GDMA core and matching
-> the CDX auxiliary devices.
+On Wed, Dec 16, 2026 at 05:04:03PM -0800, wei.liu@kernel.org wrote:
+> From: Wei Liu <wei.liu@kernel.org>
 > 
-> On arm64, ioremap() maps the CDX doorbell pages in BAR0 as Device-nGnRE,
-> but pgprot_writecombine() maps them as Normal-NC in userspace. Using
-> pgprot_device() to match the kernel mapping fixes the observed CDX
-> lockup. PCI write-combining is unchanged.
+> Sort the list alphabetically while at it.
 > 
-> mana_ib_query_device() reads the vendor ID through to_pci_dev(), but the
-> GDMA device on CDX is not a pci_dev. Both MANA transport ID tables match
-> only Microsoft's vendor ID (0x1414). Report PCI_VENDOR_ID_MICROSOFT
-> directly so userspace gets the same ID on either bus without a PCI cast.
-> 
-> Set the 32-bit DMA mask and the DMA segment limits in CDX probe, as the
-> PCI driver does, instead of in HWC IRQ setup. With DMA parameters now
-> provided by the CDX core, this also keeps user memory registration from
-> falling back to 64 KiB DMA segments.
-> 
-> Co-developed-by: Konstantin Taranov <kotaranov@microsoft.com>
-> Signed-off-by: Konstantin Taranov <kotaranov@microsoft.com>
-> Signed-off-by: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+> Signed-off-by: Wei Liu <wei.liu@kernel.org>
+
+Acked-by: Hamza Mahfooz <hamza@kernel.org>
+
 > ---
-> This depends on "cdx: Provide DMA parameters for CDX devices":
-> https://lore.kernel.org/r/DS4PR21MB59094C0E7A9382C7A00C3BC9BE542@DS4PR21MB5909.namprd21.prod.outlook.com
-> Without it, dma_set_max_seg_size() and dma_set_seg_boundary() WARN on
-> CDX devices.
-
-You have two options:
-1. Wait until that patch is accepted, then resend the RDMA patch.
-2. Send us both patches as a series to RDMA ML with putting in CC/TO
-relevant people according to get_maintainers.pl.
-
-Thanks
+> Cc: Allen Pais <apais@linux.microsoft.com>
+> Cc: Hamza Mahfooz <hamza@kernel.org>
+> Cc: Naman Jain <namjain@linux.microsoft.com>
+> Cc: Saurabh Sengar <ssengar@linux.microsoft.com>
+> ---
+>  MAINTAINERS | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 38fdab4554c6..d0b3680c676c 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12440,9 +12440,13 @@ S:	Maintained
+>  F:	drivers/media/i2c/hi847.c
+>  
+>  Hyper-V/Azure CORE AND DRIVERS
+> -M:	Haiyang Zhang <haiyangz@microsoft.com>
+> -M:	Wei Liu <wei.liu@kernel.org>
+> +M:	Allen Pais <apais@linux.microsoft.com>
+>  M:	Dexuan Cui <decui@microsoft.com>
+> +M:	Haiyang Zhang <haiyangz@microsoft.com>
+> +M:	Hamza Mahfooz <hamza@kernel.org>
+> +M:	Naman Jain <namjain@linux.microsoft.com>
+> +M:	Saurabh Sengar <ssengar@linux.microsoft.com>
+> +M:	Wei Liu <wei.liu@kernel.org>
+>  L:	linux-hyperv@vger.kernel.org
+>  S:	Supported
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/hyperv/linux.git
+> -- 
+> 2.53.0
