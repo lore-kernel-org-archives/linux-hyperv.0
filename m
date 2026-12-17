@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466500;
-	b=FOSnymC4DMZapCfI6DbZgS9qwI3dvGOSlQYVlIlm8IU1ywlox5ysBgwFNxjyzAQS6Z1y
-	 ntfJg5R/QYlF6c6nYti3Epb1sR9eLBLwyD2xwA0+57gh010c/vvpgyV6KTzkGD7U+2Sy1
-	 4cilGod86uF1uTft+XfVTUHCFUHnMGY7MybWyUzIg3u8P60tEls1WoxV9ZNNewbLODxzC
-	 83/AqJmZuO6mjnZ1H2sWgg9C/NHJDEq8UbOWHsMzInEl9CMVyHwVZoXTJ+Uln4ej+ZglX
-	 eHVmftEbx7VoKjwStzZbIXo3qj1L20wOA2x3p2u6304U2/BCkQdAVrxTHhR09+6cu4g==
+	t=1797466595;
+	b=Ppo/BBy7Yhq1EGe84kkeCG7/JaBcd4zYsGsCp9yUzg8bKDJEnJGh85O5fzPIf94C9dGm
+	 9ddpZCYSXu1MjyM+ovpXgCyeg6YcZl1SmkpIdDXW366A7AYUiSojBRYQ6DabaSFjuhSbI
+	 ZpdoLxftrfhXU5luMbxmoBJscpRQYcsEqMKMHlyVAx2BJW3rXscxfPD+axut7Yh1dD7CD
+	 Fe0ZFC0HIfaS/Trbl/XuaZX/GAbbaCobYKGsFAbGJN0EhHdKlu11s0rLfYkbD3jvP0c97
+	 9pmawzA28LQ5GH55NryZ/Pc5gw5YW3FEqNURLWPl59rkGl21JGF/lYwFLS1zZ/7m4UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466595;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
 	 X-SRS-Rewrite;
-	bh=Dw5fBN0qVerC9KGurrp3HNFo7LgAxlqBt9flBRpjjmg=;
-	b=YSMSHE/E9y3ZE4P642apdQywR1wjuwgkRNOH7nQl4z91xgfdTG6cwnpICWfXxsIPDoIL
-	 A9MbVA94Os7dyEcCMGUuF7V1Vvmq61efiwoaFr56/DO/NCJzcehz7K8HrNFtDgfRyPK+6
-	 tif2FD02YAA6O4HHpeli7pBP+XsbTTuHTF5TcSkjGTkuhEwc8PA5xK3W/i1iEecLIv1+a
-	 KUvwALtuTnocnYc5KbIQJlG6CR+vloV1vL+HJSnTAqedJfvQp4SpzWaBouszgk2wtyEfb
-	 KNUX4E9MXw2bnEnK1FgdicIaWKbdY1fmnyk0sKOq28qHPNJKPTmB5/MlfH4mMXXPWxA==
+	bh=MVsNAi+j69AvENluHX2SBHAJ4kTisQsXA1aF09XArE4=;
+	b=cM15yI7VE1XLeHlk1wfxNyipg4BF6hAdnUzFGL/NpzhAzaEqtQVx/ZigKmwJC2DUN6bu
+	 mOJXnnSucTkJVoidDKmyn1kT4AyvZMfaMjCpUqPfIKpxEA7Mr20HUkq+Ohm+UnZZRCEcT
+	 5AtdxDw9XY6KYLdP/0EI76gXY4sql5bFgA+3i2ftRmqgux8ctmb7r8aFcvFcp1jlaCUOS
+	 zlB5Ip/k1T8tvZ4sLYhsF3g6UHfNz9Gr5OU7ejUyeNy0jAwA8Mht/vGI8gp3F2vzHPYMY
+	 09JLYohDsoSpTFuQDb4/x3f5PlFdgXw81+YlwP8J7C9pNSTYGU5TM2tx2mJcUtOjB8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=infradead.org;
 	spf=pass smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=cD6wiXQG;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=rVlMzDqr;
 	arc=none smtp.remote-ip=90.155.50.34
 Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F9C606A31D;
-	Thu, 17 Dec 2026 00:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1F9C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66842606A31D;
+	Thu, 17 Dec 2026 00:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66842606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=cD6wiXQG
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=rVlMzDqr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
 	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=Dw5fBN0qVerC9KGurrp3HNFo7LgAxlqBt9flBRpjjmg=; b=cD6wiXQG5rtaY/1TSeXez+2+5u
-	6NcFdEOg3ldjVtTxvseNHJhHHS1Dw5Wuf10ogFkZZuZ1Lt8CxdMv/SYlBKdrNqrwURNCKO3t052XK
-	JWYT7n+51y/fBDJBPrz69FKHrYpGSQSBElqoD10lSb2kc9ScFBU7ayfG+Neu8P92iJXOk74FsGav/
-	JwdYm8Fn6kUgZialf/0u01pzYfuVPTYbjBucEVYCkof1F1dcusdmOZn9Vm4drUnFlASMaWUvv34xx
-	ER+Vv4fyy7WT7ajSV2moq/XvCzU+xCE0drat+pRsrB8bYT/CM0dTsiFkKPX9niMZprNdUDMY8pE4N
-	YmHS5Aog==;
+	bh=MVsNAi+j69AvENluHX2SBHAJ4kTisQsXA1aF09XArE4=; b=rVlMzDqr+RxoMbFEVUOkdVORln
+	3s4cmp7ulxf34gV73kwo7hkwkrI0biqfDleRV+Gh/6m6LvCD4FiqRWLt7iYfK/fi3ArCbsgB5zbhU
+	0O+G4MMkCOmJvc5hpDEZnzhUXzDYG3sPt//BQR8BFzjgu9hY8cYjt2FE0YfHZksmPokPT7A+CzQOV
+	eK0WfTQzBW+u7GYp0ExOoxfrIRDI777iEY0aD3+oob3Tq8OMavvtDrba/Y+yJU+bx8Nd+PNCQFkH2
+	Wusb7h57lXSS8o5jo2h2NZzyk3kF/WOHc/x2gxo7tW8RfNJ+gO/aNhri7ysom7ViWfc/s9ns9FJQO
+	LTvMtLpw==;
 Received: from [2001:8b0:10b:1:a6c2:35d7:7e48:b4f0] (helo=u09cd745991455d.ant.amazon.com)
 	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdz8x-0000000CMmb-2Spb;
-	Thu, 17 Dec 2026 00:14:47 +0000
-Message-ID: <b863c2bc20cf34373d44c3c2e1e6b54fdb2a3de8.camel@infradead.org>
-Subject: Re: [PATCH v6 16/51] x86/tsc: Rename
- pit_hpet_ptimer_calibrate_cpu() => native_calibrate_cpu_late()
+	id 1xdzAa-0000000CMzb-3ni7;
+	Thu, 17 Dec 2026 00:16:29 +0000
+Message-ID: <adaf6fb0b834bafb76f5f3daa95345b7dabddb89.camel@infradead.org>
+Subject: Re: [PATCH v6 18/51] x86/kvmclock: Rename kvm_get_tsc_khz() to
+ kvmclock_get_tsc_khz()
 From: David Woodhouse <dwmw2@infradead.org>
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>,  Rick Edgecombe <rick.p.edgecombe@intel.com>, Paolo
@@ -71,12 +71,12 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>, Broadcom internal kernel review
 	xen-devel@lists.xenproject.org, Michael Kelley <mhklinux@outlook.com>, Tom
  Lendacky <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
  Thomas Gleixner	 <tglx@linutronix.de>
-Date: Thu, 17 Dec 2026 00:14:45 +0000
-In-Reply-To: <20260806233609.212337-17-seanjc@google.com>
+Date: Thu, 17 Dec 2026 00:16:27 +0000
+In-Reply-To: <20260806233609.212337-19-seanjc@google.com>
 References: <20260806233609.212337-1-seanjc@google.com>
-	 <20260806233609.212337-17-seanjc@google.com>
+	 <20260806233609.212337-19-seanjc@google.com>
 Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-d4Ge+hNrAr1yh7BlOM2o"
+	boundary="=-1WHyGpCF2/fYdlpLV1DU"
 User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
@@ -90,13 +90,14 @@ MIME-Version: 1.0
 X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
 
---=-d4Ge+hNrAr1yh7BlOM2o
+--=-1WHyGpCF2/fYdlpLV1DU
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 On Thu, 2026-08-06 at 16:35 -0700, Sean Christopherson wrote:
-> Rename the late CPU calibration routine so that its relationship to the
-> early routine is more obvious and intuitive.
+> Rename kvm_get_tsc_khz() to kvmclock_get_tsc_khz() in anticipation of
+> adding support for getting TSC info from PV CPUID, i.e. in a KVM specific
+> way, but without non-kvmclock.
 >=20
 > No functional change intended.
 >=20
@@ -104,11 +105,10 @@ On Thu, 2026-08-06 at 16:35 -0700, Sean Christopherson wrote:
 
 Reviewed-by: David Woodhouse <dwmw@amazon.co.uk>
 
-Although I had already done so in
-https://lore.kernel.org/all/429f149dac50e96c175669e13faa258dd05efcd3.camel@=
-infradead.org/
+Again: https://lore.kernel.org/all/0f9966f6992be461e5ba0e6378a5ce86b17ee66e=
+.camel@infradead.org/
 
---=-d4Ge+hNrAr1yh7BlOM2o
+--=-1WHyGpCF2/fYdlpLV1DU
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Disposition: attachment; filename="smime.p7s"
 Content-Transfer-Encoding: base64
@@ -206,22 +206,22 @@ vFEOOmuaq7VamuLEPFQtJM4olmipOW6CzrLcFz6J/6yAecEG3P1ZDoy08eSHvM40MAUgpwGa/w6o
 MAkGA1UEBhMCVVMxFzAVBgNVBAoTDkRpZ2lDZXJ0LCBJbmMuMTowOAYDVQQDEzFEaWdpQ2VydCBB
 c3N1cmVkIEcyIFNNSU1FIFJTQTQwOTYgU0hBMzg0IDIwMjQgQ0ExAhADNSi2uzJskfEdOMo4hV0g
 MA0GCWCGSAFlAwQCAQUAoIIBezAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJ
-BTEPFw0yNjEyMTcwMDE0NDVaMC8GCSqGSIb3DQEJBDEiBCBBqbnZk0H8MKk8QxBug41evPj6kgwm
-dAI7zb6VFAk0zzCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
+BTEPFw0yNjEyMTcwMDE2MjdaMC8GCSqGSIb3DQEJBDEiBCDYejeUdUEVmawbdt0+xvPR3qpMzKJ7
+Bw692Fl54IkmsTCBhQYJKwYBBAGCNxAEMXgwdjBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGln
 aUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBT
 SEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAwgYcGCyqGSIb3DQEJEAILMXigdjBiMQsw
 CQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQsIEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFz
 c3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQgMjAyNCBDQTECEAM1KLa7MmyR8R04yjiFXSAw
-DQYJKoZIhvcNAQEBBQAEggIAb+w8Tup8mXf8i7RuqIbDtLa6EYVMAEcQPqunqSf2ZixuTFH3n60e
-ul2bomBSfSWOngsAOmEu+4hQwyW3DAX98II4cyh+hgTInHe2w92eHa88BzwqxaNgaFtNS2z9/Ubk
-zJDxxmxlNhgr7tFNiu0xL6ET/F2ligU4mFYV0UgDSWEFIBpwy/YUlSGAgPlGiaPWo+f5mYbSlmVA
-vnDLA1KYWBJWcAn1Vaz747QWy+eWzNVRh2hVMzQw1A5I6mWzaA2CYnihRhooUMwMPb1QQLEBB0cs
-W1OktRsHCnTGPXp6fWxsz5Y8oYVBuxZA//A7sgSGDf6hopyEHY+Jtn+XNCD7JP3AlXzPFubdfUmi
-5oBjBep6hf0kJlNaqijdkFHdN6v8LXKmAxtNUwU6gil/9cy39OlFzIfRsAj2DopEyqC01GtfXD2Z
-CWW13DJ4sfv4gSSXVnV9Fz6eReemL07qz2pZulZvZYezZRTxM8uBuMu4bn4cd9tFMIikvZ5SL/07
-Wmg/0CJLKQ7MKxBsfQ2KE7zU+6xclb84Ci4DhBG0IrYOOveBirO9SM0NBYwAkmuV/OEPMkygfImi
-qXaPaCAQwdAT0XPRKxms68aAq2GgQgQx/jKbC/L3Mdhhie+/8xjtv3tODmRHMQQ1zxZvpu0O0ftX
-8hOnUJFN7DaHCcasZ4uUdRIAAAAAAAA=
+DQYJKoZIhvcNAQEBBQAEggIAGVWuFvqxPw2T+ikqnhm8kPi9XO1L7NkmvvjAvWqfoPqXgzDVmXiA
++oFUmAtLzPlObeq2b9Mc7Iojegylq8WJAXim8ugi0V+yhhax3uIaiE89ah+3chCivmtTAHdZ03xE
+K+H0hbUJV0ekxfDeRBFgf9oTLmELBPd8PwEOrZxk5lNQp2O8tvaw6ftEJ7dCQyweki55t3J1vh1M
+qAiqIm/LQMeEhsgxdrAJw2yTfnYm9rh7EffktJUNcw4/a+kQOha2Xe7lTViLPsHdcuMGYr2+YtUB
+TtqO4218fQE9ONKtB/yo/bEIYw1rZhSicmxtOyWfG386Av4I7Cv/jn6GRHxMkiajIwZS+Q4oofRA
+X/wEAoJskfBGFnrfqF0Rg3UGgG46MRfPqGDq/DZ++m2wf8d3JQ6SmfsSDXLpRx7BNemKxNlgbrV2
+3Xa4vvajWEcQF+D2CRfYPx4+RZAvZunOR2bCdX+P8dtYED+n3mHxxpuI2PT+PlbiOiBjx1RcorlU
+yL4Am+kjKMEXHAI62St6DQ1DTvjROgC8M5Uit9Zl3dXQSs2PDP3QokDuUAY+66SSfF7OlcfzbTBc
+5FKzYnMf88yGsvl8Q+K2WURw1fwSeRMdi7DXwcHluwlZ82wI+QFSYZWvkQ1RArxmAJoIC1cMmPuE
+N3Kxg1ve54TeM8D3cyUnnQoAAAAAAAA=
 
 
---=-d4Ge+hNrAr1yh7BlOM2o--
+--=-1WHyGpCF2/fYdlpLV1DU--
