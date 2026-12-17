@@ -1,95 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522108;
-	b=KY/+3UC11UuNmg9Q2HlRDlSQLHgj0TqfvO8X0qEDDLA0Wuvo6WEQrTxRLEQCHmDu1HAq
-	 m5qaLzMNM9E74chK178bTowwerFSNDtD6xFB+GYYLONX5qalN/wwcn3wEFR0LCxfsXG41
-	 F4WuFOOgY7a+p1n8PYre9lDLkdS/aMR2heO98YbKr7q0yZiF7RuXdKE4I0ZCd9V10yaTN
-	 IN1E2WBLGicaiJ751RnogIvx4pf+VzsLJwWQrbEFpXBh3xnhKoTCyCwiB138FAS1rMbE0
-	 kBaqSBCRYsDBDJuIr9P+EpciEdhGwE+6nbdVE5FbIM4iIPBgADaKngQRER+Mqbw585A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522108;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
-	 X-SRS-Rewrite;
-	bh=QIVvcYh4hBDcH49uInLQ31nfDWdIztP6YiKbwbdE2Sc=;
-	b=v6+ejuAWLdAnEYQ/3h0aiZNdxAO/xKOgJBfn+c8ivTs2h3dyY+72W5gJs0DQBi5Hdgmp
-	 ngmgPYlwmE/nvMy7dcUOc3BdZY5hAAlOjeKJPsOP8nh6q61KgbxNj8q+pwG+5Yphv3Et5
-	 VZTWJBs43iiYSOagK6G4DgMpZ6XJsqwBfSaebFeZrqnfxbJh+uAaNSPT2R7el7QYdus7O
-	 a4Q4I73Bse/Z41r8yRwvxpPTq6P64nRVgty8Lof/bo7hvZzHQ0JSVhFVgBr3dicDjoqNX
-	 ZsWpGrV6kfT+XtOzy+Vsspjydsd4/ayFho2YWYGw8bDpyvWLDcJd2cFKHHT4M3T7lrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=casper.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=if9TOB+L;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.4
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797531257;
+	b=CyDk5Ort9EWPoVj5aE8BUHXTSsn3aAG4eMcjw3GJTtQbfgFdIR+15HjkRyxy/eeg7WdD
+	 jzJF6b8pzQdKAXDiOQ3SCcyZIQ2TjCY+mGMC3t3xax/WuaGNb7QWOzPC4UTOIWXvfFlGf
+	 L4H+g+DdznlIvG7zuXTqHhKG3XiSSGPUSFaPSFkuozYnOHfKtpJm4kGJWeTJkILlhEq8r
+	 zcsZ1aXaRe8L16X8O2kCskxTG655kkWVabB4MJ613pti51tsUsWMUlp3Xewnragd2f137
+	 6yVIQl6rlC7yL/3cwAHWPdZJu008beRUSwVBqfE97uEi1NJY1b7pp662h9V5DJxdjLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531257;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FdvsvzQ4LJ1T4dBCb9QB2RaJsVu/JdDl0LMScqzE+90=;
+	b=0GRA8C/y9QsmhnHTCOftanlVupPeE7V4D0abuf1nXgDDxPbdVpSurVHOusWIcb8vwaXz
+	 XptV/2r/oz+J3GcQv0PQa0sIwEC23wFgcfJjJ21a5RdyHYsFMLBh/0X82QD4d017i1Ytv
+	 yhgfUgdERL7ixBggJx+M3ywGVO2E5L1BhD4zLJl4rYzoRH592u6Jt1gt6XVXH2wfZQ8zm
+	 wWMM0Clet70J5bF7bzwvQZO++hYjmyGgPYacEmF5aq5nnfGsHEpq0uzthoCdKMiivavbw
+	 bfMOiyzmAIctumEbHrFTNMp8zDAZDmoOXBUhls4zomWfTxJGJAo6Kh723xu74JUs10Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=GgNZN7Ci;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.4
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010004.outbound.protection.outlook.com [52.103.2.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69636606A32F;
-	Thu, 17 Dec 2026 15:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69636606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=casper.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DEC606A31D;
+	Thu, 17 Dec 2026 18:14:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80DEC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=if9TOB+L
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=QIVvcYh4hBDcH49uInLQ31nfDWdIztP6YiKbwbdE2Sc=; b=if9TOB+Ll/+QpO/HNX4fWq+G61
-	l3rTctonsWomGhrwDcP9MaJLE04z8+Nw5Xl2N0tE1GRhs1UNmHZ1D+x8gQh/WSomkf6mIChafoQKN
-	y/RSaF9qW6aN7PhlKdCOAHTUyohV67NkgN069VzXirkq/Dx05iK/wVY/N1NwDvjTaJROFIPMJf+qy
-	JV9YRPHS/T+ozRfdJ2MXJyo4878fWamPQKgbyhUvpQoG02nzLY1BfuOZlT8mvBUMp6l6np90JktAa
-	dH7t5m2jm6XrXzXevzmULb37HFC+PqoOHWoHa9YOXlsrX0WG9qY4ynP68w8l0i4mJjUCC+tLlWDA1
-	9QR9hxxQ==;
-Received: from [2001:8b0:10b:1:cf72:bd0b:6cf4:d144] (helo=u09cd745991455d.ant.amazon.com)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDbm-00000006eLz-20tk;
-	Thu, 17 Dec 2026 15:41:30 +0000
-Message-ID: <2de5de2105839cb116317ed09bfc843fc579c8c3.camel@infradead.org>
-Subject: Re: [PATCH v6 10/51] x86/tdx: Force TSC frequency with CPUID-based
- info provided by the TDX-Module
-From: David Woodhouse <dwmw2@infradead.org>
-To: Sean Christopherson <seanjc@google.com>, Rick P Edgecombe
-	 <rick.p.edgecombe@intel.com>
-Cc: "tglx@kernel.org" <tglx@kernel.org>, "longli@microsoft.com"	
- <longli@microsoft.com>, "luto@kernel.org" <luto@kernel.org>, 
- "alexey.makhalov@broadcom.com"	 <alexey.makhalov@broadcom.com>, Dave Hansen
- <dave.hansen@intel.com>,  "dave.hansen@linux.intel.com"	
- <dave.hansen@linux.intel.com>, "ajay.kaher@broadcom.com"	
- <ajay.kaher@broadcom.com>, "jstultz@google.com" <jstultz@google.com>, Jan
- Kiszka <jan.kiszka@siemens.com>, "haiyangz@microsoft.com"
- <haiyangz@microsoft.com>,  "kas@kernel.org"	 <kas@kernel.org>,
- "pbonzini@redhat.com" <pbonzini@redhat.com>,  "kys@microsoft.com"	
- <kys@microsoft.com>, Dexuan Cui <decui@microsoft.com>,
- "peterz@infradead.org"	 <peterz@infradead.org>, "wei.liu@kernel.org"
- <wei.liu@kernel.org>,  "daniel.lezcano@kernel.org"	
- <daniel.lezcano@kernel.org>, "jgross@suse.com" <jgross@suse.com>, 
- "mlichvar@redhat.com"	 <mlichvar@redhat.com>, "linux-coco@lists.linux.dev"
- <linux-coco@lists.linux.dev>,  Boris Ostrovsky
- <boris.ostrovsky@oracle.com>, "mhklinux@outlook.com"
- <mhklinux@outlook.com>,  "kvm@vger.kernel.org"	 <kvm@vger.kernel.org>,
- "thomas.lendacky@amd.com" <thomas.lendacky@amd.com>, 
- "linux-kernel@vger.kernel.org"	 <linux-kernel@vger.kernel.org>,
- "bcm-kernel-feedback-list@broadcom.com"	
- <bcm-kernel-feedback-list@broadcom.com>, "tglx@linutronix.de"	
- <tglx@linutronix.de>, "nikunj@amd.com" <nikunj@amd.com>, 
- "xen-devel@lists.xenproject.org"	 <xen-devel@lists.xenproject.org>,
- "linux-hyperv@vger.kernel.org"	 <linux-hyperv@vger.kernel.org>,
- "vkuznets@redhat.com" <vkuznets@redhat.com>, 
- "virtualization@lists.linux.dev"	 <virtualization@lists.linux.dev>,
- "sboyd@kernel.org" <sboyd@kernel.org>,  "x86@kernel.org"	 <x86@kernel.org>
-Date: Thu, 17 Dec 2026 15:41:22 +0000
-In-Reply-To: <ayP4XF2qiXDj3C1d@seanjc-mac.roam.internal>
-References: <20260806233609.212337-1-seanjc@google.com>
-	 <20260806233609.212337-11-seanjc@google.com>
-	 <17e4a8d3-a25e-4939-b3cc-9ac82bce9aa1@intel.com>
-	 <672767b22275e8af5c61a689edf9551611f79ef4.camel@intel.com>
-	 <ayP4XF2qiXDj3C1d@seanjc-mac.roam.internal>
-Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
-	boundary="=-bqwZ+T8sNWz0aOsvuPkY"
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=GgNZN7Ci
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=c35PPhv1ejAMUVwa+ZvkiB2kke/v8o59P8b3ywXKyp9Ug2gyeRWHVB49Ii1YrMSxCuGWdjL7AICOrEq8snOEwBUFbPxJmRXgVZ8WrjacfqakxnbTf2sq7Go6IcHyY6aEUK0KIcVnGmUrnVUKMQzO/kn84KXJ5VoRfU1z5xzYHBPM+J51io0O2+c1VHQfgdLSXC98SBnECaCrzgD5G6640FGy2Fds//cnW7TGvkt4UFuVgRT3vEk7a2/cl5mSiis1Yg0mv0vzQ2HVNG9uAFJl3OLIOs51aogKa3zdZ062zkC3H/rcHVXnaY3SUq5ERlLS9tR8oKo5ltHHQA6FXyCVlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FdvsvzQ4LJ1T4dBCb9QB2RaJsVu/JdDl0LMScqzE+90=;
+ b=ctHQJHT/rWRjdgSXsBkRneBomvtGa/0htOqZpYktkn+7nBvfsSFJRnYhZU5o8wYrWux+fz7cdSl+CfjpTHATCxF0YAqQgFACOmu6pir0r9HGY3y5WW63kiMcKP0RXWo6XA2DINl4JGPPTNJeCE4fIwF3kwrU+o8wYmK2Xdyda2LPwUaFTmIQIXFHBRiPy4K6uahAgQMIyFlUCv4iudmiagIaxCRflA5Sr3VGSnwK652zYppM+AKsVE69d5tXVRVfd6Sa/SjMd9K8/lqGXqv+gf57OMqYPd8tt+bR91R3YOiQkEdiEmSPdwDYOOnFbEj894A6wK8OWRgZ5E1GuDe99Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FdvsvzQ4LJ1T4dBCb9QB2RaJsVu/JdDl0LMScqzE+90=;
+ b=GgNZN7CitQas7w29J+/1Jht6HQ+5ciwSTJ8jOX5sabOELWW6Ny79ZAJnjFQJgGXxuGy+iRk5EBaKF+u4jrr2Y+ySLLUExSYdXTV1ML3X4jkA7ZBCxs51+Fg2BslMCVQ7CTCnEKgooPhe2GHebvQB8hJzLExwX/xyNpDubAZf2h9sOnSD9tCZ/vrpQI29942EgVWoShl2lOKTS7jAdOPBA9pGwHWngU3jdY6CaEMJkUI7S/NpRFfXVI+6ZDTr4peYVdoZT7MNFIOHzMYiK7teY+HbBcFYluy+XSj+/AviUhyGOdPzvbpvaJVFG0iTU+py9+2Ngf6CibthSgS8FUD/jw==
+Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
+ by CYYPR02MB9685.namprd02.prod.outlook.com (2603:10b6:930:c5::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 18:14:12 +0000
+Received: from MN2PR02MB6863.namprd02.prod.outlook.com
+ ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
+ ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 18:14:12 +0000
+From: Michael Kelley <mhklinux@outlook.com>
+To: Hardik Garg <hargar@linux.microsoft.com>, Haiyang Zhang
+	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
+	<decui@microsoft.com>
+CC: Naman Jain <namjain@linux.microsoft.com>, Saurabh Sengar
+	<ssengar@linux.microsoft.com>, "linux-hyperv@vger.kernel.org"
+	<linux-hyperv@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH] mshv_vtl: Manage per-CPU register page with its own
+ hotplug state
+Thread-Topic: [PATCH] mshv_vtl: Manage per-CPU register page with its own
+ hotplug state
+Thread-Index: AQHdjBLgXi47JRUCS0SmzJAmKWlDXLdhjKog
+Date: Thu, 17 Dec 2026 18:14:11 +0000
+Message-ID:
+ <MN2PR02MB6863DC84E6E93D69EBE25E3AD45D2@MN2PR02MB6863.namprd02.prod.outlook.com>
+References: <20261214213358.547122-1-hargar@linux.microsoft.com>
+In-Reply-To: <20261214213358.547122-1-hargar@linux.microsoft.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|CYYPR02MB9685:EE_
+x-ms-office365-filtering-correlation-id: 12431856-4a4f-4e2d-b85a-08df5c698d2d
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|19110799012|8060799015|37011999003|8062599012|13091999003|12121999013|31061999003|15080799012|41001999006|25010399006|51005399006|24021099003|56899033|19061999003|10035399007|4302099013|3412199025|440099028|102099032|1602099012|12091999003|40105399003;
+x-microsoft-antispam-message-info:
+ =?us-ascii?Q?FSl8e5uYaitanM4E03nO7gMJunU0m2bMYzHwDwXVBaSyI9iSdKdsYOB5rxWf?=
+ =?us-ascii?Q?RQnVjzEmWLbEhabPdph9AbV/zpv3ykNHkMUhoa4W6YSBMjo62YDUk2tgtmVo?=
+ =?us-ascii?Q?ot+eMGj3TQbNTB2/yfRz8b7JzL6d9ejbjdDGZbZ2GFwJ3/GqwFhxEkn+nrIo?=
+ =?us-ascii?Q?ZsdzO+ZAiK6Wg10f89xLb2vlT7IB63oFZ4W5XXECxlIiRC3UgZDHfMsDo/bb?=
+ =?us-ascii?Q?rTbFOkwkTGz1s8MpUvjWQ4B3EUnQgXvQNW1C9RI6tb8YJOneBQGzYGTGiKPk?=
+ =?us-ascii?Q?ji7Z932cc9wnVxUd2C6TtkYLMWY2Up+5gWn5VxLP7iJU4QVrohouUsU4y6aQ?=
+ =?us-ascii?Q?0R1FSa6Xq5Ih6H1+dM6hm+/Kzja9fs7sXVQ0UDr3qn2ocd6drYcDKRZu6K3J?=
+ =?us-ascii?Q?JnO7dSm1Ye1J93/nNEkfJMFZIGZPy4Evs7DwYsjlks1LCRUS7C4ayPqQ7Bvu?=
+ =?us-ascii?Q?sqa6ZfIYy98+lqv61kKongx5PeWqSDZ/p98bgWVOXarWrUU0HabY5S/uXt0C?=
+ =?us-ascii?Q?IcJE+Xrgkus1w43XqfggAiPOucETPRtj4jcwCUf46NbfIVgqyf1Bcxg5S5QP?=
+ =?us-ascii?Q?e/4QT52sitP3lQbbSF2QoBUhOTd93K23v3Qs7zWL9chdVNFQtwhAGm29u0UG?=
+ =?us-ascii?Q?5450hRPW7gazs5MBudOK1AKhCPF7mfXHheLBfFfXZGpoNWbpvOhWnFAJr6nL?=
+ =?us-ascii?Q?LQ/PWwzmUwJMEIy07x4YKvRjnO1bOz4CZdLyRZYm2pHLoGz4P+Mi3zcfgzlm?=
+ =?us-ascii?Q?2GKMfkx5XSNPqYv0oTGV4M8X9NUqjNZibaQRGs0f4h33lqpSPDXchbNO4eFk?=
+ =?us-ascii?Q?fua6o3M1GgHwsRCWnGWW2IZEQRtmQiC7RhImHE94CtuewhIOxWRGAk2xvIjJ?=
+ =?us-ascii?Q?8OqEW+IImLP5NCsjRmm7pW0s1+8lTlMZ8TXPHM+OC7oO/HTMKZgPFzk3+hAM?=
+ =?us-ascii?Q?e/jyctZNvrYYJnEX8KyA2HTvM/YDOLXEfp3ZujtrWVMuS9PtunR0Ts7Ddxxx?=
+ =?us-ascii?Q?jL1OC9i+NaHkMQuHnclECiMKVVk3UeLVGFjwATHzCBu6NdwsIUvG4bYHL4xs?=
+ =?us-ascii?Q?x0TZdBEyMwZCmHjH3G1zgLxANsQRialzUtvZDDj1J2Pr34MG4/XDunW3XVq+?=
+ =?us-ascii?Q?ZJO/VJ+7as7+VcvWYk7GaiD0VMkkAD5hSCnJamPsk6fTtB2uEA20JKE=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?Ra85m4XW50gGS3KZGRzn9EZ4HF6XNQaWiw6Yy2BWracXQ0xYgRmrYn7v5T7q?=
+ =?us-ascii?Q?BXJytteDdzBsY0/LiPrt9Oqyu/vghCiEcDMJ8BsYvw7g3XI5xTRAPpYGflwl?=
+ =?us-ascii?Q?cx9Zj6+8i7WTlpqolwiMCN4aQ97DNxykFaVXlb3yEnikfm0XJtfxFw2N1Gly?=
+ =?us-ascii?Q?Sjzcg47YApxgZgGvLGP1QLjVOySp88cPHThzkgFQrYJmtTjxDTI91pbJGYIe?=
+ =?us-ascii?Q?iZMq+r1AKiVPfjdWUvcZqNzNHc86pUGo++XJQmEWES3m/9PTQ2KI3Had33fO?=
+ =?us-ascii?Q?mJu2pVhA88n830Ep6DoOVqLJLq1KSg/ZDttCd9xgpgeMKYBSQs2wRt0i2bHn?=
+ =?us-ascii?Q?vqzm8QWXJB2vjcvoVzjY7jvyH8NXDNkgowiu/i+OUK1PEjvX3c8pU5LxHKxR?=
+ =?us-ascii?Q?P6TLw/qthvTv0Ig7dXGO7NsSoTyPMGKoAnLeR0ygnHg70uVp6h4/QMYRv8X1?=
+ =?us-ascii?Q?WoNZogItaX6qq8JS7p1VTVWfbhcM7r7jFGB0upe0ZCpnW9aiJ/XuYzK78RRq?=
+ =?us-ascii?Q?AfqQ6/cKO7Ouv/88/eYKryr4E30FgEEueMFN6nwXS1D8Jk559XcKEwYFSOEy?=
+ =?us-ascii?Q?H0UFGqGr4W1wzIGbLB5xYRBcJ58y4HXpksiBh02FcEP3efAEWpFVo65bB29m?=
+ =?us-ascii?Q?bfMh7W5MA06FXP7MLIkW/YY+tAFh/idwgZGfMpF3TX8Eea4P8eyG0WuP71qR?=
+ =?us-ascii?Q?6pFNcEnmmogaIdicgweSIerREPQxrDptQdOzMLp5igamSQuTbQ9wNpg2BrRg?=
+ =?us-ascii?Q?W5JbNM7Rp9N2h/yB2X0gAt/p2MyWGVBAe0fD6+wTlfS1RuZWNdHU1cENElIe?=
+ =?us-ascii?Q?2xL7q0GNzBuDuEXrBanOMVyL4bkEbUWZ+Ej3pz1Y/acrM/mVQbw+2E+RNW3r?=
+ =?us-ascii?Q?QDozrx72nXr97mj0JJtJS9CAvmxlpN3WRh8XfTn1h4pQ29oGCV4iyUfEimNm?=
+ =?us-ascii?Q?TNrGMEobN0cbqoe8BPZ2otrXV36rC+ighfyAotNgOzETIuA5B68GALhGjDrp?=
+ =?us-ascii?Q?v1dSc86eQ94NhSzEpnvLuFXtiwNGArMXHcLwf/0nOK/5qePxN7anlOKn2R82?=
+ =?us-ascii?Q?MjhqHqAy4FRBuZdZE6cm/VWtli9SFtXa1k0qwOSrAmDPk36jCMEA4CZ4AoJw?=
+ =?us-ascii?Q?COX0WGpWx1BLnM9cL5j5+tcnwlkVgkz/aoH+j9Guu/Rj020VfI9BnhGCx/1S?=
+ =?us-ascii?Q?NQEg0NYeql0o7v8u3FdC9gvSK1hTwVIf9zoPK3nsKALD3MwebEwtnVtPEyVC?=
+ =?us-ascii?Q?PPoi4ekrIt6WWwq47xIsyp0DVD83JEF+mGY34Xx1egtG8LURkVKn2oP1hdYk?=
+ =?us-ascii?Q?bz84pgRWzjMjb6FNq7vKhPI6bEtGYqmzOyPPb4AfHc1wfCox3v0E3rmyy4aw?=
+ =?us-ascii?Q?zwdxAEM=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -99,228 +155,390 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 12431856-4a4f-4e2d-b85a-08df5c698d2d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 18:14:11.9327
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR02MB9685
 
-
---=-bqwZ+T8sNWz0aOsvuPkY
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, 2026-12-17 at 06:57 -0800, Sean Christopherson wrote:
-> On Wed, Dec 16, 2026, Rick P Edgecombe wrote:
-> > On Wed, 2026-12-16 at 11:08 -0800, Dave Hansen wrote:
-> > > I'll also freely admit I'm resorting to bikeshedding because I don't
-> > > deeply understand the claims in the changelog here. I need to spend s=
-ome
-> > > more quality time with it.
-> >=20
-> > Limiting to the first 10 patches, it seems the gap being addressed for =
-TDX is
-> > that when no-kvmclock is *not* set, the host can make the guest's clock=
-=C2=A0run at a
-> > constant wrong rate. If the guest is relying on kvmclock, then there ar=
-e of
-> > course lots of ways to mess with the clock. But if the guest has kvmclo=
-ck
-> > configured, they should usually still be using a different clock. In wh=
-ich case,
-> > the host could theoretically lengthen timeouts on a constant basis for =
-the whole
-> > boot, etc for this other clock.
+From: Hardik Garg <hargar@linux.microsoft.com> Sent: Monday, December 14, 2=
+026 1:34 PM
 >=20
-> Or make time go backwards or jump forwards.=C2=A0 I'm guessing AI can com=
-e up with a
-> way to exploit that to compromise the guest.
+> When the hypervisor provides an intercept page, mshv_vtl_alloc_context()
+> sets up a register page on each CPU as it comes online. If allocating or
+> enabling the page fails, it only warns, and the CPU comes online without
+> a register page. The global mshv_has_reg_page is set as soon as setup
+> succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
+> space. One flag cannot describe an operation that can succeed on some
+> CPUs and fail on others. User space checks the capability once and then
+> maps the register page of every CPU, so it gets SIGBUS on a CPU without
+> one. Commit 874194a8de75 ("mshv_vtl: Check per-CPU register page before
+> mmap") turned the NULL pointer dereference on that path into SIGBUS, but
+> the capability still reports a register page that a CPU does not have.
 >=20
-> > There are a few hardening guides that suggest setting no-kvmclock for T=
-DX
-> > guests. So, this patch wouldn't change anything under that scenario.=
-=20
+> Move register-page setup to its own CPUHP_AP_ONLINE_DYN hotplug state
+> with startup and teardown callbacks, and track each CPU's overlay state
+> (disabled, enabled, or pinned):
 >=20
-> Expecting users to rely on hardening guidelines to workaround a blatant k=
-ernel
-> flaw is all kinds of ridiculous.
-
-Some might argue that kvmclock itself *is* a kernel flaw.
-
-I actually think we should stop *all* guests using kvmclock when the
-TSC is a better choice. Not just confidential guests. And in fact
-that's what you *have* done in this series, isn't it?
-
-This part is just ensuring that a TDX guest *knows* that the TSC is a
-better choice, and thus doesn't use kvmclock? Seems eminently sensible
-to me.
-
-> Disabling kvmclock also forces the guest to fall back to an emulated RTC =
-for wall
-> time, which is fine since kvmclock's wall time is obviously coming from t=
-he same
-> source, but it's still gross.
-
-Nah, there are better options for that. The original wallclock time MSR
-is also entirely hosed because it expresses a delta between two time
-series that don't advance at the same rate (CLOCK_MONOTONIC_RAW drives
-the kvmclock, vs. CLOCK_REALTIME which has NTP skew).
-
-And in fact even the PTP hypercall isn't the *best* choice, as that
-isn't LM-safe. You really want to be using VMClock to cover live
-migration safety.
-
-(Of course, if we're talking TDX here then it's still a toy because
-live migration basically doesn't exist without some CPU decrypting and
-re-encrypting all the memory content, so your LM has the bandwidth of a
-piece of wet string and live migration at scale isn't viable until the
-hardware grows up and lets you do direct memory-to-memory transfer of
-encrypted content. So the PTP hypercall will suffice.)
-
-> > Sean, can you share anything more about what problems you have seen in =
-practice
-> > with TDX guests? I'm imagining you would have encountered an issue from=
- the KVM side.
+> - While the driver loads, a hypervisor that provides the intercept page
+>   may still reject HV_X64_REGISTER_REG_PAGE, and user space can fall
+>   back to hypercalls. If setup fails on any online CPU, the hotplug core
+>   rolls back earlier CPUs via teardown, which disables their overlays.
+>   Pages whose overlays were disabled are freed while any page whose
+>   disable hypercall failed stays pinned, the state is removed, and
+>   mshv_has_reg_page stays false. Drop the WARN() calls on setup failure
+>   so unsupported hypervisors do not trigger panic_on_warn, and log a
+>   single message on fallback.
+> - Only when every online CPU succeeds is mshv_has_reg_page published.
+>   After that, the state stays installed, so a CPU brought online later
+>   fails to come online if its register page cannot be set up. Reuse
+>   per_cpu->run in mshv_vtl_alloc_context() so retrying a failed online
+>   does not leak the previously allocated run page.
+> - On CPU offline after enablement, teardown marks the page no longer
+>   ready for new faults before disabling the overlay, and retains
+>   per_cpu->reg_page so existing user mappings keep their backing page
+>   and a CPU coming back online can reuse the same page. When the driver
+>   is removed or fails later in init (hv_vtl_remove_synic()), wait for
+>   in-flight faults via synchronize_rcu() before freeing disabled pages
+>   across all possible CPUs.
 >=20
-> I haven't seen problems in practice with TDX, because we don't run a mali=
-cious
-> hypervisor that mucks with kvmclock.
+> In mshv_vtl_fault(), check both mshv_has_reg_page and the per-CPU
+> enabled state (using acquire/release ordering) under an RCU read lock
+> before taking the page reference, and keep the NULL check for the
+> hotplug window.
 
-Some might say that *every* existing mainline Linux KVM hypervisor
-mucks with kvmclock. There's a half-merged series as big as this one
-which attempts to fix that...
+This ended up being rather complex, so my comments are mostly some
+thoughts about possible ways to simplify. I'm not super familiar with the
+unspoken assumptions about the VTL2 environment and how they may
+differ from VTL0, so my comments might be off-base.
 
-Maybe not malicious, sure. But see Grey's Law :)
+My first question is about one of those assumptions.  mshv_vtl_fault()
+currently has a comment about hotplug not being supported. This
+patch removes the comment. Does removing the comment reflect a
+change in this core assumption?  Such a change seems non-trivial, and
+there are probably other places in the VTL code that would be affected.
+If the intent is to change that assumption, that should be called out
+clearly and the broader impact considered.  Or maybe that assumption
+isn't changing now, but you expect it to change in the near future, so
+you are writing this code to work in such an environment. If so, call that
+out.
 
-> The problems I *have* seen in practice, and others have seen and reported=
-[1][2][3],
-> are that it's impossible to get Linux-as-a-guest to use TSC for all its c=
-locks,
-> with the right frequency, when running under KVM.
+Second, if wonder if the reg page memory allocation could be simplified.
+Instead of each vCPU allocating a page of memory in
+mshv_vtl_reg_page_online(), what about allocating the memory for all
+vCPUs up-front in hv_vtl_setup_synic()? [assuming intercept_page_available
+is true]  Do a vmalloc() as the pages don't need to be contiguous. Treat
+the vmalloc'ed memory as an array that each vCPU can index into to find
+its reg page. vmalloc_to_page() can get the PFN needed to pass to the=20
+hypercall.  The vmalloc() size would be nr_cpu_ids * HV_HYPERV_PAGE_SIZE.
+With an upfront allocation, you don't have to deal with memory allocation
+failures on a per-CPU basis, or the complexities in the cleanup paths.
+
+[One might wonder why other per-CPU pages needed by Hyper-V guests
+are not similarly allocated up front.  The reason is that historically, Hyp=
+er-V
+reported many more possible CPUs than could actually appear in the guest,
+resulting in nr_cpu_ids being overly large. This problem was fixed
+in newer version of Hyper-V, and certainly any versions where VTL2
+support is desired. As an unrelated work item, it would be interesting
+to go back and simplify the allocation of other such per-CPU pages.]
+
+Third, I'm unclear why mshv_vtl_fault() needs to synchronize on
+whether mshv_has_reg_page is true. I'm guessing it is because your
+approach delays publishing mshv_has_reg_page until all boot-time
+online CPUs have completed reg page setup. But taking a more aggressive
+approach to errors could really simplify things. If the memory allocation
+happens up front, then the only setup failure could be the
+set_vp_registers hypercall. What about just taking
+intercept_page_available as the absolute truth? If the
+set_vp_registers hypercall fails, prevent that CPU from coming
+up, just like you describe for CPUs that are brought online later. You
+mention that a hypervisor "may still reject HV_X64_REGISTER_REG_PAGE"
+but is that just a theoretical possibility, or something that actually
+happens?  If it's just theoretical, I'd take the more aggressive
+approach and simplify the code.
+
+Anyway, that's my top-level thoughts. To summarize, look for ways
+to simplify this. Adding considerable complexity to recover from
+theoretical error cases that never happen seems like an undesirable
+tradeoff. In my view, treating such error cases more harshly would
+be perfectly OK. And again, I may be missing important factors,
+so feel free to tell me I've got it wrong. :-)
+
+Michael
+
 >=20
-> The biggest issue is that even if the TSC is enumerated as constant and n=
-onstop,
-> the kernel still treats it as potentially unreliable, and so sets up a wa=
-tchdog
-> on the TSC.=C2=A0 That backfires spectacularly because the watchdog is or=
-ders of
-> magnitude *less* reliable than the TSC, and so the kernel ends up marking=
- the
-> TSC as unreliable and uses a less reliable clocksource.
+> Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
+> Reported-by: Michael Kelley <mhklinux@outlook.com>
+> Closes: https://lore.kernel.org/all/SN6PR02MB4157E82658A24F00691EEC8BD483=
+2@SN6PR02MB4157.namprd02.prod.outlook.com/
+> Link: https://lore.kernel.org/linux-hyperv/SN6PR02MB4157CF364DA2C0CC657A6=
+DCBD450A@SN6PR02MB4157.namprd02.prod.outlook.com/
+> Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
+> ---
+>  drivers/hv/mshv_vtl_main.c | 150 +++++++++++++++++++++++++++++++------
+>  1 file changed, 127 insertions(+), 23 deletions(-)
+>=20
+> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+> index 6c1ae645b402..79c8313567a6 100644
+> --- a/drivers/hv/mshv_vtl_main.c
+> +++ b/drivers/hv/mshv_vtl_main.c
+> @@ -84,9 +84,16 @@ struct mshv_vtl {
+>  	u64 id;
+>  };
+>=20
+> +enum mshv_vtl_reg_page_state {
+> +	MSHV_VTL_REG_PAGE_DISABLED =3D 0,
+> +	MSHV_VTL_REG_PAGE_ENABLED,
+> +	MSHV_VTL_REG_PAGE_PINNED,
+> +};
+> +
+>  struct mshv_vtl_per_cpu {
+>  	struct mshv_vtl_run *run;
+>  	struct page *reg_page;
+> +	enum mshv_vtl_reg_page_state reg_page_state;
+>  };
+>=20
+>  /* SYNIC_OVERLAY_PAGE_MSR - internal, identical to hv_synic_simp */
+> @@ -164,7 +171,7 @@ mshv_ioctl_check_extension(void __user *user_arg)
+>  	case MSHV_CAP_CORE_API_STABLE:
+>  		return 0;
+>  	case MSHV_CAP_REGISTER_PAGE:
+> -		return mshv_has_reg_page;
+> +		return READ_ONCE(mshv_has_reg_page);
+>  	case MSHV_CAP_VTL_RETURN_ACTION:
+>  		return mshv_vsm_capabilities.return_action_available;
+>  	case MSHV_CAP_DR6_SHARED:
+> @@ -214,21 +221,38 @@ static struct mshv_vtl_run *mshv_vtl_cpu_run(int cp=
+u)
+>  	return *per_cpu_ptr(&mshv_vtl_per_cpu.run, cpu);
+>  }
+>=20
+> +/*
+> + * Return the register page only while its hypervisor overlay is enabled=
+.
+> + * Existing mappings keep their backing page across CPU offline/re-onlin=
+e,
+> + * though user space must not rely on register contents while a CPU is
+> + * offline.
+> + */
+>  static struct page *mshv_vtl_cpu_reg_page(int cpu)
+>  {
+> -	return *per_cpu_ptr(&mshv_vtl_per_cpu.reg_page, cpu);
+> +	struct mshv_vtl_per_cpu *per_cpu =3D per_cpu_ptr(&mshv_vtl_per_cpu, cpu=
+);
+> +
+> +	/* Pairs with smp_store_release() in mshv_vtl_reg_page_online(). */
+> +	if (smp_load_acquire(&per_cpu->reg_page_state) !=3D
+> +	    MSHV_VTL_REG_PAGE_ENABLED)
+> +		return NULL;
+> +
+> +	return READ_ONCE(per_cpu->reg_page);
+>  }
+>=20
+> -static void mshv_vtl_configure_reg_page(struct mshv_vtl_per_cpu *per_cpu=
+)
+> +static int mshv_vtl_reg_page_online(unsigned int cpu)
+>  {
+> +	struct mshv_vtl_per_cpu *per_cpu =3D this_cpu_ptr(&mshv_vtl_per_cpu);
+>  	struct hv_register_assoc reg_assoc =3D {};
+>  	union hv_synic_overlay_page_msr overlay =3D {};
+> -	struct page *reg_page;
+> +	struct page *reg_page =3D per_cpu->reg_page;
+> +	int ret;
+>=20
+> -	reg_page =3D alloc_page(GFP_KERNEL | __GFP_ZERO | __GFP_RETRY_MAYFAIL);
+> +	/* Reuse the page of a CPU coming back online; user space may map it. *=
+/
+>  	if (!reg_page) {
+> -		WARN(1, "failed to allocate register page\n");
+> -		return;
+> +		reg_page =3D alloc_page(GFP_KERNEL | __GFP_ZERO |
+> +				      __GFP_RETRY_MAYFAIL);
+> +		if (!reg_page)
+> +			return -ENOMEM;
+>  	}
+>=20
+>  	overlay.enabled =3D 1;
+> @@ -236,15 +260,67 @@ static void mshv_vtl_configure_reg_page(struct
+> mshv_vtl_per_cpu *per_cpu)
+>  	reg_assoc.name =3D HV_X64_REGISTER_REG_PAGE;
+>  	reg_assoc.value.reg64 =3D overlay.as_uint64;
+>=20
+> -	if (hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
+> -				     1, input_vtl_zero, &reg_assoc)) {
+> -		WARN(1, "failed to setup register page\n");
+> -		__free_page(reg_page);
+> -		return;
+> +	ret =3D hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF=
+,
+> +				       1, input_vtl_zero, &reg_assoc);
+> +	if (ret) {
+> +		if (!per_cpu->reg_page)
+> +			__free_page(reg_page);
+> +		if (READ_ONCE(mshv_has_reg_page))
+> +			pr_warn("%s: CPU %u: failed to setup register page: %d\n",
+> +				__func__, cpu, ret);
+> +		return ret;
+>  	}
+>=20
+> -	per_cpu->reg_page =3D reg_page;
+> -	mshv_has_reg_page =3D true;
+> +	if (!per_cpu->reg_page)
+> +		WRITE_ONCE(per_cpu->reg_page, reg_page);
+> +	/* Publish after the page is zeroed and registered with the hypervisor.=
+ */
+> +	smp_store_release(&per_cpu->reg_page_state,
+> MSHV_VTL_REG_PAGE_ENABLED);
+> +
+> +	return 0;
+> +}
+> +
+> +static int mshv_vtl_reg_page_offline(unsigned int cpu)
+> +{
+> +	struct mshv_vtl_per_cpu *per_cpu =3D this_cpu_ptr(&mshv_vtl_per_cpu);
+> +	struct hv_register_assoc reg_assoc =3D {
+> +		.name =3D HV_X64_REGISTER_REG_PAGE,
+> +	};
+> +	int ret;
+> +
+> +	if (!per_cpu->reg_page ||
+> +	    per_cpu->reg_page_state =3D=3D MSHV_VTL_REG_PAGE_DISABLED)
+> +		return 0;
+> +
+> +	/* Withdraw fault readiness before disabling the hypervisor overlay. */
+> +	WRITE_ONCE(per_cpu->reg_page_state, MSHV_VTL_REG_PAGE_PINNED);
+> +
+> +	ret =3D hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF=
+,
+> +				       1, input_vtl_zero, &reg_assoc);
+> +	if (ret) {
+> +		pr_warn("%s: CPU %u: failed to disable the register page: %d\n",
+> +			__func__, cpu, ret);
+> +		return 0;
+> +	}
+> +
+> +	WRITE_ONCE(per_cpu->reg_page_state, MSHV_VTL_REG_PAGE_DISABLED);
+> +
+> +	return 0;
+> +}
+> +
+> +static void mshv_vtl_free_disabled_reg_pages(void)
+> +{
+> +	unsigned int cpu;
+> +
+> +	for_each_possible_cpu(cpu) {
+> +		struct mshv_vtl_per_cpu *per_cpu =3D
+> +			per_cpu_ptr(&mshv_vtl_per_cpu, cpu);
+> +
+> +		if (per_cpu->reg_page &&
+> +		    per_cpu->reg_page_state =3D=3D MSHV_VTL_REG_PAGE_DISABLED) {
+> +			__free_page(per_cpu->reg_page);
+> +			per_cpu->reg_page =3D NULL;
+> +		}
+> +	}
+>  }
+>=20
+>  static void mshv_vtl_synic_enable_regs(unsigned int cpu)
+> @@ -343,19 +419,18 @@ static int mshv_vtl_alloc_context(unsigned int cpu)
+>  {
+>  	struct mshv_vtl_per_cpu *per_cpu =3D this_cpu_ptr(&mshv_vtl_per_cpu);
+>=20
+> -	per_cpu->run =3D (struct mshv_vtl_run *)__get_free_page(GFP_KERNEL |
+> __GFP_ZERO);
+> +	if (!per_cpu->run)
+> +		per_cpu->run =3D (struct mshv_vtl_run *)__get_free_page(GFP_KERNEL |
+> __GFP_ZERO);
+>  	if (!per_cpu->run)
+>  		return -ENOMEM;
+>=20
+> -	if (mshv_vsm_capabilities.intercept_page_available)
+> -		mshv_vtl_configure_reg_page(per_cpu);
+> -
+>  	mshv_vtl_synic_enable_regs(cpu);
+>=20
+>  	return 0;
+>  }
+>=20
+>  static int mshv_vtl_cpuhp_online;
+> +static int mshv_vtl_cpuhp_reg_page;
+>=20
+>  static int hv_vtl_setup_synic(void)
+>  {
+> @@ -373,11 +448,42 @@ static int hv_vtl_setup_synic(void)
+>=20
+>  	mshv_vtl_cpuhp_online =3D ret;
+>=20
+> +	if (!mshv_vsm_capabilities.intercept_page_available)
+> +		return 0;
+> +
+> +	/*
+> +	 * The hypervisor may not support the register page even though it
+> +	 * provides the intercept page. User space can do without it, so fall
+> +	 * back to hypercalls if setup fails on any online CPU.
+> +	 */
+> +	ret =3D cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> +				"hyperv/vtl/reg_page:online",
+> +				mshv_vtl_reg_page_online,
+> +				mshv_vtl_reg_page_offline);
+> +	if (ret < 0) {
+> +		/* Safe: mshv_has_reg_page was never true, so no mappings exist. */
+> +		mshv_vtl_free_disabled_reg_pages();
+> +		pr_info("%s: register page not available: %d\n", __func__, ret);
+> +		return 0;
+> +	}
+> +
+> +	mshv_vtl_cpuhp_reg_page =3D ret;
+> +	/* Publish after all online CPUs have set up per_cpu->reg_page. */
+> +	smp_store_release(&mshv_has_reg_page, true);
+> +
+>  	return 0;
+>  }
+>=20
+>  static void hv_vtl_remove_synic(void)
+>  {
+> +	if (mshv_vtl_cpuhp_reg_page) {
+> +		WRITE_ONCE(mshv_has_reg_page, false);
+> +		cpuhp_remove_state(mshv_vtl_cpuhp_reg_page);
+> +		mshv_vtl_cpuhp_reg_page =3D 0;
+> +		/* Wait for in-flight mshv_vtl_fault() calls to finish get_page(). */
+> +		synchronize_rcu();
+> +		mshv_vtl_free_disabled_reg_pages();
+> +	}
+>  	cpuhp_remove_state(mshv_vtl_cpuhp_online);
+>  	hv_setup_vmbus_handler(vmbus_isr);
+>  }
+> @@ -918,15 +1024,13 @@ static vm_fault_t mshv_vtl_fault(struct vm_fault *=
+vmf)
+>=20
+>  	if (cpu >=3D nr_cpu_ids || !cpu_online(cpu))
+>  		return VM_FAULT_SIGBUS;
+> -	/*
+> -	 * CPU Hotplug is not supported in VTL2 in OpenHCL, where this kernel d=
+river
+> exists.
+> -	 * CPU is expected to remain online after above cpu_online() check.
+> -	 */
+>=20
+> +	guard(rcu)();
+>  	if (real_off =3D=3D MSHV_RUN_PAGE_OFFSET) {
+>  		page =3D virt_to_page(mshv_vtl_cpu_run(cpu));
+>  	} else if (real_off =3D=3D MSHV_REG_PAGE_OFFSET) {
+> -		if (!mshv_has_reg_page)
+> +		/* Pairs with smp_store_release() in hv_vtl_setup_synic(). */
+> +		if (!smp_load_acquire(&mshv_has_reg_page))
+>  			return VM_FAULT_SIGBUS;
+>  		page =3D mshv_vtl_cpu_reg_page(cpu);
+>  	} else {
+>=20
+> base-commit: 5195e9cbd13d14fc0ae29b4ae57399b690caa7fa
+> --
+> 2.34.1
+>=20
 
-Linux using the *kvmclock* as the trusted source against which it
-declares the TSC to be misbehaving, is for me the height of irony.
-
---=-bqwZ+T8sNWz0aOsvuPkY
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Transfer-Encoding: base64
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
-ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
-AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
-BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
-MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
-AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
-DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
-q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
-S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
-Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
-72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
-CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
-mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
-h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
-CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
-GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
-AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
-v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
-MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
-CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
-b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
-Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
-A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
-vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
-0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
-jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
-FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
-HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
-IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
-MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
-MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
-sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
-tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
-EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
-6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
-ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
-bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
-Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
-02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
-sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
-ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
-JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
-LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
-BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
-LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
-hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
-SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
-c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
-RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
-AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
-EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
-ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
-+3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
-+icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
-McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
-LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
-nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
-gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
-Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
-CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
-QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
-Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
-SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
-YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
-kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
-pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
-v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
-vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
-PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
-REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
-lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
-aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
-D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
-bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
-MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
-oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
-TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
-bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
-BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
-MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
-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
-gx+vhtRly7eAQ4cWyEIMh4gAAAAAAAA=
-
-
---=-bqwZ+T8sNWz0aOsvuPkY--
