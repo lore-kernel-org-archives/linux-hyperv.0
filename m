@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489661;
-	b=xr/By+jBpfMDh0YzXyoe+9VMXeIoxscyhEyQLp+xS/CdjnIyRv8sN49azYyKsqm26+7h
-	 nVk5JgKDNcUVQ21hbe1Zd6MI2/l/loMZf6MEdizZSW8nheI7xFaCOd3CFFwAsFJhw/u92
-	 0a2yt8r1YOhJZnsXBpAHJ7CwiXBEzuZ7lTfU8UPS7WRShNLwa1A2glkFZhfRBRM7nKZmJ
-	 sQXIeLjQDTJ8k47G6sX3vO7jQx5fn8Lxp54miGXowyGqxFz8osfz3jTjLOlEc3Bvk/LhC
-	 LL558rpAXAMvGYLDDcJvXEGq2V9/jZ9955Hj5sQ7YQcXPc+7+K+7j6r85cpsGVLKe2g==
+	t=1797500766;
+	b=EeLt+/91Mo9n4Qdsrmvqt0fZxgBN/1bwYgnNCPDVeL6OaWG3uBnHmVPICY2cDm2HXKq/
+	 0tCD+QV9SknJFis/vfrVj/IkcVzHg5qKOJnT6sFU2tDMke9bTVi2KIfDnvM5wZxFHSGqL
+	 eqkI9I2P28WuwzYaBCT1o+4eJU0YCYYJKl1MHFNLVguwNVEBmHO4BBHmAuJcavHPPAL1A
+	 CaY2/UjJh9NKhhjkmkVOGx0vHG0H1aYP8BOs66tYveOWG+/GApHCJQm7HRbI8d1eCORPP
+	 5xAJOUdWj6SSA/VHMsN9ODft9EmzPrA+3XKtkxKElyxDlZ8+fOIlE30dEmEcwDzGRSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489661;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=mw7VmiOZY1dx06P11G25nqmNeVZgTSFs+EmnekNF8CA=;
-	b=yBss0j7vcKaY2EI+p5s5vOzwOBg29OdD7BL7JF266zP9Az3GyPCeeBOyxNsm1COdLPXE
-	 sB8AIIstVlN5BeOCZRO0s/XVk8nJuHMZZEJb5+Q4rilc958Bkf0Xo3CCfuoFEvSelbEih
-	 A8IG/cHoCXNZzadnL1lgkL/nEaE42NC38SSd5Gs2+P+spYjXbMbOWSrmEyskwwoa9KhQ/
-	 iA9dkj5fDgg05zor3g8SWzyfbsafj6U/wBtLVzU7pSMu541Ub6lFYnKsgE76fFlbFid3I
-	 Hec2HG/moMa6SlTeg9IAO13fSFDN7h/XmYHcfxiec5hA8+3OTj36PqqqS5VwCUQ12rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500766;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0+eeIrlammgwThgo1s7/Q0qlSjDOGng30kzmftUgmAU=;
+	b=JRMIYNTt1lWTmqRi+dqAs7RPuUmiKYZiWB2KDZnU6YZh58uo8iRs21LwED2IW39u0AUi
+	 /UlSAfS2s3zeN2OyUnGtK1byOEbHgpgucjGX/xBL1EVuAJXrmevCxR3lMCNsaZ+yTT1W3
+	 ig+TFyw8x0j+VzilXFrN/gjVKASUIdumbfx7aPxatOef0jkrLjl6vIQd0lLKto8Y/n8bP
+	 u9WgQuhzKVXtroLD9Au0GURkxOk0kECIEKwdL5Qc7flGaqf9x+JJggcBbKml6nOe1U1E6
+	 WV0ngCRdetC/S47d8EI7DW6iURb0dJOux6pKPyJ3jilhHosZQlxScYQdk1i61YpwTeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dXuYdwt0;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59FB7606A31D;
-	Thu, 17 Dec 2026 06:41:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59FB7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8vn7Of;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55692606A31D;
+	Thu, 17 Dec 2026 09:46:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dXuYdwt0
-Received: from [100.79.224.137] (unknown [4.194.122.136])
-	by linux.microsoft.com (Postfix) with ESMTPSA id B399320B7169;
-	Wed, 16 Dec 2026 22:40:55 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B399320B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797489659;
-	bh=mw7VmiOZY1dx06P11G25nqmNeVZgTSFs+EmnekNF8CA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=dXuYdwt0nhdWeAUNd6QTrgfBmHEW6NqbBqTw8IZBPN9hnwAppwH5PvuxhEPQXKtYB
-	 XGfSecUxycs05njAaqOi8QJK+RlsFnTQfguIWUpxGlHoMNUgeGwN16RnEvS6nAnhax
-	 96MHDB6M1c4Y2KJ1wj33NDKrNPGMmCkumWtJ45Q0=
-Message-ID: <e0235a75-af30-411b-940a-bfda1aab1096@linux.microsoft.com>
-Date: Thu, 17 Dec 2026 12:10:53 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fO8vn7Of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7991F00936;
+	Thu, 17 Dec 2026 09:46:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797500766;
+	bh=0+eeIrlammgwThgo1s7/Q0qlSjDOGng30kzmftUgmAU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fO8vn7OfWmNPEHVGw/phiwWzbhv0JhXaKhTenAuVWOjC3y+9Ds+pTIjkgkyntXzYe
+	 WIhbVIoEjW/hHBUiV3NLu1L/F4+7Z/yCZxGFzKiIbtyTkTfaXqtpTbO6V1alNhK4+h
+	 Fk8F7KQkhWIj4kT6eKNdAOLr9PiB3/7mdIGoWUu8jeosztZ2E90gbtfgalrn9LAdJJ
+	 8uCJ/+sLLSliDotw0xk55BjeJSzfCaO+ouVcETh0MYJa9UnyYRJAvSD7EJX7dRhb9k
+	 QAJZK+u27WDEbwyv4heaCzVb8Rw6+c8uh/5vAxrTLEbsYzhSJ43w2vojG6jFBANTmy
+	 hu7CUlUeqXr8g==
+Date: Thu, 17 Dec 2026 11:46:02 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Konstantin Taranov <kotaranov@microsoft.com>,
+	Wei Hu <weh@microsoft.com>,
+	Snehal Sanghvi <snsanghvi@microsoft.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <DECUI@microsoft.com>,
+	Manish Awasthi <mawasthi@linux.microsoft.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	"linux-rdma@vger.kernel.org" <linux-rdma@vger.kernel.org>,
+	"linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH rdma-next v5] RDMA/mana_ib: Enable RDMA devices on the
+ CDX bus
+Message-ID: <20261217094602.GP32164@unreal>
+References: <DS4PR21MB5909E155F5458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -53,159 +71,41 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-To: Simon Horman <horms@kernel.org>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- gargaditya@microsoft.com, ssengar@linux.microsoft.com,
- Amir Boussejra <amir@boussejra.com>
-References: <20261208111811.795852-1-gargaditya@linux.microsoft.com>
- <20261216135559.GD192805@horms.kernel.org>
-Content-Language: en-US
-From: Aditya Garg <gargaditya@linux.microsoft.com>
-In-Reply-To: <20261216135559.GD192805@horms.kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DS4PR21MB5909E155F5458922C753F630BE532@DS4PR21MB5909.namprd21.prod.outlook.com>
 
-On 16-12-2026 19:25, Simon Horman wrote:
-> On Tue, Dec 08, 2026 at 03:18:06AM -0800, Aditya Garg wrote:
->> Changing the MTU, channel count or ring sizes, as well as suspend/resume,
->> recreates the RNDIS device and frees the RSS indirection table. The
->> replacement is zeroed, but the user-configured flag survives and prevents
->> default initialization, directing all RX traffic to queue 0.
->>
->> Save the custom table before teardown and restore it after host queue
->> negotiation if its size and queue indices remain valid. Otherwise use
->> defaults and report the lost configuration only after attachment succeeds.
->> Preserve the cached RSS key across successful recreation.
->>
->> If subchannel setup or RSS programming fails, keep the device usable but
->> clear the active table and key caches and report the custom table lost
->> after attachment succeeds. This prevents nonzero netlink retries from
->> being skipped because they match settings that were not restored.
->>
->> Also free the saved device information if detach fails during suspend,
->> releasing the RSS snapshot and any retained BPF program reference.
->>
->> Use GFP_KERNEL for the saved device information and RSS table allocations,
->> as all callers run in sleepable context.
->>
->> The lost-table notification uses ethtool_rxfh_indir_lost(), introduced by
->> commit 0475f9e779b456 ("ethtool: Track user-provided RSS indirection table
->> size").
->> Backports to trees without that commit must adapt the user-configured
->> state handling to the older IFF_RXFH_CONFIGURED mechanism.
->>
->> Fixes: 4cab498f33f7 ("hv_netvsc: Allocate rx indirection table size dynamically")
->> Reported-by: Amir Boussejra <amir@boussejra.com>
->> Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
->> Signed-off-by: Aditya Garg <gargaditya@linux.microsoft.com>
->> ---
->> Changes in v3:
->> - Clear the cached RSS hash key in rndis_filter_device_add()'s single-channel
->>    fallback, matching the subchannel failure path in netvsc_attach().
->> - Log guidance to reconfigure both the RSS hash key and indirection table
->>    after RSS restoration failure or fallback with an RSS table.
->> - Update commit message.
->>
->> Changes in v2:
->> - Use GFP_KERNEL for the RSS table snapshot and the existing device-info
->>    allocation.
->> - Update the commit message to cover all recreation triggers, failed-suspend
->>    cleanup, and the lost-table notification dependency for older backports.
->>
->> v2: https://lore.kernel.org/all/20261203071129.396360-1-gargaditya@linux.microsoft.com/
->> v1: https://lore.kernel.org/all/20261125065620.1604647-1-gargaditya@linux.microsoft.com/
->>
->>   drivers/net/hyperv/hyperv_net.h   |  2 ++
->>   drivers/net/hyperv/netvsc_drv.c   | 46 ++++++++++++++++++++++++++++++-
->>   drivers/net/hyperv/rndis_filter.c | 37 +++++++++++++++++++------
->>   3 files changed, 75 insertions(+), 10 deletions(-)
->>
->> diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
->> index 4841367fdab2..aef30cb52010 100644
->> --- a/drivers/net/hyperv/hyperv_net.h
->> +++ b/drivers/net/hyperv/hyperv_net.h
->> @@ -182,6 +182,8 @@ struct netvsc_device_info {
->>   	struct bpf_prog *bprog;
->>   
->>   	u8 rss_key[NETVSC_HASH_KEYLEN];
->> +	u16 *rss_indir_table;
->> +	u32 rss_indir_size;
->>   };
->>   
->>   enum rndis_device_state {
->> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
->> index 1d43c73fd73f..d2a1a38bd744 100644
->> --- a/drivers/net/hyperv/netvsc_drv.c
->> +++ b/drivers/net/hyperv/netvsc_drv.c
->> @@ -928,10 +928,11 @@ static void netvsc_get_channels(struct net_device *net,
->>   static
->>   struct netvsc_device_info *netvsc_devinfo_get(struct netvsc_device *nvdev)
->>   {
->> +	struct net_device_context *ndc;
->>   	struct netvsc_device_info *dev_info;
->>   	struct bpf_prog *prog;
+On Fri, Dec 11, 2026 at 05:13:09AM +0000, Zhiyue Qiu wrote:
+> Enable MANA RDMA on CDX by depending on the shared GDMA core and matching
+> the CDX auxiliary devices.
 > 
-> Please preserve reverse xmas tree - longest line to shortest - order
-> for local variable declarations.
+> On arm64, ioremap() maps the CDX doorbell pages in BAR0 as Device-nGnRE,
+> but pgprot_writecombine() maps them as Normal-NC in userspace. Using
+> pgprot_device() to match the kernel mapping fixes the observed CDX
+> lockup. PCI write-combining is unchanged.
 > 
->>   
->> -	dev_info = kzalloc_obj(*dev_info, GFP_ATOMIC);
->> +	dev_info = kzalloc_obj(*dev_info);
->>   
->>   	if (!dev_info)
->>   		return NULL;
+> mana_ib_query_device() reads the vendor ID through to_pci_dev(), but the
+> GDMA device on CDX is not a pci_dev. Both MANA transport ID tables match
+> only Microsoft's vendor ID (0x1414). Report PCI_VENDOR_ID_MICROSOFT
+> directly so userspace gets the same ID on either bus without a PCI cast.
 > 
-> ...
+> Set the 32-bit DMA mask and the DMA segment limits in CDX probe, as the
+> PCI driver does, instead of in HWC IRQ setup. With DMA parameters now
+> provided by the CDX core, this also keeps user memory registration from
+> falling back to 64 KiB DMA segments.
 > 
-> 
->> @@ -1023,6 +1040,7 @@ static int netvsc_attach(struct net_device *ndev,
->>   	struct netvsc_device *nvdev;
->>   	struct rndis_device *rdev;
->>   	struct bpf_prog *prog;
->> +	bool rss_failed = false;
->>   	int ret = 0;
->>   
->>   	nvdev = rndis_filter_device_add(hdev, dev_info);
-> 
-> Ditto.
-> 
->> @@ -1036,6 +1054,19 @@ static int netvsc_attach(struct net_device *ndev,
->>   		if (ret) {
->>   			nvdev->max_chn = 1;
->>   			nvdev->num_chn = 1;
->> +		} else {
->> +			ret = rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
-> 
-> Please prefer lines less than 80 columns wide in Networking code
-> where it does not reduce readability (subjectively, that is the case here).
-> 
-> 			ret = rndis_filter_set_rss_param(nvdev->extension,
-> 			                                 dev_info->rss_key);
-> 
->> +		}
->> +
->> +		if (ret) {
->> +			netdev_err(ndev,
->> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
-> 
-> But leave strings unbroken (no need to update the line above).
-> 
->> +				   ret);
-> 
-> ...
-> 
-> pw-bot: changes-requested
+> Co-developed-by: Konstantin Taranov <kotaranov@microsoft.com>
+> Signed-off-by: Konstantin Taranov <kotaranov@microsoft.com>
+> Signed-off-by: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+> ---
+> This depends on "cdx: Provide DMA parameters for CDX devices":
+> https://lore.kernel.org/r/DS4PR21MB59094C0E7A9382C7A00C3BC9BE542@DS4PR21MB5909.namprd21.prod.outlook.com
+> Without it, dma_set_max_seg_size() and dma_set_seg_boundary() WARN on
+> CDX devices.
 
+You have two options:
+1. Wait until that patch is accepted, then resend the RDMA patch.
+2. Send us both patches as a series to RDMA ML with putting in CC/TO
+relevant people according to get_maintainers.pl.
 
-Thanks for the review, Simon. I've addressed all of these points in v4:
-https://lore.kernel.org/all/20261217062839.273246-1-gargaditya@linux.microsoft.com/
-
-Regards,
-Aditya
-
+Thanks
