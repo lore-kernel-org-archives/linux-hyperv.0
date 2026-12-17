@@ -1,56 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797469448;
-	b=kOSbuNXMBeZZo/Ww8RhqO5v/y2YkWRRv/ryRusW/XH/TwVo9pImopBYXyaZ+ohuaqWhF
-	 xAe1APLddM4iqLabm1etDn5cEyR7AYpclyxSrQoowjBCSQ7ik//p/ru4k0W79iROyWWCQ
-	 txtCNy5Oe3cDfbDXDYssK5tliSJKfLA2nZSY+Jwm+DFi1/EfRblj1cqHfxpT2OtYzSr0g
-	 1a+qtr+/oklJfEGYUh+pzDbI83hrap1jaOrzqT4mCTLCf9xLjPsDgtJa3wRdxpsRYcZKO
-	 IkEWmgGPLQbxl05IN3OOTgUOzqYrCw3+62jQwTbMu6qCwvdSkXkmJM3Pz3iAurjeaxA==
+	t=1797480925;
+	b=uzyJGIopOw7TwWgeG2bo6LGKJQzMmhXsQbjA5RvVX2MXk4y62FP0E9Wit3qO+u0uW4wb
+	 zxnQyx+l+f9f9B1ix/H5x7yxYLASEDV9fdi+QYu1hTNmgH1XevAAKpDNKPsKed0ml13vV
+	 h/M4kkEf8DBQYaqQbp2YwEZixhcuDLBwgVZZfwJ0AiTHER+1+0dxEbtc+2+zlQbF5E6OR
+	 KPxHpcOBmQu0M+HA4UtGIZGd2POBcZiFmOklV9yDjz60LXkFmjibjh/W0O4ASf5qONY8A
+	 hVxvkIfAb2S0IzTXzh51pRWBofcvj7EzL4wxYHiJsLiAmToFG1V7OjHcM6//CSjEiIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797469448;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rZuI4jv0N11Hl4+AoHKgk67ZVm2niOXu0R7xd0lsnwI=;
-	b=wl7thNL4TZLk7LKBdjC1Al//uKjjL3ZaXNNua6XH+ggPJGE4LohAU2qHBHzANUEPOGw0
-	 KJsZIRKeQPIaZ8PtHxtPj+PuQOmXl5bgGbvri+RH4WLC38RdTKAfmUy5DQvITdOGSITz+
-	 qz7N16s3IDrbyi44YG55UmiDAMYZ4lYCVudTfIlURXA2730iwgscfaJPh5qFMmu2A/w0o
-	 Vu3D/rYtVa26Cq6q3hG1lPPFhGoDs74MBGiGvWPEN/vwqL4NUBmop0v4V04kLvq0XGksm
-	 YkLywCDILce2u5NnsbBLKEk+9MiTnrZkahZufxo9Dg1R/MUt6VjXfSW4bcty8GWdsIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480925;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=Akxr1sV4bYDgRSRQd0yb96v0MbwWz4GFZ6rcgXVUDOE=;
+	b=qydQgUFVt5eEFtc60A9L4d9H81sZzA33lgQfZlTVvRMtOiwwXBOvCuL+JxmQGyw6NFbf
+	 MuoJWKe5fRGk5hOEnsJO4adGyrBLytCNfHbUGol9qZ8OicjwDgPqol/7AdKo2FFI6qNgg
+	 WvCOZYmu+Gspuwybc6EjjbyHF9EwlDaLwk3CDXocpQxIhSUyUSPMFe8GqL78d3y2z9C5e
+	 H3sepxxzfLq52xpME1FQoqT6+7BmpBYo0O5jgQ7CUhdYHSzTMWxDbtObDyOkr2HHZaP6v
+	 jIEbnvqKGLXnAoPuNWb7ceFXyNSgB15sCAxi+R8ia1Lfzz4K23pO2+0Hkp1F+VINkKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TTU6/XwW";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F192F606A31D;
-	Thu, 17 Dec 2026 01:04:07 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eQpoqbzO;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CB59606A322;
+	Thu, 17 Dec 2026 04:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB59606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTU6/XwW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6AF1F00936;
-	Thu, 17 Dec 2026 01:04:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797469447;
-	bh=rZuI4jv0N11Hl4+AoHKgk67ZVm2niOXu0R7xd0lsnwI=;
-	h=From:To:Cc:Subject:Date;
-	b=TTU6/XwWLLhuK/GS0q1rt+gd/AXeE/md2580bw0IvtM62pWTdd3gsMlMWUl0lC4Na
-	 xP1F3JR+Qbzkoksvc6A9ArMg8Dsw3JF+qPK2wEVwGYwH4UZOfau0w1ksbiZW4lXWsm
-	 Zyi/pa7Zo5DIEZtneNgXk9tII7LPxw+fvyqrEvnOVOcq95kZzm8ANvUG8DTbS2k942
-	 4kNLb9ValnYMmRAxVZdoqR3smopbH6uWW3jWaBrGnsgtLsyPDY8NPBG4xwLNMIHu/c
-	 kxGRMdyTyh1hyGVODAVUko33uTj77EAuwaG43TsDzWgcoU+gk7Mk5AYyZFeIwNOxU3
-	 Mgq8+1YyEQEOw==
-From: wei.liu@kernel.org
-To: Linux on Hyper-V List <linux-hyperv@vger.kernel.org>
-Cc: Wei Liu <wei.liu@kernel.org>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	linux-kernel@vger.kernel.org (open list)
-Subject: [PATCH] MAINTAINERS: Add more Hyper-V maintainers
-Date: Wed, 16 Dec 2026 17:04:03 -0800
-Message-ID: <20261217010404.12683-1-wei.liu@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eQpoqbzO
+Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 3352720B7169;
+	Wed, 16 Dec 2026 20:15:23 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 3352720B7169
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797480924;
+	bh=Akxr1sV4bYDgRSRQd0yb96v0MbwWz4GFZ6rcgXVUDOE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=eQpoqbzOmTfmROpOfBHi3+YmmI+0xAbppF3EHHqLca+G9by87RypcaSZzHggF6v5B
+	 gPgf4iWNsk2hVfpO+cCZ3G4ciVX2JGnIg72C7zgXaqbjm8sck0AR1r3ETylLesy7kM
+	 v0AjkcNHpDWYmVoNcVKgPJedNWxxLcJEClNPrKLw=
+From: Wei Hu <weh@linux.microsoft.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: longli@kernel.org,
+	kotaranov@microsoft.com,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	andrew+netdev@lunn.ch,
+	willemb@google.com,
+	jgg@ziepe.ca,
+	leon@kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	shradhagupta@linux.microsoft.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	weh@microsoft.com
+Subject: Re: [PATCH net-next v16 1/4] net: mana: track when the HWC has been handed to the PF
+Date: Thu, 17 Dec 2026 04:15:12 +0000
+Message-ID: <hwc-v16-sashiko-reply.e9f756a59a4d122febe8e801c2e5a622.p1@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179741781623.3136.14799115143441588271@kernel.org>
+References: <hwc-v16.5fbcc46c021fbab95eb9a0844e9c7f63.1@linux.microsoft.com> <179741781623.3136.14799115143441588271@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -62,40 +83,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wei Liu <wei.liu@kernel.org>
+Thanks for the review.
 
-Sort the list alphabetically while at it.
+> Does the "even if EQ IRQ deregistration exits early" part of this
+> comment hold?
 
-Signed-off-by: Wei Liu <wei.liu@kernel.org>
----
-Cc: Allen Pais <apais@linux.microsoft.com>
-Cc: Hamza Mahfooz <hamza@kernel.org>
-Cc: Naman Jain <namjain@linux.microsoft.com>
-Cc: Saurabh Sengar <ssengar@linux.microsoft.com>
----
- MAINTAINERS | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Agreed -- the comment and commit message overstated what the added
+synchronize_rcu() covers. If mana_gd_deregister_irq() returns early
+without unlinking the EQ (for example, in the pre-existing
+mana_gd_query_max_resources() failure path when num_msix_usable becomes
+0), a grace period before teardown cannot prevent a later interrupt on
+the still-linked EQ from reaching freed memory.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 38fdab4554c6..d0b3680c676c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12440,9 +12440,13 @@ S:	Maintained
- F:	drivers/media/i2c/hi847.c
- 
- Hyper-V/Azure CORE AND DRIVERS
--M:	Haiyang Zhang <haiyangz@microsoft.com>
--M:	Wei Liu <wei.liu@kernel.org>
-+M:	Allen Pais <apais@linux.microsoft.com>
- M:	Dexuan Cui <decui@microsoft.com>
-+M:	Haiyang Zhang <haiyangz@microsoft.com>
-+M:	Hamza Mahfooz <hamza@kernel.org>
-+M:	Naman Jain <namjain@linux.microsoft.com>
-+M:	Saurabh Sengar <ssengar@linux.microsoft.com>
-+M:	Wei Liu <wei.liu@kernel.org>
- L:	linux-hyperv@vger.kernel.org
- S:	Supported
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/hyperv/linux.git
--- 
-2.53.0
+In v17, we will tighten the comment and commit message to state only
+what the grace period guarantees (draining EQ completion and throttle
+readers after unpublishing gc->cq_table and detaching the HWC CQ), and
+collapse teardown into a single synchronize_rcu() by having
+mana_gd_deregister_eq_irq() report whether it already waited for an RCU
+grace period (running a fallback synchronize_rcu() only if it did not).
+The pre-existing num_msix_usable == 0 teardown bug is outside this
+series and will be addressed separately.
 
+> Does teardown actually run in the timeout case?
+
+Keeping hwc->setup_active set when mana_smc_read_response() times out or
+sees an invalid header is intentional. If the PF remains wedged,
+teardown does pay an extra SMC poll wait, which we will note in the
+commit message in v17. If the PF finishes processing a delayed
+ESTABLISH_HWC and releases the SMC aperture before or during teardown,
+however, attempting DESTROY_HWC gives the PF a chance to cleanly tear
+down the HWC instead of skipping teardown silently.
+
+As noted, freeing the DMA rings after a failed DESTROY_HWC is
+pre-existing driver behavior; changing that broader teardown/DMA
+retention policy is out of scope for this series and will be considered
+separately.
+
+> Should this patch carry Fixes: tags?
+
+This patch prepares HWC ownership tracking and teardown ordering for the
+net-next concurrent-HWC and dynamic-depth reinitialization series rather
+than targeting net/stable as separate standalone backports. Keeping it
+intact in net-next avoids splitting tightly coupled prerequisites.
+
+Regards,
+Wei
