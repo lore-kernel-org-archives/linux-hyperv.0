@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577968;
-	b=VW7xIilu8sFTnOQPw/U13R5VpD5HzR6eozQNFmfKQtjepFR7rlv+ezChdEqM26iyfMlZ
-	 pPFiJb/HTuvGiwFpA/P3ObuA3BpuuKZtjTYUMssYZ/oGlU8Nt3IqUVvgl2touhq6Jq6CB
-	 etIKxrj/35bWW3F8xyDU/Jkv98MELDinVrbQ5llX8JSRQ414FSi/nsaP6ZDO8TMLUK2p+
-	 Swwt8aE7p6xkQp4T0f34xSH3rJxtRYKT5NCeoyy3cDH+KlGd+nP6Kh35J//RMPWprsxpn
-	 WbUUVSNfySRUZ8h4YQO/mXgAnbmhob4pWQda3WKdldiPi7TVWGiw0RFk+wXaYo1EQIQ==
+	t=1797578470;
+	b=z/lO5Ae7A1eKRcqeOCKj1BZgBSxPNWD1e0v1vsK3sUTxsCAA4hHgZeYqBxmLuvAcWgok
+	 JN/+v8VksYzxBbJYqCc9AP5be4FU8blsCwZLNShUxmm1ku0/L7SLzewg2gM2Bv6p0reM4
+	 ESoFuBn6j9CS6N1PsUcRjB7sLKFfpN+JG6ogVptQK8LbVY2FHw78aA51WomnogW2t4atj
+	 AZXdu3faAvb5cZNBYG6ZtOdaxitLc4t182KXbTuE7yg1KiweugwqH8Gf0SNAKOtRyfwKI
+	 bQoTpl3P8BHcDi1PPXdxFWndcPx2U3iElsS2Xh45MqS/aRA7RC+rXhEOUk9KSkDz1pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577968;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578470;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Spam-Status:
 	 X-Spam-Checker-Version;
-	bh=NULt/50PboPfUJaGCHcrNngzygHIL+9YjwDbOYaUd64=;
-	b=ZRVc2oLt16Q1MP+b5vt3CF6oSaJ/pyo9C/FWDVkhhPJps8fWdQCAWN7SDcAQSPO9wDip
-	 epARmh0qbZLSXgkyXjaF3xQ5R2mFQxtDwtNMLTsdGhapopklW/0SLqlQWIA7hSFb3DHVU
-	 SEg4UOm1gFqXtW7+fQzYvBMQOP8IZcp5Pbw4vm6P/NBdrj5tR5qORkHmRseKnbXf7MbX5
-	 bRjhUSrdvFSFoX0+LkWVgM90TQopuiXHbSTR2vK1kSbI+GXfekudeHBZ2ZMBAYCapC/nR
-	 K4xWftFS7cJFs33bWSZFbIQiSzplDl4sBMNyxOJ3ESpo+bgSy/xBmIyapMIPbWK3FiQ==
+	bh=QFxFQyBD6YXnD6MmxyOyVIvCraiDZNuwI1uSmbg2xIc=;
+	b=LXQUZzGH3pajBcO0xYzJ7vGd6tYpD8rjuFIgfuEPf3BJojs/vCswxbLMCgAVONhMatrx
+	 f4tr3dB5LQkBGoNbpICSlA6xLzQvgDtrbTwkvpB60uaxzeTeUTzoH4Z6m0IU4pL3Ek9CW
+	 uPtWikuSIb6G2tlAUgM54/3v5xcNo+J3mlJw1dDm4YdgJTgxjj/L/OzQtNzBjtYjziJmX
+	 hXd7KjB+w44zeJ1Dr6NeIedlJEgN4sidAwDkGcDlbaLBPmv7iJm0qvIlY+8wDMX4Q0qeA
+	 K5eqonL5+Hi5DUVxbGcVSFx0TJNCcUetuEBpcE4e5QRH4ZHRJDKjNfgiaYSENg2jpgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UVg8Azt7;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=X01aOjOB;
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39D16606A32D;
-	Fri, 18 Dec 2026 07:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D16606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A58F3606A32D;
+	Fri, 18 Dec 2026 07:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58F3606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=UVg8Azt7
-Received: from [192.168.1.70] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6795F20B716E;
-	Thu, 17 Dec 2026 23:12:45 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6795F20B716E
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=X01aOjOB
+Received: from eahariha-devbox.internal.cloudapp.net (unknown [20.114.54.184])
+	by linux.microsoft.com (Postfix) with ESMTPSA id AAD3E20B716D;
+	Thu, 17 Dec 2026 23:21:08 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AAD3E20B716D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797577967;
-	bh=NULt/50PboPfUJaGCHcrNngzygHIL+9YjwDbOYaUd64=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UVg8Azt7T/47TMTureEgS4FGtnlI1mmuJqxR1DOuPcsYZHf4lvwYowPQF4ukIQ88s
-	 I8ln+ysb5m8xlKHOO9QWZCGNd37DoG9uA8IiHi8z+j5GZpqoF2J4jy8Qxag5Ov+scQ
-	 QUWfcykpRgW8KOVfeuKzZ5aneLbudci13bRLEe9I=
-Message-ID: <d0c7005b-e6f5-4810-9a14-e9aff70847bf@linux.microsoft.com>
-Date: Fri, 18 Dec 2026 12:42:40 +0530
+	s=default; t=1797578468;
+	bh=QFxFQyBD6YXnD6MmxyOyVIvCraiDZNuwI1uSmbg2xIc=;
+	h=From:Subject:Date:To:Cc:From;
+	b=X01aOjOB+XhvaWWAIkKjMNMUpQ5wMK7L/s/hQEgc321IWRae7NPkxTgYPmMqxJ50R
+	 mRm/lTNTvfe4/onWPnVQTSyruQc4Nk6Vdnwce8fWP5RIF+pvgGpeacGcZ8K9tKYD0v
+	 zvuKPQYvSRWIXE0HX/VszxH5SLtbPJ/mfMQXkGmU=
+From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+Subject: [PATCH RFC 0/3] Hyper-V: Add SVA support for Linux guests
+Date: Fri, 18 Dec 2026 07:20:37 +0000
+Message-Id: <20261218-hyperv-pviommu-gsva-v1-0-4e3501505ea1@linux.microsoft.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -53,58 +55,90 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] MAINTAINERS: Add more Hyper-V maintainers
-To: wei.liu@kernel.org, Linux on Hyper-V List <linux-hyperv@vger.kernel.org>
-Cc: Allen Pais <apais@linux.microsoft.com>, Hamza Mahfooz <hamza@kernel.org>,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- open list <linux-kernel@vger.kernel.org>
-References: <20261217010404.12683-1-wei.liu@kernel.org>
-Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <20261217010404.12683-1-wei.liu@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NzQ6CMBCEX6XZs2tso6hcSXwAr4ZDqQusCT9uS
+ 6MhvLtVOc7km29m8CRMHnI1g1Bkz0Ofgt4ocK3tG0K+pwxmZzJt9Anb90gScYw8dN2EjY8Wa32
+ mrKrpYC1BWo5CNb9+1htcLwWU/9JP1YNc+PpWTOg5pc+wspX1hC6JOeQqHrd7FKehXJYPFF8Cq
+ 6gAAAA=
+X-Change-ID: 20261218-hyperv-pviommu-gsva-f19e6bfe5aae
+To: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Dexuan Cui <decui@microsoft.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+ zhangyu1@linux.microsoft.com
+Cc: jacob.pan@linux.microsoft.com, tgopinath@linux.microsoft.com, 
+ mhklinux@outlook.com, wei.huang2@amd.com, nathan.lynch@amd.com, 
+ linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ iommu@lists.linux.dev, 
+ Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+X-Mailer: b4 0.16.0
 
+Linux guests on Hyper-V can use assigned PCI devices for DMA, but the
+guest IOMMU driver cannot bind those devices to a userspace address
+space. As a result, a device cannot use the same virtual addresses as
+the process that submits its work.
 
+This patch series adds Shared Virtual Addressing (SVA) support for
+PASID-capable PCI devices assigned to a Hyper-V guest. Using the guest
+process's CPU page tables for stage-1 I/O translation, the device can
+DMA directly to and from userspace buffers using the process's virtual
+addresses.
 
-On 12/17/2026 6:34 AM, wei.liu@kernel.org wrote:
-> From: Wei Liu <wei.liu@kernel.org>
-> 
-> Sort the list alphabetically while at it.
-> 
-> Signed-off-by: Wei Liu <wei.liu@kernel.org>
-> ---
-> Cc: Allen Pais <apais@linux.microsoft.com>
-> Cc: Hamza Mahfooz <hamza@kernel.org>
-> Cc: Naman Jain <namjain@linux.microsoft.com>
-> Cc: Saurabh Sengar <ssengar@linux.microsoft.com>
-> ---
->   MAINTAINERS | 8 ++++++--
->   1 file changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 38fdab4554c6..d0b3680c676c 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -12440,9 +12440,13 @@ S:	Maintained
->   F:	drivers/media/i2c/hi847.c
->   
->   Hyper-V/Azure CORE AND DRIVERS
-> -M:	Haiyang Zhang <haiyangz@microsoft.com>
-> -M:	Wei Liu <wei.liu@kernel.org>
-> +M:	Allen Pais <apais@linux.microsoft.com>
->   M:	Dexuan Cui <decui@microsoft.com>
-> +M:	Haiyang Zhang <haiyangz@microsoft.com>
-> +M:	Hamza Mahfooz <hamza@kernel.org>
-> +M:	Naman Jain <namjain@linux.microsoft.com>
-> +M:	Saurabh Sengar <ssengar@linux.microsoft.com>
-> +M:	Wei Liu <wei.liu@kernel.org>
->   L:	linux-hyperv@vger.kernel.org
->   S:	Supported
->   T:	git git://git.kernel.org/pub/scm/linux/kernel/git/hyperv/linux.git
+Patch series structure:
+* Patch 1 defines the Hyper-V PASID hypercall interface.
 
-Acked-by: Naman Jain <namjain@linux.microsoft.com>
+* Patch 2 share the x86 Hyper-V guest virtual address list helper with
+the IOMMU driver.
 
-Thanks,
-Naman
+* Patch 3 is the meat of this series and uses the hypercalls to manage
+PASID bindings and forwards range-selective and PASID-selective
+IOTLB invalidations from the guest's MMU notifiers to Hyper-V, which
+owns the hardware IOMMU.
+
+Testing:
+* This series has been validated with the following devices:
+  - Intel DSA devices assigned to the child partition
+  - SDXI VF devices assigned to the child partition on AMD platforms. This
+    was based on v2 of the SDXI kernel driver[1] combined with an
+    LLM-assisted implementation of userspace character device access.
+
+[1]
+https://lore.kernel.org/all/20260511-sdxi-base-v2-0-889cfed17e3f@amd.com/
+
+Future work:
+- Page Request Interface (PRI) is not supported, so workloads must not
+  rely on device page requests to fault in missing mappings. This will
+  be addressed in subsequent updates.
+
+- Only userspace SVA is supported. Both kernel-mode SVA as used by Intel
+  DSA and gIOVA with Pasid is not currently supported. Work on this is
+  in progress.
+
+---
+Easwar Hariharan (3):
+      hyperv: Add Pasid hypercall definitions
+      x86/hyperv: Make fill_gva_list() available outside of mmu
+      iommu/hyperv: Implement SVA support for Hyper-V guests
+
+ arch/x86/hyperv/mmu.c                 |  39 +--
+ arch/x86/include/asm/mshyperv.h       |  40 +++
+ drivers/iommu/hyperv/Kconfig          |   4 +
+ drivers/iommu/hyperv/Makefile         |   2 +-
+ drivers/iommu/hyperv/hv-iommu-gsva.c  | 455 ++++++++++++++++++++++++++++++++++
+ drivers/iommu/hyperv/hv-iommu-guest.c |  56 +++--
+ drivers/iommu/hyperv/iommu.h          |  33 +++
+ drivers/iommu/hyperv/sva.h            |  29 +++
+ include/hyperv/hvgdk_mini.h           |  10 +
+ include/hyperv/hvhdk_mini.h           |  89 +++++++
+ 10 files changed, 695 insertions(+), 62 deletions(-)
+---
+base-commit: bc71431221f5ba8bb33918399552636e059c2c45
+change-id: 20261218-hyperv-pviommu-gsva-f19e6bfe5aae
+
+Best regards,
+--  
+Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
+
