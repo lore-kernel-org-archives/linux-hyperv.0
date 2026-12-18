@@ -1,57 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604839;
-	b=kByiE3Pe62pR8kRD+Z8XAaMp+tpY2raYGPkOMKgjpH3cw0BTUp2eZ9dkj6QRm+Cd2CDG
-	 2841PlgNxrQ2poJZIwG4tsmsrAqzcs48aghuqJinp8Bm41lQPY01Fr3+diz84LE67GDqt
-	 ol+miDeyO5dHfrALCxTM8OuL8++wiYwThQgpCGVV4Yd1JKGLf4UqJaSqNKJ0nzMDU32oK
-	 r2EdmbPAsNLdPayXOkOuMDQ23oYF75TanZkWCNfhjbKz5UPk/T9z8RvO0evx2CqLF2837
-	 XnEfBEuxd1Vp1xu3Z17b7jJyGowNmWTOIozMA2NW9PH+jMYLyuxciAsOfteo8JlmAqQ==
+	t=1797609020;
+	b=eFwO2CzP4LdPq2xfvEuW5TcNIVEnkK0hIQ5p3SjWGQ11bFNipKJvnxJ1r0c4DlvCP3AZ
+	 CRfZfhA1VzxfO1MGbuTJM/HmhUy9kDl9yoSrq+11hFbnQo5WKRyIM0y4rnLtcu8nLeOBF
+	 wAZa5sjpofBzvWdksK0Ck+0qLrjZJ7qcp4el4k4tAu7ic/WaEcBOaXetZPkesK4MmUFRV
+	 eq/L68QHuXdDZ3XZip15IJzS23PYYK2QlPMSt2Qj80q4lAja4t7CutVxyz7xwUXvqOoC+
+	 +yAKJZiOUlI4xtTNZp7Bw4dDmK5TBlifMVHffe7eZsNYhl0WQzDKnWOPuJCrcb4KXtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604839;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JbWd3dJdl/vE9aYlYJPKOYVFjbUddO3wXu43p4Ggky0=;
-	b=HahlzZ/pcrHbwrczWh/b0S09G4Ru17xdgogxrgorgjRWPFslqykKau66IAZOOtc4r9rN
-	 Cshg7+mG8Vz4ZuHa1bFA9mInjFc8lrwrOBww85czCngwIEFgnBbvTEMhzHuzcy9Q+JbLl
-	 MAK60Wc3Og/c0eBGFKvPHnqbp9O44NW6L4GygjGxOgfX02ntvZiQ4l95kzEMM/b9Q80xj
-	 VD9YypWW1JY4d747IEMV5Ax4GNodJS17BGmaYckpGxwsTr6uzGw+tlMhmkoOqM3wuTaLe
-	 L7atJy08RNVhwTEbJcOFFiiRhnju6HUNQeThmpg4tEpsQagMKfQd7Pr1+7+GC+yZoKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XFnbBrLOg6vyViIIHi3m/XmiLF4ydU5lKndiyKbac+Q=;
+	b=hBGKi/anJZpzGnQfD9lkovoAICyBcOP7I4R9Xy8iS5z9jUEmHnvxp54pxdpxqB+sSNlk
+	 9DMkBzZNEz0zs5FirUCT8FA334CK7Ds/Ls39H7YKx7G2C/vQrNgWGThyuUFMnbnZ/C/d/
+	 nwT1ONOe4h+EkzGNsfd0BEWkq8ZehxX2ElwcSAWaYtDBySe0SFsulCw34qBBE1xpMfSRt
+	 oYut4xukFi14KYdg4ne5d3ZYny9lgOg/uzp4xyU02obZ+eEPY+XUnodbE3yrK4qbRGE/u
+	 b9thN8K5lEzhqbOdQKFBtpBAPvZzrQK/vYoymlF6C44ofLv1Jqcs0PclVkvAEe3Rwlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC5uduKA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pqdCi8Js;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F72606A334;
-	Fri, 18 Dec 2026 14:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9190E606A32F
+	for <linux-hyperv@vger.kernel.org>; Fri, 18 Dec 2026 15:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9190E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CC5uduKA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26FEA1F000DB;
-	Fri, 18 Dec 2026 14:40:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797604839;
-	bh=JbWd3dJdl/vE9aYlYJPKOYVFjbUddO3wXu43p4Ggky0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CC5uduKAM1Wc/B3gZZUXgR+ztG6FFiMW9LzgjsPSMRms9rootxXgZ7qITaF1hnXXM
-	 rSMGrwbyFFA+NxpbilSIKWJX0Etu/fkgDL3daCnstVyxM/GmT03IsbndOIJpYxF7/F
-	 urIaIC5mBNOVBmknKo+KvWybMtCZigZn1JFSGre9UNtbnknva720Vv+ALfL4/OCOo6
-	 5LdujTcXfVxxx6uKEjvxDrGowwatA70JQ90wozHVRR2nzPR3a83ZU4TyG4jHTv2G/1
-	 eEuRi+ppeA129G9GWBIErhk60hhe1lKYoKr1jAry13oOe1JJ2sjMmR3FfF166X6+xF
-	 vwLylCa7F+gxA==
-Message-ID: <sashiko-outbox-277948@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v17 4/4] net: mana: add dynamic HWC queue depth
- with reinit path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wei Hu" <weh@linux.microsoft.com>
-Cc: linux-rdma@vger.kernel.org, linux-hyperv@vger.kernel.org
-In-Reply-To: <hwc-v17.47d894491436d81db492091cf21791e8.4@linux.microsoft.com>
-References: <hwc-v17.47d894491436d81db492091cf21791e8.0@linux.microsoft.com>
- <hwc-v17.47d894491436d81db492091cf21791e8.4@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=pqdCi8Js
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so2419887a12.2
+        for <linux-hyperv@vger.kernel.org>; Fri, 18 Dec 2026 07:50:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797609019; x=1798213819; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XFnbBrLOg6vyViIIHi3m/XmiLF4ydU5lKndiyKbac+Q=;
+        b=pqdCi8JskcshE8Zs2vScOIFDjFpTYLhmMVbFug/Zs6TzeEqqsplwame/BAF/dDPoYX
+         uW9jwqKQI+uqyvHJyMq3eKqr9o//3xH/OzI4W5qill5kzBfxl4Kl6haCcvCX3DzsVIjc
+         wYGmYprJc0IGNjQMg1PJ37dLbrPKHJn/gkAStur4Cqq1NClZQJcsn/YuqTN7hFPY7kUY
+         4oCuKh3RZTiOXQ+9ghmgEX0VPeVqAtjAu5estl6wY/uZ9p2a5htjH6IrJdzOQM460hGt
+         LTSwHruR+7S8PR43DSLAqZE/pjMzuOMv1eXrB44EwgBTYG0nmmrLrAPooRq/K/XjQS74
+         dl8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797609019; x=1798213819;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XFnbBrLOg6vyViIIHi3m/XmiLF4ydU5lKndiyKbac+Q=;
+        b=YHZKSE+8IyX4Tl2SvIuDxXNPP4EOh5v/9oOwAJ70MZZf7lW0zqbGiyBCVeA+LFMF1/
+         yqLmy10/yA4zO/uLzbsu6Iqxr8YXdoEBuk2WR8ILho9x0XbmcVP2A6XGWnO+MHQq1hKy
+         YN8lrc/89XmzhTOPTSUW2MVrtoPK0AzEtuuRBu8ThKaYm2IPc58mZgxlYcvKrcHItsBr
+         An/JwrIe966SjgXXk58a2ee1gUxEWobgiKB1dS3fl0lMK6y4LaU+1lZbMXQO4GqSH6DG
+         kloAQ3ojSDMVWxVJauyqTKW2gPgCyOM0enLFvEaP7xSaHPoPJk/M7hjoW7GGds5cZvVS
+         TG3A==
+X-Forwarded-Encrypted: i=1; AL+hErGofVwHdV4pUPyzGf6EvPAkfAzn3dwRDnY9XJ16FvTLS+xUOBzQ9vP/iczgwf83lBSLERYVcgWz3t7fnaw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjzz1vRIZhVIE0rmVHabWuDRViA3jgiaItcjzahk/oC83fLLr1
+	eEzrhmGgDG6joYJWAmJrVM5wRhsbYcxjIbkgFxDoTa4HHj8wSa38Q+t2ioOQ/EtETw==
+X-Gm-Gg: AZFdTZddawjUdODO+KlNDY4HUNq6IZb8aSfx3ij+qzD4CsjPfqUpJiuUurt3tHuw/cx
+	ZfzBJhUqz+PYPd/diEd0i4UmeF/X3NZX2mPxRvtaQmjLPHSTjuMahi6ba4G9rimfL/s4KPD2ADv
+	0oo7zp5VjKOm1HcN9iSxUAGwCFO5mV1/UL1LiMaa8ytgr1iSPhWR0p7NhN+C5ExoHHSJx6xlYio
+	5y6uUczrZXPyPsnL+KV2uoyNvdTllOm7SP+ib4y/C+7hqLRDZm5SH+nXxKf3gzErAglR2f9Qv6c
+	ycP2iOm65ZBV8VO8C9/MwuX+DSn880p6wjPv4RzYDnbM7W/BpEdHAgF7YID3BUxI2VLnwPuBMM0
+	qKzaugirj7zJQ1qozovcbhJcMgOnmsejaAB47dDMjTAyQKI7ffKWkfuoZBjq66SYh28JuhlENIC
+	UeqIyDMW/wARYj9AgNmRqO9vbDzicVAmPixLoqX1qYs7AQDyRIy1dJqR0fe7PFIjxr5D2+7DzWA
+	KsfqHE5q5yIYzQIx0CZO2hcqPByFoWiCw3CsJXwoQADdynPVwAsG2/D9KTlWJL3/i6AVoX8Op+4
+	uJlihy8D5ktrTtyJKkKbViV6sh8+QqJ/u/xIOYqGvsnxoOt66FurSWEB8qVnbhPuiCBj/+2g0rY
+	7Me6qyLgDkkQ4QhXycGolyn3X/Z4CgQqT0P1YZCvlIk1tVWVktS29lpbQVDvzf2b1I9EeyzMGpx
+	MNVk10/2b/KIq4AZ68o1z+cQbZr+wAmTFdDooPCRZtB2W0F/6kkvHPpzPxM6/7EdZEClegFGcfy
+	BXm4dv9PKKYaazUrIPpi8OFbNivvv3D96qcguX4WNUP5KXoPShfo3Bqlw0xc8mojodaxRUvmY3X
+	FN2vYf4cwwnLJDn0xU1S63PLFylQlvlpD8k=
+X-Received: by 2002:a05:6402:50cf:b0:6ba:128d:24c with SMTP id 4fb4d7f45d1cf-6ccb0239747mr1723195a12.34.1797609018812;
+        Fri, 18 Dec 2026 07:50:18 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8fe82325asm3317506a12.13.2026.12.18.07.50.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:50:18 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org,
+	linux-hyperv@vger.kernel.org
+Cc: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	ernis@linux.microsoft.com,
+	stephen@networkplumber.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/2] hv_netvsc: fall back to one queue when a sub channel fails to open
+Date: Fri, 18 Dec 2026 16:50:16 +0100
+Message-ID: <20261218155018.993217-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -61,157 +109,63 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:40:38 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] net: mana: mana_hwc_depth_fits() caps depth at 8 and demotes
-  >8 to 1
-- [Medium] net: mana: redundant SMC rebuild and synchronize_rcu() on
-  fixed 4 KiB rings
-- [Medium] net: mana: invert MAX_REQUEST and MAX_RESPONSE HWC message
-  size limits
---
+When a netvsc sub channel fails to open, for example when its order-8
+ring buffer allocation fails in a guest with fragmented memory,
+rndis_set_subchannel() treats it as open and the next MTU change, down
+or channel change hangs in netvsc_wait_until_empty() with RTNL held.
+WSL 2 users hit this when the host changes the MTU of the guest NIC
+(https://github.com/microsoft/WSL/issues/41622).
 
-commit 06620b4000453a35f84bab41ece66f8213d4d301
-Author: Long Li <longli@microsoft.com>
+Patch 2 records which sub channels opened and falls back to one queue
+otherwise. Patch 1 makes the channel count and the NAPIs added for it
+agree wherever the count is lowered, which the fallback relies on.
 
-net: mana: add dynamic HWC queue depth with reinit path
+Tested in a Hyper-V guest (WSL 2, 16 vCPUs) on the WSL 6.18.58.1 kernel
+with both patches applied to its hv_netvsc, using fail_page_alloc limited
+to vmbus_alloc_ring() during an MTU change: 6 of 15 sub channel rings
+failing (3 runs) and all 15 failing (3 runs). In each run the device fell
+back to one queue with every RSS indirection entry at 0, only the primary
+channel kept a ring, ethtool -L combined 16 worked right away, and
+ethtool -L combined 1 then left one RX and one TX queue; no warnings.
+With v1, the same 6-of-15 case left 10 channels with a ring
+behind one RX queue, an indirection table for 16 queues, a channel
+maximum of 1, and 16 RX and TX queues after ethtool -L combined 1
+(3 runs).
 
-This commit adds a reinitialization path in mana_hwc_create_channel() to
-rebuild the HWC at a PF-reported queue depth above the depth-1 bootstrap,
-along with doorbell validation, EQ IRQ registration ordering, and
-PF-reported message size limit enforcement.
+v2:
+- New patch 1: delete the NAPIs of the channels that a lower channel
+  count drops, and fill the indirection table once the count is final
+  (Sashiko: NAPIs above the granted count never deleted).
+- Record which sub channels opened in netvsc_sc_open() instead of reading
+  the vmbus channel state (Sashiko: use-after-free in
+  rndis_subchannel_opened(), false match on the primary channel).
+- When a sub channel opened, set the device up again with one channel,
+  which closes the sub channels that opened, keeps the host's channel
+  maximum for ethtool -L and gives an indirection table for one queue
+  (Sashiko: ethtool -L cannot raise the count, stale indirection table,
+  opened sub channels left open).
+- Set the real queue counts to 1 whenever the device ends up with one
+  channel.
+- Rebased onto net 3e1ea6f1406f.
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/hw_channel.c b/drivers/n=
-et/ethernet/microsoft/mana/hw_channel.c
-> index f4ef75a1eb371..16927aa978bbc 100644
-> --- a/drivers/net/ethernet/microsoft/mana/hw_channel.c
-> +++ b/drivers/net/ethernet/microsoft/mana/hw_channel.c
+v1: https://lore.kernel.org/netdev/20261114220358.5429-1-julius@bairaktaris.de/
 
-[ ... ]
+I used Claude (Anthropic) to help write these patches.
 
-> @@ -73,12 +76,29 @@ static void mana_hwc_release_slot_locked(struct hw_ch=
-annel_context *hwc,
->  	bitmap_clear(r->map, msg_id, 1);
->  }
-> =20
-> -static int mana_hwc_get_msg_index(struct hw_channel_context *hwc, u16 *m=
-sg_id)
-> +static u32 mana_hwc_tx_msg_limit(const struct hw_channel_context *hwc)
-> +{
-> +	/* Per the MANA HWC firmware init contract (matching
-> +	 * mana_hwc_init_queues()), HWC_INIT_DATA_MAX_RESPONSE reports the VF
-> +	 * send (SQ) buffer limit and HWC_INIT_DATA_MAX_REQUEST reports the VF
-> +	 * receive (RQ) buffer limit.
-> +	 */
-> +	return min(hwc->tx_msg_size_limit, hwc->max_resp_msg_size);
-> +}
-> +
-> +static u32 mana_hwc_rx_msg_limit(const struct hw_channel_context *hwc)
-> +{
-> +	return min(hwc->rx_msg_size_limit, hwc->max_req_msg_size);
-> +}
+Julius Bairaktaris (2):
+  hv_netvsc: delete the NAPIs of the channels a lower count drops
+  hv_netvsc: fall back to one queue when a sub channel fails to open
 
-[ ... ]
+ drivers/net/hyperv/hyperv_net.h   |  5 ++
+ drivers/net/hyperv/netvsc.c       | 54 ++++++++++++++-----
+ drivers/net/hyperv/netvsc_drv.c   | 88 +++++++++++++++++++++++++++----
+ drivers/net/hyperv/rndis_filter.c | 49 +++++++++++++----
+ 4 files changed, 164 insertions(+), 32 deletions(-)
 
-> +	tx_limit =3D mana_hwc_tx_msg_limit(hwc);
-> +	rx_limit =3D mana_hwc_rx_msg_limit(hwc);
-> +	if (req_len > tx_limit || resp_len > rx_limit) {
-> +		spin_unlock_irqrestore(&r->lock, flags);
-> +		dev_err(hwc->dev,
-> +			"HWC: message sizes req=3D%u/%u resp=3D%u/%u exceed limits\n",
-> +			req_len, tx_limit, resp_len, rx_limit);
-> +		return -EMSGSIZE;
-> +	}
 
-[Severity: Medium]
-Are HWC_INIT_DATA_MAX_REQUEST and HWC_INIT_DATA_MAX_RESPONSE inverted here?
+base-commit: 3e1ea6f1406fba17c026b3acbd5998edcb7c7240
+-- 
+2.53.0
 
-The HWC transport only sends requests from the VF on hwc->txq (GDMA_SQ) and
-receives responses on hwc->rxq (GDMA_RQ).  Before this patch,
-mana_hwc_init_queues() only received identical 4 KiB constants and ignored
-the PF-reported values, while mana_gd_create_dma_region() and
-mana_ib_gd_create_dma_region() read hwc->max_req_msg_size as the outgoing
-request limit.
-
-With mana_hwc_finish_channel() now mapping HWC_INIT_DATA_MAX_RESPONSE to
-tx_msg_size_limit and HWC_INIT_DATA_MAX_REQUEST to rx_msg_size_limit, a PF
-advertising asymmetric limits causes mana_hwc_get_msg_index() to reject
-valid requests with -EMSGSIZE and mana_hwc_get_max_req_size() to return the
-response limit to DMA region callers.
-
-[ ... ]
-
-> +static bool mana_hwc_depth_fits(u32 depth)
-> +{
-> +	/* ESTABLISH_HWC passes ring base addresses without sizes, so every HWC
-> +	 * descriptor ring must remain within its fixed 4 KiB wrap point when
-> +	 * sized with worst-case WQE/CQE/EQE slots.
-> +	 */
-> +	return depth > 0 &&
-> +	       depth <=3D SZ_4K / GDMA_MAX_SQE_SIZE &&
-> +	       depth <=3D SZ_4K / GDMA_MAX_RQE_SIZE &&
-> +	       depth <=3D SZ_4K / (2 * GDMA_CQE_SIZE) &&
-> +	       depth <=3D SZ_4K / (2 * GDMA_EQE_SIZE);
-> +}
-
-[Severity: Medium]
-Does mana_hwc_depth_fits() cap the HWC depth at 8 unnecessarily, and should
-mana_hwc_prepare_channel() clamp larger depths instead of falling back to 1?
-
-HWC always posts single-SGE WQEs (64 bytes on SQ with hwc_tx_oob, 32 bytes
-on RQ), so sizing the rings with generic 512-byte GDMA_MAX_SQE_SIZE in
-mana_hwc_create_wq() and mana_hwc_depth_fits() limits 4 KiB rings to 8
-entries when the shared CQ can hold 32 concurrent requests.
-
-In addition, when the PF advertises a depth above 8 or non-4 KiB message
-limits, mana_hwc_prepare_channel() skips the rebuild and stays at bootstrap
-depth 1, serializing control-plane RPCs such as RDMA DMA region creation.
-Since mana_smc_setup_hwc() does not pass a queue depth to the PF, clamping
-to the maximum fitting depth and applying the runtime min() size limits
-would preserve HWC concurrency.
-
-[ ... ]
-
-> +static int mana_hwc_rebuild_channel(struct gdma_context *gc,
-> +				    struct hw_channel_context *hwc,
-> +				    u16 q_depth,
-> +				    struct mana_hwc_init_report *report)
-> +{
-> +	u32 saved_timeout;
-> +	int cleanup_err;
-> +	int err;
-> +
-> +	err =3D mana_hwc_teardown_queues(gc, hwc);
-> +	if (err)
-> +		return err;
-> +
-> +	/* Snapshot the bootstrap timeout after fencing the bootstrap EQ so a
-> +	 * late HWC_DATA_CFG_HWC_TIMEOUT update is not lost on fallback.
-> +	 */
-> +	saved_timeout =3D READ_ONCE(hwc->hwc_timeout);
-> +
-> +	err =3D mana_hwc_build_channel(gc, hwc, q_depth, report);
-
-[Severity: Medium]
-Can the host-side HWC structures be resized in place instead of running a
-full SMC teardown, synchronize_rcu(), and second SMC setup on every
-multi-depth bring-up?
-
-Because mana_hwc_depth_fits() keeps all four hardware rings at 4 KiB and
-mana_smc_setup_hwc() does not send a queue depth, mana_hwc_rebuild_channel()
-tears down and reallocates identical rings, runs an unconditional
-synchronize_rcu() in mana_gd_deregister_eq_irq(), and allocates and frees
-gc->cq_table twice on every probe, resume, and reset.  On hosts with many
-MANA devices or SR-IOV VFs, this adds linear probe and resume latency.
-
-Since no WQEs are posted before mana_hwc_test_channel() and
-mana_gd_process_eqe() gates CQ dispatch on gc->cq_table, deferring cq_table
-publication and resizing only the host buffers (inflight_msg_res,
-caller_ctx, comp_buf, and msg_buf) would avoid the redundant firmware
-round-trips and RCU stall.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/hwc-v17.47d89449143=
-6d81db492091cf21791e8.0@linux.microsoft.com?part=3D4
