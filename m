@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797564111;
-	b=BE2MaBkJJjXINpW9XyHd9mpnMyK3sQdpHuRpWv/BQOiNEZ+q8VVUbOIo9/4nmTQ0R0M+
-	 x2rutF+vVapf4AM2BPe7//4BKKHNB6kC3tPJMvMBwuLBY/DAjTsN8BrFElxDAYNUahsL3
-	 4qiOkGmoh/4nVxfcXknNhcPbmBurLRewHd5MEniMr2qLfGBtwVE9vlR1ELDMzG76wYkIH
-	 xaslBLsbImSLJnwB4EJizpTDUyhHLJ8DTFsUYEdA+nJ93iiQ+FEqZQuzB7QYsH/apipla
-	 mOMEtaOsDNH32cQbVibtOpqvOZDMKxMdS7iiA3JUL1M8C0JsXOgn9rfYB+TptkzpDJg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797564111;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
-	b=Ip6MLhNCp5JHbSnG3pYnguuQPIfTuGEYT/2dZIKIZumMaYWMMHowF7HTqC4ViaONuCKO
-	 6jjB9hVn9QtEs+D3oCnur+Pan8uuEFL0yt6tJiHEIAiWWgS4uWnSbQ7QEJw0i/HbnkmJT
-	 mwcjcnaUlxtIkllWSy1HOaHdYnOFtb5O7WNXIHRdjMDclQoqA0iZpd8BZbGuPjWY+FWp6
-	 ue575GLRrJdQLWHJX3tWO4yPQqzPeDT2qgrdm8Gl+nWCT7OBQ+rkyxRgMXYsg1/kIgtt5
-	 bNwJyXK+jg8D7dA0W4qLN/bjJAQobQh52SIhNIeib6E4Ppo/8n/d1dVzBE8tAvuyRQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NDNgda5R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24B4C606A338
-	for <linux-hyperv@vger.kernel.org>; Fri, 18 Dec 2026 03:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24B4C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797564807;
+	b=cX0SIdeCcfSuV2Y9HQrKafLwdcnloQyrB316UfwTJbf7CqmxZSDMlACBYgrIsF6YWCsw
+	 Qk+5UoMfNTTp23Y/WKOrEy4te2IPvTyhTli3Yz55EmlxzRtLcFkjIltrSXKTCJSaRLLIC
+	 PrLDDFFi73duh4H/zuthEz0aoVdfj1LiZ0LtawMNUKOaZZBV/01DQSt9GAQD6969+2UOU
+	 A26eJE64vXILG9bQAWY6jAZ1o3agNLDAfGse44mivS7S56BHT2VdzdBiblksQmTK4iit7
+	 bJBr8obbelrOS0PlabCdvNkORaHvqzUALc/z9VLxa8kz1OR8o8SUddtD5NaTmbYheIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564807;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=b2tVSJHAMSb169w9hu9rq2b5PgLQPzW1Kh0MB3qwqgA=;
+	b=FE62tnO1Rq6jPtCrf9XKkoOE1zEOni2GDw5z7t2P3aVuwlXUqNar7CGfa2QVPh5yl4aJ
+	 UTKbvrHoPpu3b1OGL2b6wnZHbFkdqSEcw2+ZPg+60A7hNV7AtvcZaY2umxhY+oQz9HjbF
+	 hURNqzl3lbIWOW1/PAjX6cQzOTfU6QwpDMID81YNdlp7uorX8fH8NqzKx6gLrmFMkEERc
+	 /pkO3vbN+hHwQhVge0urJReU7NVSPBo7mSVVXc4I0nGoHwrZAYItMxpqheFOAIejYON/y
+	 VIqHFUZaHUhptqlEqQCPXnBkoH5GnUGvOgMfUheDkAX0Ae7uwc6BxSoggYH6xA14VHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Jb+oCne2;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8980C606A31D;
+	Fri, 18 Dec 2026 03:33:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8980C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NDNgda5R
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-387486ad5abso2538824eec.0
-        for <linux-hyperv@vger.kernel.org>; Thu, 17 Dec 2026 19:21:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797564110; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LIQDFhnFVQ6D5p9uqHHLHLxDsM11IrpyB2PXExRwwQQL6ZFJ6Ho2zypuA2q639Kx0s
-         XT7BADgjge4Jv/oFBUypX2YPiMvq/or4+Uuj4Vd+e6v5fVCG3jE6vIHk967+NQ6fi4ln
-         D0Jo5DRH/rhLfFcX3m7OnQ18IOQM4Nmp48IE36DnWKzcAZ3tUFaBXhQlC6p6Km8XmRLK
-         Qq4p9cs0iWKZy2BPfP8GdQD16uYdlGqTYYJYiTe1p0Etvc16mzSy673BaFHQzBp50QAk
-         yaNj1NUBLtpNIhrTnbRibnXqGTH14FKv71+QKhtjvxRRGe/Fk4dNZhdkpbLl3LjF5w3y
-         MicQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
-        fh=QGOfyCsM5RSefJx24Mw785sk6bgLejme6V4e3UzyRf0=;
-        b=pmojqDKUj0keiUIA2QspEMfGyBw6WX+667ICvf3VHKghoRiU3bM1czjPXNXmGVLKwq
-         FWlVqK5ho5CfjCeCFoph+H0NpTdp/y0XoTWcoGgbpw9LT38PI7JIbIkE2YA6NVRGvBDw
-         ZAbIhwp2Vk/IhLHyBzVb/OifY4TjgqPW0sCGnN4oH0dJ+gYzzd/qOU3/03mTgif0OKnA
-         jdOlTCy9EA7BEy5E2xEMmst2Za7m4039LZfci6tmXNdvdtQ7NcA7IVBF6SBKGQYp/am/
-         s+aPkPsqCy1FXgoi+liqw/fc0xh8VZzTuj7nt8u4WaUiw/3I17iDdMQLI3ehbmRab6jz
-         gA3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797564110; x=1798168910; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
-        b=NDNgda5RIfH9/IzWFXNjpYK+w+mRgePifaJoHysEzMxjsWPTgDgAPobVl5Uo+X6OZg
-         1gh6hTmPrU++YXC1D5nrGU4p3jW+OzuOUooJz080VnVlNDbo68GHjsk6yPtb/H8tshCY
-         7LBynqxfRQ/Vh9dUUHMhcGTyVKxQFgxh84CQeHdosoevkhfi3ZSVj5NH9i1CfBuxQTMj
-         LChdW4Q2+AzeY1LQ5ctrMFM5ShIIENalqrcaG30oM4lpJj7f6p0r/fhgHqn20ONMM6E6
-         NzOQpot7FvnkxD44Apfj5t79Tk3O/y2CnFG1qKIt/LNHloWk97CKlbO6PtGPoLTd0DX+
-         1ppw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797564110; x=1798168910;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JK6hNZ5vGSm0ZLrde4Ecg/9HrKu8ajRdT90K+AfeB80=;
-        b=oLZVXXT2KF3nLOH0ljapVmymH+p95+yDSZOYyF/5DrJRbwmJLxlbUTHncnS5CGbaGq
-         LzuVBOu5StNTyQ7bItSiAyry6Cq0pVK2kvNqbROQXSzaf8Spsinbe/PdzJrbhdFH3cdw
-         ZFDkB0QPxS/xroA+f28c+nICWqUeBkqesx2vEohtiiOu989BWyh3Yv0uiMJBgwf9anJM
-         qPN+dW/b11tWtebKziORYaRmGBls6YCrsGG1W+8H1y8oJbytHv5Rnw0YdhYOH8TfWkdq
-         XLQsC/0xZjR8cG7fE4cxZbK8O/ic2fh4asAEcraAgpXlYijAUXAFSNy4bW8EGwJ5fM4m
-         CfHA==
-X-Forwarded-Encrypted: i=1; AL+hErEkAucecBQ1OwuRGTVyQYdqyANuQsxFtv2lo95nS1EY91pG/krszxpVDAmEr/zNcwnQFoqvL1vhA+pOFBY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGi+DrI8I1yjrVSl1yHi8TPYM0BFXI8nqfHIOZlvaNlbEge2M05
-	mNvL/aJyRBR0PwfmPcc7DRJVPxSQCILkxUHnVYUnHIkY8MbH9uNvjC8s7MtIVdMj2uBL6s0c3uo
-	6VvlxhKKZmsHIJ6xMEHw2pyN0vUxcWKs=
-X-Gm-Gg: AZFdTZfm5ntMH1s1+D7/pwDzyOgf9lXrljgRxrtds4zV85Nye9w7dABgrFD8ARL00JI
-	0ZPEtVxrzXQLaZ2Fx9Xmlya90MNEiTeGhnb3N/RuDNvoVgqU3imd5c36+uLoJPl0FQLIOdNEhCv
-	HtHvuaLCP95uJdrmveVMAgTRSC9/XxuFYmIFaV/YevolckV6RNmShQ6rtO38e5y4t39DpmeLzPX
-	jSKGqq6A2xn1nH9FSphg0BDOonqFAPMqKFIZoVl6aCULqwpkjEBn0bj47+7JCUwmqMnHiuCZJpg
-	yCNNxG2Ds3Ncrcj/0atMu98XTwg/oGe3LHZwsz2GvZl5gA3kR5/qvvxSgncxocMNQHssut+Zwvi
-	sn2w/WDDpaB3slrK4piEO+Z7uNvbR3nutWb465wbv1YrAr6Wvhwf8JqTkwiGPFTz4R+qJ3byq+V
-	11
-X-Received: by 2002:a05:7301:e22:b0:387:43db:4d6 with SMTP id
- 5a478bee46e88-38a84d4023bmr994843eec.5.1797564110060; Thu, 17 Dec 2026
- 19:21:50 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Jb+oCne2
+Received: from MacBookAir.lan (unknown [4.194.122.162])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 720C820B716A;
+	Thu, 17 Dec 2026 19:33:18 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 720C820B716A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797564801;
+	bh=b2tVSJHAMSb169w9hu9rq2b5PgLQPzW1Kh0MB3qwqgA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Jb+oCne2PpMpeMkPXYjt5Kd1Bn4hdwUrj1vEBUL/8TMgxixiOFKRgwGBxab+24E+d
+	 feyzlhqQ5TnPUy+rRzfgyWv45oCDcbvHXpnmhLc2492pVV1dfrOE8Qwb7MAIpWtmOv
+	 GzfKXq3eI6+YMDWBy20XyCoIwKC6Cxjjvoe51QnY=
+Date: Thu, 17 Dec 2026 20:33:08 -0700
+From: Allen Pais <apais@linux.microsoft.com>
+To: wei.liu@kernel.org
+Cc: Linux on Hyper-V List <linux-hyperv@vger.kernel.org>, 
+	Hamza Mahfooz <hamza@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
+	Saurabh Sengar <ssengar@linux.microsoft.com>, open list <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] MAINTAINERS: Add more Hyper-V maintainers
+Message-ID: <aySpTVtSyrcZ1xhh@MacBookAir.lan>
+References: <20261217010404.12683-1-wei.liu@kernel.org>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -105,47 +59,45 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208153708.130491-1-tiala@microsoft.com> <179748894334.62896.6855413115132089696.b4-reply@b4>
-In-Reply-To: <179748894334.62896.6855413115132089696.b4-reply@b4>
-From: Tianyu Lan <ltykernel@gmail.com>
-Date: Fri, 18 Dec 2026 11:21:34 +0800
-X-Gm-Features: Aa3M54rFGRTx0C7Pmq9cBAaeqEP5G5XKZRSp1NdN7WwTwIGER78E3ufFklIwEgM
-Message-ID: <CAMvTesC2mWkyf9oJCrgF8ogvDi85HVt-P0xxc095TqO1NTSgKQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 1/1] PCI: hv: Keep MSIX table decrypted in the CoCo VM
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: bhelgaas@google.com, haiyangz@microsoft.com, wei.liu@kernel.org, 
-	decui@microsoft.com, lpieralisi@kernel.org, kwilczynski@kernel.org, 
-	mani@kernel.org, robh@kernel.org, Tianyu Lan <tiala@microsoft.com>, 
-	linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pci@vger.kernel.org, mhklinux@outlook.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217010404.12683-1-wei.liu@kernel.org>
 
-On Thu, Dec 17, 2026 at 2:29=E2=80=AFPM Manivannan Sadhasivam
-<manivannan.sadhasivam@oss.qualcomm.com> wrote:
->
-> On 2026-12-08 23:37 +0800, Tianyu Lan wrote:
-> > MSIX table should be decrypted in the CoCo and hypervisor
-> > may get guest interrupt information to emulate
-> > interrupt deliver.
-> >
-> > MSIX table locates in the PCI Bar and these MMIOs are mapped
-> > as decrypted now in the CoCo VM. PCI device with T-Disp support
-> > in CoCo VM may support decrypted MMIO and so the MSIX also may
-> > be mapped as decrypted in the MSI core code.
-> >
-> > To keep MSIX table to be mapped as decrypted in T-Disp case, remap
-> > the table in PCI Hyper-V driver and T-Disp capability check will be
-> > added in the future.
->
-> No sob? Please read Documentation/process/submitting-patches.rst
->
-> - Mani
+> 
+> Sort the list alphabetically while at it.
+> 
+> Signed-off-by: Wei Liu <wei.liu@kernel.org>
+> ---
+> Cc: Allen Pais <apais@linux.microsoft.com>
+> Cc: Hamza Mahfooz <hamza@kernel.org>
+> Cc: Naman Jain <namjain@linux.microsoft.com>
+> Cc: Saurabh Sengar <ssengar@linux.microsoft.com>
+> ---
+>  MAINTAINERS | 8 ++++++--
+>  1 file changed, 6 insertions(+), 2 deletions(-)
 
-Hi Manivannan:
-     Thanks for your review. Will add in the next version.
+Acked-by: Allen Pais <apais@linux.microsoft.com>
 
-
---=20
-Thanks
-Tianyu Lan
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 38fdab4554c6..d0b3680c676c 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12440,9 +12440,13 @@ S:	Maintained
+>  F:	drivers/media/i2c/hi847.c
+>  
+>  Hyper-V/Azure CORE AND DRIVERS
+> -M:	Haiyang Zhang <haiyangz@microsoft.com>
+> -M:	Wei Liu <wei.liu@kernel.org>
+> +M:	Allen Pais <apais@linux.microsoft.com>
+>  M:	Dexuan Cui <decui@microsoft.com>
+> +M:	Haiyang Zhang <haiyangz@microsoft.com>
+> +M:	Hamza Mahfooz <hamza@kernel.org>
+> +M:	Naman Jain <namjain@linux.microsoft.com>
+> +M:	Saurabh Sengar <ssengar@linux.microsoft.com>
+> +M:	Wei Liu <wei.liu@kernel.org>
+>  L:	linux-hyperv@vger.kernel.org
+>  S:	Supported
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/hyperv/linux.git
+> -- 
+> 2.53.0
