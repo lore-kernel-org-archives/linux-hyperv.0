@@ -1,77 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778457;
-	b=JWl90kl8rnWDIAE8F3UmyttaFNntG0QXaQuLe+/iK92Gryd6LX7XEl/SF4o5EH63RkCf
-	 QG2Xh7vCoUFPWNCxtCRh5HD6TFbJ2VWU/e20DNhX81uNIOB5PZ9i1X1R3WsUKDZUCDZJU
-	 LiJ3zaG/dAE4WZr8jIqzwQ7f9YlDn2OmZpuSq94pHq0P66dTRpQ3w6KMIojGFuDsOrOmW
-	 4kQfOlC8RXyaJyANlB4UR86kpbcAhrBWwFy7sLpVdhT3n8yTl2pkHvjKL1/XaYTu5huwQ
-	 Fh3JyljWV+ov1pdF6CGlr4jUa318mtRusXqSrCqVLz1ud6mmyXthXBF3+IeWk6xK1IQ==
+	t=1797797847;
+	b=BKmSaDs+utlE5KbKcUzVFQX7oSKOJSCzjjELdfg2CraRi8gBQujv8ZURgTmGc2WcBajq
+	 +RHnrpSNMOUvnL16VVhg76kSRTB/UkgJV8+i15ttMa5qfUhmIj9Lm9oRYZ6+BAst/GA2k
+	 Cj+0h3bq4rnSKLWmCRAJtRpV9QmQJBTl1RnTnvlxbNuwgbOXK45wPdbmEJCenFUFN/puZ
+	 YpTTqM+jSRBQ5evpIMtBN7gBiE2b0s66CNZ/Fo7EZF+uWo94P0ke2awfQB3AL140OETH6
+	 WNo2VNZ5Q2bCje15XXkHIA6qfw+uO2Eb0ZlFfRjO5yhOcTPjmyc2sbI9T/Nd1Lwjofg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778457;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=MaaPwDBQRuazU2/1GaBg8TB8s9m6x+qgJ/gelfThwkI=;
-	b=sWXFfnPAibRoe1zCRdzrK5SOpNZCZD12zI+RKMCsKLuBWQvCV08iki+Cdj1XqC2m0rVO
-	 bInmSJ2jmL5sZId6LoShAEXgQVN3x78+YiM9yH9zsITWVFfNwditXQ8kX98OJKNjPB9Lg
-	 G6BlS8cisaK4PR8x2ad4ZUogw4q38IplgRAeo0sHKiqL/izlRun2sD3BIf/vRUtBwrY8L
-	 vPgOc+u9ZM8q4mQP2m7kS5WYlaL5JiSOCQ3X+ipcSAk0LhIm3XoInnO8IMjvu1p2A9/Q1
-	 qltVZiLcwSyES3ZsZgOUkc9fnbcQSuFvl3PS/Ji7gP83YRwsUCzrrJBMbcx3UXedwAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797847;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=TWrJErnd6FJtE1MSajdlRMy1IuI8l9AQ0Y7KxQ9sH5M=;
+	b=ukHKir0rk40OYavgZPFPkSL7GdarXV+3KY3WfLhj2AUG+LbFmYiv2DeZdxBYLRzJ4Im3
+	 Naxkq6hZDRokYrs3OfUIvOzm0uhJHQqP+/rL/MP7SjxY/n2Hzgocq0mggO6yD2ReFEA92
+	 S2NChycqH6rYyX4rHy+izNn2kGj1SKRKzLWjHVxYH+stadLETuBzVJpDxwi41Hv/0b6Qz
+	 VQxb5E6WGHS4+od9+zelVbqVN/QEUpeR4zr7eC3804Uc4zN4Ct8x4Yum+vUGy5c2WMbJ9
+	 t8lP92yJQ5iXwCwqN7SJTWEqpgnUoloqzNUaiG2akO4kE/R+jhSQqipAVRTXkpsWr8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VvPxY6TO;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2278060A260F;
-	Sun, 20 Dec 2026 14:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2278060A260F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlHByOh5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD51606A31A;
+	Sun, 20 Dec 2026 20:17:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=VvPxY6TO
-Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 851C820B716F;
-	Sun, 20 Dec 2026 06:54:08 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 851C820B716F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797778449;
-	bh=MaaPwDBQRuazU2/1GaBg8TB8s9m6x+qgJ/gelfThwkI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=VvPxY6TO2OEQ1ky4PvcXnfkVPd6U/n7bO4zImBUtZm/DIkHOPPi5ls3+OMxVJsVAS
-	 sgy+BQhwTxCURyh3vabdLwoNCtqCwaq13Xj2Cil+CfQUWFp4S0STDtp/kZqYv7sZtv
-	 A3mhvrNtC1Kkhq4NoYM1G2rC50zjMZzzZGsLhgVA=
-From: Wei Hu <weh@linux.microsoft.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: longli@kernel.org,
-	kotaranov@microsoft.com,
-	kuba@kernel.org,
-	davem@davemloft.net,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	andrew+netdev@lunn.ch,
-	willemb@google.com,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	shradhagupta@linux.microsoft.com,
-	horms@kernel.org,
-	ernis@linux.microsoft.com,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	weh@microsoft.com
-Subject: Re: [PATCH net-next v17 4/4] net: mana: add dynamic HWC queue depth with reinit path
-Date: Sun, 20 Dec 2026 14:54:03 +0000
-Message-ID: <hwc-v17-sashiko-reply.2734944c348ad250bc89a6d56bbe5f79.p4@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179772751048.3147.3922437943048142635@kernel.org>
-References: <hwc-v17.47d894491436d81db492091cf21791e8.4@linux.microsoft.com> <179772751048.3147.3922437943048142635@kernel.org>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LlHByOh5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381D61F000DB;
+	Sun, 20 Dec 2026 20:17:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797797847;
+	bh=TWrJErnd6FJtE1MSajdlRMy1IuI8l9AQ0Y7KxQ9sH5M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LlHByOh522OZN7yRjiUuFThKHt5cDY2/4Ldsk5j+aLirY3v4LSXbmDm6agHf06iDn
+	 QpyvOY6hWGAQLzwWsLsrgn5oiBwluAmyez9m5ncLPTj6o4HjmgTsw8MCiBYRwhHv2i
+	 AhiNjptLrsLuvKxIwIzQJBWJwFV1YWf4AZxzeUDQcZuJobWYufWU9w8G5xbPBjeOrp
+	 L4q+8HywYkUiM3En8UaZq2sazFgTydsRiZSOcWJFFOjgDUzweTi6PsgdG9H1eG61iE
+	 TbVAnm4V/fzoEQYI+H5pqH4wVuc91L0I0LMhdl7hKFj7IEe2jAarusPRVTC7qQa4Wl
+	 gpttpqeKo8PPA==
+Message-ID: <sashiko-outbox-280657@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 1/3] hv_netvsc: delete the NAPIs of the channels
+ a lower count drops
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Julius Bairaktaris" <julius@bairaktaris.de>, linux-hyperv@vger.kernel.org
+Cc: bpf@vger.kernel.org
+In-Reply-To: <20261219201701.1672758-2-julius@bairaktaris.de>
+References: <20261219201701.1672758-1-julius@bairaktaris.de>
+ <20261219201701.1672758-2-julius@bairaktaris.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -81,58 +61,118 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 20:17:26 +0000
 
-Thanks for the review.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] hv_netvsc: netvsc_drop_channels() races with lockless
+  netvsc_sc_open()
+--
 
-We will respin the series as v18 to address both Medium findings below.
+commit 9a1592fe7406e83eb517d65b37733e3b73ebb2da
+Author: Julius Bairaktaris <julius@bairaktaris.de>
 
-> Before this patch, HWC_INIT_DATA_MAX_REQUEST and HWC_INIT_DATA_MAX_RESPONSE
-> were read but never used.
+hv_netvsc: delete the NAPIs of the channels a lower count drops
 
-Good catch. Re-checking the existing callers (mana_gd_create_dma_region(),
-mana_ib_gd_create_dma_region(), and mana_hwc_test_channel()) confirms
-that HWC_INIT_DATA_MAX_REQUEST is the VF->PF request size (SQ) and
-HWC_INIT_DATA_MAX_RESPONSE is the PF->VF response size (RQ); the
-parameter order passed to mana_hwc_create_wq() in mana_hwc_init_queues()
-was pre-existing swapped, and mana_hwc_rx_event_handler() strided by
-max_req_msg_size instead of max_resp_msg_size.
+This patch adds netvsc_drop_channels() to lower nvdev->num_chn, delete
+the NAPIs for dropped channels, and put their XDP program references, and
+defers populating the RSS indirection table until rndis_set_subchannel()
+has the final channel count.
 
-In v18, we fix the pre-existing RQ/SQ swap in mana_hwc_init_queues(),
-track max_resp_msg_size separately, update mana_hwc_rx_event_handler()
-to stride by max_resp_msg_size, and keep the standard 4096-byte
-bootstrap limits (with a warning) if a PF reports non-4096 maxima rather
-than enforcing smaller PF-reported values. With max_req_msg_size kept at
-4096 bytes, the v17 underflow workaround in
-mana_ib_gd_create_dma_region() is no longer needed and is removed in v18.
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index fc6548b16c91e..2e247c505d73b 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -93,6 +93,40 @@ int netvsc_switch_datapath(struct net_device *ndev, bo=
+ol vf)
+>  	return 0;
+>  }
+> =20
+> +/**
+> + * netvsc_drop_channels - lower the channel count of a netvsc device
+> + * @nvdev: the netvsc device
+> + * @num_chn: the new channel count, at most @nvdev->num_chn
+> + *
+> + * Deletes the NAPIs of the dropped channels, which must not be enabled,=
+ and
+> + * puts their XDP program references.
+> + *
+> + * Context: RTNL held.
+> + */
+> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
+> +{
+> +	u32 i, old_num_chn =3D nvdev->num_chn;
+> +	struct bpf_prog *prog;
+> +
+> +	if (num_chn >=3D old_num_chn)
+> +		return;
+> +
+> +	/* netvsc_sc_open() checks the channel index against it */
+> +	WRITE_ONCE(nvdev->num_chn, num_chn);
+> +
+> +	for (i =3D num_chn; i < old_num_chn; i++) {
+> +		prog =3D rtnl_dereference(nvdev->chan_table[i].bpf_prog);
+> +		if (prog) {
+> +			RCU_INIT_POINTER(nvdev->chan_table[i].bpf_prog, NULL);
+> +			bpf_prog_put(prog);
+> +		}
+> +
+> +		__netif_napi_del(&nvdev->chan_table[i].napi);
+> +	}
+> +
+> +	synchronize_net();
+> +}
 
-> This tears down a live, tested bootstrap channel during a normal probe
-> or resume whenever the PF reports a depth above 1 that fits.
+[Severity: High]
+Can netvsc_drop_channels() race with netvsc_sc_open() and leave enabled
+or dangling NAPIs behind?
 
-Agreed. Because ESTABLISH_HWC passes ring base addresses without sizes,
-the EQ, CQ, RQ, and SQ descriptor rings are already fixed at 4 KiB
-(MANA_MIN_QSIZE, sufficient for up to 8 worst-case SQE slots), so
-tearing down and re-establishing the SMC channel during normal probe or
-resume is unnecessary.
+netvsc_sc_open() runs asynchronously on handle_sub_chan_wq without RTNL
+or rcu_read_lock(), so WRITE_ONCE(nvdev->num_chn, num_chn) and the
+trailing synchronize_net() do not exclude or drain in-flight
+netvsc_sc_open() callbacks:
 
-In v18, we replace mana_hwc_rebuild_channel() with in-place host buffer
-resizing (mana_hwc_resize_channel()) immediately after
-GDMA_EQE_HWC_INIT_DONE in mana_hwc_establish_channel() and before
-gc->cq_table publication or any WQE posting. Only the host-side slot
-bitmap, caller_ctx array, CQ completion buffer, and RX/TX message DMA
-buffers are resized; on allocation failure or unsupported PF depth or
-maxima, the bootstrap depth-1 buffers remain intact without tearing down
-or re-establishing the SMC channel.
+CPU0 (RTNL)                       CPU1 (handle_sub_chan_wq)
+                                  netvsc_sc_open()
+                                    chn_index < READ_ONCE(num_chn)
+netvsc_drop_channels(nvdev, n)
+  WRITE_ONCE(nvdev->num_chn, n)
+  __netif_napi_del(&chan[i].napi)
+  synchronize_net()
+                                    napi_enable(&chan[i].napi)
+                                    netif_queue_set_napi(..., &napi)
+                                    vmbus_open(...)
+...
+netvsc_device_remove()
+  for (i < num_chn) ...
+  vmbus_close()
+  free_netvsc_device_rcu(nvdev)   <-- rxq->napi / txq->napi now dangling
 
-> The new code here is not wrong. But three changes look like fixes for
-> the existing depth-1 bootstrap path, not for the new rebuild path:
+Because napi_enable() does not check NAPI_STATE_LISTED, netvsc_sc_open()
+re-adds the deleted NAPI to napi_hash and binds it to the RX/TX queues.
+During teardown, netvsc_device_remove() only disables and unbinds
+channels below the lowered num_chn, so vmbus_close() frees the subchannel
+rings while the NAPI is still active and free_netvsc_device_rcu() leaves
+dangling queue NAPI pointers that netdev_nl_queue_fill_one() ->
+nla_put_napi_id() can dereference (use-after-free).
 
-We are keeping doorbell validation, hwc_init_in_progress gating, and
-deferred HWC EQ IRQ registration with Patch 4 in net-next because they
-harden the initialization boundary directly exercised by deferred EQ
-registration and in-place channel resizing.
+Similarly, if a misbehaving or untrusted host (such as in a confidential
+VM) sends subchannel offers before returning a smaller num_subchannels or
+an error in rndis_set_subchannel(), or before netvsc_detach() sees
+open_chn < num_chn, netvsc_drop_channels() calls bpf_prog_put() before
+synchronize_net() while netvsc_poll() may still run XDP, and calls
+__netif_napi_del() on an enabled NAPI without disabling it or clearing
+the queue NAPI bindings.
 
-Regards,
-Wei
+In addition, if netvsc_sc_open() increments open_chn past the lowered
+num_chn, wait_event() in rndis_set_subchannel() checks exact equality
+(atomic_read(&nvdev->open_chn) =3D=3D nvdev->num_chn) and hangs forever with
+RTNL held.
 
-pw-bot: cr
+Finally, netvsc_get_stats64() reads nvdev->num_chn with a plain load
+under rcu_read_lock() without RTNL, which is a data race against
+WRITE_ONCE(nvdev->num_chn, num_chn).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219201701.1672=
+758-1-julius@bairaktaris.de?part=3D1
