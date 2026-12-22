@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931450;
-	b=zC/tpkavSnAm7c5fjIYDQ60oWxyGptR1u3BTFj7af8VLO7KZtoDUIgBT3kG7n/RVoVEa
-	 wXijy8hPYUL93wJ36RuB9brnxi/D5t/05CB4byfiQqKtYCtL3s29Un6xFZNv0p/Vpy39H
-	 gR6DggDbkmk0Iz6sH1ihYoCkUaQxYXUYZOzheloyHEipN32pxrnlLSRZx3bmlcZJl8Qbc
-	 pqvBgeEePkqR6CA9g+7HIQ/cVSDvcKC1ylWu6gKx0oQZHEdJ9QsmNZ3hlryxFZ7AKdE00
-	 xksGlWycK6cvgqpL0QGfTLt3nZcAQqiEK84ur7kCG7E9HbXayuAx+bHf/Kj6jtuvywA==
+	t=1797931639;
+	b=L9dKwva1y35wEPXjB75agO5ZbPefQaY29sJE0VC2zNX57C3nqpCqy5+1m3AQm27KbZ6O
+	 xbcSS9qcT45l52RK+tw5/EtS2Yb3oV8smiO/pCM/zkZNdg1CNv07KgXhrmz87b1avjSzU
+	 ooMIW3KLz/smvHNArkhnSsbldAmt3ry5NXPxNsehCQrfDi7ALfB0O2+YMa3QZCgmteIJ7
+	 1zo6CEZQzpdshT4sIf3uJLCRGQSWusOuRZRQwNWwnaf7JzdrhPAaT2qff/kcIfKFfriSN
+	 IB3T5dRtXwf3ckzQQwok37P+gUU47JhT3P0CuCkdP3nKTu9ObHhQRffVWSX8iz3yLWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931450;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=bjvbFQSVhDEqR5K64BoXyZFfbKsScNl/GuEGQVAQnkM=;
-	b=03rDXOAScpKPhG6BV1Bfcki1q/LXJrF4c/1djJHnVE6hMpoPguT15QaofimOlM7AWDOZ
-	 bgjUvLTKjDeTQUnsHMpoHtDih9XOM4spiI3oxm8yoJFuZrMEtp26ZCjIyyt5Jt8j1AB5r
-	 b2pCEKKBl6QSLO/scFVbmoe5NgGIVRt27/PU7hi7tuQk7j2PBafBAChRh2FbugILHepHS
-	 KmZy73Zvmtt2qeJcdmxXtfarGIxeErSDqcHCoQObxYXb6tjr1GYdp+XVX80PDtb3XIxmp
-	 7DQkQhc/JdRi3L4WN97fWKnA0gfMHrHjv7sBefpDPhV3FhKjTbDIeZvTBd0AkKdFtKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931639;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1qkSm35JYjQ2qpGWbv8tICkT+I3CRZiKOmn05D0Pz74=;
+	b=HWZmIGpPS+5n/qRLfhSSLYv1NRkzJS1A7IWxKOFTjh5xFfUCuT85adm5N7zk+F8Tps8Z
+	 Xi5LK4kxG/CNaHd3YoUyJf83FFY7qw/5yAHqCdLKolt2wewdxRvMEkWgaPutKm7OUDiCZ
+	 9qloll8jts3sRUKnnrsdZkegzmn+O2je34Lfg6tbfLJ5iQgJ9imfMD5DsotZ03GfXUOL3
+	 cD2ZbP9fV+poSm0pu4YHFdOUQ4u0AZkZ6xXqNaveXqUWfTSBQ/SjgUdGx3WWiXYOqjfyj
+	 iGUK6qPurIAfcdcX92H2rsLrmuE98+WikKZyA6knWanI484duIef3V0QQkXVBhy/Tdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ovpP+xWX;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 56BF7606A686;
-	Tue, 22 Dec 2026 09:24:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56BF7606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeyyRRvr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BCB606A31A;
+	Tue, 22 Dec 2026 09:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ovpP+xWX
-Received: from [10.26.7.43] (unknown [4.213.232.21])
-	by linux.microsoft.com (Postfix) with ESMTPSA id BB7E820B7167;
-	Tue, 22 Dec 2026 01:24:07 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com BB7E820B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797931449;
-	bh=bjvbFQSVhDEqR5K64BoXyZFfbKsScNl/GuEGQVAQnkM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ovpP+xWXzdqo265/s8OGkPOhXI98v8ICSdGw/y8NUc2r9RdqnUW7n9RgVYRjdwegf
-	 Ah1Q7j24iQtLfQ3I7PKP16hfCaNY1U/yaoNKEOeG8+GZTx86J220JfoDn5V3RM0c4q
-	 7uRS/EWBwhTRnt+KfGVvS8apystqDTch04Ee9TGo=
-Message-ID: <81d8a320-7238-4b10-8ba8-99139d783b3c@linux.microsoft.com>
-Date: Tue, 22 Dec 2026 14:54:05 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeyyRRvr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949F21F000D9;
+	Tue, 22 Dec 2026 09:27:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797931639;
+	bh=1qkSm35JYjQ2qpGWbv8tICkT+I3CRZiKOmn05D0Pz74=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=BeyyRRvrdDR1dM7LYWKg3q6NnxU7WNIdCKB4nBNNVhABWllk6OWiTDim02a84VMWQ
+	 LZGAVH2tZS9SLJZc3Z6kGWPN+8VDxHVVP0f3REaP8HHeGUQTJdB9lyvqsFl2FmpbHQ
+	 twU6PDAlCUFoUuMzJjhrNj/bSjykAEUNTpKW7X5KXKmzc5mcx8FuPWqc7A/Kf5x8L7
+	 SyAosXkU4PO7mesGbFA4KinE04SOTGWBn4N/xNQjbWu6pUWJNzvmc9QLpWyjSzPkUi
+	 sTio2ModRxafLMB+VKeRbD4ATc8xKhEdI4SDABlEOaEHL+xoHD72oEc0PfguuhzpNB
+	 1Y7BwgCZb6jMA==
+Message-ID: <sashiko-outbox-284071@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after
+ device reset
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sahil Chandna" <sahilchandna@linux.microsoft.com>, linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
+In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -53,81 +59,105 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hv_balloon: Disable the channel callback while removing
- the device
-To: Yuho Choi <oss.patchbox@gmail.com>, Haiyang Zhang
- <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>
-Cc: Michael Kelley <mhklinux@outlook.com>, linux-hyperv@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261222021952.1156521-2-oss.patchbox@gmail.com>
-Content-Language: en-US
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-In-Reply-To: <20261222021952.1156521-2-oss.patchbox@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 09:27:19 +0000
 
-On 22-12-2026 07:45, Yuho Choi wrote:
-> balloon_remove() cancels the balloon and hot-add work before it closes
-> the channel, so a host message that arrives in between queues the work
-> again. The work then runs while remove frees the hot-add regions, and
-> it sends its reply on the closed channel.
-> 
-> Disable the channel tasklet around the cancel and the close, as
-> balloon_suspend() already does.
-> 
-> Fixes: c51af826cf06 ("Drivers: hv: balloon: Execute hot-add code in a separate context")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-> ---
-> Compile-tested only: make W=1 drivers/hv/hv_balloon.o on hyperv-fixes
-> 93204efc930b (x86_64), no new warnings.
-> 
->  drivers/hv/hv_balloon.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
-> index 39c1b793a893..1f4ba43767f9 100644
-> --- a/drivers/hv/hv_balloon.c
-> +++ b/drivers/hv/hv_balloon.c
-> @@ -2017,6 +2017,8 @@ static void balloon_remove(struct hv_device *dev)
->  
->  	hv_balloon_debugfs_exit(dm);
->  
-> +	tasklet_disable(&dev->channel->callback_event);
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] net: mana: mana_drain_tx_cqs() skips polling if timeout
+  expires before loop
+- [Medium] net: mana: MANA_TX_DRAIN_TIMEOUT is shorter than 15s
+  watchdog_timeo
+--
+
+commit 3299b5fbd9d2d492654034cb35fcef8b7dd7eb78
+Author: Sahil Chandna <sahilchandna@linux.microsoft.com>
+
+net: mana: Avoid waiting on dead HWC after device reset
+
+This commit replaces the sleep-based TX drain in mana_dealloc_queues()
+with synchronous TX CQ polling under a shared 5-second timeout, marks
+the HWC dead after a successful device reset, and fails fast on later
+HWC commands and teardown steps.
+
+> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/=
+ethernet/microsoft/mana/mana_en.c
+> index 735c771a2fb15..9ab441b653089 100644
+> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+
+[ ... ]
+
+> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
+>  	return 0;
+>  }
+> =20
+> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
+> +#define MANA_TX_DRAIN_POLL_MS	300U
+
+[Severity: Medium]
+Is 5 seconds too short for MANA_TX_DRAIN_TIMEOUT compared to the 15 * HZ
+ndev->watchdog_timeo set in mana_probe_port() for hardware FPGA
+reconfiguration?
+
+If a routine detach (such as mana_set_channels()) overlaps a 5-15 second
+FPGA re-config stall, mana_dealloc_queues() prematurely resets the
+device and sets hwc->hwc_dead, disrupting all vPorts and mana_ib users.
+
+On CDX, mana_cdx_bus_ops has no schedule_serv_work, so a premature reset
+leaves the device down until manually rebound.  Aligning
+MANA_TX_DRAIN_TIMEOUT with at least the 15 * HZ watchdog timeout would
+avoid this.
+
 > +
->  	cancel_work_sync(&dm->balloon_wrk.wrk);
->  	cancel_work_sync(&dm->ha_wrk.wrk);
->  
-> @@ -2036,6 +2038,8 @@ static void balloon_remove(struct hv_device *dev)
->  #endif
->  	}
->  
-> +	tasklet_enable(&dev->channel->callback_event);
+> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
+> +			     struct hw_channel_context *hwc)
+> +{
+> +	unsigned long timeout =3D jiffies + MANA_TX_DRAIN_TIMEOUT;
+> +	unsigned int delay_ms =3D 1;
+> +	struct mana_cq *tx_cq;
+> +	struct mana_txq *txq;
+> +	int i, pending =3D 0;
 > +
->  	guard(spinlock_irqsave)(&dm_device.ha_lock);
->  	list_for_each_entry_safe(has, tmp, &dm->ha_region_list, list) {
->  		list_for_each_entry_safe(gap, tmp_gap, &has->gap_list, list) {
-> 
-Thanks for the patch. The Sashiko's review comment seems valid, a
-simpler approach could be using disable_work_sync here instead to avoid
-queuing more work ?
+> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
+> +		if (pending) {
+> +			fsleep(delay_ms * USEC_PER_MSEC);
+> +			delay_ms =3D min(delay_ms * 2, MANA_TX_DRAIN_POLL_MS);
+> +		}
+> +
+> +		pending =3D 0;
+> +		for (i =3D 0; i < apc->num_queues; i++) {
+> +			txq =3D &apc->tx_qp[i]->txq;
+> +			tx_cq =3D &apc->tx_qp[i]->tx_cq;
+> +
+> +			if (txq->napi_disabled) {
+> +				do {
+> +					tx_cq->work_done =3D 0;
+> +					mana_poll_tx_cq(tx_cq);
+> +				} while (tx_cq->work_done);
+> +			}
+> +
+> +			pending +=3D atomic_read(&txq->pending_sends);
+> +		}
+> +
+> +		if (!pending)
+> +			break;
+> +	}
+> +
+> +	return pending;
+> +}
 
-diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
-index 39c1b793a893..17d8106b796b 100644
---- a/drivers/hv/hv_balloon.c
-+++ b/drivers/hv/hv_balloon.c
-@@ -2017,8 +2017,8 @@ static void balloon_remove(struct hv_device *dev)
+[Severity: Medium]
+Can mana_drain_tx_cqs() return 0 without polling or counting
+pending_sends if the deadline expires before the loop starts?
 
-        hv_balloon_debugfs_exit(dm);
+If a VM pause or preemption delays the thread past timeout before the
+while check, the loop never runs and pending stays 0.  Then
+mana_dealloc_queues() skips mana_gd_dev_reset() and immediately unmaps
+and frees live txq->pending_skbs, risking DMA use-after-free.
 
--       cancel_work_sync(&dm->balloon_wrk.wrk);
--       cancel_work_sync(&dm->ha_wrk.wrk);
-+       disable_work_sync(&dm->balloon_wrk.wrk);
-+       disable_work_sync(&dm->ha_wrk.wrk);
+Checking hwc_dead upfront and using a do-while loop guarantees at least
+one CQ poll and pending_sends check.
 
-Regards,
-Sahil
-
-> base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221092651.1743=
+799-1-sahilchandna@linux.microsoft.com?part=3D1
