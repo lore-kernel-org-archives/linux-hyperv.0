@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971204;
-	b=ir2JAMLcBE6hE8T3buxow3szb60/O7VLky/jH9jrOBUAaiVkKbwqvOrPtIJlBzBAvlg8
-	 dzLCfsWtsb7oKXVaA5TePagxa6tEpktzagCY90ZjmIEHiy30S3+xFUKHOU4Xl3HhzkbrX
-	 0dTRng8dXhb6ZDgd/oE3xqs2JiHB8ZpVwp/xDcvRrITjDPZyD7KD3+fXw02f5OReHDX45
-	 wSjkkjFopdQNm95UVhR4bkzKERDYjjrEsn+K1itj660RbxfsHzNeAyFeBhGFK6H4h9iMD
-	 YaQ6cVjtnu3vaX8GC0po+RRnPCoMG0F36rjNHoTUC/xZdVMxA5q7AlmCu35CrmMHfFw==
+	t=1797971207;
+	b=qOLYwLxJgamKNkz5pT99u1bF0JUhaqtJLmA7NBWCvrrYxMqIoVUKqr7oGP7P5WR46fmz
+	 NWhecbWWA1GWu2JkuWdYi8bYL0zkaeqyVy7tpqAdzYsznEQy6XcYI7cF9STGdqoTke5/O
+	 6UL+kFVUzVb+X+wVSzSC2K/KczRsKsqZb87n5Ep4XI3jfvyPlQBuyWKdbrYcClTzqAgF3
+	 rQXDp8c+SSQeYrZfQhozOg8bpKUzLH0jmPw+dH6n/+FCJkuxYVVZVvrc9axGV/DPWHeSE
+	 a+I3WiL9TyqR7hRo8tOUi7yYDZk8gU/YaS6Ka44baqeASlPbH71vcSOLcVjVb4OuDbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971207;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KN8KdUCHcnsWNhZjM5yfoYWWadjXXv++ZqpfCJ6+DeE=;
-	b=pYnggv1CuycuX9gjh6XGsfIXVoNK8hq/KIM+Jl+qJpGyK/OW4QrrjLRdcWhfl8vMKpp+
-	 hUDH5II687jbIBUT3Jer+UWwXleauRgP4j1AeLPhsC9hnzKxngRKxTkO39ObzvniV/0z1
-	 xDNK7OyfyFxI7gI3URge/3cBcE/9YYZLlVg0rp2gtPzyhksiCcWQasvTEwjPZx3VIRg7e
-	 hTyRRguFeORFFk9FLU3jc81etXId6gXIYoEXGYhiz7QaBhz01D2sc4iABv0KrumIg7N1f
-	 P4E1cReUo4RkVu48SXGfeVgHeeV+hkPMDihdUYa9pVUi0523qVXkYLDlFiy9OsQqQRw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Fijo/me7ANI1Atb8jIwF73BTbkuhv17skukFgI02krk=;
+	b=AbSAu9HTSHeJS2X3vBkrgOjJK/LpITo2sSyHTBpO7bsz7YSdlxALhKelkbVHKRVW3TGD
+	 lYcBaFlM7fw/94yLl5SxzhGB1silhsRj+qft8j+IzRTUM6lzCtkd6Xi0Z/7yNfAiquavw
+	 bIoanPlit435dRhzRtlvEkdWLfPXeX7c4p4u206vn/Wlbj0ZzgEhA7oEVXk+U7WyQqkAt
+	 rPXNUfP0Q9VOixnc/OJv+2JadgDyn7mY7Jb/6f7kGdJVZZDXcVLlhdh0TAgFsHGvRCiTs
+	 2QZ+Gx7FuD5mepZbYFzmWMQjDq6yK6Qw9nO7Jf/EWgGWX46FbgYdNXe9q2Ra4u88/Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="eGup6/U3";
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zG1HSZd4;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08A53606A334
-	for <linux-hyperv@vger.kernel.org>; Tue, 22 Dec 2026 20:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08A53606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE1D8606A687
+	for <linux-hyperv@vger.kernel.org>; Tue, 22 Dec 2026 20:26:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE1D8606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=eGup6/U3
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55abbe80d3so184700466b.3
-        for <linux-hyperv@vger.kernel.org>; Tue, 22 Dec 2026 12:26:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zG1HSZd4
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c598e3634b5so237397466b.1
+        for <linux-hyperv@vger.kernel.org>; Tue, 22 Dec 2026 12:26:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797971202; x=1798576002; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797971205; x=1798576005; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=KN8KdUCHcnsWNhZjM5yfoYWWadjXXv++ZqpfCJ6+DeE=;
-        b=eGup6/U3hA3FRoY9oaSTy8AQG8Uq2ASHnfvo9azNtTrouU3oFHpBF1hnovTSrxwsqH
-         3/m0W8Fi/sQsPcPbE2zmOUtFcBVBQbP+4jkHdJFUWmTYvcXWywKuhUTyBqqST2wzLmOs
-         AeDuo4ZDjXZrS+V0SlMnFVXyNzwz/WpKW1JyhX3E6sWzTZcG6+yZSsagTdabjRgJoxc+
-         wUbOgm+QmuEln2xZB9haOuWNaQyxWaUnf2lMhcCZgSp9ww3XShbDfCBY70y1Uto2IUUr
-         9lOlqod6umgZ33taDfNOGNPst7TjJUklh8er4lzFqA1B2z7zwUQFgDptliOkknRQ+S+m
-         aruQ==
+        bh=Fijo/me7ANI1Atb8jIwF73BTbkuhv17skukFgI02krk=;
+        b=zG1HSZd4feoCY/NymYHUDY4NWq59C4KCK2bg2CkTLT7LPC1BXAGDCVzQVH9MfhTviz
+         a0tpNPNKBNQtpcC5+LhQQP63wQ1w5Wxqn3jVWJlV+UN42aDCTHF5mh9BJZBkLybb5nzq
+         NxcQvGwcdWhIcbsHkjDGinCbzIGOacdJr/GKrBPfSOdz22HtfoArzYOWFPfToHM+aeUz
+         5i1mHZLVFkhmqTvMZM2b6cP789ANXb0BVVq51p3N9vd9lt0Zzp9hO2iUx+tQhNrd/8eo
+         pdMeVR/I/OOOZF1umtb6+2umopUoUQBCtuLuDgURXoZEMTQTseiy8vl9v6WyA+Fr+f3Y
+         3UfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797971202; x=1798576002;
+        d=1e100.net; s=20260707; t=1797971205; x=1798576005;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KN8KdUCHcnsWNhZjM5yfoYWWadjXXv++ZqpfCJ6+DeE=;
-        b=hIpnHpP3avlO9Py8z/xBIxPb+Ac5x3h4XPGbHeWU5/WUrVuQk3HEEBwhSTDrBSnTry
-         ooBMYLNkr2HfndV9p8fYy2Z0NeiVMKXIA7WejaDuInKREb1tguic8PllvG90mJqRUlY8
-         cpIKBYk9HI1dUoR3R/+6Q6Sfil47517026X/+lxuWhA7Ub8d3/uK+qvhaxqHCqXBSyLg
-         QXL/FC7SQcEhqTvUjVvjbK7ZlwUWa2CXQUPcTtGXhbDw6Z7u7nh4czp5HEKw8SRYQGZv
-         zxr/UOa6+SBQls0kR/56VC8m8q8RGNbfVIvg4BsR4i4aInJEx5ZF1yA2f5JQLdODO3Uo
-         A8VQ==
-X-Gm-Message-State: AB4q+uHmu2o3aHCKLZfahDvul8htLU0YzeYCa6Evhs2WBxIzHxQ9pqKb
-	bP3JpPefoZPJx8XeLcIsNZc7/8kUTrPPNQiBy+sTMm4DACvT3q27zNTFF5zq75O8eQ==
-X-Gm-Gg: AZFdTZdPDHjFiPFm9goGAq8H6y8sxGSmegOfoR9ydi+JHhcgpQrhCnXvD5TWUB7J259
-	qWoqHJNEcaTAc6AJ9kGWg9WC8kJztTqidm28HPi/XK8Ms2BM6CwQeZATcHMMIPUbHyZWnVryUi7
-	w34Vw+5nBQrkexbwPNW5j0LH9Muxy2GhclmQskU/lK/CeQ97lU1i9BuzQWhzSbNhm25B+4P7cJM
-	xnd8PzRO1el2BBQYQ74MSMccp2G1oPW8PmbbbDdWidk7BrSJc4icm3CgLgNJI12JonwlHtO1D93
-	QW7mrNeYrsEG8xWW+5r6aStBiXjZCTqlUVqv4fXzfV2rxzXTstRDay2w0Q88dwxSEItmihBtvYR
-	4kFG+xkafNO5RMa4oD8V0nEhDJhQ0Z8bjrIrkpUb77Jjg+XmVDu45ag8OImuw0LVZVnO9wC4aFc
-	nN+Cr90VkeG1KC5fg3i689WkvlnHtU5Qz5mIfgiIFEYyqrZmcyWFFvfy/Ej648n0ClPOLG4uc2M
-	eukZhSKhopSHTDSh8mMwUps1imwn0q0NGRHhksvImusd8oDZqot0hXL06Hef4sKoZVqMCujhlXJ
-	AW34dbE5B03a9rSeQzMQXNkPb1eXzfUFO+eX0rw/SLvsR9QbzkHcbBXwZBrqB1jUhrb/wHYBPg5
-	yurbAGhkW7aLINaEJ6xjxnDugVtOoebrMO7FYHj1/k49raNXIZBNut0nYVVnAgOwGlQp/of6tWu
-	mzUepCuIcPi9LBrp7Y+qNVIP3d6FW0CrAD90dDSCwqzvQqUrpTahwJKKauC83F3jUEB3J2MXSm5
-	1Bq2VlatTEnHpVQLXRIEviHqe0pzuA2ikpcFpCVYTZRciB8bZGhBfb8+YnTWytf9FMwQgzqdrfu
-	ZuWlnXgMTkkc+f+w4NmnUkE8mtwyj6EY
-X-Received: by 2002:a17:907:96aa:b0:c55:8c17:377c with SMTP id a640c23a62f3a-c59ea5fea03mr248161466b.4.1797971202300;
-        Tue, 22 Dec 2026 12:26:42 -0800 (PST)
+        bh=Fijo/me7ANI1Atb8jIwF73BTbkuhv17skukFgI02krk=;
+        b=ihhneFY4VHkVJHsA/VtSlYahhQhP2U+7dQWAIoLuxvK87qBjhsU1dTigMeEDZjk3dH
+         c/RqutsAMBuD7pa2FuwPOt0Rpzo0+LRcxzkIPi0jwx/zv/GkzLuMvgK5lJkiBfYsKpqZ
+         f5QtTpmL2BVw9t3IYLDwCl0BZ1B6mpD4hiD/f620l9YAIr7DrKMnpuxXjyJZ6E+ad+S7
+         BzeFSLolXAwTMnqug0zHoUs1gqizmV6aXfhG5RJ02+QmGdNaKHJ81vCIX2lFyDIfICtD
+         9DAorVpics/urEJgz1IRigyh4oZ4HkpZ048ml6HwqCld7YDLN2e24ARPITVu1b4JtDAa
+         xH9w==
+X-Forwarded-Encrypted: i=1; AL+hErGFZFC+tl62VgZatVhBxUc72EKcI7JFBv/Vwr6YgmSxTdR5r9PV26kFF/4Tka1ukmJwaFZVag/hO6d+E0w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGw5c3LdyUdmqWghWZPSFwGPioedHM7UNOAuuTsV9rCWzXP2HjL
+	z4aHRYx0wFLb8QCDDAdGMgcBI2nhlyQk874CRgPwF9ckQjg2m2VYSl0D4DFtS7yPOA==
+X-Gm-Gg: AZFdTZdrGq3pf4YD8UQg788LjbQPuGt5yPsUlX3wUsHw3ONRKlvK7voOSv/afWU1oZI
+	33lenmAHHAPkNE05MWf+YDUZ9kZrNedpwva1aIw7DUnJD2tsqSCmS3c1hFzOEiTy1+UZZJvcxQT
+	wZOeM6z+Z2oEdV+cmxjPzM92FDaTzp82H6Q57sM8em4vrPAuOTsreynu13dXFAKyi2XeDwZ5fE2
+	f14tvNVe2MvvWIDOm0NmixotTcnXnLw7J2tmMF5xTbXFl/Oo83u2rtARrl1HFvzd3LFMilNJ3CQ
+	QdybkmzxqiXPEOWscz2MdCa7LiKaP+kmDTzvdO39qYZvvVX/1o9rFgY6WLqTfCnUQnNUx9GGcKD
+	sYENf1KxYcyGCwJKKZO/L1t8QispDvqq1kos+ri6Gx3kPKG4+OI8u/dnGc/XWdvltkTV7iDMh0m
+	HWGJ0yYxI31wmdZe9ZU9vupQDj9WYNcAuCTqDmX3wxWaG89259eYNlp4lVptg8M+ZoO6CuitnTJ
+	XURX8IEoxiNx9rJLTxKUfbfcLyiswChKPBO0ECnAQUclvvPGB86OiNrTk6rJY6THAT7IvADzPHt
+	1Nvifa9z106T1YuvmOpnoIWlZWb9z/9oyjvo0lvdFxtnHsSFk516NRBJf33RBvyCFKX0sYlUpdm
+	avXOEzNwsBDFpJjSnemdE84epWgD75gYTa6sgXgdtVN0H2AYhS7yOpNEPWd6Asc2mFIIxjvqbH3
+	UUwt5neEi4cg2j1tBQXRvqtZwYhtvU9clKSND+GKEQXQWkOzz2f+/tIz816uPjDxDIMbv8u38uh
+	/DADP2JRpa06H8KDzPfH1ws7kyBYLWW5FxWtGnEyRfJv/Vwv19kmTbDV31FmXeHxUD7kzBnRzvB
+	bs3fm/nga9vtcHp/mCg6K+Js03ekIiU=
+X-Received: by 2002:a17:907:9407:b0:c3e:f39b:2286 with SMTP id a640c23a62f3a-c59ea4ce15fmr223392866b.0.1797971205108;
+        Tue, 22 Dec 2026 12:26:45 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f2c9dsm266852466b.32.2026.12.22.12.26.40
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a660d0asm271165966b.83.2026.12.22.12.26.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:26:41 -0800 (PST)
+        Tue, 22 Dec 2026 12:26:43 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: ernis@linux.microsoft.com
-Cc: linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	haiyangz@microsoft.com,
+To: netdev@vger.kernel.org,
+	linux-hyperv@vger.kernel.org
+Cc: haiyangz@microsoft.com,
 	wei.liu@kernel.org,
 	decui@microsoft.com,
 	andrew+netdev@lunn.ch,
@@ -94,20 +94,27 @@ Cc: linux-hyperv@vger.kernel.org,
 	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	juvazq@linux.microsoft.com,
-	linmq006@gmail.com,
-	gregkh@linuxfoundation.org,
-	kys@microsoft.com,
-	stephen@networkplumber.org,
+	horms@kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	bpf@vger.kernel.org,
+	gargaditya@linux.microsoft.com,
+	mhklinux@outlook.com,
 	mikelley@microsoft.com,
-	shradhagupta@linux.microsoft.com,
-	parri.andrea@gmail.com
-Subject: Re: [PATCH v2 6/9] net: hv_netvsc: give up sub channel setup when no sub channel opened
-Date: Tue, 22 Dec 2026 21:26:39 +0100
-Message-ID: <20261222202639.2283650-1-julius@bairaktaris.de>
+	sashal@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	ernis@linux.microsoft.com,
+	stephen@networkplumber.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v3 0/3] hv_netvsc: fall back to one queue when a sub channel fails to open
+Date: Tue, 22 Dec 2026 21:26:41 +0100
+Message-ID: <20261222202642.2284585-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222125904.95118-7-ernis@linux.microsoft.com>
-References: <20261222125904.95118-1-ernis@linux.microsoft.com> <20261222125904.95118-7-ernis@linux.microsoft.com>
+In-Reply-To: <20261219201701.1672758-1-julius@bairaktaris.de>
+References: <20261219201701.1672758-1-julius@bairaktaris.de>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -120,26 +127,18 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 04:58:57 -0800, Erni Sri Satya Vennela wrote:
-> Count successful OPENs separately and return -ENODEV before programming
-> RSS if the host granted subchannels but none opened.
+On Sat, 19 Dec 2026 21:16:58 +0100, Julius Bairaktaris wrote:
+> Patch 3 records which sub channels opened and falls back to one queue
+> otherwise. Patch 1 makes the channel count, the NAPIs added for it and
+> the XDP program references held for it agree wherever the count is
+> lowered, which the fallback relies on.
 
-When some sub channels open and others fail, rndis_set_subchannel()
-still returns 0 with num_chn counting the failed ones, whose NAPI
-netvsc_sc_open() has disabled. The next MTU, channel or ring change,
-suspend or link down then hangs in netvsc_wait_until_empty() with RTNL
-held: napi_disable() leaves NAPI_STATE_SCHED set, and napi_synchronize()
-waits for it to clear. WSL 2 users hit this, the trace is in
-https://lore.kernel.org/all/20261219201701.1672758-4-julius@bairaktaris.de/
+Please drop this series. Erni's "Hyper-V: VMBus and netvsc hot-remove
+fixes" v2 changes the same functions, and it deletes the sub channel
+NAPIs and falls back to one queue when no sub channel opened:
+https://lore.kernel.org/all/20261222125904.95118-1-ernis@linux.microsoft.com/
 
-With napi_enabled from your 5/9, netvsc_wait_until_empty() can skip those
-channels:
-
-	-	if (!chn)
-	+	if (!chn || !nvdev->chan_table[i].napi_enabled)
-			continue;
-
-That also covers a link down between probe and subchan_work, when the
-sub channel NAPIs are added but not enabled yet.
+The hang that is left when only some sub channels open is in my reply to
+its 6/9.
 
 Julius
