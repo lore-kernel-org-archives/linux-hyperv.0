@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797912442;
-	b=qfp5Ei66wGrTQoNRCvfcujW9LIAVwN+XqVrgSv4tfGBp+gTOMqlpMaVgpsOFyb8mTJz3
-	 4wvpBoUQIvdJQytgXvbAAoA8JtK9xxJ2FlBbCFqVsiosqXS29SdxSqIzlI9rrX/dOKsTb
-	 kY+ykcOV5XOEuOBmPqm1rH/EDIUDfmSJL5iUZ8MLD5yB8qqv9oiFNLfcVDfqtGKH5v58K
-	 tBU20uYx8v3zeBbpW2eXPr8va0m4dYpd8gGo5jyi2RgJEkIa7IgivgDBJlkHD4om67Rcf
-	 8HvxsvdV17qMVVCitS55T7u7NyNvXqj0/r5TnamQS3d3K7ZWuqdSPDdMnW+lb3Cu3cA==
+	t=1797916876;
+	b=RKlVQh+fO90ZV6HxrpeXaZHG/ySbFcPUBPCFFulJ1wAsLqR9n8IcgeOxFOw9/02IwgG/
+	 iWyvpMknZyX+zK954UnGgfvZjsUnEM+fWOyVoJ/QZPH1bI+qA78Q84LJ3B8UN/ERxJQ/e
+	 CzclyI81HAudRLWyDVbP2ASYyk58HAz0599N/nKhGlGP844gInyZ8NlJ9m+2wr1sAU1iz
+	 ko3NYudaeZwklPBAlu7BF1vd5NEwGQfPVYUUMJdDwuGkdteg5cQCh5fz6FWVJ/8A2Yf2X
+	 UQeyElswiTzkrEGDBPERTd5QF/XMSBNb7Yd4NDVKXEMq7bzO9H3boG2Kbz2nAecJg0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912442;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FxAw85yg5gs5uI08/NrPhuG3kIY6BQawzE1hv0DkgKg=;
-	b=NKm1yH5Teoxml3+rb8rTheMgOAJbPynF0B+IJ4mpA8Khp1xlovG8yxTlFtIV2TEHpiBK
-	 0zAhWDNJ0HwHz2DE87MspahN7TpaXDLqjYRg0NgK4jh0HPUxdIemdGmpenXPm5/SkrqGn
-	 NDWC0XQ1Ct5EOJruz1OyePoetRv8ngfo4Ubx0PZpNNw428aTkUHvwEb1up0O8JREXzFz1
-	 oHwta7QyG7oUyHKaOwfzoFbtpwpCfW17HL14I8A5fN4VWumgqWdpf9HTAYhBiA04ksSoV
-	 wJCgC/FUYyJbztrJaY7SDbMZ20ydYwIHxCp2KfCQE/fTv67/dgoILbtasGIcNk8ucZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797916876;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=I44LbYH5GdcnWeJju8aOKBK7hhhuG7tEE9h4lA8vvhM=;
+	b=CAGGhkSH2oC3MCFkag5HbFWZER6QamCDmCy0S+TfNpytEZRXqZoUc/l1wviLHZ92gWqK
+	 baqz+8cqfKVwtObMx+DNnEuwuisP/Zhh1RMQr+IrLzPtpZyipNtQAFf6LtZXlf0tcm1Mg
+	 nH+Xg6T3lKXNMlS1HTr/PNS14O6SoqjHUJxoATOXmudXyWGAsxJPUKs2bQzO3GbzPyDEc
+	 p2RqeDvIZfIr4YFjJUSy8bAZz9kEKXLvl4a3I/DtSetW554UchX+BWu3Tb1LvdOKy2219
+	 Qwn9Sa4q74nUWfOD5XvUbyDhTrx6eFAR9pB9BAModhsQlqzwQi918zQNnGgFi0C4H0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPXBppnx;
-	arc=none smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7C7606A333
-	for <linux-hyperv@vger.kernel.org>; Tue, 22 Dec 2026 04:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7C7606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bafsvCPN;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44F31606A31A;
+	Tue, 22 Dec 2026 05:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44F31606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zPXBppnx
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-48eee44b908so219710fac.1
-        for <linux-hyperv@vger.kernel.org>; Mon, 21 Dec 2026 20:07:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797912439; x=1798517239; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FxAw85yg5gs5uI08/NrPhuG3kIY6BQawzE1hv0DkgKg=;
-        b=zPXBppnx2vLbLEsOpTSEkKt5nrnPAPgC0HvQgXTKF5oOpfs780/cyi40coolPeStwg
-         yPDbkQ9ruY6bNldn5ZSf1Kn8qhRyIj2lilGbDq1hUb7++tMiV1MkgwWjHjKcO6SxyO1m
-         AT7T9be+6FYG0nb+Goo5Xg1VFkniy6FS+kryZp1XBjdqfmINvEwq1U3uQvh8gJhP60Bj
-         svwbf/qragkXpZA6ugtjNnfU+otaR++YC3uIXgh4ZkWXBXfD98Ay7EvWMq6NXdJN4D7R
-         AUzQKqf5S4kBrFQrUwWlYtqUJNT7DPckHgtnSOSArVCFrDLY4dAjcj1s+gn72O/pgpYC
-         0SfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797912439; x=1798517239;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FxAw85yg5gs5uI08/NrPhuG3kIY6BQawzE1hv0DkgKg=;
-        b=W2Rxf+0c064dIaYqWA2Lpok8so3T4A+MeaAyjr3owhznG7g9OCrwcduC0oxALq0Lg7
-         seGVdWW5M/b4XgfqaJ6Tzi9vKXuqfeoz8gnVXlNAOhODD95rPRgq+rLbjSOVN2sox0jR
-         IpX+OaBMw118vuT25xkCWUMPpqaWlAy1lORJm+3MHiou23A92PlMz/8cLfbOGbpRCvVz
-         /sJ0xMBtTdw7YLkWGKQtEDoO7J4oRSmjVLXWOPGW7QkWJsStu/WWc4d2KYXI26bNKJH/
-         H7apn2ktfpIkc9pkJLekcrIwhHBuxZ5pTOJ6X/V1l66AN2gvEixOl9EmCWNfJ/jpwGt6
-         6mUg==
-X-Forwarded-Encrypted: i=1; AL+hErGa4OdZG9AtZ/3T2d4rkSa6Tj0REjQ59dUvUpIEjzmbYvDLrT+7CgOMXoERYjKmw7ft0X+csr5g/tIjg9A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGh0wdfK4xb5FLIWb95jS9327xXxjK8URONYO3cnyu8ekoVy3YO
-	zvD5B836PHa8VY0ciBiVGU2eUfL7xDmQNiOUVGzQjiZWsVKoeyJVxxY/
-X-Gm-Gg: AZFdTZf3GE5UuncNguyisCy9Q6hiKVhpkExyA7NqiP+HMUyQ8+nRQAN6EoLCZUdHal9
-	RYs/Ul9xlwg+ctalU9gxzjlnkIhE4ulYWGuaxap4W13b6rsVpg+v9d/rCGTvRcqt7teHPcv8H72
-	aYY8ENErBRBcmgL57ylTbY+ia5va6IvsYyaeJlWhivZWaay8D/B39SKTc0xmtLewWaqwfPk4yTc
-	hWJDRF7WQixZYchISkyJkUpvJtiOX9WY1ky+WbKBgdqoCIUXsgGkWE9gAY/O9aLGaIPkwNY1L4U
-	sTStANThbkdq1XyAioYcGrdpBEyfPJ7BCVp9FsIU0DFwjFIYh3GMuRaGtujWoCOL0U7Jgh4Qq2K
-	fM1u8D19I5rId4f+7jYlFyo638VxlBFt9WShBWi4dENruAdkdKXF+gutS/LlLl+oKETQXaYOjFh
-	9+7U2qd94yH8lUZsLRLotiq9X+CccfM5o8tI9Wh+4lZ+K3y1XyqE84fxR2UDtbujFCfq5gKBwXV
-	CqHm952deHA8xMJEiYI2q5CTQ3MLIWYa8OiwVRbHSO5PD9uLentIUj8Yax3euBDuosofgjkRuhr
-	+O2jhzmMrGCs1K6SNVnHSYtDGbERmPwSkaeRChasAeSZW8SOqbsile00qXmvzfoUv9EnqxE2fk9
-	Vei2552nohtazJq8H3fpVrLsEAWIfcLD5vtuLZwAxuDXWbOhGhj1vGhYJr/MBJ6g6zjV3C1gV3A
-	O5E5bwm0DfIED1
-X-Received: by 2002:a05:6808:2387:b0:571:b166:3d77 with SMTP id 5614622812f47-5899cabb9b2mr854221b6e.27.1797912439309;
-        Mon, 21 Dec 2026 20:07:19 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-587ffecfdc8sm2795919b6e.16.2026.12.21.20.07.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 20:07:18 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	linux-scsi@vger.kernel.org,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] scsi: storvsc: Destroy the error workqueue after closing the channel
-Date: Tue, 22 Dec 2026 04:07:11 +0000
-Message-ID: <20261222040714.1229230-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=bafsvCPN
+Received: from [192.168.1.200] (unknown [182.70.187.208])
+	by linux.microsoft.com (Postfix) with ESMTPSA id D69B720B7166;
+	Mon, 21 Dec 2026 21:21:10 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D69B720B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797916875;
+	bh=I44LbYH5GdcnWeJju8aOKBK7hhhuG7tEE9h4lA8vvhM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bafsvCPNc0R44IqovFLAU1cJn9VsVyRtJ9Y0ARe51t+lRL9vs08+VXBHHlMfj2ZNH
+	 9ERAkZNf/TJZzP7HGuD7e08+4P1wNiKzkjcZ1BewWGVv7r/KdX43NoQFznbQEZkNlA
+	 h/EPa+9DX2Xfa7dLfs8ARIkIW+fmouLVbV3481GY=
+Message-ID: <d21778cb-f8ce-4686-842b-f112ef951c98@linux.microsoft.com>
+Date: Tue, 22 Dec 2026 10:51:09 +0530
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -103,49 +53,231 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v4] net: hv_netvsc: Preserve RSS indirection table
+ across device recreation
+To: netdev-bot+sashiko@kernel.org
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, shradhagupta@linux.microsoft.com,
+ horms@kernel.org, linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ gargaditya@microsoft.com, ssengar@linux.microsoft.com, amir@boussejra.com,
+ sahilchandna@linux.microsoft.com
+References: <20261217062839.273246-1-gargaditya@linux.microsoft.com>
+ <179784051104.3147.6106714091256836900@kernel.org>
+Content-Language: en-US
+From: Aditya Garg <gargaditya@linux.microsoft.com>
+In-Reply-To: <179784051104.3147.6106714091256836900@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-storvsc_remove() destroys handle_error_wq before storvsc_dev_remove()
-closes the VMBus channel, and the channel callback queues work on it
-until then: a host ENUMERATE_BUS or REMOVE_DEVICE packet, or a failed
-I/O completed during scsi_remove_host(), makes it call queue_work() on
-the freed workqueue.
+On 21-12-2026 13:38, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 3 · Low: 0
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] After a subchannel or RSS setup failure, the patch sets the
+>    cached Toeplitz key to all zeros, and nothing stops that zero key from…
+> - [Medium] In netvsc_attach()
+>    (drivers/net/hyperv/netvsc_drv.c:1062-1071), the `if (ret)` failure…
+> - [Medium] net: hv_netvsc: stale rss_key cache on 1-channel
+>    netvsc_attach()
+> 
+> --
+> 
+> net: hv_netvsc: Preserve RSS indirection table across device recreation
+> 
+> The patch saves a user-configured RSS indirection table before the RNDIS
+> device is torn down. It restores the table after subchannel negotiation
+> when it is still valid, and keeps the cached RSS key across recreation.
+> On subchannel or RSS programming failure, it clears the cached table and
+> key and reports the custom table as lost.
+> 
+> Closes: https://lore.kernel.org/all/40fb2352-4859-4334-849b-f6a4229605a1@boussejra.com/
+> 
+>> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
+>> index 1d43c73fd73f1..4c80d03df2973 100644
+>> --- a/drivers/net/hyperv/netvsc_drv.c
+>> +++ b/drivers/net/hyperv/netvsc_drv.c
+> 
+> [ ... ]
+> 
+>> @@ -1036,6 +1053,21 @@ static int netvsc_attach(struct net_device *ndev,
+>>   		if (ret) {
+>>   			nvdev->max_chn = 1;
+>>   			nvdev->num_chn = 1;
+>> +		} else {
+>> +			ret = rndis_filter_set_rss_param(nvdev->extension,
+>> +							 dev_info->rss_key);
+>> +		}
+>> +
+>> +		if (ret) {
+>> +			netdev_err(ndev,
+>> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS hash key and indirection table.\n",
+>> +				   ret);
+>> +			/* Do not report the saved parameters as restored. */
+>> +			memset(ndev_ctx->rx_table, 0, ndev_ctx->rx_table_sz *
+>> +			       sizeof(*ndev_ctx->rx_table));
+> 
+> [Severity: Medium]
+> Does this leave rndis_device->rss_key holding a key that the host never
+> received when the device is recreated with a single channel?
+> 
+> Suppose the host advertises RSS (rsscap.num_recv_que >= 2), but
+> device_info->num_chn is 1 or only one CPU is online. Then
+> rndis_filter_device_add() allocates rx_table with a non-zero
+> rx_table_sz, sets num_chn to 1, skips the subchannel loops and returns
+> normally. The out: label that clears the cached key is not reached, so
+> the key copied here stays.
+> 
+> netvsc_attach() then skips both rndis_set_subchannel() and
+> rndis_filter_set_rss_param(), since both sit under the num_chn > 1
+> check. The new RNDIS instance is never sent
+> OID_GEN_RECEIVE_SCALE_PARAMETERS.
+> 
+> This is easy to reach. One way is to set a key and then drop to one
+> channel with ethtool -L. Another is to change the MTU or ring sizes,
+> or suspend and resume, while the device runs with one channel.
+> 
+> After that, netvsc_get_rxfh() reports the old key as if it were
+> active. netvsc_set_rxfh() still accepts updates on this device,
+> because it only checks rx_table_sz. However, a netlink RSS_SET
+> carrying the same key is dropped by ethnl_rss_set(), because it
+> matches what get_rxfh returned, so ops->set_rxfh() is never called.
+> The user has to set a different key first before anything reaches the
+> host.
+> 
+> The commit message says the failure paths clear these caches so that
+> retries are not skipped for settings that were not restored. This
+> single-channel path is not a failure, but it ends up in that same
+> state.
+> 
+> Before this patch the cache stayed zero here. get_rndis_device()
+> zero-allocates it, and rndis_set_rss_param_msg() only copies the key
+> in once the host accepts it.
+> 
+> Should netvsc_attach() program RSS whenever ndev_ctx->rx_table_sz is
+> non-zero, regardless of num_chn? Or should this memcpy be dropped,
+> leaving rndis_filter_set_rss_param() to fill the cache on success?
+> 
 
-Destroy the workqueue after the channel is closed.
+The key is cleared on the failure fallbacks. The single-channel case
+here is a requested configuration, not a failure: the configured key is
+kept so that it is programmed when subchannels are set up again.
+Without this copy, the cache would be all zeros and a later channel
+increase would program a zero key to the host, as happened before this
+patch. With a single channel there is nothing to steer, so skipping a
+same-key update in this state has no effect on traffic.
 
-Fixes: 436ad9413353 ("scsi: storvsc: Allow only one remove lun work item to be issued per lun")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-There is no reproduction test. The race needs host packets during remove,
-and QEMU has no VMBus storage device.
+> [Severity: Medium]
+> Should rx_table be zeroed when rndis_set_subchannel() succeeded and only
+> rndis_filter_set_rss_param() failed?
+> 
+> This if (ret) block handles two cases. If rndis_set_subchannel() failed,
+> num_chn is forced to 1, and an all-zero table is the same as the default.
+> 
+> If rndis_set_subchannel() succeeded, num_chn > 1 and
+> netif_set_real_num_rx_queues(ndev, nvdev->num_chn) has already run. The
+> all-zero table then points every bucket at queue 0 even though several RX
+> queues exist. This also happens when RSS was never user-configured.
+> 
+> When the table was user-configured, netvsc_attach() then calls
+> ethtool_rxfh_indir_lost(). That sets rss_indir_user_size = 0, so the
+> ethtool core assumes the default spread is active. Meanwhile
+> netvsc_get_rxfh() reports the all-zero table.
+> 
+> A later key-only update (ethtool -X ethX hkey ..., so rxfh->indir is NULL)
+> goes through netvsc_set_rxfh(). It skips the indirection block and sends
+> the stored all-zero rx_table to the host:
+> 
+> 	if (!key) {
+> 		if (!rxfh->indir)
+> 			return 0;
+> 
+> 		key = rndis_dev->rss_key;
+> 	}
+> 
+> 	return rndis_filter_set_rss_param(rndis_dev, key);
+> 
+> RSS is enabled again, but every bucket still steers to queue 0.
+> 
+> Before this patch, the table stayed at its defaults after this failure.
+> Would filling it with ethtool_rxfh_indir_default(i, nvdev->num_chn)
+> instead of zero match both what ethtool_rxfh_indir_lost() implies and the
+> real queue count?
+> 
 
-Late work cannot send I/O on the closing channel: scsi_remove_host()
-has left the host in SHOST_DEL, so scans are refused, scsi_host_get()
-fails and no devices are left to look up.
+This is the same failure-path policy discussed for v3. When the RSS
+parameters cannot be restored, both cached values are cleared so they
+are not reported as restored and matching retries are not skipped.
+Substituting defaults would be no more accurate, because the host did
+not accept them either. Recovery requires explicitly reconfiguring both
+the key and the indirection table.
 
-Compile-tested only: make W=1 drivers/scsi/storvsc_drv.o on mkp
-7.5/scsi-queue 60a37fefc2cf (x86_64), no new warnings.
+>> +			memset(nvdev->extension->rss_key, 0,
+>> +			       NETVSC_HASH_KEYLEN);
+> 
+> [Severity: Medium]
+> Can this zeroed key be programmed into the host later?
+> 
+> After this memset, rdev->rss_key is all zeros. The out: label of
+> rndis_filter_device_add() does the same thing with:
+> 
+> 	memset(rndis_device->rss_key, 0, NETVSC_HASH_KEYLEN);
+> 
+> The next successful recreation through netvsc_change_mtu(),
+> netvsc_set_channels(), netvsc_set_ringparam() or suspend/resume carries
+> the zero key forward:
+> 
+> netvsc_devinfo_get()
+>      memcpy(dev_info->rss_key, nvdev->extension->rss_key, ...);
+> rndis_filter_device_add()
+>      memcpy(rndis_device->rss_key, device_info->rss_key, ...);
+> netvsc_attach()
+>      rndis_filter_set_rss_param(nvdev->extension, dev_info->rss_key);
+>          rndis_set_rss_param_msg()
+>              memcpy(keyp, rss_key, NETVSC_HASH_KEYLEN);
+> 
+> An indirection-only update such as "ethtool -X ethX equal N" with no hkey
+> also uses it. In that case netvsc_set_rxfh() falls back to
+> key = rndis_dev->rss_key.
+> 
+> A similar path exists at probe time. If rndis_set_subchannel(rdev->ndev,
+> nvdev, NULL) fails in netvsc_subchan_work(), netvsc_hash_key is never
+> programmed. The cached key stays zero, and a later set_channels programs
+> it.
+> 
+> With an all-zero Toeplitz key, every packet hashes to 0 and lands in
+> rx_table[0], so all RX traffic goes to queue 0. That is the symptom this
+> patch is meant to fix.
+> 
+> If the host accepts the request, nothing is logged. A user who never set a
+> key cannot easily get back to netvsc_hash_key, because the driver does not
+> expose it.
+> 
+> A zero key was already possible on these failure paths before this patch,
+> since rndis_device is kzalloc'd. However, this patch now uses zero on
+> purpose as the key after a failure.
+> 
+> Would falling back to netvsc_hash_key when the cached or saved key is all
+> zeros avoid this?
+> 
 
- drivers/scsi/storvsc_drv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+As discussed for v3, a partial update or a later recreation can reuse
+the zeroed values; recovery under this policy requires explicitly
+reconfiguring both the key and the indirection table. The probe-time
+case is pre-existing and can be addressed in a separate patch.
 
-diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 625db97d1a03..52a10ff42ad0 100644
---- a/drivers/scsi/storvsc_drv.c
-+++ b/drivers/scsi/storvsc_drv.c
-@@ -2157,9 +2157,9 @@ static void storvsc_remove(struct hv_device *dev)
- 		fc_remove_host(host);
- 	}
- #endif
--	destroy_workqueue(host_dev->handle_error_wq);
- 	scsi_remove_host(host);
- 	storvsc_dev_remove(dev);
-+	destroy_workqueue(host_dev->handle_error_wq);
- 	scsi_host_put(host);
- }
- 
-
-base-commit: 60a37fefc2cf68f68b03a02f3e49d0b4a08e5e8e
--- 
-2.56.1
+>> +			rss_failed = true;
+>>   		}
+>>   	}
+>>
+> 
 
