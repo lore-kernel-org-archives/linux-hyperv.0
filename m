@@ -1,55 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931639;
-	b=L9dKwva1y35wEPXjB75agO5ZbPefQaY29sJE0VC2zNX57C3nqpCqy5+1m3AQm27KbZ6O
-	 xbcSS9qcT45l52RK+tw5/EtS2Yb3oV8smiO/pCM/zkZNdg1CNv07KgXhrmz87b1avjSzU
-	 ooMIW3KLz/smvHNArkhnSsbldAmt3ry5NXPxNsehCQrfDi7ALfB0O2+YMa3QZCgmteIJ7
-	 1zo6CEZQzpdshT4sIf3uJLCRGQSWusOuRZRQwNWwnaf7JzdrhPAaT2qff/kcIfKFfriSN
-	 IB3T5dRtXwf3ckzQQwok37P+gUU47JhT3P0CuCkdP3nKTu9ObHhQRffVWSX8iz3yLWg==
+	t=1797944363;
+	b=vSM8UwmIf3E/byt2nRLosxyHj6UOEUVgwIW/+3+mAw9LjJf4HMrDoMawl3OxzX3GaESx
+	 zHGcR4gSJ6w8+b/dOqRP6EPTPiodNeqmRYnfX/c2BFTnmL9PzJWL/wTBh7BuDskHJwixo
+	 EdgQmvFoFr/GLPKyoGZD8DtziqEF6Hyl9JYdpUCQazNZ/g4pfLjotH1euWZr7lJvVDWrH
+	 K2amHk3oGS0MKat+MrwWGHz6cmp9c2cZNQ9B2EZ3iG+xS7MAEw0VOnzjqSPbClp/o5N14
+	 vLxNkhOis0bcwROKrip2pzU2b1EO+z0p1S2ztXeLOUCc5NtBkyI0Ztze7u1TpoTDfVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931639;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1qkSm35JYjQ2qpGWbv8tICkT+I3CRZiKOmn05D0Pz74=;
-	b=HWZmIGpPS+5n/qRLfhSSLYv1NRkzJS1A7IWxKOFTjh5xFfUCuT85adm5N7zk+F8Tps8Z
-	 Xi5LK4kxG/CNaHd3YoUyJf83FFY7qw/5yAHqCdLKolt2wewdxRvMEkWgaPutKm7OUDiCZ
-	 9qloll8jts3sRUKnnrsdZkegzmn+O2je34Lfg6tbfLJ5iQgJ9imfMD5DsotZ03GfXUOL3
-	 cD2ZbP9fV+poSm0pu4YHFdOUQ4u0AZkZ6xXqNaveXqUWfTSBQ/SjgUdGx3WWiXYOqjfyj
-	 iGUK6qPurIAfcdcX92H2rsLrmuE98+WikKZyA6knWanI484duIef3V0QQkXVBhy/Tdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944363;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=F5/GwKCx0hYTua3UXHpfLwAGmyrSurgEENoU+H/3OCc=;
+	b=LZcpnDId0B9Qf3jM+KTLbgg36Kwoa98TI81F/F2CA1bCU1GbxcPjmAdhhkrgpDpLEmDu
+	 GnCD/HafaRkVWazK4GbI5TSbRRrsUC+463IVtQoZja6d0ptgDnUT2rkv1c3RlGucrBSmL
+	 QsB2HDXGtX9hjGlErHtdo+z4r9HYA+r8cg/7WuW0XXGdLPLzJaDxEKHL2X2In519A18nz
+	 M9BLaW3VYvwuvsziN4thG6C0M7SfDnhU7uRofbtXlgnT1k1ikL3/cQARFQtgrq7nPi6Ms
+	 YEvXZoMqlaKrHaYsJDXxVYYTiESSygx/5sSx+aOWm4HX8WgxBRUT/stFu1Q0F+TrMDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeyyRRvr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BCB606A31A;
-	Tue, 22 Dec 2026 09:27:19 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=fXXCRYEJ;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D4493606A337;
+	Tue, 22 Dec 2026 12:59:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4493606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BeyyRRvr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949F21F000D9;
-	Tue, 22 Dec 2026 09:27:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797931639;
-	bh=1qkSm35JYjQ2qpGWbv8tICkT+I3CRZiKOmn05D0Pz74=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=BeyyRRvrdDR1dM7LYWKg3q6NnxU7WNIdCKB4nBNNVhABWllk6OWiTDim02a84VMWQ
-	 LZGAVH2tZS9SLJZc3Z6kGWPN+8VDxHVVP0f3REaP8HHeGUQTJdB9lyvqsFl2FmpbHQ
-	 twU6PDAlCUFoUuMzJjhrNj/bSjykAEUNTpKW7X5KXKmzc5mcx8FuPWqc7A/Kf5x8L7
-	 SyAosXkU4PO7mesGbFA4KinE04SOTGWBn4N/xNQjbWu6pUWJNzvmc9QLpWyjSzPkUi
-	 sTio2ModRxafLMB+VKeRbD4ATc8xKhEdI4SDABlEOaEHL+xoHD72oEc0PfguuhzpNB
-	 1Y7BwgCZb6jMA==
-Message-ID: <sashiko-outbox-284071@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after
- device reset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sahil Chandna" <sahilchandna@linux.microsoft.com>, linux-hyperv@vger.kernel.org, linux-rdma@vger.kernel.org
-In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=fXXCRYEJ
+Received: by linux.microsoft.com (Postfix, from userid 1173)
+	id 2B39520B7166; Tue, 22 Dec 2026 04:59:22 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 2B39520B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797944362;
+	bh=F5/GwKCx0hYTua3UXHpfLwAGmyrSurgEENoU+H/3OCc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=fXXCRYEJZN/bBsHzXryPuM5hhOexV3hnK79WHxCq6wgzobsNTlh7Q8W8NLc0Uq+uH
+	 qolpP0bkr0guR7dNJaaq+SxBWbNo9FzcmlK8oeP3cJlHrxVZZJKzaQs/zTDSibklGj
+	 7jQNhXQI1gNlcWLvTusGel151QqslPseGr1MZuc0=
+From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+To: linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	juvazq@linux.microsoft.com,
+	linmq006@gmail.com,
+	gregkh@linuxfoundation.org,
+	kys@microsoft.com,
+	stephen@networkplumber.org,
+	mikelley@microsoft.com,
+	shradhagupta@linux.microsoft.com,
+	parri.andrea@gmail.com
+Cc: julius@bairaktaris.de,
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Subject: [PATCH v2 0/9] Hyper-V: VMBus and netvsc hot-remove fixes
+Date: Tue, 22 Dec 2026 04:58:51 -0800
+Message-ID: <20261222125904.95118-1-ernis@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -59,105 +73,115 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 09:27:19 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: mana: mana_drain_tx_cqs() skips polling if timeout
-  expires before loop
-- [Medium] net: mana: MANA_TX_DRAIN_TIMEOUT is shorter than 15s
-  watchdog_timeo
---
+Hot-removing a Hyper-V virtual NIC during probe or subchannel setup can
+leave the guest waiting for a host response that will never arrive.
+Several waits hold RTNL, so the stalled operation also blocks device
+removal and other network configuration. Removal itself can also hang
+waiting for outstanding sends on a rescinded channel, preventing
+CHANNELMSG_RELID_RELEASED.
 
-commit 3299b5fbd9d2d492654034cb35fcef8b7dd7eb78
-Author: Sahil Chandna <sahilchandna@linux.microsoft.com>
+The overlap between setup and removal also exposes competing channel
+cleanup owners, a double reference release and subchannel close waits
+without a completion producer. Failed OPEN attempts expose NAPI lifecycle
+and fallback accounting problems.
 
-net: mana: Avoid waiting on dead HWC after device reset
+The patches are organized as follows:
 
-This commit replaces the sleep-based TX drain in mana_dealloc_queues()
-with synchronous TX CQ polling under a shared 5-second timeout, marks
-the HWC dead after a successful device reset, and fails fast on later
-HWC commands and teardown steps.
+Patch 1: Initialize channel kobjects at allocation, use default attribute
+groups on the channel kobject type, and keep primary-device registration
+failure single-owner so channels are freed once on setup errors.
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/=
-ethernet/microsoft/mana/mana_en.c
-> index 735c771a2fb15..9ab441b653089 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+Patch 2: Leave failed primary and sub-channels to a rescind handler that
+has already claimed them.
 
-[ ... ]
+Patch 3: Coordinate subchannel ownership between close and rescind,
+close late-opened subchannels, and balance suspend accounting for failed
+non-rescinded subchannels.
 
-> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
->  	return 0;
->  }
-> =20
-> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
-> +#define MANA_TX_DRAIN_POLL_MS	300U
+Patch 4: Allow concurrent rescind processing across devices while
+pinning primary channels across child lifetimes, serializing subchannel
+setup against device unregister, and dropping channel_mutex during GPADL
+teardown.
 
-[Severity: Medium]
-Is 5 seconds too short for MANA_TX_DRAIN_TIMEOUT compared to the 15 * HZ
-ndev->watchdog_timeo set in mana_probe_port() for hardware FPGA
-reconfiguration?
+Patch 5: Drain the subchannel creation callback before NAPI teardown and
+track NAPI enabled state to avoid duplicate disable calls.
 
-If a routine detach (such as mana_set_channels()) overlaps a 5-15 second
-FPGA re-config stall, mana_dealloc_queues() prematurely resets the
-device and sets hwc->hwc_dead, disrupting all vPorts and mana_ib users.
+Patch 6: Skip RSS programming when no requested subchannel opened, share
+primary-only NAPI fallback cleanup between asynchronous and synchronous
+setup, and publish one RX and one TX queue on synchronous fallback.
 
-On CDX, mana_cdx_bus_ops has no schedule_serv_work, so a premature reset
-leaves the device down until manually rebound.  Aligning
-MANA_TX_DRAIN_TIMEOUT with at least the 15 * HZ watchdog timeout would
-avoid this.
+Patch 7: Publish queue/NAPI links under RTNL after child OPEN completes,
+and clear the links before unregistering NAPI.
 
-> +
-> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
-> +			     struct hw_channel_context *hwc)
-> +{
-> +	unsigned long timeout =3D jiffies + MANA_TX_DRAIN_TIMEOUT;
-> +	unsigned int delay_ms =3D 1;
-> +	struct mana_cq *tx_cq;
-> +	struct mana_txq *txq;
-> +	int i, pending =3D 0;
-> +
-> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
-> +		if (pending) {
-> +			fsleep(delay_ms * USEC_PER_MSEC);
-> +			delay_ms =3D min(delay_ms * 2, MANA_TX_DRAIN_POLL_MS);
-> +		}
-> +
-> +		pending =3D 0;
-> +		for (i =3D 0; i < apc->num_queues; i++) {
-> +			txq =3D &apc->tx_qp[i]->txq;
-> +			tx_cq =3D &apc->tx_qp[i]->tx_cq;
-> +
-> +			if (txq->napi_disabled) {
-> +				do {
-> +					tx_cq->work_done =3D 0;
-> +					mana_poll_tx_cq(tx_cq);
-> +				} while (tx_cq->work_done);
-> +			}
-> +
-> +			pending +=3D atomic_read(&txq->pending_sends);
-> +		}
-> +
-> +		if (!pending)
-> +			break;
-> +	}
-> +
-> +	return pending;
-> +}
+Patch 8: Abort unanswered primary-channel NVSP waits on rescind without
+masking -ENODEV or racing on the shared NVSP packet, and stop primary
+NAPI before closing rings during initialization rollback.
 
-[Severity: Medium]
-Can mana_drain_tx_cqs() return 0 without polling or counting
-pending_sends if the deadline expires before the loop starts?
+Patch 9: Abort RNDIS, subchannel and drain waits on rescind, stop TX and
+multicast work before RNDIS teardown, unmap aborted RNDIS request DMA
+buffers on final release, and reclaim uncompleted TX SKBs after ring
+teardown.
+---
+This series is based on hyperv-next and proposed for pickup through the
+Hyper-V tree, with netdev review of the networking changes. The VMBus
+patches change channel ownership and rescind handling, and patch 8 both
+exports and uses a VMBus helper.
+---
+Changes in v2:
+- Link to v1: https://lore.kernel.org/all/20261207060510.511998-1-ernis@linux.microsoft.com/
+- Patches 1-2: Fold Julius Bairaktaris's channel setup error path fixes
+  and switch vmbus_chan_ktype to .default_groups.
+- Patch 3: Check rescind_ref under channel_mutex, use complete_all() on
+  rescind_event, close subchannels that finish opening before handoff,
+  and call check_ready_for_suspend_event() for non-rescinded failed
+  subchannels.
+- Patch 4: Pin the primary channel until children release; serialize
+  subchannel creation and callback updates with sc_lock; drop
+  channel_mutex around GPADL teardown using CHANNEL_CLOSING_STATE; add
+  Fixes tag.
+- Patch 5: Drain sc_creation_callback before fallback/remove NAPI
+  cleanup, use a plain bool for napi_enabled, and add Fixes tag.
+- Patch 6: Share primary-only subchannel NAPI cleanup with synchronous
+  netvsc_attach() fallback.
+- Patch 7: Rebase on the serialized NAPI state from patches 4-6.
+- Patch 8: Stop NVSP negotiation on -ENODEV instead of masking it as
+  -EPROTO, pass msg_type by value when logging aborted waits, and check
+  rescind before reusing channel_init_pkt.
+- Patch 9: Disable mcast_work before RNDIS teardown, unmap request DMA
+  buffers on final ref release, reclaim pending TX SKBs and batched
+  packets on removal, and fail synchronous attach when rescinded.
 
-If a VM pause or preemption delays the thread past timeout before the
-while check, the loop never runs and pending stays 0.  Then
-mana_dealloc_queues() skips mana_gd_dev_reset() and immediately unmaps
-and frees live txq->pending_skbs, risking DMA use-after-free.
+Erni Sri Satya Vennela (9):
+  Drivers: hv: vmbus: fix double kobject_put() on the channel setup
+    error path
+  Drivers: hv: vmbus: don't free a channel that the rescind handler owns
+  Drivers: hv: vmbus: fix the rescind ownership protocol for sub
+    channels
+  Drivers: hv: vmbus: allow rescind messages to be handled concurrently
+  net: hv_netvsc: disable a sub channel NAPI exactly once
+  net: hv_netvsc: give up sub channel setup when no sub channel opened
+  net: hv_netvsc: do not touch queue/NAPI association outside sub
+    channel setup
+  net: hv_netvsc: abort primary channel NVSP waits on rescind
+  net: hv_netvsc: do not wait forever for the host on a rescinded
+    channel
 
-Checking hwc_dead upfront and using a do-while loop guarantees at least
-one CQ poll and pending_sends check.
+ drivers/hv/channel.c              |  85 ++++++++++++--
+ drivers/hv/channel_mgmt.c         | 131 ++++++++++++++++------
+ drivers/hv/connection.c           |   7 +-
+ drivers/hv/hyperv_vmbus.h         |   3 +-
+ drivers/hv/vmbus_drv.c            |  75 +++++++------
+ drivers/net/hyperv/hyperv_net.h   |  18 +++
+ drivers/net/hyperv/netvsc.c       | 175 +++++++++++++++++++++++------
+ drivers/net/hyperv/netvsc_drv.c   |  21 +++-
+ drivers/net/hyperv/rndis_filter.c | 177 +++++++++++++++++++++++++-----
+ include/linux/hyperv.h            |  13 +++
+ 10 files changed, 561 insertions(+), 144 deletions(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221092651.1743=
-799-1-sahilchandna@linux.microsoft.com?part=3D1
+
+base-commit: eab80895d447ec164a1d91a1ab377bd3a9dc9044
+-- 
+2.34.1
+
