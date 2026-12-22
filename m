@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797944366;
-	b=FcrK6LcPjVNVJQWyMi/pAL0JB30j4H2FN96LbD7qmuBQc675UM7imlcaUMg9QpnCkEQ+
-	 LtidNvevFTUFR6emXfDXHBNyn146Mz2ddoEXDc2jmMIdtgPA44AML7CIIoHIIOk3ouxmD
-	 noMiAz0h+HQzV5NpTGUXgATyo69xtszPpBPPk5TtWJWioggmOgwWkabW1ytqpFDk/bA8d
-	 SRo9tuvj5AMrYDKkmShPQ93EatEJtcgrTrBfLXd9gNzc80Ou3ivQIhGu7bpqITI2M6XY1
-	 C5bXjSCeJ9equw0a2ZS3MPomHpUqkvRztBkGvt8Z3WIsC3rhdCeVkQE7zW2O/SBS/5g==
+	t=1797944367;
+	b=wighCYS1UwoKSpkbisi0vixNNYMWjqFH9UJMyVJ8OTd/pqWSZGC1WAPuMRKRc05v0fUf
+	 mm/2WlLWiAtkvSQdQkF1Dz4AiMHCe+hiwXXnKebJ7g5B1nFepC85qT3SkVh/U8uYgRLVW
+	 ZeFwwFsXRLrJZydB19aRJu2SgO/45hSom6D9SflWAcXdm8QJSbeT4BP6/9zs+UvGhx5L+
+	 jGcQnhGPMOpZrRnCR00GAmvhKbLdgyIcTo9a5evGsFOphl7fqC13uVGiDmfiMYfi0ylDV
+	 R5qHdFiCPPIxeSXOi3yBXKTRvN9B0RyAfmW7Nk7dPPMuUP5ta/tAZp784A2F1XLoszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797944366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944367;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gXzPhko1Ck3Mfx9keW5rT0fsrRgikmrWoTQRxp4yEtA=;
-	b=n4hs2ynzACNpqTfaJSFzcrgzjcFmpFiKFjq1spb8JF942OxtWdBDEE1QtnclgjxQxivD
-	 CBMCFyXhTyGDkKYrBjo360Pd58H6ZE0KcXL98ZlH5JT8x24QLCXn5FjefpJJ0vPkexQUr
-	 nSvmiuVuEal2k0SLXiVaLLVsTX+LbXr89SHZs4oZra2COWORDg78ARSEBZedb14IR8zTF
-	 LTqCVDaJG2L9TY1AyOkZfaDc1reMMqbv6zHtFCV1cQ6jt1wOVImygU3hw3iRcdl0M0ph5
-	 /WO6OERmFR3b+a9ahBuqi48r6I1kznDvN7hC7BHI+ShgiXj3SnoQQ2cAxSFPTmikP3Q==
+	bh=4FCi/Zmcb4RtEiLObacYPiW2zEvWno3PtKn+r/zYwqc=;
+	b=zqnihnJjBB/BxDEy+3yXDUT84mhEKDx5yDU9mbTD5K83RW/Fh0PYV01O4a5okWaQwlGf
+	 +hNPxWH5PLRsmwirOsLU+Rkq/QmfT1DT4Tt1yLinnj1l/ZaGVlUfxlbXSx9aTLVgoHzz2
+	 7JzlTmSBRDwpmjT6xrfENm9xlJwaiBWynjWpbUjo/64f0FyrwgR3B90Y58YJ3ObPemoOR
+	 hZ/xoGeAV4ufaQGScnF4Pz0V7ACudva5zyYevjuYqZ2r8UGyF2aG1cX+Tpel3k/v6GwWq
+	 Tkjkez5+N5NnE3ZXkLThWjL9BbEQHCvFxJj+O2wPu8kcCA/7zC4UUbls8GKvlnAfnpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.microsoft.com;
 	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mxD2j3Ww;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="CylLp/fj";
 	arc=none smtp.remote-ip=13.77.154.182
 Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 55026606A681;
-	Tue, 22 Dec 2026 12:59:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55026606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F5E9606A6A6;
+	Tue, 22 Dec 2026 12:59:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5E9606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mxD2j3Ww
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=CylLp/fj
 Received: by linux.microsoft.com (Postfix, from userid 1173)
-	id EA26D20B716B; Tue, 22 Dec 2026 04:59:25 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com EA26D20B716B
+	id 133FE20B7185; Tue, 22 Dec 2026 04:59:26 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 133FE20B7185
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797944365;
-	bh=gXzPhko1Ck3Mfx9keW5rT0fsrRgikmrWoTQRxp4yEtA=;
+	s=default; t=1797944367;
+	bh=4FCi/Zmcb4RtEiLObacYPiW2zEvWno3PtKn+r/zYwqc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=mxD2j3WwgewDENrkPXWSSqfPfQQJR8ja9tDiVwpTHGDi2jbsjUVZyhO+/iBZiSfqU
-	 fSUjc6HADk++1cPdarOot86uHU2kTzZFD6FZvlrpLxiFzW8zRns1QLNv0qqXIbjBd6
-	 nawTMyx6YvT8NV0tSD4D90KkB74bUXTD/sgxGuDE=
+	b=CylLp/fjWGnL/7dgH7MFll5PH/4A882LsKx6TE/cWeqK6cGnKZ3fy2JUqyZiV14j8
+	 klQ8WdL7BB9eTP9KZShyX4o9PzMfHGuC3qP2pgG2WLqxRYNEz1KFKFHa3NnHLQ7hi9
+	 qrxLTTkxD7YG/SqNaoiDyconRluWAGlxRLSo0UFQ=
 From: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 To: linux-hyperv@vger.kernel.org,
 	netdev@vger.kernel.org,
@@ -61,9 +61,9 @@ To: linux-hyperv@vger.kernel.org,
 	parri.andrea@gmail.com
 Cc: julius@bairaktaris.de,
 	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH v2 5/9] net: hv_netvsc: disable a sub channel NAPI exactly once
-Date: Tue, 22 Dec 2026 04:58:56 -0800
-Message-ID: <20261222125904.95118-6-ernis@linux.microsoft.com>
+Subject: [PATCH v2 6/9] net: hv_netvsc: give up sub channel setup when no sub channel opened
+Date: Tue, 22 Dec 2026 04:58:57 -0800
+Message-ID: <20261222125904.95118-7-ernis@linux.microsoft.com>
 X-Mailer: git-send-email 2.43.7
 In-Reply-To: <20261222125904.95118-1-ernis@linux.microsoft.com>
 References: <20261222125904.95118-1-ernis@linux.microsoft.com>
@@ -78,160 +78,219 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A failed subchannel OPEN disables NAPI. If device removal disables it
-again, napi_disable() can hang. Primary-only fallback has the opposite
-problem: it can delete a child NAPI that is still enabled.
+Failed OPEN attempts count toward subchannel setup completion. If all
+OPENs fail, setup can still try to program RSS and wait for a host
+response while holding RTNL.
 
-Clear and drain the subchannel creation callback before fallback or
-removal tears down NAPI. Track whether each NAPI is enabled so teardown
-disables it once before deleting it.
+Count successful OPENs separately and return -ENODEV before programming
+RSS if the host granted subchannels but none opened.
 
-Fixes: ac5047671758 ("hv_netvsc: Disable NAPI before closing the VMBus channel")
+Share primary-only cleanup between the setup worker and synchronous
+attach. Drain the creation callback and clean up all registered child
+NAPIs, including those for channels the host did not grant. On
+synchronous fallback, publish one RX and one TX queue.
+
 Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 ---
 Changes in v2:
-- Clear and drain the subchannel creation callback before fallback or
-  device removal tears down NAPI.
-- Use a bool for napi_enabled now that the callback is drained.
-- Add a Fixes tag.
+- Share primary-only cleanup between the subchannel worker and
+  synchronous attach, and use num_napi to clean up every child NAPI.
+- Use an acquire read of open_chn before checking the OPEN results.
 ---
- drivers/net/hyperv/hyperv_net.h   | 14 ++++++++++++++
- drivers/net/hyperv/netvsc.c       | 24 +++++++++++++++++-------
- drivers/net/hyperv/netvsc_drv.c   |  1 +
- drivers/net/hyperv/rndis_filter.c |  3 ++-
- 4 files changed, 34 insertions(+), 8 deletions(-)
+ drivers/net/hyperv/hyperv_net.h   |  4 +++
+ drivers/net/hyperv/netvsc.c       | 46 ++++++++++++++++++-------------
+ drivers/net/hyperv/netvsc_drv.c   | 10 +++++--
+ drivers/net/hyperv/rndis_filter.c | 13 +++++++--
+ 4 files changed, 49 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
-index 4841367fd..c5528f71b 100644
+index c5528f71b..65baac451 100644
 --- a/drivers/net/hyperv/hyperv_net.h
 +++ b/drivers/net/hyperv/hyperv_net.h
-@@ -1136,6 +1136,7 @@ struct netvsc_channel {
- 	void *recv_buf; /* buffer to copy packets out from the receive buffer */
- 	const struct vmpacket_descriptor *desc;
- 	struct napi_struct napi;
-+	bool napi_enabled;
- 	struct multi_send_data msd;
- 	struct multi_recv_comp mrc;
- 	atomic_t queue_sends;
-@@ -1149,6 +1150,19 @@ struct netvsc_channel {
- 	struct netvsc_stats_rx rx_stats;
- };
+@@ -226,6 +226,8 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+ 					const struct netvsc_device_info *info);
+ int netvsc_alloc_recv_comp_ring(struct netvsc_device *net_device, u32 q_idx);
+ void netvsc_device_remove(struct hv_device *device);
++void netvsc_subchannel_fallback(struct net_device *ndev,
++				struct netvsc_device *nvdev);
+ int netvsc_send(struct net_device *net,
+ 		struct hv_netvsc_packet *packet,
+ 		struct rndis_message *rndis_msg,
+@@ -1199,10 +1201,12 @@ struct netvsc_device {
  
-+/*
-+ * Disable a channel NAPI once.  Callers either run inside netvsc_sc_open() or
-+ * after vmbus_set_sc_create_callback(..., NULL) has drained it.
-+ */
-+static inline void netvsc_napi_disable(struct netvsc_channel *nvchan)
-+{
-+	if (!nvchan->napi_enabled)
-+		return;
-+
-+	nvchan->napi_enabled = false;
-+	napi_disable(&nvchan->napi);
-+}
-+
- /* Per netvsc device */
- struct netvsc_device {
- 	u32 nvsp_version;
+ 	u32 max_chn;
+ 	u32 num_chn;
++	u32 num_napi;	/* Registered NAPI entries, including the primary. */
+ 
+ 	u32 netvsc_gso_max_size;
+ 
+ 	atomic_t open_chn;
++	atomic_t open_chn_ok;
+ 	struct work_struct subchan_work;
+ 	wait_queue_head_t subchan_open;
+ 
 diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
-index fc6548b16..8d49930e9 100644
+index 8d49930e9..624a73e01 100644
 --- a/drivers/net/hyperv/netvsc.c
 +++ b/drivers/net/hyperv/netvsc.c
-@@ -117,8 +117,15 @@ static void netvsc_subchan_work(struct work_struct *w)
- 			netif_device_attach(rdev->ndev);
- 		} else {
- 			/* fallback to only primary channel */
--			for (i = 1; i < nvdev->num_chn; i++)
--				netif_napi_del(&nvdev->chan_table[i].napi);
-+			vmbus_set_sc_create_callback(nvdev->chan_table[0].channel,
-+						     NULL);
-+			for (i = 1; i < nvdev->num_chn; i++) {
-+				struct netvsc_channel *nvchan =
-+					&nvdev->chan_table[i];
+@@ -93,6 +93,26 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+ 	return 0;
+ }
+ 
++void netvsc_subchannel_fallback(struct net_device *ndev,
++				struct netvsc_device *nvdev)
++{
++	int i;
 +
-+				netvsc_napi_disable(nvchan);
-+				netif_napi_del(&nvchan->napi);
-+			}
++	vmbus_set_sc_create_callback(nvdev->chan_table[0].channel, NULL);
++	for (i = 1; i < nvdev->num_napi; i++) {
++		struct netvsc_channel *nvchan = &nvdev->chan_table[i];
++
++		netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_TX, NULL);
++		netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_RX, NULL);
++		netvsc_napi_disable(nvchan);
++		netif_napi_del(&nvchan->napi);
++	}
++
++	nvdev->num_napi = 1;
++	nvdev->max_chn = 1;
++	nvdev->num_chn = 1;
++}
++
+ /* Worker to setup sub channels on initial setup
+  * Initial hotplug event occurs in softirq context
+  * and can't wait for channels.
+@@ -102,7 +122,7 @@ static void netvsc_subchan_work(struct work_struct *w)
+ 	struct netvsc_device *nvdev =
+ 		container_of(w, struct netvsc_device, subchan_work);
+ 	struct rndis_device *rdev;
+-	int i, ret;
++	int ret;
  
- 			nvdev->max_chn = 1;
- 			nvdev->num_chn = 1;
-@@ -729,20 +736,22 @@ void netvsc_device_remove(struct hv_device *device)
- 	netvsc_revoke_send_buf(device, net_device, ndev);
+ 	/* Avoid deadlock with device removal already under RTNL */
+ 	if (!rtnl_trylock()) {
+@@ -113,23 +133,10 @@ static void netvsc_subchan_work(struct work_struct *w)
+ 	rdev = nvdev->extension;
+ 	if (rdev) {
+ 		ret = rndis_set_subchannel(rdev->ndev, nvdev, NULL);
+-		if (ret == 0) {
++		if (!ret)
+ 			netif_device_attach(rdev->ndev);
+-		} else {
+-			/* fallback to only primary channel */
+-			vmbus_set_sc_create_callback(nvdev->chan_table[0].channel,
+-						     NULL);
+-			for (i = 1; i < nvdev->num_chn; i++) {
+-				struct netvsc_channel *nvchan =
+-					&nvdev->chan_table[i];
+-
+-				netvsc_napi_disable(nvchan);
+-				netif_napi_del(&nvchan->napi);
+-			}
+-
+-			nvdev->max_chn = 1;
+-			nvdev->num_chn = 1;
+-		}
++		else
++			netvsc_subchannel_fallback(rdev->ndev, nvdev);
+ 	}
  
- 	RCU_INIT_POINTER(net_device_ctx->nvdev, NULL);
-+	vmbus_set_sc_create_callback(device->channel, NULL);
+ 	rtnl_unlock();
+@@ -739,7 +746,7 @@ void netvsc_device_remove(struct hv_device *device)
+ 	vmbus_set_sc_create_callback(device->channel, NULL);
  
  	/* Disable NAPI and disassociate its context from the device. */
- 	for (i = 0; i < net_device->num_chn; i++) {
-+		struct netvsc_channel *nvchan = &net_device->chan_table[i];
-+
+-	for (i = 0; i < net_device->num_chn; i++) {
++	for (i = 0; i < net_device->num_napi; i++) {
+ 		struct netvsc_channel *nvchan = &net_device->chan_table[i];
+ 
  		/* See also vmbus_reset_channel_cb(). */
--		/* only disable enabled NAPI channel */
--		if (i < ndev->real_num_rx_queues) {
-+		if (i < ndev->real_num_rx_queues && nvchan->napi_enabled) {
- 			netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_TX,
+@@ -748,9 +755,9 @@ void netvsc_device_remove(struct hv_device *device)
  					     NULL);
  			netif_queue_set_napi(ndev, i, NETDEV_QUEUE_TYPE_RX,
  					     NULL);
--			napi_disable(&net_device->chan_table[i].napi);
-+			netvsc_napi_disable(nvchan);
+-			netvsc_napi_disable(nvchan);
  		}
  
--		netif_napi_del(&net_device->chan_table[i].napi);
-+		netif_napi_del(&nvchan->napi);
++		netvsc_napi_disable(nvchan);
+ 		netif_napi_del(&nvchan->napi);
  	}
  
- 	/*
-@@ -1836,6 +1845,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+@@ -1844,6 +1851,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+ 
  	/* Enable NAPI handler before init callbacks */
  	netif_napi_add(ndev, &net_device->chan_table[0].napi, netvsc_poll);
++	net_device->num_napi = 1;
  	napi_enable(&net_device->chan_table[0].napi);
-+	net_device->chan_table[0].napi_enabled = true;
+ 	net_device->chan_table[0].napi_enabled = true;
  	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_RX,
- 			     &net_device->chan_table[0].napi);
- 	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_TX,
-@@ -1883,7 +1893,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
- cleanup:
- 	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
- 	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
--	napi_disable(&net_device->chan_table[0].napi);
-+	netvsc_napi_disable(&net_device->chan_table[0]);
- 	netif_napi_del(&net_device->chan_table[0].napi);
- 
- cleanup2:
 diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_drv.c
-index 1d43c73fd..b6a099ee7 100644
+index b6a099ee7..229ad7cb4 100644
 --- a/drivers/net/hyperv/netvsc_drv.c
 +++ b/drivers/net/hyperv/netvsc_drv.c
-@@ -1034,6 +1034,7 @@ static int netvsc_attach(struct net_device *ndev,
+@@ -1034,9 +1034,13 @@ static int netvsc_attach(struct net_device *ndev,
  
  		/* if unavailable, just proceed with one queue */
  		if (ret) {
-+			vmbus_set_sc_create_callback(hdev->channel, NULL);
- 			nvdev->max_chn = 1;
- 			nvdev->num_chn = 1;
+-			vmbus_set_sc_create_callback(hdev->channel, NULL);
+-			nvdev->max_chn = 1;
+-			nvdev->num_chn = 1;
++			netvsc_subchannel_fallback(ndev, nvdev);
++			ret = netif_set_real_num_queues(ndev, 1, 1);
++			if (ret) {
++				netdev_err(ndev, "failed to set fallback queue counts: %d\n",
++					   ret);
++				goto err1;
++			}
  		}
+ 	}
+ 
 diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index 9b6c44979..2bafd9b31 100644
+index 2bafd9b31..09e4a0284 100644
 --- a/drivers/net/hyperv/rndis_filter.c
 +++ b/drivers/net/hyperv/rndis_filter.c
-@@ -1257,6 +1257,7 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
- 	 * out if napi was not enabled.
- 	 */
- 	napi_enable(&nvchan->napi);
-+	nvchan->napi_enabled = true;
- 	netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
- 			     &nvchan->napi);
- 	netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_TX,
-@@ -1271,7 +1272,7 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
- 				     NULL);
+@@ -1273,6 +1273,8 @@ static void netvsc_sc_open(struct vmbus_channel *new_sc)
  		netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
  				     NULL);
--		napi_disable(&nvchan->napi);
-+		netvsc_napi_disable(nvchan);
+ 		netvsc_napi_disable(nvchan);
++	} else {
++		atomic_inc(&nvscdev->open_chn_ok);
  	}
  
  	if (atomic_inc_return(&nvscdev->open_chn) == nvscdev->num_chn)
+@@ -1326,9 +1328,14 @@ int rndis_set_subchannel(struct net_device *ndev,
+ 	nvdev->num_chn = 1 +
+ 		init_packet->msg.v5_msg.subchn_comp.num_subchannels;
+ 
+-	/* wait for all sub channels to open */
++	/* Read OPEN results after observing all completion updates. */
+ 	wait_event(nvdev->subchan_open,
+-		   atomic_read(&nvdev->open_chn) == nvdev->num_chn);
++		   atomic_read_acquire(&nvdev->open_chn) == nvdev->num_chn);
++
++	if (nvdev->num_chn > 1 && !atomic_read(&nvdev->open_chn_ok)) {
++		netdev_err(ndev, "no sub channel could be opened\n");
++		return -ENODEV;
++	}
+ 
+ 	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
+ 		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
+@@ -1578,6 +1585,7 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
+ 	}
+ 
+ 	atomic_set(&net_device->open_chn, 1);
++	atomic_set(&net_device->open_chn_ok, 0);
+ 	vmbus_set_sc_create_callback(dev->channel, netvsc_sc_open);
+ 
+ 	for (i = 1; i < net_device->num_chn; i++) {
+@@ -1592,6 +1600,7 @@ struct netvsc_device *rndis_filter_device_add(struct hv_device *dev,
+ 	for (i = 1; i < net_device->num_chn; i++)
+ 		netif_napi_add(net, &net_device->chan_table[i].napi,
+ 			       netvsc_poll);
++	net_device->num_napi = net_device->num_chn;
+ 
+ 	return net_device;
+ 
 -- 
 2.34.1
 
