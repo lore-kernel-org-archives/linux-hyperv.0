@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797906001;
-	b=YkzYxMurETUOSJiWF1IjmnDFmNUTER5T31S9vItR1EjfaAx7CTLSatMPsF+RJhyv/ccU
-	 EfM4AGqnmVezUzAgCVo8hbuReJraII9uGua5HQPMc6kqCjjFZiCqd0iMNbD01pOiW02X4
-	 JiswFYwxZ+NcdLLsiRwcqJLzWgRQjbtaDNCrQB+y/Y6mZZpqsnp1jOc+ctqw7K02GoUO6
-	 BUaQTDX8HtvbNVooKvtk5Wi0wrnIw6VL5smgwASLrpvXX5xAuTP4rIuqFNNAtvsrfeYC6
-	 Lp3SCwDU/XJ1R7/ZOTkGsuXnnhWUfXsOc2G6XyKkKDXeG28PZHcj63K7zPuDswIFakA==
+	t=1797906837;
+	b=yLsVvjj3RYUrsboKgNrLR++RJ8V68vUs+TO53SUDdUjq7XXH7ZJ4Eg72r/5gMxRUwSuO
+	 Cgk5FijNOVzTc2j++ElLeFZM7pI/4yZVEaBvSI0oki/H/Eb7LD7f6U/2jxLvrQkUyrosk
+	 c9M+e1jerxWFfZyT3ZXcq5NT3bAUE+qgQeoSMrBHC8ZoGcsPnTl8urqrcFCcmf44tocHY
+	 kl0dudGCK6kPpJHowGPL448QJMANLvvaQ5w0Czl2m9DK48PrE3G/6osiSPhEWXCWfCY9h
+	 OxmZJoQ2I6mZ+0JjbOC80zhRPP/Br55dxeZL9zI3kG/ko5SmAzG0b2zAfgljembZo9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797906001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aXC4omqZALV+A+PbKzb9HzPzTN+fYgYf7maqDTnbkT8=;
-	b=rjBPyJC2voVtoy9cILwsvtk96ZgVq8J+zp3S7RM3CQF7tcJw2g10u2QdKrQ04lFEX7VD
-	 Aw4dC0UONsztdqDh55xRyT+ZGUaQKQZnTRtXnp3n5hzmB1X+OjDGnbEPOkaGkCOdwPfat
-	 hAESvl0t9sDhrE0pZnPRMJftUFMyH/MQsQgVxhbC9kgRN+NTQZ+/2crfXDg8RBzJvAfI8
-	 3w/rx77u9QhiMrBZyJ0zfQFDdvSrE1/bEvYRBzjBZ5kYF3B5abvXXMO8G9Vl7Ksu5HDwL
-	 1sp61imQ8jZeP0bGHxcX0MaL1AHSOQ4Dav1wqzFh1pX9Fe4aBnBHK1pel33ZjcOD7cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906837;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=BVJtsPMhL+RxZpi5S8qIWejDIPpBx4KSa9wiS9oepyQ=;
+	b=Xq66EK/h9GQRcRsnNsM78HheptmYXz0kQvZwYJma06uJDFVy/VTovKtR9XVsGGsrH+hT
+	 2rXkfqHsL5ldsrxkMn7Z2PjpHQkwWqdj0I8oDVf8JngJuOiHczt/8uPdcJuljgBI7QKE0
+	 lVe/nrj3Tr3X2/0WMobyVR3YoPvzj9mNpcrftBg42EukrCWwee+8VK0RYNahJw4SkJgha
+	 lgC7ore3ExdG55etdhcOcMCXl5WAEVU3aVrpeFaq3360HiChLTajbYX/Vxkd4ollunEfd
+	 Yx+NKgzs/jCiBVUoVK/zmD1k1sV2bL8x8vHhRk2HQQiRTQdxYL8SE4zT1Mov36Y/Qpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfkRMM0k;
-	arc=none smtp.remote-ip=209.85.160.46
-Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hwaKmo/V";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB009606A333
-	for <linux-hyperv@vger.kernel.org>; Tue, 22 Dec 2026 02:20:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB009606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF6B606A31A
+	for <linux-hyperv@vger.kernel.org>; Tue, 22 Dec 2026 02:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfkRMM0k
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-46556b9e02cso249664fac.1
-        for <linux-hyperv@vger.kernel.org>; Mon, 21 Dec 2026 18:20:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797905999; x=1798510799; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aXC4omqZALV+A+PbKzb9HzPzTN+fYgYf7maqDTnbkT8=;
-        b=rfkRMM0kwz9O9a4I5odLp1E9OMWZkn4JnAI49hEfKUIbF32Sc641B3wSN3aXoRVSn2
-         dsNTgFfu/WYEAD41ymJGESWz1RndNTe+Ntgkqw+x/VK+4tuHJIrzHy/XzxKjd+kU4EjS
-         wOeGIJ1oY12i4membiYzVbXP1khSD6hvEUrocjpPWCnJHuvNKCun0fSCj//s+1HF32Ig
-         HwXCACBowM3EreXcUuI5wvoOMo48JgTyey/Zcm0/WasU+IG4nkkbzQgd97Msv3oPZhHS
-         o0dpEjOWq3LM8833csh0eUjK43gcJVGN7cjHsv/KFOWqxE7kvkNoIv5c3KYeBIv6LOdD
-         eNJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797905999; x=1798510799;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aXC4omqZALV+A+PbKzb9HzPzTN+fYgYf7maqDTnbkT8=;
-        b=ShcIRGmfoNOjXdFbwWT9eRDlrLysT5sKTDB+enx/+K2xPvgwo2fSfnE4DF0g3sLO8H
-         +6mJ2D/TFM47XniWtrzpXDPNrNgEdfuUk2cY5B75TtZnCD1R7PHDyAF6i2BtDJyo4Q9d
-         8D2h3njnUzIK+yS48JWZhtI/+O/inHPvCbqFju5PMzJJ9Z8HxIxbKvySxfu4DKM7EFTF
-         1Z6TljCTYN8UU2cWBAjEzA7v+ds8cyeMMmUgyr5by/GcrQGEQ9trJICjF9YYa19VemgA
-         iyklDVRWZ9dc69X7YLXwpLqEIqJk7hm+5AFvTUMOSMLZkoXVI706GmKZx+3z5hQgLzFY
-         N0xg==
-X-Forwarded-Encrypted: i=1; AL+hErHEqn3eiw69h04ueWP40bJttpFHowweFMlxZ9vLnD6LdSkNEtHkxrebuclH5bgliAvCUk54nFhXnSQotP4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEleR+2XdG9worEquGG//MY+yqDZgQSPrK3SbRTPZ1i9gaeysdf
-	lMXZBeAhCUOnnw2mjB5lAWRvAQzFTlCalAgNvJ3JaaevIYKGfSBazBUp
-X-Gm-Gg: AZFdTZf95oyopShHdfXqJ2FiiNfChCAtx5xZaiY0kOKTHFjV/WDIS5AhmAKbdq8nN7Q
-	KmqG75zidyd1OFsBs/XV27Z2hjWvUNFFFOyZENu8plYr9+muqMiealszF//2bfz7ZyXCk+r0tbI
-	0gmX5r/W4M1nFfg8inkirLQl2O5T9ZD4SntOh/YZOkwmUDN8zdxCKT7Hmq50n+jaM++eSXXkaA9
-	w4Kfl1qgTa0/3gN1B/IZBWU7m/wNirlnv+A3Lz+RdTFyTK6gu0Yl17VwNjti34SYP6v4JKLWCne
-	yXlBo0FO8M9YDEzwJaUhorl+DePMA5YE5C7jT2n86SrW8ZBErWSryJwhL0+6s56irTDs+4q4U3e
-	G3AGhGEdLPpbUy3xqwNHdlaCEHJhHXD2PMg3a1jQ3w/G/M8Qp3GhpJ67yP/J0LB2pCs9Zx3PXiC
-	fIeUwD+00vz9BE9PPN2MzEnvM/e906BelXyDe4Pk8l7cCJUbSKpg3IYbVe2b6Qj+WPf2wWD8h4o
-	CJITh5hZlauLcCODhkZV2peXg+b+VGVyPzzpwp0rIp0v10/+lLsKBfhPivx7f7r1ZCA8uEQ3P3G
-	i85MEOG4wl74QLfCklPkImpzHX5L8RLIXz1CBSYJxp+E8BQ/CedOPJESRBd0Z55nu4fBR8wXDEI
-	ovV9qqd9ZHBno65KcdJoJpZ+tIs5NjV/zaV5GoIWLiC5t/fiqPtZBtvpc6IUVuSE1/JU/NIjXrf
-	QPfCtYHDnyqNEK
-X-Received: by 2002:a05:6870:e126:b0:50d:1b3f:daf0 with SMTP id 586e51a60fabf-51a76d41363mr446343fac.15.1797905999650;
-        Mon, 21 Dec 2026 18:19:59 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512097ae65asm8448602fac.6.2026.12.21.18.19.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:19:58 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>
-Cc: Michael Kelley <mhklinux@outlook.com>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] hv_balloon: Disable the channel callback while removing the device
-Date: Tue, 22 Dec 2026 02:15:04 +0000
-Message-ID: <20261222021952.1156521-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hwaKmo/V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6712D1F000D9;
+	Tue, 22 Dec 2026 02:33:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797906837;
+	bh=BVJtsPMhL+RxZpi5S8qIWejDIPpBx4KSa9wiS9oepyQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hwaKmo/Vcf2Av2RzKLx+K7Mprz76q/hbD8M9N/jN1rz6/6U8e1ySatupgBpUMY31N
+	 0fUHoScmyw/bJFK931N6aitBktLn3p6cGZQZ8ZU3fTtfl2IEK+e5R4BpY0m/6cDNsY
+	 h3u9i+er/YKSsbWh+RTsqGq4ha/KNqel2uc/HDM5cMZcznsutEQhOeQ5ENdpFx4jVr
+	 pKvDvgtKgjHrTKdzljF/qev/N0fcwpZPwDVEIIfTrvXRg/SHKl2+oPhcjahuK4jm/q
+	 oJ6r134tbZAlGvlfhWOMvuD+m0WachX2MWXodZn7rWUrraJEN5aoDEz+Wx+u/Rmgt5
+	 vZMrSj86CZzTA==
+Message-ID: <sashiko-outbox-283630@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] hv_balloon: Disable the channel callback while removing
+ the device
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuho Choi" <oss.patchbox@gmail.com>
+Cc: linux-hyperv@vger.kernel.org
+In-Reply-To: <20261222021952.1156521-2-oss.patchbox@gmail.com>
+References: <20261222021952.1156521-2-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -100,49 +60,61 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 02:33:56 +0000
 
-balloon_remove() cancels the balloon and hot-add work before it closes
-the channel, so a host message that arrives in between queues the work
-again. The work then runs while remove frees the hot-add regions, and
-it sends its reply on the closed channel.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] hv_balloon: tasklet_disable() across sleeps in
+  balloon_remove() causes spin
+--
 
-Disable the channel tasklet around the cancel and the close, as
-balloon_suspend() already does.
+commit cc8276a618ecf99e3a6795daf40b3815e76e22da
+Author: Yuho Choi <oss.patchbox@gmail.com>
 
-Fixes: c51af826cf06 ("Drivers: hv: balloon: Execute hot-add code in a separate context")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-Compile-tested only: make W=1 drivers/hv/hv_balloon.o on hyperv-fixes
-93204efc930b (x86_64), no new warnings.
+hv_balloon: Disable the channel callback while removing the device
 
- drivers/hv/hv_balloon.c | 4 ++++
- 1 file changed, 4 insertions(+)
+This commit disables and re-enables the VMBus channel callback tasklet
+in balloon_remove() around cancelling the balloon and hot-add work and
+closing the channel.
 
-diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
-index 39c1b793a893..1f4ba43767f9 100644
---- a/drivers/hv/hv_balloon.c
-+++ b/drivers/hv/hv_balloon.c
-@@ -2017,6 +2017,8 @@ static void balloon_remove(struct hv_device *dev)
- 
- 	hv_balloon_debugfs_exit(dm);
- 
-+	tasklet_disable(&dev->channel->callback_event);
-+
- 	cancel_work_sync(&dm->balloon_wrk.wrk);
- 	cancel_work_sync(&dm->ha_wrk.wrk);
- 
-@@ -2036,6 +2038,8 @@ static void balloon_remove(struct hv_device *dev)
- #endif
- 	}
- 
-+	tasklet_enable(&dev->channel->callback_event);
-+
- 	guard(spinlock_irqsave)(&dm_device.ha_lock);
- 	list_for_each_entry_safe(has, tmp, &dm->ha_region_list, list) {
- 		list_for_each_entry_safe(gap, tmp_gap, &has->gap_list, list) {
+> diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
+> index 39c1b793a8934..1f4ba43767f98 100644
+> --- a/drivers/hv/hv_balloon.c
+> +++ b/drivers/hv/hv_balloon.c
+> @@ -2017,6 +2017,8 @@ static void balloon_remove(struct hv_device *dev)
+> =20
+>  	hv_balloon_debugfs_exit(dm);
+> =20
+> +	tasklet_disable(&dev->channel->callback_event);
+> +
+>  	cancel_work_sync(&dm->balloon_wrk.wrk);
+>  	cancel_work_sync(&dm->ha_wrk.wrk);
+> =20
+> @@ -2036,6 +2038,8 @@ static void balloon_remove(struct hv_device *dev)
+>  #endif
+>  	}
+> =20
+> +	tasklet_enable(&dev->channel->callback_event);
 
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
--- 
-2.56.1
+[Severity: Medium]
+Can holding tasklet_disable(&dev->channel->callback_event) across
+sleeping teardown cause ksoftirqd to busy-spin at 100% CPU?
 
+Between tasklet_disable() and vmbus_close(), channel->onchannel_callback
+remains set while balloon_remove() blocks in multi-second sleeps such as
+cancel_work_sync(&dm->ha_wrk.wrk) waiting on hv_mem_hot_add() (up to 5s
+per memory chunk).
+
+If a host interrupt arrives on the balloon channel in that window,
+vmbus_chan_sched() schedules the disabled tasklet.  tasklet_action_common()
+then re-enqueues it and re-raises TASKLET_SOFTIRQ in a loop, pinning
+ksoftirqd at 100% CPU until tasklet_enable() runs after vmbus_close().
+
+Setting a stopping flag or clearing the callback (as
+vmbus_reset_channel_cb() does) under a brief non-sleeping
+tasklet_disable()/tasklet_enable() pair before cancel_work_sync() would
+avoid the spin while still preventing work from being requeued.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222021952.1156=
+521-2-oss.patchbox@gmail.com?part=3D1
