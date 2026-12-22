@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965729;
-	b=i+B8KTSkI+/eNISZ1EyCBZq/0XETOc3ZBKRmQStMtkJ4JHPkSCWmU0sDUpMcfouc2RaQ
-	 b7TGnG32t6tEn4VP3vOYdcBvfRgzyko6Gl9UPgbA7xhi53PpG7a83ihZwDdnqAPfR/dPI
-	 doJK/Mtc2s0FiQgJ0Lacr1HXTJpEC32malndmgrzdfvrrFxb23E268Kzmb+vrQjhX7ZbR
-	 gf68Kc7lYP6iIxzUe7dvq4idZQgvjPYSqC4jq7hhWc9B0xXTy0FFXWPCInKw5ZW9pSjmm
-	 rh75vrrS2Dxh4cwq8sReeKZ7y0jrLq82RyLXYYiidmDBraUquvG231x374flOJHHrQw==
+	t=1797965759;
+	b=gnoyxkeFaBYXeoFcZ2ThZI7sZ3EYZg8+vV4cwaXGIzCDqkuLmyfTV9CHog6f/NrG6TWi
+	 GHlMW3QeV34B8fRQzPfrubp+uK8ZkOmZxQMWynPiYiJpt5qfsXZQN/SdKtdJbTspozlBL
+	 G8vZ1Az82cpX4ZB2EV0NWJ3Lx6KrgXTr8DcjPVGKfk3ryvg1nFWp+jwP9NXX8OJYEoUDo
+	 jjDVqzBRS6my+3pReC0iVLIpqt7ES0f5+5gCB9A74Ghujd0gE0LvnHlSC3GLmt5Q0tJDD
+	 FO9E/Wkz6WKo5XzyBx9JvYCMISNTt8crUv2p1QUkLF8fN3k0AQxlAq3BkBoakSdVtkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965759;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RiavWvxX+LLqH2q2wEBDKuwk/Bb1240/IVm/FryVVPI=;
-	b=H4tMateEU6WYoGwWI79SB2nJK9xjvH1Q7DEMNrTfz0wUvkLkqoKu8BE5uASYfl6gjzEI
-	 Fcv5zFd4w1TwO1oTRQlHFfY3hXakS/n7t0U408T3qzqut2mW0oJPSPCBf0otnonXaL58V
-	 IZ1yEVpyqTjvl7/xiY+uhDpF1iVwQu619knND2ARbqJ6G8QaDDNJuoVIad6crhvUqgcsI
-	 vz5XrTX9+U4AP4L5y+BW7xQqnvL0/B65prsMpaCEyTk4qSEwfeKMQ3hlRqcV7AtROFsFK
-	 3PYxVTa/qTTM5uJI9Ex4w5/KBFWpYrLo2d7dCcQ4fk8nNadfyAx14wD6CIWgbHkoy5A==
+	bh=N5cKxu+1OWVVn2J8zL2dY96flCYk390SS0KdMGxfC/M=;
+	b=rxbrlI3LkY04NmNpO1fLdi7fB7Y19bd1g13qTmDDHbGEEPlfEdjRRV2OVaQRintb5RNy
+	 MyqEB88fJO0skIqQBXIRAyR6Hy9cKDE8f7tiB1Ir0+qYELJLKJFGkttz5yKZ+60SmsX5f
+	 dCUs7JNXfZcySmJhzQcOUsSaP+4xVAa/DXNDG3UhndXbpxzUXEEUzWrEBW7edukCITwnv
+	 frM/t3pT86KH51UgLMAhNIKGu/0qzSUcJWh2UtQBz6rV5WSA4V4nYAcPIU8eWnbGPIfNT
+	 nuUlc98RLRS+YE6i3sHK4Y6Gvrobba9SWxKrUntVGU4CqFIaCUggx5+fBxjP9LLbGCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRdcyFmh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmibFymq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149D8606A31A;
-	Tue, 22 Dec 2026 18:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D88A606A31A;
+	Tue, 22 Dec 2026 18:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRdcyFmh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADFDF1F000D9;
-	Tue, 22 Dec 2026 18:55:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmibFymq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6B011F000D9;
+	Tue, 22 Dec 2026 18:55:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965728;
-	bh=RiavWvxX+LLqH2q2wEBDKuwk/Bb1240/IVm/FryVVPI=;
+	s=k20260515; t=1797965759;
+	bh=N5cKxu+1OWVVn2J8zL2dY96flCYk390SS0KdMGxfC/M=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=RRdcyFmhD9p003HMScR8PXf5bTw/3MZXcVUMFaz+NkSU1Ou2o+IrfnvyxDaYzB2HC
-	 /mdTV4GmL8WBz3awUcTdPhTggNLSBPovdPCJic6rbKI6aA1dbbznW5fgU1wi/A5eLW
-	 0pRdA9hNEXU9nQpQi/s0BQMPTFLM75szfr2bNSuEPd1tLU2XeTRttUE/VfPRe9whN/
-	 YElG0pbln1QN4fLR2S8sFKtAh8gntM5qXnfMARmOiEcY3nj7yabmDs91/y5AaNL0UV
-	 2o/MDncgjMUrmlDCuWH3UOSElUYhGe9uvlhvF7WdQpA84v7rK0Quuk4WfMpKByRVHX
-	 qXERePoB3FgnA==
-Date: Tue, 22 Dec 2026 10:55:26 -0800
+	b=jmibFymqAufTTATnkMPil0XFcRcdyJy1gm0zS3yMkRX3lIK9dethgPIXHYW0IplZF
+	 vvk68xQYY42iyPQ+vo3ALDi9h38Mnn4m/jOh5RoKhQt+rNZRS/Mcn01pI/B0lz4gWo
+	 OrzwMnSOgfEZXXZIbyIEIza1QKN9xdOqYUE6XsDQyUW3D7u5INh8z6m0FQoxyuNyYS
+	 bEKSwkgGSvH03bExoRlryWflGaKbKBs8NPjLXpldNLG/xJPmV5Yf4QLx7d9+UnWVyK
+	 0b5TQ6bHARS6e97XFhXiLzmZNuFixWw4cvU3vKDTPSPKVqHQqw8p6PFlcoxlZb07a+
+	 RkXGcoHH0RNhA==
+Date: Tue, 22 Dec 2026 10:55:58 -0800
 From: Jakub Kicinski <kuba@kernel.org>
 To: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 Cc: linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
@@ -50,12 +50,12 @@ Cc: linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
  gregkh@linuxfoundation.org, kys@microsoft.com, stephen@networkplumber.org,
  mikelley@microsoft.com, shradhagupta@linux.microsoft.com,
  parri.andrea@gmail.com, julius@bairaktaris.de
-Subject: Re: [PATCH v2 6/9] net: hv_netvsc: give up sub channel setup when
- no sub channel opened
-Message-ID: <20261222105526.0c47e6d4@kernel.org>
-In-Reply-To: <20261222125904.95118-7-ernis@linux.microsoft.com>
+Subject: Re: [PATCH v2 7/9] net: hv_netvsc: do not touch queue/NAPI
+ association outside sub channel setup
+Message-ID: <20261222105558.4eefa7d6@kernel.org>
+In-Reply-To: <20261222125904.95118-8-ernis@linux.microsoft.com>
 References: <20261222125904.95118-1-ernis@linux.microsoft.com>
-	<20261222125904.95118-7-ernis@linux.microsoft.com>
+	<20261222125904.95118-8-ernis@linux.microsoft.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -68,17 +68,13 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 22 Dec 2026 04:58:57 -0800 Erni Sri Satya Vennela wrote:
-> Failed OPEN attempts count toward subchannel setup completion. If all
-> OPENs fail, setup can still try to program RSS and wait for a host
-> response while holding RTNL.
+On Tue, 22 Dec 2026 04:58:58 -0800 Erni Sri Satya Vennela wrote:
+> The subchannel OPEN callback sets queue-to-NAPI links outside RTNL and
+> before it knows whether the channel opened.
 > 
-> Count successful OPENs separately and return -ENODEV before programming
-> RSS if the host granted subchannels but none opened.
-> 
-> Share primary-only cleanup between the setup worker and synchronous
-> attach. Drain the creation callback and clean up all registered child
-> NAPIs, including those for channels the host did not grant. On
-> synchronous fallback, publish one RX and one TX queue.
+> Set the links under RTNL after the OPEN attempts, and only for channels
+> that opened. During removal, clear the links for all registered NAPIs
+> before deleting them.
+
 
 Acked-by: Jakub Kicinski <kuba@kernel.org>
