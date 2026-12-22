@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965789;
-	b=Cucg1wt22aCfa8b1fGsXlw7levMvIPVfLpGRBGWLqBlREkJuzHCbi5vGeH3pjhPff/ZH
-	 3O+a+xDZGzwc9cqIxw0b30LnyTwqsX3gCafyEDn1VKoxebIquLaJ4S+Oh9nR5FekfNstk
-	 kulnB9FcQ782Kqu8AN+dSkdrsPFrIRsYX+Kljq7Qm60aIbDTjLk+kY44i7snvgvC51aSV
-	 LWqPx0qquKJhgn5LG/KWRciVrPxYuaLkOIE6kSTdAaz0AJoD7x0NVEv0IyQ1VYxT0y7tM
-	 ItQLtapP7BVvNqoAwcHkTOyJK1DrKjjJODK2QalUGbHBG0IqFK9TDh5JoKD2qRHYHcw==
+	t=1797965825;
+	b=O00VUpNpMHxzrcv8JSivWL8T1EDHhY4Ob5M/1xBf3hzddOdveeyLELOb4YrvJCg23as/
+	 GeuAyHeB/AZ3CbUL2GLLCV6DvCRzDLMCxwCqCD9OBBf419pPItz90jq6vm11dNmSbCpml
+	 XaQiqs6MZ7mZcsRs1MWXPfF2xnxoVATKSnHCgKZ8aT6ptRT3ZjIFwaxIfXxXB0C8k2Dxm
+	 nsxMeOzwxRji6rVfpFzKK079A4/vp2vyAfsZAgKV3tDAXseJqYrf2BLp+2ELH2ymxHeaE
+	 rNudc8H3KfB7GlIsRlvZghuKq/Y9VwNRJaQFVN0Ydoqqa6MyNxcZmdvDX7W5estS4uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965825;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pe+Ie/Xi1NOnj2o2vacowv3tOYQ9Piaao245FlpL/WU=;
-	b=FesYnzx3dqrCdJFOhM3YRShkrgU6lKQZ4OqUq65ofmQhrc48W/v+nmzv1L0QDTCQIrzU
-	 vZpIxCv1MBaBKc/0WJcCrbA9Yq5Z5Euk5iarvUoqZzufMahzWsHBdkE+TQANL6hcDkNp8
-	 FhpKfRMgIOe6WP6APUAuc6Ngyq2vlQMhDJnliXaT6zI97WRAH2xlPCoa66x9AWwDP7Blx
-	 Z5nZwo1A4XXbXLl7G90Gnebfq257ZYe/3N9gpWIW5nr2vaewPGZEtgaCHg4oNpHFzyDbO
-	 oL8TWXo8kQaNs3XfEtHj0JFJ74AQZY87zfAap7rdB7NDHrtNxUM6MZtiiqEg6nIXMlQ==
+	bh=7a4nj+9UOEnugYbHzFLbh1YhyGqutxvOYzZ74s+5CVo=;
+	b=oDhz9j9b9tltpLs7HxWCJ4QxzPRqIRH4jGs4fQ/iL4JsDx7QlyF7DBZNjr7zGvPoHs5s
+	 QmE9n3TTNYBHEAvkO4uGYvOGEFd3aOAoKVWOPtSnTrXaiS3OJFcoUhMyESd50xdjUtwcG
+	 FH6JGXfyeo3GAtIJ8bWa1617++goI+32Gd2SqQu1A90rQ4jDUP1zhc70RDfK+0Om8f9lU
+	 x+o1DDw9O6DbAXN8kwt3zLrsG/lAQVjnzhcrbSv/590vcGzLrO1UO89xvlcgktdsk4vi4
+	 63VC6zYLoRZWl3H+h43MG5FNmKOXbbmpGPPQ1TVbnW6T2tdkgj3Pmxi9PVFxEpa1xbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J4zCEa2/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTAkKfdt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C244D606A31A;
-	Tue, 22 Dec 2026 18:56:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA51606A31A;
+	Tue, 22 Dec 2026 18:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4zCEa2/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF581F000D9;
-	Tue, 22 Dec 2026 18:56:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTAkKfdt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418711F000D9;
+	Tue, 22 Dec 2026 18:57:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797965789;
-	bh=pe+Ie/Xi1NOnj2o2vacowv3tOYQ9Piaao245FlpL/WU=;
+	s=k20260515; t=1797965824;
+	bh=7a4nj+9UOEnugYbHzFLbh1YhyGqutxvOYzZ74s+5CVo=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J4zCEa2/sDirZX0yat4SQFeA7LRaSkYG4HoH2g/bniVdL0AiIwnGgXIzxBTVXFyOc
-	 BMDji77oEVNQZIWKbcPPHRN741RH4Qe3CID2oHFvTZuv/0tJq95R8dbHMac9EEzLYk
-	 6NCfm8PjVcjITdxYQvB+ICKjJuXXhkcRMIvsvMYoDbN/tNAiK2RMFv/RwNxJiGf5Hd
-	 TiRdONl1xXR68JaDHXXvqaO6UJqQI65mJkckzMUhrs6Twq5zBicpDRZ4FhKl4b4eoM
-	 rKM6kyi26L/j4bjmns9RjPI+YL/CM9CN+dbzT8lAgnprxkqXb9qNVeGHc2u0m0F6jX
-	 hl1dX4AggHPAQ==
-Date: Tue, 22 Dec 2026 10:56:28 -0800
+	b=JTAkKfdtiIb5OIupsuLdXdfuhp5ud6Ey0cM1W877soqkxv6/LkmEnZVMYkC/YJufz
+	 hTzXPkkOxq/+QBjrbgJIAVstXvRRoyJ2+XS386Rn+vwBPvfS2OdOxx1H2jumtCdsp5
+	 +9HrgBQBn+zEieAAC+PSbJ0jDXwNK/2swUx4tOK3XIeXlyf9Rc2xBKcK+HCOxfkaFr
+	 ZUW44JjeR6nclmcWV8xuiSzcGpYL9BPslcGzZxP3/aCb83A+zK4RcQr4HLkm62bT6w
+	 VG9h0/5yWihzePackeJsH/p5+vdtqLR7Nsl3wrZ2f/6oQ+s4G3Va0hlKKchKBiZERw
+	 Cyc+ElM074vgw==
+Date: Tue, 22 Dec 2026 10:57:03 -0800
 From: Jakub Kicinski <kuba@kernel.org>
 To: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
 Cc: linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
@@ -50,12 +50,12 @@ Cc: linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
  gregkh@linuxfoundation.org, kys@microsoft.com, stephen@networkplumber.org,
  mikelley@microsoft.com, shradhagupta@linux.microsoft.com,
  parri.andrea@gmail.com, julius@bairaktaris.de
-Subject: Re: [PATCH v2 8/9] net: hv_netvsc: abort primary channel NVSP waits
- on rescind
-Message-ID: <20261222105628.05d560cd@kernel.org>
-In-Reply-To: <20261222125904.95118-9-ernis@linux.microsoft.com>
+Subject: Re: [PATCH v2 9/9] net: hv_netvsc: do not wait forever for the host
+ on a rescinded channel
+Message-ID: <20261222105703.1b75f6e9@kernel.org>
+In-Reply-To: <20261222125904.95118-10-ernis@linux.microsoft.com>
 References: <20261222125904.95118-1-ernis@linux.microsoft.com>
-	<20261222125904.95118-9-ernis@linux.microsoft.com>
+	<20261222125904.95118-10-ernis@linux.microsoft.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -68,19 +68,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 22 Dec 2026 04:58:59 -0800 Erni Sri Satya Vennela wrote:
-> NVSP negotiation, buffer setup and datapath switching can wait forever
-> if the primary channel is rescinded before the host responds. A waiter
-> holding RTNL can block device removal.
+On Tue, 22 Dec 2026 04:59:00 -0800 Erni Sri Satya Vennela wrote:
+> RNDIS requests, subchannel setup and send draining can wait forever
+> when rescind prevents the host from completing them. A waiter holding
+> RTNL can block removal and prevent release of the channel ID.
 > 
-> Check for rescind at one-second intervals while waiting for a response.
-> Return -ENODEV on rescind and pass it back from version negotiation.
-> Log the message type without reading the shared packet on abort, and
-> check for rescind before reusing the packet.
+> Check for rescind at one-second intervals and stop waiting when the
+> primary is rescinded. Return -ENODEV from request and setup waits, fail
+> synchronous attach rather than falling back on rescind, and skip
+> rescinded channels when checking for outstanding sends.
 > 
-> On initialization failure, stop callbacks and disable and delete
-> primary NAPI before closing a channel that opened successfully.
-> Export the callback reset helper for modular builds.
-
+> Stop TX and multicast work before RNDIS teardown. Keep RNDIS requests
+> alive while the receive path uses them, and unmap request DMA on final
+> release. Discard unsent batches, but reclaim outstanding TX SKBs only
+> after successful ring teardown.
 
 Acked-by: Jakub Kicinski <kuba@kernel.org>
+-- 
+pw-bot: nap
