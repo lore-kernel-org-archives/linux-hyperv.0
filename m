@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016892;
-	b=lNU8VJbr80KM5hni3ycuFz89kn8dNIYeqpmXSGO6Ef3//2uaPd9EMSqNTre+Ru6t9Ppv
-	 UBEMvqbjWrWoWgB7COtjlzCOrgDJoKsOI7DJ9nWUnjbS/IrRoS2hY3Q3BDio/PBEOnp95
-	 wWDumY8Ke+kFkisrZHQn+tB0E+0hMwNEQg/1jJmt1/MX3BWMPyYZB30D7lyMTNmEnTUYx
-	 tLZcrjmjYDTZNoxPak+sO11e1iGLdaK2H3ezfcQSqUHCRyG+3og+4yE08NpiaVngo5PfN
-	 MYVCRNyq9SsnHG4Eq3DsbFRwMmi5DCz0nRD0l1iF+GEbM0E/Cdsj8aKef6YzUtC3AAg==
+	t=1798022948;
+	b=NjdesDY89daK1k1Pk/vZoJcjKrHnIPGWzGMVAaU0xLetn2Z717mZ3gKNyc4ICiqn9BWI
+	 d0o1gLZFQqt5X8SU9ZE6ljmUwlKlIo9JczFuhDfcrzWX89iTMDcxsRTQVNZBWiehfAo34
+	 8xxzNiLlzQlEOA8EdKpgJie05zjHYEwI5xtuA+OwTyeueYu6wbA9KWUX7UoGO1cPpMedn
+	 tWH9X93t3NV8MMHNB1U0PihN/vQNfoZsQcCZkyeYIzrwrVC1ENr+dIfx+cE9laV/jX5F2
+	 Jg8ITa+GuPSIZbiSRUnqprBF6T9VlmgZQNJMnduNPsG6d9O/WrptdAl0m+X9HJQEYYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016892;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=er1GrIJGw/+4zRj/KoQJidvcUiyAY35WK2QF6UAFgiQ=;
-	b=DOd61jzQ5S+gr/v1TVkTiYaL9gPUJul9dj6X6BKhMjlf5n/f53drkZHPX69QtDP1wVM3
-	 IaIUFwrsiGNy8Atnx0nwNFYbSXrazpF5pnEVpnD3NOBSgh5dJqd/DyJb3PeU4o+jctrPR
-	 peSjbwsMiApTeRkvy/VxCHcCSksf14jcR5xr4/a3njHyav7M7AQ4P95GSclClVe5lvUby
-	 0TTjtMDqnERPv4YLGJ4iNN5g9t3xmZiuniAnxvEKfJnVOKfaXl/BR6k2DNDPS1vwVrPb8
-	 BbPmTyzKKybm3dmLlDoV8cLlY/HYRhxOFEYRDcHupOCCHhi+hWpKaZn2uu+/pOE/DoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798022948;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
+	b=HOlo8VObV3GIk7jR9VioWaxJUOQ9bTO4KMofH+M/BgfldaKQ4Gtmrw4veO2fknFDVEJk
+	 EtMRZO19XLVH1Rtsh5GH9WXanXEvcu4MPUOhEea51lwYwbg171mSJDuRgINGVByBh1KTr
+	 +LG2bO+vPhE1B4aA7HhTsZrBBloXtDgT/Hu8eyNcT79gll61hI44+M4vyrDWrKV8M5Wsi
+	 ybD6Quzzz5PhVMjF9VfH1qNUdSfnzDfyLsZ+RB4trtM6UdexNgNtHoE5c7+QvgdlVT0fX
+	 7H/5qypdoM1IoTQEP6fGdvY84epIccnl73l8iULfhT/AArR76E1JcZQx4R6FTTx3i5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=AzKfLgi1;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34B9F606A31A;
-	Wed, 23 Dec 2026 09:08:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B9F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B16E606A333;
+	Wed, 23 Dec 2026 10:49:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B16E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=AzKfLgi1
-Received: from [10.26.7.43] (unknown [4.213.232.18])
-	by linux.microsoft.com (Postfix) with ESMTPSA id E510D20B7169;
-	Wed, 23 Dec 2026 01:08:09 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E510D20B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798016890;
-	bh=er1GrIJGw/+4zRj/KoQJidvcUiyAY35WK2QF6UAFgiQ=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=AzKfLgi1KHb3lTzkoKvESzbAShQ8qky3UDE5r5LdFgvR8sU/IIYYHEXO45GjY2ODI
-	 HPWtGV+4t79v6YK2ZMMAaZTMy+2eovpNO8RLGZsDMgBP3AjCd+2eRBC5e+eESyARwt
-	 0mj0eliLKYjZtKoJ9+LbBuRza8NLaNWhoSei/ybs=
-Message-ID: <6a2292f4-19c1-4c41-ad0b-d0a814476846@linux.microsoft.com>
-Date: Wed, 23 Dec 2026 14:38:08 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D+YvG3dI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798022948; x=1829558948;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=lhjIiMYtdWLn3uprJ8w4+oImYq2VNXu1KbzwS0OONtg=;
+  b=D+YvG3dIyzjc6Qhcxnz1oly+kFG2wF58DCkieDt+osIxfPmfL4iby+so
+   w5TjHYr5z97Dibp2x5vAa0hxeJGLuvdy0mNwA5G1E5rgt7gOJ9wl2o8W1
+   GsAiSACX6kbWGad+nX0NMCPqdEIchIRy2KrLIJrlXP5+Kw4+X8KytJEXI
+   p6ankZXVPsqn5MOliUUGpRRulcUHS1lczopSOQZAQRGoV6y+yIAbRi/G1
+   dz6aLfbWE2TqJ4pJ17YTWoWYwEjomO9eyCeMl/nDJbAahw3D3b2PiWAXP
+   ZoKea9aXvnHZ7Os9RPenei1IbJNerf3FsGU2brYr16WkZeDBauY5umBEE
+   A==;
+X-CSE-ConnectionGUID: bV1ZLDUXSaSe7438+sKn0A==
+X-CSE-MsgGUID: pMtogGRPS5uOqIjVOacuDA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7074966"
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="7074966"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:49:08 -0800
+X-CSE-ConnectionGUID: bMa+vLP7TmKUZaIbacCRwA==
+X-CSE-MsgGUID: /AQHANkfSCGLnFOFYBp43A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
+   d="scan'208";a="19967769"
+Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 02:48:58 -0800
+Message-ID: <9b413359-7c52-4810-83f8-11631cc87cf7@intel.com>
+Date: Wed, 23 Dec 2026 18:48:55 +0800
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -54,128 +73,66 @@ List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
- reset
-To: sashiko-reviews@lists.linux.dev, linux-hyperv@vger.kernel.org,
- linux-rdma@vger.kernel.org
-References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
- <sashiko-outbox-284071@kernel.org>
+Subject: Re: [PATCH v6 04/51] x86/tsc: Restrict recalibrate_cpu_khz() export
+ to p4-clockmod and powernow-k7
+To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
+ <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
+ Ajay Kaher <ajay.kaher@broadcom.com>,
+ Alexey Makhalov <alexey.makhalov@broadcom.com>,
+ Jan Kiszka <jan.kiszka@siemens.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
+Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
+ <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
+ Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
+ <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
+ David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
+ Thomas Gleixner <tglx@linutronix.de>
+References: <20260806233609.212337-1-seanjc@google.com>
+ <20260806233609.212337-5-seanjc@google.com>
 Content-Language: en-US
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-In-Reply-To: <sashiko-outbox-284071@kernel.org>
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20260806233609.212337-5-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 22-12-2026 14:57, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] net: mana: mana_drain_tx_cqs() skips polling if timeout
->   expires before loop
-> - [Medium] net: mana: MANA_TX_DRAIN_TIMEOUT is shorter than 15s
->   watchdog_timeo
-> --
+On 8/7/2026 7:35 AM, Sean Christopherson wrote:
+> Export recalibrate_cpu_khz() only for its two users, p4-clockmod.ko and
+> powernow-k7.ko, to help document that recalibration is relevant only to
+> ancient CPUs.
 > 
-> commit 3299b5fbd9d2d492654034cb35fcef8b7dd7eb78
-> Author: Sahil Chandna <sahilchandna@linux.microsoft.com>
+> For all intents and purposes, no functional change intended.
 > 
-> net: mana: Avoid waiting on dead HWC after device reset
+> Signed-off-by: Sean Christopherson <seanjc@google.com>
+
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+
+> ---
+>  arch/x86/kernel/tsc.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> This commit replaces the sleep-based TX drain in mana_dealloc_queues()
-> with synchronous TX CQ polling under a shared 5-second timeout, marks
-> the HWC dead after a successful device reset, and fails fast on later
-> HWC commands and teardown steps.
-> 
->> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
->> index 735c771a2fb15..9ab441b653089 100644
->> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
->> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> 
-> [ ... ]
-> 
->> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
->>  	return 0;
->>  }
->>  
->> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
->> +#define MANA_TX_DRAIN_POLL_MS	300U
-> 
-> [Severity: Medium]
-> Is 5 seconds too short for MANA_TX_DRAIN_TIMEOUT compared to the 15 * HZ
-> ndev->watchdog_timeo set in mana_probe_port() for hardware FPGA
-> reconfiguration?
-> 
-> If a routine detach (such as mana_set_channels()) overlaps a 5-15 second
-> FPGA re-config stall, mana_dealloc_queues() prematurely resets the
-> device and sets hwc->hwc_dead, disrupting all vPorts and mana_ib users.
-> 
-> On CDX, mana_cdx_bus_ops has no schedule_serv_work, so a premature reset
-> leaves the device down until manually rebound.  Aligning
-> MANA_TX_DRAIN_TIMEOUT with at least the 15 * HZ watchdog timeout would
-> avoid this.
-> 
-This is a corner case but i analyzed this scenario. The timeout of 5
-seconds was agreed with the hardware team: if sends are still pending
-after that, the device can not complete and hence issue flr.
-On the paths that reach mana_dealloc_queues() during fpga reconfig
-,the reset does not affect anything that is not already
-being torn down:
-- GDMA_EQE_HWC_FPGA_RECONFIG is handled by mana_serv_fpga(), which
-removes the device and rescans the parent bus. The drain runs as part of
-that removal.
-- On the TX timeout path, the drain only starts after the 15s
-watchdog_timeo has fired, so the device is reset only after about
-20s without completions. watchdog_timeo is how long a TX queue may stall
-before the stack calls mana_tx_timeout(). In testing under load, the
-outstanding completions arrived within about 100ms, and completions
-delayed by 1s were drained without a reset.So, I would still argue to
-keep this version as is with 5 seconds timeout.
->> +
->> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
->> +			     struct hw_channel_context *hwc)
->> +{
->> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
->> +	unsigned int delay_ms = 1;
->> +	struct mana_cq *tx_cq;
->> +	struct mana_txq *txq;
->> +	int i, pending = 0;
->> +
->> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
->> +		if (pending) {
->> +			fsleep(delay_ms * USEC_PER_MSEC);
->> +			delay_ms = min(delay_ms * 2, MANA_TX_DRAIN_POLL_MS);
->> +		}
->> +
->> +		pending = 0;
->> +		for (i = 0; i < apc->num_queues; i++) {
->> +			txq = &apc->tx_qp[i]->txq;
->> +			tx_cq = &apc->tx_qp[i]->tx_cq;
->> +
->> +			if (txq->napi_disabled) {
->> +				do {
->> +					tx_cq->work_done = 0;
->> +					mana_poll_tx_cq(tx_cq);
->> +				} while (tx_cq->work_done);
->> +			}
->> +
->> +			pending += atomic_read(&txq->pending_sends);
->> +		}
->> +
->> +		if (!pending)
->> +			break;
->> +	}
->> +
->> +	return pending;
->> +}
-> 
-> [Severity: Medium]
-> Can mana_drain_tx_cqs() return 0 without polling or counting
-> pending_sends if the deadline expires before the loop starts?
-> 
-> If a VM pause or preemption delays the thread past timeout before the
-> while check, the loop never runs and pending stays 0.  Then
-> mana_dealloc_queues() skips mana_gd_dev_reset() and immediately unmaps
-> and frees live txq->pending_skbs, risking DMA use-after-free.
-> 
-> Checking hwc_dead upfront and using a do-while loop guarantees at least
-> one CQ poll and pending_sends check.
-> Ack.
+> diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
+> index bc4348585194..09bf10f322ba 100644
+> --- a/arch/x86/kernel/tsc.c
+> +++ b/arch/x86/kernel/tsc.c
+> @@ -943,7 +943,7 @@ void recalibrate_cpu_khz(void)
+>  						    cpu_khz_old, cpu_khz);
+>  #endif
+>  }
+> -EXPORT_SYMBOL_GPL(recalibrate_cpu_khz);
+> +EXPORT_SYMBOL_FOR_MODULES(recalibrate_cpu_khz, "p4-clockmod,powernow-k7");
+>  
+>  
+>  static unsigned long long cyc2ns_suspend;
+
