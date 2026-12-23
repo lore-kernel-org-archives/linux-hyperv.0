@@ -1,68 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798043822;
-	b=Fiy3jetRnk+sqj5x7+lsmqwf1m8XOgItln++4xxjkxySsw+OaQ7plHqNF4ii0kFLK7gm
-	 XE90zKtQQAuU7cV74tsHkDuvStG8cRAfTYFN79gilI+833Fg8ccYEZSn4hJ+fRO+pxRgp
-	 m5s5GlWVfevLMcqqLApJK75Kx3LKOoibn3Nx2h5vymNe9F5Y/O6CiN2zfFQVICA5e7U9q
-	 kELr1EOg3iv3ij4/3F06szIVZLqm/KSyV4Bg1cAo4EfqjtqEsG4t9CfouGWV3NEhm3yX0
-	 Zowc4pZAKshWjCXcRlxWBX8i25QXtUwTc6oNDSlhxUYcTzpTzzgYmNS5nuSORE1YWjQ==
+	t=1798053705;
+	b=aTKTujw2FOFTe/ZaOYSIa308hy4tDbTGmwqNkmyEt310JHGD7vKt4BiCMQXe+SjCcAeq
+	 cdfNDZU9ku1/kbEJsf8y9ZjKltD7BZ3AEyrho9pZ0kqVUt+HrLA0jgJEyy5URB5JZjblh
+	 8k7v+D2iQeGzNRRbk3/OySh1TZqboHWU12FGPK/AOnjFrwsmatMTfHLBJa0bs/tDcXrHU
+	 jCROyKRssGWCR+I7eaYdi/yap/dJAZ3x9UV1hBfq2DDNt+v6TJQCjNvL5v/vRvEbwfxvO
+	 0PfEx3OAzh2kCK+zVMSZ1mHD/Wb58R42BLN8f1phfsvLC+5Qvbbg0rc+Tyrq5N+ooyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798043822;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eHNYJ39rrMt+9Fi/E4aNylXMWmB1l8z9g31GXBUI/Lo=;
-	b=IOW32/shFSMQ7Vp306LFPLLmtsjMbAkAXK/4VZsnYEDPZ3Rnj2zz7u0+H4VQtcSh3plm
-	 R1KyE24K1ZUQuRkr5kqVdeJKCzMxqgTJRbizrSVxmknNI4tAyQi9ItL5ftr7J7TDaqQV6
-	 HG2c4WP5/t01vGIjMIuXjb0Z7IafoQYDpa2v3BVnnCmbMvETJL180ZsUUQ3bPVkqTk+rE
-	 8fJ3hsf5NtHQE8n7TBp1Uo7N3+dqpAPpPMCICCGbNHno2vWco9INeWHG1zqDuUmzqoHlc
-	 CcfxudLrSUs9vgsl4gyPzybbxvhSstN/8utnV3kxD3TVeT3xjymCjWkJ6WrPuehht8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798053705;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VKqFFpxcXjgVgQotvlFEYTgNQhegoqnWIWSVuG9e9Mw=;
+	b=KG69x/DII4IW20FJHgbpViW0LwEoDZQ3Atb+xwz8p1KFdj4kzgpIs9orNMDw2AJwm9Oa
+	 WtdQooD8DUpMBrBglxDDBfBahFbi8HIi0Xw7UAKNmHbR6wHrPMTFkcBEjrQ7SRRPaDVyp
+	 Db3/4q9+iq77D4VHvhcwVbCA6rbw6RvodVwKlwoRzqNsdFbsayl1EkJ1JlD7iMDhl6QLf
+	 notzj+QRgWWpkhtTeO/XaI0cdNfHT+l2FTreA8vy0kloR3G2tdKk6X23on+23+BYlbVa6
+	 24jVu3UyjQBJDawhJexW7ew4QQGhuGmmrrdP7srbTQagSxmg350VWLqXH+EhnLrXnpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FwcdgKPw;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZTitJbi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C06E4606A31F;
-	Wed, 23 Dec 2026 16:36:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C06E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38170606A31A;
+	Wed, 23 Dec 2026 19:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FwcdgKPw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798043817; x=1829579817;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=eHNYJ39rrMt+9Fi/E4aNylXMWmB1l8z9g31GXBUI/Lo=;
-  b=FwcdgKPwCWQ22RINS5AONS4TPX9Fk4heNCXUMFNZyWOpQ5TQXU6gEMv0
-   vqTWUmusDU9k6iMDTv5YPv9Dw+/k0dmJejowpMW+uw7MX+gHnUB/ThAEw
-   TG3gDV1mtMLoeRdM+F/2hHMipGuH236kL4dvvLXf5DvKk6Q6cF3GJ7D+n
-   Xe9SLrg8Fs/fbsilzV8Efd0uHL3BWZQPiWs8vC7DIV2xED7pRsXC0LTq3
-   Xm2MXhR5aq9PQf/wm1sgh8QgOZYmtdr5FAMjHXmnx4s9neyjqjRuEowlX
-   R3oNlr9d5MJTjlUVV5RXcrCqGLZa9Co89fIN03OYA5hpe9gvdpSOoiHl+
-   Q==;
-X-CSE-ConnectionGUID: XocMR7HbS0yPJrUZMsCqjw==
-X-CSE-MsgGUID: LZ405u31SIGXZu9yZoWSGw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7301077"
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7301077"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:36:57 -0800
-X-CSE-ConnectionGUID: xgOcX43XQHGL6oK5vfW9Mg==
-X-CSE-MsgGUID: ZAduDR9zTUexOz8e3n0l2Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19062248"
-Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 08:36:48 -0800
-Message-ID: <4d8b5eb9-bb56-4e5d-925b-5b21b1a997c3@intel.com>
-Date: Thu, 24 Dec 2026 00:36:45 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FZTitJbi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 898F31F000D9;
+	Wed, 23 Dec 2026 19:21:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798053704;
+	bh=VKqFFpxcXjgVgQotvlFEYTgNQhegoqnWIWSVuG9e9Mw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FZTitJbiR2LganW/7fZO24hpVECs0T98LpXWKhsNNC9EnZNwbYY7cgBLIiztGiHOT
+	 KOsx9S713PyTyNQCR06l0uJvP8GZdNseGIZJHc4WXTKA2DH/cUbVZpaoj3I1QTdTmW
+	 MkrOsD7Be0QZO9RB5yKhwm+wItBiOHs1Gv3Q2tOw1caLWly8AM5HlSEHEjXqUhUzFP
+	 +3IqkrEgbT2BRL/8uo3goOOHESPNT2paN2hKyRxYRGpiSqe9qECxKtebxn3ws7Vbzk
+	 3QcJLyVcdcbCjjDhUqNWde5N9fR5IdWO/YGCIACcl7Mi8dBqLz7/DRBvcqNfj4WpIF
+	 3W8dGTHuBXwGg==
+Date: Wed, 23 Dec 2026 14:21:42 -0500
+From: Hamza Mahfooz <hamza@kernel.org>
+To: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Cc: linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+	haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, juvazq@linux.microsoft.com,
+	linmq006@gmail.com, gregkh@linuxfoundation.org, kys@microsoft.com,
+	stephen@networkplumber.org, mikelley@microsoft.com,
+	shradhagupta@linux.microsoft.com, parri.andrea@gmail.com,
+	julius@bairaktaris.de
+Subject: Re: [PATCH v2 8/9] net: hv_netvsc: abort primary channel NVSP waits
+ on rescind
+Message-ID: <21e11de1-850e-4fde-aa8c-75d24f51e029-hamza@kernel.org>
+References: <20261222125904.95118-1-ernis@linux.microsoft.com>
+ <20261222125904.95118-9-ernis@linux.microsoft.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -72,56 +64,222 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 10/51] x86/tdx: Force TSC frequency with CPUID-based
- info provided by the TDX-Module
-To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
- <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-11-seanjc@google.com>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <20260806233609.212337-11-seanjc@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222125904.95118-9-ernis@linux.microsoft.com>
 
-On 8/7/2026 7:35 AM, Sean Christopherson wrote:
-> When running as a TDX guest, explicitly set the TSC frequency to a known
-> value, using CPUID-based information, instead of potentially relying on a
-> hypervisor-controlled PV routine. 
+On Tue, Dec 22, 2026 at 04:58:59AM -0800, Erni Sri Satya Vennela wrote:
+> NVSP negotiation, buffer setup and datapath switching can wait forever
+> if the primary channel is rescinded before the host responds. A waiter
+> holding RTNL can block device removal.
+> 
 
-I wasn't getting it until I realize that x86_platform.calibrate_tsc can be
-overridden by various hypervisor's calibrate callbacks. Call this out clearly
-can be helpful.
+There is one more wait like this, in netvsc_vf_changed(), right before
+it calls netvsc_switch_datapath():
 
-Another thinking is how about making the CPUID-based TSC information a general
-higher priority. It's architecturally defined for Intel CPUs at least, which
-covers TDX as well. But the WARN_ON_ONCE() is still needed for TDX.
+	if (vf_is_up && !net_device_ctx->vf_alloc) {
+		netdev_info(ndev, "Waiting for the VF association from host\n");
+		wait_for_completion(&net_device_ctx->vf_add);
+	}
 
-Out of curiosity, before or after this series, KVM's get_tsc_khz() callback
-takes precedence over native_calibrate_tsc() when kvmclock is configured. It
-makes virtualizing CPUID.0x15 uesless in this case. Is this the reason why CPUID
-0x15 is not supported by QEMU? (I don't know if any other hypervisor supports
-CPUID 0x15)
+A rescind check alone wouldn't be enough here, though. Since, vf_alloc
+is also 0 after the host has taken the VF away, and then the wait only
+ends once the host offers a VF again. So, I would suggest a timeout.
+
+Hamza
+
+> Check for rescind at one-second intervals while waiting for a response.
+> Return -ENODEV on rescind and pass it back from version negotiation.
+> Log the message type without reading the shared packet on abort, and
+> check for rescind before reusing the packet.
+> 
+> On initialization failure, stop callbacks and disable and delete
+> primary NAPI before closing a channel that opened successfully.
+> Export the callback reset helper for modular builds.
+> 
+> Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+> ---
+> Changes in v2:
+> - Stop NVSP version negotiation on -ENODEV and pass the error back.
+> - Pass the message type by value for abort logging.
+> - Check for rescind before reusing the shared NVSP packet for datapath
+>   switching or subchannel setup.
+> ---
+>  drivers/hv/channel.c              |  1 +
+>  drivers/net/hyperv/netvsc.c       | 63 +++++++++++++++++++++++++------
+>  drivers/net/hyperv/rndis_filter.c |  3 ++
+>  3 files changed, 56 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
+> index d7c7aef03..484064014 100644
+> --- a/drivers/hv/channel.c
+> +++ b/drivers/hv/channel.c
+> @@ -1103,6 +1103,7 @@ void vmbus_reset_channel_cb(struct vmbus_channel *channel)
+>  	/* Re-enable tasklet for use on re-open */
+>  	tasklet_enable(&channel->callback_event);
+>  }
+> +EXPORT_SYMBOL_GPL(vmbus_reset_channel_cb);
+>  
+>  static int vmbus_close_internal(struct vmbus_channel *channel)
+>  {
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index d1534a16c..d4f645132 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -31,6 +31,24 @@
+>  
+>  static struct workqueue_struct *netvsc_wq;
+>  
+> +static int netvsc_wait_for_nvsp_response(struct hv_device *device,
+> +					 struct netvsc_device *net_device,
+> +					 u32 msg_type)
+> +{
+> +	struct net_device *ndev = hv_get_drvdata(device);
+> +
+> +	while (!wait_for_completion_timeout(&net_device->channel_init_wait, HZ)) {
+> +		if (READ_ONCE(device->channel->rescind)) {
+> +			netdev_err(ndev,
+> +				   "NVSP message 0x%x aborted, channel rescinded\n",
+> +				   msg_type);
+> +			return -ENODEV;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  /*
+>   * Switch the data path from the synthetic interface to the VF
+>   * interface.
+> @@ -47,6 +65,9 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+>  	if (!vf)
+>  		net_device_ctx->data_path_is_vf = vf;
+>  
+> +	if (READ_ONCE(dev->channel->rescind))
+> +		return -ENODEV;
+> +
+>  	memset(init_pkt, 0, sizeof(struct nvsp_message));
+>  	init_pkt->hdr.msg_type = NVSP_MSG4_TYPE_SWITCH_DATA_PATH;
+>  	if (vf)
+> @@ -87,7 +108,11 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+>  		}
+>  	}
+>  
+> -	wait_for_completion(&nv_dev->channel_init_wait);
+> +	ret = netvsc_wait_for_nvsp_response(dev, nv_dev,
+> +					    NVSP_MSG4_TYPE_SWITCH_DATA_PATH);
+> +	if (ret)
+> +		return ret;
+> +
+>  	net_device_ctx->data_path_is_vf = vf;
+>  
+>  	return 0;
+> @@ -443,7 +468,10 @@ static int netvsc_init_buf(struct hv_device *device,
+>  		goto cleanup;
+>  	}
+>  
+> -	wait_for_completion(&net_device->channel_init_wait);
+> +	ret = netvsc_wait_for_nvsp_response(device, net_device,
+> +					    NVSP_MSG1_TYPE_SEND_RECV_BUF);
+> +	if (ret)
+> +		goto cleanup;
+>  
+>  	/* Check the response */
+>  	resp = &init_packet->msg.v1_msg.send_recv_buf_complete;
+> @@ -549,7 +577,10 @@ static int netvsc_init_buf(struct hv_device *device,
+>  		goto cleanup;
+>  	}
+>  
+> -	wait_for_completion(&net_device->channel_init_wait);
+> +	ret = netvsc_wait_for_nvsp_response(device, net_device,
+> +					    NVSP_MSG1_TYPE_SEND_SEND_BUF);
+> +	if (ret)
+> +		goto cleanup;
+>  
+>  	/* Check the response */
+>  	if (init_packet->msg.v1_msg.
+> @@ -623,7 +654,10 @@ static int negotiate_nvsp_ver(struct hv_device *device,
+>  	if (ret != 0)
+>  		return ret;
+>  
+> -	wait_for_completion(&net_device->channel_init_wait);
+> +	ret = netvsc_wait_for_nvsp_response(device, net_device,
+> +					    NVSP_MSG_TYPE_INIT);
+> +	if (ret)
+> +		return ret;
+>  
+>  	if (init_packet->msg.init_msg.init_complete.status !=
+>  	    NVSP_STAT_SUCCESS)
+> @@ -674,12 +708,16 @@ static int netvsc_connect_vsp(struct hv_device *device,
+>  	init_packet = &net_device->channel_init_pkt;
+>  
+>  	/* Negotiate the latest NVSP protocol supported */
+> -	for (i = ARRAY_SIZE(ver_list) - 1; i >= 0; i--)
+> -		if (negotiate_nvsp_ver(device, net_device, init_packet,
+> -				       ver_list[i])  == 0) {
+> +	for (i = ARRAY_SIZE(ver_list) - 1; i >= 0; i--) {
+> +		ret = negotiate_nvsp_ver(device, net_device, init_packet,
+> +					 ver_list[i]);
+> +		if (ret == -ENODEV)
+> +			goto cleanup;
+> +		if (!ret) {
+>  			net_device->nvsp_version = ver_list[i];
+>  			break;
+>  		}
+> +	}
+>  
+>  	if (i < 0) {
+>  		ret = -EPROTO;
+> @@ -1799,6 +1837,7 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+>  	struct netvsc_device *net_device;
+>  	struct net_device *ndev = hv_get_drvdata(device);
+>  	struct net_device_context *net_device_ctx = netdev_priv(ndev);
+> +	bool channel_open = false;
+>  
+>  	net_device = alloc_net_device();
+>  	if (!net_device)
+> @@ -1868,6 +1907,8 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+>  		goto cleanup;
+>  	}
+>  
+> +	channel_open = true;
+> +
+>  	/* Channel is opened */
+>  	netdev_dbg(ndev, "hv_netvsc channel opened successfully\n");
+>  
+> @@ -1889,14 +1930,14 @@ struct netvsc_device *netvsc_device_add(struct hv_device *device,
+>  close:
+>  	RCU_INIT_POINTER(net_device_ctx->nvdev, NULL);
+>  
+> -	/* Now, we can close the channel safely */
+> -	vmbus_close(device->channel);
+> -
+>  cleanup:
+> +	vmbus_reset_channel_cb(device->channel);
+> +	netvsc_napi_disable(&net_device->chan_table[0]);
+>  	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_TX, NULL);
+>  	netif_queue_set_napi(ndev, 0, NETDEV_QUEUE_TYPE_RX, NULL);
+> -	netvsc_napi_disable(&net_device->chan_table[0]);
+>  	netif_napi_del(&net_device->chan_table[0].napi);
+> +	if (channel_open)
+> +		vmbus_close(device->channel);
+>  
+>  cleanup2:
+>  	/*
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+> index ecd33ccc5..64123b8ec 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+> @@ -1289,6 +1289,9 @@ int rndis_set_subchannel(struct net_device *ndev,
+>  
+>  	ASSERT_RTNL();
+>  
+> +	if (READ_ONCE(hv_dev->channel->rescind))
+> +		return -ENODEV;
+> +
+>  	memset(init_packet, 0, sizeof(struct nvsp_message));
+>  	init_packet->hdr.msg_type = NVSP_MSG5_TYPE_SUBCHANNEL;
+>  	init_packet->msg.v5_msg.subchn_req.op = NVSP_SUBCHANNEL_ALLOCATE;
+> -- 
+> 2.34.1
+> 
