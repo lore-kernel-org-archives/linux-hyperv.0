@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014110;
-	b=Fhw2YWbmeX/+VDHtgiQxY3PPQmmXPtrjiAWUMoXh4jdjZex2u3IBcaFdY9VgA2CfLRkq
-	 BqwuekIEpiwai1fC2QSwf3uJUzJPImFrXZEiNnm+vL8FXCj+YvhpEeEYDdzP6SoCZEz3F
-	 RvTsAPIh7AsL3mcvizjE/KyatF1+Bs+ZiYy/I1lsWtz9ZJBQMfwcPYvvMtHzY93Pq0uJL
-	 F0E5292/E06mv1fqnFE/UfjQRtNU973K+Ai25B/VTXcThjUmmyUBNMUQ5RGxtyxAwtGuV
-	 +XV7A6KF3Iu/T5BDxI1Q0LM6W6WalpbsNYmlO8jm7BrefDLi4NespEbp5cmASiITrVQ==
+	t=1798014291;
+	b=p25AepPQEHJmYyLGbbEo2Zirp9lZUWImc0BLf/Avi7klrvWq+5/OkvNl0WoSKcAg0oL+
+	 akoTTpVNueAyirx6JaygQ0yOTy6IrOdogk9rOrDabmbon+tzp6NO/tilwu2bAki36Nlma
+	 LWYQ3UdFhjbrg+AQu/mXw+S3O7WDuq+yamOcrhUSAtOvL0YWWbaf6S9PM5AQSJeara37n
+	 LA202usMTX9nlaDHq4+vEBYMP9R3vkPXOVAgPy47Qfbdrp7kVHp2WJcUjHTZRyxeLw31S
+	 zI29oa+uRH2fh/Wg64rZgnxMvhT8Hs2HwWiVOYoTxDRq2A59r/TiBVeL0RaEt4Yl12g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014291;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ZzFnVUz90jKcb2QTTrDTunUyRZ3vGVw9fq8bxOMgkLI=;
-	b=n/8CnhAXtSVsWmtnDzijAminFMGep5UDu2grRvQF+jz9rUkWALn4OMvDnOtAzSUrEtAm
-	 zunn6D5GN57SMO9aUSdiB64h0b6kBxIyLz7G64AmA+++Pt6+c/yGXEOKDdXJwRylbC3X+
-	 Lx7ZigpZBYdyIvhnvWEUoXkJtJO8chNFxMCp3+YrGe/AS1E9pmX5siyyTTxfz/NdSY1qQ
-	 OCaHTehpXBwgv+D/0GyqHOaq313d2bg1YimIXB2Whdx91tIfBWhTyynlQrfhLhJpqZ5Lp
-	 BO6uJeov0QE7ClvfEf8cE7YbYELQVulqRV1dx3nv0kzX+oZEvPbSC7h4aZFlHVz89Uw==
+	bh=HCPny6S86Zp88/YvFWzHyKzUgkHdOq1/lKC/OHEZyAo=;
+	b=yZtk/u1p2ZpXjlyykLPsbvvSWCbC9SvHJPca+91sy58qkLG0JJtXumAlugW010MJaeEA
+	 k7Idvv7+lR0eUsWrn3B0IMb7ekvYQzgwSAUgLYVeYQM9bq2aPbXEucF2toSNGPXhjn3qL
+	 Rq0S0pT0wJkHdl5mhNizBRmRy4wljLu1RYdMb8ldJeLDSZgaXuGIMPiQF3KPxwufu8VDP
+	 BqNPWgY1WvkW63Pr+wj8V+zzv3dAoG6+icEsaluVIy5x0vW94nnUwsupMYJhZk6zLGChz
+	 9UAc1QsdMhTUmk2ZG5Mdej01I78hE3yG60W2Mwwpt1IPHk7UuC+6VwNZ6ImHobO02Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WVU2iSeq;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T25TczG3;
 	arc=none smtp.remote-ip=192.198.163.14
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A80606A31A;
-	Wed, 23 Dec 2026 08:21:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12A80606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D85606A337;
+	Wed, 23 Dec 2026 08:24:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D85606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WVU2iSeq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T25TczG3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798014109; x=1829550109;
+  t=1798014291; x=1829550291;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=ZzFnVUz90jKcb2QTTrDTunUyRZ3vGVw9fq8bxOMgkLI=;
-  b=WVU2iSeqjHg4fpKUUiXNjGCOBaK9HJmsrLptGftjKOtetRgMjTq3g9rE
-   ZQpXr/1M97erJ8NofPD/GMfqzkcEYvbQK0lNzIkcaXmNwvgPjtAUeYBJg
-   zKUG7F3gmyg8mcVu/z3BOXB7wR0fpSiPmCx4pAwi/xMeedmaYQhM2b6J2
-   3cgnNSKHEqNkRGCiusb+WydaLVrMH20a0BQ3/OMQNzoXcld89z3ub7K7x
-   jktpKmpULZC4oI9MeyPfN4RRfZtANb6VabUWffLPUCLAqtzYB/Swf3uMH
-   nz7+jpE1pRKEF0KQSq4TCl3JewndpVmHetxauPUXfKg2r42em5KbxLx46
+  bh=HCPny6S86Zp88/YvFWzHyKzUgkHdOq1/lKC/OHEZyAo=;
+  b=T25TczG3f0kM82tlRQLD/xhUNj1XSxoCT1O7aW+yj7xedXh4PPn+ugsR
+   hTuiTqr2h6CJILbUMfPuatRsmi42OO8RYpmkeeo7geyXRnKUVPnF66rzJ
+   yB1kEdUoZFhyUGuV5BJ2ryXJoL9X4uuNex1th3l8mlqsZQIaKFhZVsniW
+   maRa0d635St0DyyBMjtr+Qvb95SwvleltAeMv92AtUGWgqVG1Djt3yShI
+   nCRkJxmABV6GwGARCR2jPL4w+0mcnZPeYT9dirL4VLR7Q+gGFH9LHchM6
+   UcxYLyxVJoiaYUo6zO1REAp7nkNKFkh/amph8FGEepUeZktwEDU8myBVv
    A==;
-X-CSE-ConnectionGUID: FCXPBSUES6CdocUKHAdlfw==
-X-CSE-MsgGUID: F4jogBDpTnG18/pw92pknw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7100307"
+X-CSE-ConnectionGUID: 1OHGV5N/TjKTFBnNHzz79A==
+X-CSE-MsgGUID: JuwCsI8wSYyd4qbGd0TYdA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7100501"
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="7100307"
+   d="scan'208";a="7100501"
 Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:21:47 -0800
-X-CSE-ConnectionGUID: SwlT04kpQbmHV/INoPtCpA==
-X-CSE-MsgGUID: W4gSPF79S8G0rZwRyA1jiQ==
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:24:50 -0800
+X-CSE-ConnectionGUID: wehZ2ASrSz2acUUh/P37yg==
+X-CSE-MsgGUID: 6dlpHB5HRxSpZBPQ8BD1ug==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,122,1794902400"; 
-   d="scan'208";a="19330448"
+   d="scan'208";a="19331847"
 Received: from xiaoyaol-hp-g830.ccr.corp.intel.com (HELO [10.124.240.8]) ([10.124.240.8])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:21:38 -0800
-Message-ID: <ec5fa10b-21e1-4a04-a28f-998a2aa9aec8@intel.com>
-Date: Wed, 23 Dec 2026 16:21:35 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 00:24:39 -0800
+Message-ID: <f57379ca-4d7b-4725-a74a-6d0e46fa86f2@intel.com>
+Date: Wed, 23 Dec 2026 16:24:37 +0800
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -73,8 +73,8 @@ List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 01/51] x86/apic: Provide helpers to set local APIC
- timer frequency in hz and khz
+Subject: Re: [PATCH v6 02/51] x86/apic: Add CONFIG_X86_LOCAL_APIC=n stubs for
+ APIC timer frequency APIs
 To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
  <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
  Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
@@ -100,177 +100,20 @@ Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
  David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
  Thomas Gleixner <tglx@linutronix.de>
 References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-2-seanjc@google.com>
+ <20260806233609.212337-3-seanjc@google.com>
 Content-Language: en-US
 From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <20260806233609.212337-2-seanjc@google.com>
+In-Reply-To: <20260806233609.212337-3-seanjc@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 8/7/2026 7:35 AM, Sean Christopherson wrote:
-> Add and use APIs to set the local APIC timer period (given a frequency)
-> instead of open coding the subtle HZ math in all external callers, and
-> make lapic_timer_period local to apic.c.  Provide APIs to specify the
-> frequency in both hertz and kilohertz so that Hyper-V and VMware code
-> aren't forced to lose precision.
+> Add stubs for the apic_set_timer_frequency_{,k}hz() APIs when the kernel is
+> built without support for a local APIC, and drop #ifdefs in callers that
+> don't need to check CONFIG_X86_LOCAL_APIC for other reasons.
 > 
-> Opportunistically take the frequency as a u64 to harden against the
-> possibility that the frequency (in Khz) is greater than 4294967, i.e. if
-> the APIC timer runs at ~4.29 GHz.  As pointed out by Sashiko,
-> 4294968 * 1000 == 0x1_000002c0, and thus a Khz period of 4294968 would
-> silently overflow the 32-bit unsigned integer used by most callers.
+> No functional change intended.
 > 
-> Print out who set the period to maintain equivalent Hyper-V and VMware
-> functionality, and in general to make it easier to triage/debug issues.
-> 
-> Cc: Michael Kelley <mhklinux@outlook.com>
 > Signed-off-by: Sean Christopherson <seanjc@google.com>
 
 Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
-
-> ---
->  arch/x86/include/asm/apic.h    |  3 ++-
->  arch/x86/kernel/apic/apic.c    | 19 ++++++++++++++++++-
->  arch/x86/kernel/cpu/mshyperv.c |  5 +----
->  arch/x86/kernel/cpu/vmware.c   |  4 +---
->  arch/x86/kernel/jailhouse.c    |  2 +-
->  arch/x86/kernel/tsc.c          |  2 +-
->  arch/x86/kernel/tsc_msr.c      |  2 +-
->  7 files changed, 25 insertions(+), 12 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/apic.h b/arch/x86/include/asm/apic.h
-> index 9cd493d467d4..6946220a6008 100644
-> --- a/arch/x86/include/asm/apic.h
-> +++ b/arch/x86/include/asm/apic.h
-> @@ -63,7 +63,6 @@ extern int apic_verbosity;
->  extern int local_apic_timer_c2_ok;
->  
->  extern bool apic_is_disabled;
-> -extern unsigned int lapic_timer_period;
->  
->  extern enum apic_intr_mode_id apic_intr_mode;
->  enum apic_intr_mode_id {
-> @@ -138,6 +137,8 @@ void register_lapic_address(unsigned long address);
->  extern void setup_boot_APIC_clock(void);
->  extern void setup_secondary_APIC_clock(void);
->  extern void lapic_update_tsc_freq(void);
-> +extern void apic_set_timer_frequency_hz(u64 freq_hz, const char *source);
-> +extern void apic_set_timer_frequency_khz(u64 freq_khz, const char *source);
->  
->  #ifdef CONFIG_X86_64
->  static inline bool apic_force_enable(unsigned long addr)
-> diff --git a/arch/x86/kernel/apic/apic.c b/arch/x86/kernel/apic/apic.c
-> index 90025451ace2..9239dca91c41 100644
-> --- a/arch/x86/kernel/apic/apic.c
-> +++ b/arch/x86/kernel/apic/apic.c
-> @@ -37,6 +37,7 @@
->  #include <linux/smp.h>
->  #include <linux/mm.h>
->  #include <linux/kvm_types.h>
-> +#include <linux/units.h>
->  
->  #include <xen/xen.h>
->  
-> @@ -176,7 +177,7 @@ static struct resource lapic_resource = {
->  };
->  
->  /* Measured in ticks per HZ. */
-> -unsigned int lapic_timer_period = 0;
-> +static unsigned int lapic_timer_period;
->  
->  static void apic_pm_activate(void);
->  
-> @@ -796,6 +797,22 @@ bool __init apic_needs_pit(void)
->  	return lapic_timer_period == 0;
->  }
->  
-> +void apic_set_timer_frequency_hz(u64 freq_hz, const char *source)
-> +{
-> +	u32 f_remainder;
-> +	u64 f_khz = div_u64_rem(freq_hz, HZ_PER_KHZ, &f_remainder);
-> +
-> +	lapic_timer_period = div_u64(freq_hz, HZ);
-> +
-> +	pr_info("Local APIC Timer Frequency set to %llu.%03u KHz (from '%s').\n",
-> +		f_khz, f_remainder, source);
-> +}
-> +
-> +void apic_set_timer_frequency_khz(u64 freq_khz, const char *source)
-> +{
-> +	apic_set_timer_frequency_hz(freq_khz * HZ_PER_KHZ, source);
-> +}
-> +
->  static int __init calibrate_APIC_clock(void)
->  {
->  	struct clock_event_device *levt = this_cpu_ptr(&lapic_events);
-> diff --git a/arch/x86/kernel/cpu/mshyperv.c b/arch/x86/kernel/cpu/mshyperv.c
-> index 185d4f677ec0..cadc7f872b4f 100644
-> --- a/arch/x86/kernel/cpu/mshyperv.c
-> +++ b/arch/x86/kernel/cpu/mshyperv.c
-> @@ -646,10 +646,7 @@ static void __init ms_hyperv_init_platform(void)
->  		u64	hv_lapic_frequency;
->  
->  		rdmsrq(HV_X64_MSR_APIC_FREQUENCY, hv_lapic_frequency);
-> -		hv_lapic_frequency = div_u64(hv_lapic_frequency, HZ);
-> -		lapic_timer_period = hv_lapic_frequency;
-> -		pr_info("Hyper-V: LAPIC Timer Frequency: %#x\n",
-> -			lapic_timer_period);
-> +		apic_set_timer_frequency_hz(hv_lapic_frequency, "Hyper-V hypervisor");
->  	}
->  
->  	register_nmi_handler(NMI_UNKNOWN, hv_nmi_unknown, NMI_FLAG_FIRST,
-> diff --git a/arch/x86/kernel/cpu/vmware.c b/arch/x86/kernel/cpu/vmware.c
-> index 34b73573b108..22842bf5b59e 100644
-> --- a/arch/x86/kernel/cpu/vmware.c
-> +++ b/arch/x86/kernel/cpu/vmware.c
-> @@ -424,9 +424,7 @@ static void __init vmware_platform_setup(void)
->  
->  #ifdef CONFIG_X86_LOCAL_APIC
->  		/* Skip lapic calibration since we know the bus frequency. */
-> -		lapic_timer_period = ecx / HZ;
-> -		pr_info("Host bus clock speed read from hypervisor : %u Hz\n",
-> -			ecx);
-> +		apic_set_timer_frequency_hz(ecx, "VMware hypervisor");
->  #endif
->  	} else {
->  		pr_warn("Failed to get TSC freq from the hypervisor\n");
-> diff --git a/arch/x86/kernel/jailhouse.c b/arch/x86/kernel/jailhouse.c
-> index f58ce9220e0f..615a1f25c83a 100644
-> --- a/arch/x86/kernel/jailhouse.c
-> +++ b/arch/x86/kernel/jailhouse.c
-> @@ -65,7 +65,7 @@ static void jailhouse_get_wallclock(struct timespec64 *now)
->  
->  static void __init jailhouse_timer_init(void)
->  {
-> -	lapic_timer_period = setup_data.v1.apic_khz * (1000 / HZ);
-> +	apic_set_timer_frequency_khz(setup_data.v1.apic_khz, "Jailhouse hypervisor");
->  }
->  
->  static unsigned long jailhouse_get_tsc(void)
-> diff --git a/arch/x86/kernel/tsc.c b/arch/x86/kernel/tsc.c
-> index 723347e2cf7f..63e26805f8dd 100644
-> --- a/arch/x86/kernel/tsc.c
-> +++ b/arch/x86/kernel/tsc.c
-> @@ -717,7 +717,7 @@ unsigned long native_calibrate_tsc(void)
->  	 * lapic_timer_period here to avoid having to calibrate the APIC
->  	 * timer later.
->  	 */
-> -	lapic_timer_period = crystal_khz * 1000 / HZ;
-> +	apic_set_timer_frequency_khz(crystal_khz, "CPUID 0x15/0x16");
->  #endif
->  
->  	return crystal_khz * ebx_numerator / eax_denominator;
-> diff --git a/arch/x86/kernel/tsc_msr.c b/arch/x86/kernel/tsc_msr.c
-> index d74743c8d2a4..4bd5f2ae656b 100644
-> --- a/arch/x86/kernel/tsc_msr.c
-> +++ b/arch/x86/kernel/tsc_msr.c
-> @@ -212,7 +212,7 @@ unsigned long cpu_khz_from_msr(void)
->  		pr_err("Error MSR_FSB_FREQ index %d is unknown\n", index);
->  
->  #ifdef CONFIG_X86_LOCAL_APIC
-> -	lapic_timer_period = (freq * 1000) / HZ;
-> +	apic_set_timer_frequency_khz(freq, "MSR_FSB_FREQ");
->  #endif
->  
->  	/*
-
