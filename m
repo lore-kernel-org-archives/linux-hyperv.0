@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797981583;
-	b=tXuEcyOMPxxscrtCREBoiTez2RUVN7Ry//MCgEF5ke2KHyBB+DHEfpmAu1CYs6hKx0uK
-	 kFclw9aQO5Vj2y65ulobm8//7ENcaTdy8XialC5na62xLRPcsN40MnShBVhIbihI4FP7H
-	 VCL2cqAkK3HuGH1pR8R+elkwwp7rrF6p0dbVLJGtwcI4f89LQ2iHRTzuR/4+7IKeKrELG
-	 GPrN93xilltDalYk4ZQh4GfwpR1kP7b8pfFg9WTANBgBV3LjGwdJCGpmwCeNzuIdhHB2B
-	 oVtRuUpqbF9X906WQaZSm23PEVjkJOvJM9bg8LI48iE4HroewATGsjr4mFPcry4lk0w==
+	t=1797984885;
+	b=s6TIaXMrCtjkWVPsGThhUmETsRCPJ6BV3YpLmeKelBl9YL804utFy4s6hL2ERqNSIsSf
+	 E/rdEiUtnJvVf0nJmXtOgP7FHRST7d86o6+8uBNcrW7hZozj6l8UnOylqaAVDrGvs3ECa
+	 IUrCA/hLK+vP/HbWuGyMVkfljo5bas/DnuL0frkB3l0Al1neyAmtea1Kx3EGHlFbzSz+y
+	 ILyGir89l8ENe+7aA9nzAME3mVf8ykH9yhUMiflTVEDGRWkcVf5f7r3dltKKkguUNPLy+
+	 p9uIUtONFHwszJ/zDopXqzpl5qeGfZ2rqHwsRihzwYf/3PqMb6owc2BU7x0/ASlftgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797981583;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=SDgSiUlIzzP9RVY/jNukEP98U9CWXkVjZhbSM4jacvQ=;
-	b=0AIrZ8yXlFNIlYO5DFwMG7nqxQnfw79IKDy9CXyUPrjQ7YGUC9BRllv9Q3aR6UOKQp4O
-	 CiCailbd5dw7KwNKEcMgNRbeAxGY1KH9tKCRfxTN7N6ytHc//ae4FIoS9ZclBKYodTcNZ
-	 9vWom0a2ZCru5pqnMP8x/wFFt0nsJCgVpPphagHPn77WqeZPmezCfmi2FT0Y4gziRjZto
-	 T/pzmoVIYXkqU4TWMuJCQ4zw7pZKAvct14mZDvXZQf/u9BT6XAKV6wAtwSUeU8tx7sdCZ
-	 QaH/GZJ6yNYeMPBcswgNnHfmqrMa0+eTCxkqNV8xJX5evq88taZbuUX5EzEHQF/Lz6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797984885;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jHD8whpThS1lVhJJnPTj06IOnrBLgMgQ0D1OJm9ZG4w=;
+	b=OlJjbVthldsKpjI38uKAKISEiQ5qclHASGgcB5Z7AXG5hRTtR4RUcoFmqhBEaxNm9Reu
+	 wnmBANtp5Oh0ajrC7Katc8r6pmtH0utd0Pl5sJw5ARADSi7ij17E1d1LReylrQtUwLFBi
+	 KZlrLux6b9C0lmkjYO6qIQw3Gz0FGgpZsiQPMpFQs1q9LqbrHvN6NmATtaQf35+2/oIfd
+	 wVO9esWYY74zA2yoDYxpHxMRi74f9cg0v2WpDb9gZ6gGN/tN1H/5Xb/nW8my713KIF0/L
+	 JVo3fShYcKaAV1GLsb16rYE/hmp7LXhA3sE702aYY38LbkPqxkx8Ziujjna7b/DiQIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbRohkFU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBJCeqT2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB880606A31A;
-	Tue, 22 Dec 2026 23:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F97F606A333;
+	Wed, 23 Dec 2026 00:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PbRohkFU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4381F000D9;
-	Tue, 22 Dec 2026 23:19:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBJCeqT2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4802F1F000D9;
+	Wed, 23 Dec 2026 00:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797981583;
-	bh=SDgSiUlIzzP9RVY/jNukEP98U9CWXkVjZhbSM4jacvQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PbRohkFUI/wYPjGjXyYMJIKi0wFmZfDLNXO7rzkFOSZLzVPWEjNlqldXfrwmRARId
-	 83SgLQmk9R4t3uTTC3T9ghcv8PzJ7T/fxhgmJLmPBbi2n2mRzUvtakVwztEp1WOJ6a
-	 GyiStCTAa/idHUyTnIUyirsoBvC1M8f/nTdZ2u/cUshULaAG9/Jr0skZk5a2QX8YTV
-	 6i2vpVrRR8s8rvN/hc/FM7x9VYDwcpPDMObHqwBHAUaUF3fY6IlpnEJt8OK7dG1Zus
-	 p5miWxASGiJAKXh50Xj2a3ZeS3nci5q3+gQyCRUxb5NK73sZ6NrbFxU4JTwHDLaq4Q
-	 ZMHtg1O1qpO+Q==
-Message-ID: <sashiko-outbox-285137@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH rdma-next] RDMA/mana_ib: Support atomic operations on
- user RC QPs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zhiyue Qiu" <zhiyueqiu@microsoft.com>
-Cc: =?utf-8?b?bGludXgtcmRtYUB2Z2VyLmtlcm5lbC5vcmc=?= <linux-rdma@vger.kernel.org>,
- =?utf-8?b?bGludXgtaHlwZXJ2QHZnZXIua2VybmVsLm9yZw==?= <linux-hyperv@vger.kernel.org>
-In-Reply-To: <DS4PR21MB590949A0FE97331F96D7DF6FBE58A@DS4PR21MB5909.namprd21.prod.outlook.com>
-References: <DS4PR21MB590949A0FE97331F96D7DF6FBE58A@DS4PR21MB5909.namprd21.prod.outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797984885;
+	bh=jHD8whpThS1lVhJJnPTj06IOnrBLgMgQ0D1OJm9ZG4w=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JBJCeqT2wsejzN2ZPJ4yTCN+U7hmoFW/MEbNH8A/l38UkU6W3GVF0o5o+Vb08gz/e
+	 JvhrImVAokSqj1Bd+FObnEPUaKdq2a5SD5Ep1nB5uZTchEbmX8e4dO/EnU/3H1mTlC
+	 sSMLp4HSdSt3VDYkBXK1RHNtBDv2G+FxYaUzQcf+mw+9gUm5MFhq3OragAF4eoWcFn
+	 L56Zs5PcnaINLzCky625hDXFlpOp4ALTFD8zFWJTbe8o71KqmkEmP0QmFzZ5uxsEvq
+	 VVMbyt32dWAXSH8xcKpGlZ1Z1elxPb1nrUTa+cPNovdAZiLpbWA7VQoec0Z+M+oPUw
+	 Ofp1Rc30howyw==
+Subject: Re: [PATCH net v2 1/2] hv_netvsc: delete the NAPIs of the channels a
+ lower count drops
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ ernis@linux.microsoft.com, stephen@networkplumber.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 23 Dec 2026 00:14:43 +0000
+Message-ID: <179798488375.179043.8167827225087427418@kernel.org>
+In-Reply-To: <20261218155018.993217-2-julius@bairaktaris.de>
+References: <20261218155018.993217-2-julius@bairaktaris.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -61,126 +66,200 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 23:19:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] RDMA/mana_ib: mana_ib_query_device() advertises
-  IB_ATOMIC_GLOB globally
-- [Medium] RDMA/mana_ib: mana_ib_create_rc_qp() forwards DARQ flag
-  without cap check
-- [Medium] RDMA/mana_ib: missing pci_enable_atomic_ops_to_root() for
-  PCIe PF atomics
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] netvsc_drop_channels() (drivers/net/hyperv/netvsc.c:105-113)
+  calls netif_napi_del() on chan_table[i].napi for every i from the new…
+- [Medium] The commit says it fixes this: "When the host grants fewer sub
+  channels, the indirection table also keeps entries for queues that do…
+
 --
 
-commit 471bc43564dd42d4c73f5c71d94f50719e54e052
-Author: Zhiyue Qiu <zhiyueqiu@microsoft.com>
+hv_netvsc: delete the NAPIs of the channels a lower count drops
 
-RDMA/mana_ib: Support atomic operations on user RC QPs
+This patch adds netvsc_drop_channels(). The helper lowers nvdev->num_chn
+and deletes the NAPIs of the channels above the new count, and the patch
+uses it everywhere num_chn is lowered. It also moves the default RSS
+indirection table fill from rndis_filter_device_add() to
+rndis_set_subchannel(), so the fill happens after the host has granted the
+sub channel count.
 
-This patch enables 64-bit atomic operations on user RC QPs by advertising
-MANA_IB_UCNTX_ATOMIC_ENABLED in the ucontext response, reporting
-IB_ATOMIC_GLOB in mana_ib_query_device(), and forwarding the
-MANA_IB_RC_QP_DARQ creation flag to firmware as MANA_RC_FLAG_DARQ.
-
-> diff --git a/drivers/infiniband/hw/mana/main.c b/drivers/infiniband/hw/ma=
-na/main.c
-> index 75403e6bdfcb6..146b599fd588f 100644
-> --- a/drivers/infiniband/hw/mana/main.c
-> +++ b/drivers/infiniband/hw/mana/main.c
-
-[ ... ]
-
-> @@ -651,7 +653,8 @@ int mana_ib_query_device(struct ib_device *ibdev, str=
-uct ib_device_attr *props,
->  	props->max_qp_rd_atom =3D dev->adapter_caps.max_inbound_read_limit;
->  	props->max_res_rd_atom =3D props->max_qp_rd_atom * props->max_qp;
->  	props->max_qp_init_rd_atom =3D dev->adapter_caps.max_outbound_read_limi=
-t;
-> -	props->atomic_cap =3D IB_ATOMIC_NONE;
-> +	props->atomic_cap =3D (dev->adapter_caps.feature_flags & MANA_IB_FEATUR=
-E_ATOMIC_ENABLED) ?
-> +			    IB_ATOMIC_GLOB : IB_ATOMIC_NONE;
->  	props->masked_atomic_cap =3D IB_ATOMIC_NONE;
->  	props->max_ah =3D INT_MAX;
->  	props->max_pkeys =3D 1;
-
-[Severity: Medium]
-Should mana_ib_query_device() advertise IB_ATOMIC_GLOB globally when kernel
-RC QPs and older userspace providers do not support atomics?
-
-RDMA core caches props->atomic_cap in ibdev->attrs for both kernel ULPs and
-userspace via copy_query_dev_fields().  Kernel RC QPs do not allocate a DARQ
-or set MANA_RC_FLAG_DARQ, and mana_ib_post_sq() rejects atomic WRs with
--EOPNOTSUPP.
-
-Older libmana providers that ignore MANA_IB_UCNTX_ATOMIC_ENABLED also never
-set up a DARQ or post atomic WRs, yet ibv_query_device() will now report
-IBV_ATOMIC_GLOB to applications.
-
-In addition, mana_ib_gd_modify_qp() forwards attr->qp_access_flags directly
-to firmware without checking whether the QP was created with
-MANA_RC_FLAG_DARQ.
-
-[Severity: Medium]
-Does mana_ib or mana_gd_probe() need to call pci_enable_atomic_ops_to_root()
-before advertising IB_ATOMIC_GLOB on PF devices?
-
-The PCI core does not enable PCI_EXP_DEVCTL2_ATOMIC_REQ during enumeration,
-and neither drivers/net/ethernet/microsoft/mana/gdma_pci.c nor mana_ib calls
-pci_enable_atomic_ops_to_root(pdev, PCI_EXP_DEVCAP2_ATOMIC_COMP64) on PF
-endpoints.
-
-On bare-metal Linux PF deployments (and SR-IOV VFs backed by a Linux PF),
-this can trigger PCIe Unsupported Request or fatal AER errors if firmware
-issues 64-bit AtomicOps over an unverified path, or leave atomics unusable
-if firmware expects PCI_EXP_DEVCTL2_ATOMIC_REQ to be set.
-
-[ ... ]
-
-> diff --git a/drivers/infiniband/hw/mana/qp.c b/drivers/infiniband/hw/mana=
-/qp.c
-> index ae61bc3883e5f..b42fb546fa36a 100644
-> --- a/drivers/infiniband/hw/mana/qp.c
-> +++ b/drivers/infiniband/hw/mana/qp.c
-> @@ -622,7 +622,8 @@ static int mana_ib_create_rc_qp(struct ib_qp *ibqp, s=
-truct ib_pd *ibpd,
->  	doorbell =3D mana_ucontext->doorbell;
->  	flags =3D MANA_RC_FLAG_NO_MMQ;
->  	err =3D ib_copy_validate_udata_in_cm(udata, ucmd, queue_size,
-> -					   MANA_IB_RC_QP_FIXED_WQE | MANA_IB_RC_MMQ_CREATE);
-> +					   MANA_IB_RC_QP_FIXED_WQE | MANA_IB_RC_MMQ_CREATE |
-> +					   MANA_IB_RC_QP_DARQ);
->  	if (err)
->  		return err;
-> =20
-> @@ -656,6 +657,9 @@ static int mana_ib_create_rc_qp(struct ib_qp *ibqp, s=
-truct ib_pd *ibpd,
->  		qp->rc_qp.wqe_size_in_bu =3D wqe_size / GDMA_WQE_BU_SIZE;
->  	}
-> =20
-> +	if (ucmd.comp_mask & MANA_IB_RC_QP_DARQ)
-> +		flags |=3D MANA_RC_FLAG_DARQ;
+> diff --git a/drivers/net/hyperv/netvsc.c b/drivers/net/hyperv/netvsc.c
+> index fc6548b16c91e..a9d7afce4a753 100644
+> --- a/drivers/net/hyperv/netvsc.c
+> +++ b/drivers/net/hyperv/netvsc.c
+> @@ -93,6 +93,25 @@ int netvsc_switch_datapath(struct net_device *ndev, bool vf)
+>  	return 0;
+>  }
+>  
+> +/**
+> + * netvsc_drop_channels - lower the channel count of a netvsc device
+> + * @nvdev: the netvsc device
+> + * @num_chn: the new channel count, at most @nvdev->num_chn
+> + *
+> + * rndis_filter_device_add() added a NAPI for every channel it asked the host
+> + * for, and netvsc_device_remove() deletes only num_chn of them, so delete the
+> + * NAPIs of the channels dropped here. They must not be enabled.
+> + */
+> +void netvsc_drop_channels(struct netvsc_device *nvdev, u32 num_chn)
+> +{
+> +	u32 i;
 > +
->  	err =3D mana_ib_gd_create_rc_qp(mdev, qp, attr, doorbell, flags, &resp.=
-ece_options);
->  	if (err) {
->  		ibdev_err(&mdev->ib_dev, "Failed to create rc qp  %d\n", err);
+> +	for (i = num_chn; i < nvdev->num_chn; i++)
+> +		netif_napi_del(&nvdev->chan_table[i].napi);
 
 [Severity: Medium]
-Can mana_ib_create_rc_qp() forward MANA_RC_FLAG_DARQ to firmware even when
-MANA_IB_FEATURE_ATOMIC_ENABLED is not supported?
+Can the new call sites guarantee the "They must not be enabled" rule?
 
-Unlike mana_ib_alloc_ucontext(), which gates MANA_IB_UCNTX_ATOMIC_ENABLED on
-mdev->adapter_caps.feature_flags & MANA_IB_FEATURE_ATOMIC_ENABLED,
-mana_ib_create_rc_qp() unconditionally accepts MANA_IB_RC_QP_DARQ and sets
-MANA_RC_FLAG_DARQ.
+rndis_filter_device_add() registers netvsc_sc_open() as the sub channel
+create callback. It runs from the vmbus offer work without RTNL. It checks
+the index against whatever num_chn it sees at that moment, then enables
+the NAPI and opens the channel:
 
-On adapters without atomic support, an unprivileged caller can pin queue DMA
-regions and pass an unsupported flag bit to firmware, risking silent ignore
-or a late RPC failure with ibdev_err() log spam.  MANA_IB_RC_QP_DARQ should
-only be allowed in comp_mask when MANA_IB_FEATURE_ATOMIC_ENABLED is set.
+drivers/net/hyperv/rndis_filter.c:netvsc_sc_open() {
+    ...
+	if (!nvscdev || chn_index >= nvscdev->num_chn)
+		return;
+    ...
+	napi_enable(&nvchan->napi);
+	netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_RX,
+			     &nvchan->napi);
+	netif_queue_set_napi(ndev, chn_index, NETDEV_QUEUE_TYPE_TX,
+			     &nvchan->napi);
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/DS4PR21MB590949A0FE=
-97331F96D7DF6FBE58A@DS4PR21MB5909.namprd21.prod.outlook.com?part=3D1
+	ret = vmbus_open(new_sc, netvsc_ring_bytes,
+    ...
+}
+
+Its own comment says it fires while the driver waits on channel_init_wait.
+So offers can be handled before the allocate completion arrives. That
+seems to leave three paths where netvsc_drop_channels() deletes the
+enabled NAPI of an open sub channel:
+
+- rndis_set_subchannel() calls netvsc_drop_channels(nvdev, 1 + num_subchn)
+  after the host may already have offered an index at or above the count
+  it then grants. The num_chn check in netvsc_sc_open() is also not
+  synchronized with this lowering.
+
+- netvsc_attach() calls netvsc_drop_channels(nvdev, 1) after
+  rndis_set_subchannel() returns early with -EIO (bad completion status)
+  or -EINVAL (num_subchannels out of range). Sub channels may already be
+  open at that point, and neither path disables their NAPIs.
+
+- netvsc_detach() drops to one channel when cancel_work_sync() cancels
+  subchan_work. netvsc_sc_open() is still registered then, so NAPIs of
+  sub channels the host offered on its own may already be enabled.
+
+In each case, wouldn't __netif_napi_del_locked() hit its
+WARN_ON(!test_bit(NAPI_STATE_SCHED, &napi->state))?
+
+After that, the NAPI is off dev->napi_list but still enabled. The rx/tx
+queue napi pointers still point at it.
+
+netvsc_device_remove() only disables and unlinks NAPIs below the lowered
+num_chn. vmbus_close() then frees the sub channel ring, and
+free_netvsc_device_rcu() frees the nvdev that embeds the NAPI. Can a
+pending poll or a reader of queue->napi then touch freed memory?
+
+Should netvsc_drop_channels() call napi_disable() and clear the queue
+napi links for channels that were opened before it deletes them?
+
+A well-behaved host shouldn't send these replies. The existing "invalid
+number of allocated sub channel" check suggests they are treated as
+untrusted, though.
+
+Before this patch, the same host behavior left the enabled NAPI on
+napi_list. So the patch changes the symptom more than it adds a new
+trigger, but the WARN comes from the new call sites.
+
+The issue still seems to be there at the end of the series. "hv_netvsc:
+fall back to one queue when a sub channel fails to open" disables opened
+NAPIs only on the path after wait_event(), when not all sub channels
+opened. Both netvsc_attach() and netvsc_subchan_setup() still call
+netvsc_drop_channels(nvdev, 1) after the early -EIO/-EINVAL returns.
+
+> +
+> +	nvdev->num_chn = num_chn;
+> +}
+
+[ ... ]
+
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+> index 9622513275069..b42eaf44188c8 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+
+[ ... ]
+
+> @@ -1332,6 +1333,12 @@ int rndis_set_subchannel(struct net_device *ndev,
+>  	for (i = 0; i < VRSS_SEND_TAB_SIZE; i++)
+>  		ndev_ctx->tx_table[i] = i % nvdev->num_chn;
+>  
+> +	if (!netif_is_rxfh_configured(ndev)) {
+> +		for (i = 0; i < ndev_ctx->rx_table_sz; i++)
+> +			ndev_ctx->rx_table[i] =
+> +				ethtool_rxfh_indir_default(i, nvdev->num_chn);
+> +	}
+> +
+>  	/* ignore failures from setting rss parameters, still have channels */
+>  	if (dev_info)
+>  		rndis_filter_set_rss_param(rdev, dev_info->rss_key);
+
+[Severity: Medium]
+The commit message says:
+
+    When the host grants fewer sub channels, the indirection table also
+    keeps entries for queues that do not exist, and rndis_set_subchannel()
+    sends it to the host.
+
+Can this still happen when the user has configured the table? The refill
+is skipped when netif_is_rxfh_configured() is true. Nothing checks the
+configured entries against the count the host granted.
+
+The sequence I have in mind:
+
+netvsc_probe() schedules subchan_work while nvdev->num_chn is still the
+requested count N. It then registers the netdev and releases RTNL.
+
+netvsc_subchan_work() only calls rtnl_trylock() and reschedules itself on
+failure. So an ethtool -X from a user, udev or a network manager can run
+first. netvsc_get_rx_ring_count() reports N, and netvsc_set_rxfh()
+accepts entries up to N - 1:
+
+drivers/net/hyperv/netvsc_drv.c:netvsc_set_rxfh() {
+    ...
+	if (rxfh->indir) {
+		for (i = 0; i < ndc->rx_table_sz; i++)
+			if (rxfh->indir[i] >= ndev->num_chn)
+				return -EINVAL;
+    ...
+}
+
+The table is stored in ndc->rx_table, and the ethtool core sets
+IFF_RXFH_CONFIGURED.
+
+Then subchan_work runs rndis_set_subchannel(). The host grants M - 1 sub
+channels with M < N, and netvsc_drop_channels() lowers num_chn to M. The
+refill above is skipped, so rndis_filter_set_rss_param() sends entries
+that point at queues M..N-1 to the host.
+
+The ethtool core only checks a configured table against channel
+reductions made through set_channels. This host-driven reduction is not
+covered by that check.
+
+On reattach, rndis_filter_device_add() reallocates rx_table zeroed, so
+this looks limited to the window between probe and subchan_work. The
+final state of the series has the same logic.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218155018.993217-1-julius%40bairaktaris.de
