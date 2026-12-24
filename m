@@ -1,65 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115220;
-	b=v0SJn5WITCKd21Bk/omnm3rkYvHA2umuJUtKAmm2FplLvQKgNrn9SxmM146F+IRPlHgR
-	 8++DGC+TJUOJvFZ4/m4lbM0YQp/xl4wkBT8HvCM/5XErx0T7+H6mNKo4+QH8jjbLNfLCy
-	 xKCxA3ndtQkybOAFDKm1DXohzhFhPlk1dJ10616CCcUvkSFR3fvep1JswqIUtRyw9/H7R
-	 osAOB7QwFOyFU5XsfyITIhrm3QBUhdlmQtJzO3qkmh5j6YUmqAo/xcv8iim224DJ1/M3C
-	 TV2CBJcawdxoU2XvvU8AhVbeJ39PeQ+HLhv7ontfWYCBJHXsZ6RbtLe/UrP1a12thPw==
+	t=1798140772;
+	b=qpOr8Wj9zkQYIHgYoxW4TJkalOaaJsHebhLk6PUc8Ph1cpfo4DrWvB+sQUuaUQJC7563
+	 z6TIkFw/IaYAjmBR1u7AKxwHvfxJjbHfvP+e9u0tD6FysdUukdufDg4OwQFnIxmfjzY0c
+	 G2j8sO001xzhIoxCzJawcWcLTOvbhxiue9JGJB+Q/wEGZXGJejBIoTWrW4KCm9ZbXXrNv
+	 2+rDciOWp6SYy44oO20QY48lHoOZqospemGhQyrv2uYL/AZluLZGvg5v/drAJOULBpHWK
+	 qHRH4z2d1V5IZ4c1UYgiN4qPS/wHOw9oIEBfXzNi1HNVDjwdkdnCuEs8lNMkE2zU99A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115220;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
-	b=cB8z1dbtwi2tDBk64l9c1LhMHurSnKFJLIsNVjudjzd2tvo3apP262AQJdwkR2CMupV3
-	 I3jVd4NbSd/eLW39g+PPk4IfF96/OR0E2BVeW6xE3Qsod+vXjwWvQPRilytbV+zNtbFPu
-	 DC+5i4Cr/UkIIEtM7YPoLo+G4tkS4+2saJPsfNkUHyPwuUZ3lObTsSB2pFH28/dIT4H7/
-	 dQ9TQNMK51pNz4nyvYb8sqwDPM68zJzB7UEGTsY9sSRlgnRJ1Z/t/o9erxuFZQq1nNEpP
-	 xdI+PBu2mWwW4GbJLsMNrrk1Zsf1a0UsQEdD61054I2/QA7aVuuI66Cu1Uei3y+Argg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798140772;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UDNbzAzuGrRl+5nblQXkS1rtz4SG3K6cAG18ifwre/I=;
+	b=E5ujZ7srcVzmShfq0RO56lWGQR5dCOrNW1lNiGQM6YeVFX88zoUVEiPpNN3ItGXrIvU/
+	 neuGYmvH2vb0Qws0wFD/AlCWAPF5ATHXHa48x3dlDcQg0hD+GZiMO/cjBw8hSZGruwG3X
+	 qU01/oDIYNt/PPUDzExOU2DsTIdbACKllnjskZ8nDOkPrGCXuJSowjLuzpM5tuYDCX0pR
+	 SyMTtHqSn5qmbr7aeGGVpk4hn3g0fPUUO2NLdzdCRLLnhYYApbdxX9kjO3dEv7LsyVh7D
+	 EzyNIEOsb5LBADQyEFHSSRsKOv2kLIgRTVIwgXlYttSHES07+7amto9VutyP2KjA3kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwwmlxJx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC16606A31A;
-	Thu, 24 Dec 2026 12:27:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A96606A31A
+	for <linux-hyperv@vger.kernel.org>; Thu, 24 Dec 2026 19:32:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULMZ8n0w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2E101F000D9;
-	Thu, 24 Dec 2026 12:26:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KwwmlxJx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56DC21F000DA;
+	Thu, 24 Dec 2026 19:32:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115219;
-	bh=2Jscye6WV/jiPdXXnp6sfZtDQ+abaONXN6HqoY93SUE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ULMZ8n0wuALaTPgLlojtBjnq4arzFFHIVwdoqXgW8iLjjOhmZCKXHTGy4+QSELDN3
-	 +Lrg7HA+eb17SJFJJ8RWGnbXsV4M3mA/e8ChcSxFAkZHqKY1gSvBI18V3N4Bu0dhbn
-	 Ne7UlDXm1NNfe0AUplYX2lbre8Os94+LEYX5giqmC4IXed015wSccc5CzZlf3Xelf3
-	 LFIfcmI3BgFIz2Kv6a+EA3mGE+0eCfJDND8oPbK/MNlP41JJY189XhbFudxuPDphbc
-	 HEL2be2lv+kXdq4gUbrSGXChv9mNii3iWvQUhwjL1guDTCC2Gdn99YF8MWyFgFpzog
-	 z75YzpO2vNorQ==
-Subject:
- Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device reset
-From: netdev-bot+sashiko@kernel.org
-To: sahilchandna@linux.microsoft.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
- ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
- mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
- schakrabarti@linux.microsoft.com, leitao@debian.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org
-Date: Thu, 24 Dec 2026 12:26:58 +0000
-Message-ID: <179811521840.179043.1554590915872103767@kernel.org>
-In-Reply-To: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798140772;
+	bh=UDNbzAzuGrRl+5nblQXkS1rtz4SG3K6cAG18ifwre/I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KwwmlxJxpIzKkPK6oH7k87BTleI26Xs3GS2rR0bgaEfSsZplgtn8q4ATqPRLyjRs2
+	 6j/vr5sNMfO3aFj8ODQKpai7hSFtduqzAkaGsi/pceIwU3xSlxGMRCoxn8mAv0e3oV
+	 DkZPgbbinRv39G4vsyYCLTdnmxfwhUWO4ZztroYinBUpRKlYJY9a+u7/RZtNzAZ83Z
+	 QmO9qAhSgSLiWP8aV81GMM7TbICS8dafxU5oBC4z8nFC1zkmJoc6WXr7dCsX5sn5dn
+	 XlEcIOKaPdhiydKToLyLb7piVoiKYv7a9/LVIaKHrltqqHx0MbRcJpTWjPlUQnkses
+	 4VIKNBoGy3QbA==
+Message-ID: <sashiko-outbox-287659@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] hv_netvsc: fix deadlock when a VF registers in
+ another netns
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hamza Mahfooz" <hamza@kernel.org>
+Cc: linux-hyperv@vger.kernel.org
+In-Reply-To: <20261223193228.334764-1-hamza@kernel.org>
+References: <20261223193228.334764-1-hamza@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -69,131 +60,133 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Thu, 24 Dec 2026 19:32:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] mana_drain_tx_cqs()
-  (drivers/net/ethernet/microsoft/mana/mana_en.c) computes `timeout =…
-- [Medium] The patch cuts the TX drain deadline from 120 s to a single 5
-  s window shared by all queues (MANA_TX_DRAIN_TIMEOUT).
-
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] hv_netvsc: netvsc_vf_changed() can deadlock RTNL on consumed
+  vf_add completion
+- [Medium] hv_netvsc: cross-netns VF SKB handoff lacks
+  skb_scrub_packet() and skb_orphan()
+- [Medium] hv_netvsc: cross-netns join adds RTNL synchronize_net() and
+  vf_takeover thrash
 --
 
-net: mana: Avoid waiting on dead HWC after device reset
+commit 383401c9d20983b3d896334692dd6921fec0ea7e
+Author: Hamza Mahfooz <hamza@kernel.org>
 
-This patch replaces the sleep-based TX drain in mana_dealloc_queues() with
-synchronous TX CQ polling under one shared 5 second deadline. If sends are
-still outstanding after that, the device is reset. A successful reset marks
-the HWC dead, so mana_hwc_send_request() fails fast and mana_fence_rqs()
-and the SHM teardown handshake are skipped.
+hv_netvsc: fix deadlock when a VF registers in another netns
 
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> index 735c771a2fb15..9ab441b653089 100644
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+This commit joins the VF in its registration namespace instead of calling
+dev_change_net_namespace() from netvsc_register_vf(), deferring the
+namespace move to vfns_work.  It also skips reinit_completion() on vf_add
+in netvsc_unregister_vf() when the VF is only changing namespaces.
+
+> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_=
+drv.c
+> index 6fb5c21b88dc5..bd2a35acae42c 100644
+> --- a/drivers/net/hyperv/netvsc_drv.c
+> +++ b/drivers/net/hyperv/netvsc_drv.c
 
 [ ... ]
 
-> @@ -3806,19 +3812,60 @@ int mana_attach(struct net_device *ndev)
->  	return 0;
+> @@ -2391,6 +2373,14 @@ static int netvsc_register_vf(struct net_device *v=
+f_netdev, int context)
+>  	vf_netdev->wanted_features =3D ndev->features;
+>  	netdev_update_features(vf_netdev);
+> =20
+> +	/* If the synthetic interface is in a different namespace, the VF
+> +	 * has to move there. Leave that to vfns_work: the move takes the
+> +	 * VF's instance lock, which is held around NETDEV_REGISTER. The VF
+> +	 * joins again when it registers in the new namespace.
+> +	 */
+> +	if (!net_eq(dev_net(ndev), dev_net(vf_netdev)))
+> +		schedule_delayed_work(&net_device_ctx->vfns_work, 0);
+> +
+>  	return NOTIFY_OK;
 >  }
->  
-> +#define MANA_TX_DRAIN_TIMEOUT	(5 * HZ)
 
 [Severity: Medium]
-Is 5 seconds long enough for a healthy but throttled device to complete
-the sends it already has queued?
+Can joining the VF before it moves leak SKB metadata across network
+namespaces?
 
-The commit message says:
+While vf_netdev and ndev are in different namespaces (until vfns_work
+runs, or permanently if the move fails on an altname collision or suspend
+cancels it), netvsc_vf_handle_frame() switches skb->dev to ndev and
+returns RX_HANDLER_ANOTHER without calling skb_scrub_packet(skb, true).
+Any init_net skb->_nfct, mark, or secmark attached on VF ingress enters
+the container netns, causing nf_conntrack_in() to skip tracking and
+allowing container nft_ct rules to mutate init_net's nf_conn state.
 
-  The 5 seconds is not based on a hardware limit: in testing under
-  load, the outstanding completions had all arrived within about
-  100 ms.
-
-When this deadline expires, mana_dealloc_queues() calls
-mana_gd_dev_reset(). That does a function level reset via pcie_flr(),
-and on success hwc_dead is set.
-
-The driver supports a bandwidth clamp down to 100 Mbps through
-mana_shaper_set()->mana_set_bw_clamp(). Also, mana_start_xmit() leaves
-XDP frames out of BQL (cb->xdp). So an SQ can fill up to tx_queue_size,
-which can be as large as MAX_TX_BUFFERS_PER_QUEUE (16384).
-
-As an example, 16384 frames of 1500 bytes is about 24 MB per queue. At
-12.5 MB/s, a few such queues need well over 5 seconds to drain.
-
-In that case, could a normal ifdown, ethtool -L/-G or MTU change on a
-throttled port reset the whole PCI function? Every vPort and mana_ib
-user on that function would lose its hardware state. Later HWC commands
-would also fail fast until the HWC is recreated.
-
-This depends on the device delaying TX completions to match the clamp,
-which can't be confirmed from the driver source. The previous 120 second
-deadline made this case much less likely.
-
-> +#define MANA_TX_DRAIN_POLL_MS	300U
-> +
-> +static int mana_drain_tx_cqs(struct mana_port_context *apc,
-> +			     struct hw_channel_context *hwc)
-> +{
-> +	unsigned long timeout = jiffies + MANA_TX_DRAIN_TIMEOUT;
-> +	unsigned int delay_ms = 1;
-> +	struct mana_cq *tx_cq;
-> +	struct mana_txq *txq;
-> +	int i, pending = 0;
-> +
-> +	while (!READ_ONCE(hwc->hwc_dead) && time_before_eq(jiffies, timeout)) {
+On TX, netvsc_vf_xmit() similarly switches skb->dev to vf_netdev and
+calls dev_queue_xmit() without skb_scrub_packet(skb, true) or
+skb_orphan(skb), carrying container-controlled mark, secmark, and _nfct
+into init_net egress hooks.  Calling skb_scrub_packet(skb, true) when the
+two devices are in different namespaces would keep their state isolated.
 
 [Severity: Medium]
-Can this loop return 0 without polling the CQs even once?
+Does joining in the old namespace add an extra synchronize_net() under
+RTNL and cause vf_takeover to thrash against vfns_work?
 
-pending starts at 0, and the deadline is checked before the first pass.
-The task could be preempted, or the guest vCPU stalled (for example
-during host servicing), for more than 5 seconds between computing
-timeout and the first time_before_eq() check. In that case the loop
-body never runs and mana_drain_tx_cqs() returns 0.
+Because netvsc_vf_join() now registers the rx_handler before the move,
+dev_change_net_namespace() triggers netvsc_unregister_vf() ->
+netdev_rx_handler_unregister() -> synchronize_net(), adding a third
+synchronous RCU grace period under global rtnl_lock() per VF move.
 
-mana_dealloc_queues() then treats this as "all sends completed":
+netvsc_vf_join() also schedules vf_takeover unconditionally.  When
+multiple container VFs re-register concurrently and serialize behind
+rtnl_lock(), netvsc_vf_setup() retries rtnl_trylock() with delay 0 and
+outraces netvsc_vfns_work() (delay 1 jiffy), opening the VF and switching
+the host datapath in the wrong namespace right before vfns_work closes
+and tears it down to move it.  Skipping vf_takeover when the namespaces
+differ and scheduling it only if the move fails would avoid this churn.
 
-    pending = mana_drain_tx_cqs(apc, hwc);
+> @@ -2478,7 +2468,11 @@ static int netvsc_unregister_vf(struct net_device =
+*vf_netdev)
+> =20
+>  	netdev_info(ndev, "VF unregistering: %s\n", vf_netdev->name);
+> =20
+> -	reinit_completion(&net_device_ctx->vf_add);
+> +	/* A VF which only moves to another netns keeps its association with
+> +	 * the host, so no new message will come to complete vf_add.
+> +	 */
+> +	if (vf_netdev->reg_state =3D=3D NETREG_UNREGISTERING)
+> +		reinit_completion(&net_device_ctx->vf_add);
+>  	netdev_rx_handler_unregister(vf_netdev);
+> =20
+>  	/* Take our program back now that frames from the VF no longer
 
-    if (pending && !READ_ONCE(hwc->hwc_dead)) {
+[Severity: Medium]
+Can netvsc_vf_changed() still deadlock under rtnl_lock() if an earlier
+wait_for_completion() already consumed vf_add?
 
-As a result, mana_gd_dev_reset() is skipped and hwc_dead is not set.
-The loop that follows still unmaps and frees every SKB on
-txq->pending_skbs and forces pending_sends to 0.
+netvsc_send_vf() calls complete(&net_device_ctx->vf_add) rather than
+complete_all(), so wait_for_completion() decrements vf_add.done back to
+0.  If the VF opens before the host sends vf_alloc =3D 1 and later moves
+namespaces right as the host revokes the VF, skipping reinit_completion()
+still leaves vf_add.done at 0:
 
-If the device really is stuck here, its TX buffers get unmapped without
-a reset and without any check that the device is idle. The later
-teardown commands, starting with mana_disable_vport_rx(), then wait the
-full hwc_timeout with RTNL held.
+CPU0 (RTNL)                           CPU1 (VMBus)
+netvsc_vf_changed()
+  wait_for_completion(&vf_add)
+                                      netvsc_send_vf(vf_alloc =3D 1)
+                                        complete(&vf_add)
+  (wakes; vf_add.done-- -> 0)
+netvsc_vfns_work()
+  dev_change_net_namespace()
+    netvsc_unregister_vf()
+      (skips reinit_completion)
+    netvsc_register_vf()
+                                      netvsc_send_vf(vf_alloc =3D 0)
+netvsc_vf_setup() -> dev_open()
+  netvsc_vf_changed()
+    wait_for_completion(&vf_add)  <-- hangs forever under rtnl_lock()
 
-The old code checked atomic_read(&txq->pending_sends) again after its
-wait loop, whether or not the timeout had expired. Would a do/while, or
-computing the return value from pending_sends after the loop, close
-this gap?
+Because rtnl_lock() is held across the unbounded wait, PCI eject cannot
+run unregister_netdev() and all network configuration stalls.  Using
+complete_all(&net_device_ctx->vf_add) in netvsc_send_vf() would keep
+vf_add completed across moves until NETREG_UNREGISTERING resets it.
 
-> +		if (pending) {
-
-[ ... ]
-
-> +		if (!pending)
-> +			break;
-> +	}
-> +
-> +	return pending;
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221092651.1743799-1-sahilchandna%40linux.microsoft.com
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223193228.3347=
+64-1-hamza@kernel.org?part=3D1
