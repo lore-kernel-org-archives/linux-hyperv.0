@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454055;
-	b=1jfg5dbbyLTI8JzFKKHL6X3wWruk6VmLiabomj4DwM/ArxLeWeR7VFtBpOe0LrybeRxO
-	 OEUK88t4gngxZ0xbD3GWLdruPR8vAqVlR8UkFgPsgPCGG8nFy2nfangl0Q92x/+mjEl2F
-	 3oC46f1ePHHu1rqTO3CwNRk1zvBlxVsn3xXbks8iQA55sA5nppg1W3TZHATVSP5n2qZM7
-	 T4TM+qz2q2IHVFhZEb0KOPdih5y+a6DhGtvy33ZfY/z8N5n6Z/SyzaKjUALnEgW7hRgjc
-	 whVJr2AT2NC0tgF5JFSfetNBxUZcO0aQTzfA+mXPey5l4+G3V7cd7AGT+wk1GyJV2PA==
+	t=1798454111;
+	b=nGqqDq2p+IYNmL1OKr+bGYIY4Kl6NSaV5C1ivpOl81J+YtzifBdDj/4vWiVF/vaN7XBo
+	 rZyhIqTebpThxDL1LZ3A4FX1SH1jw7BMsWN1n+R/52Sh31ZwvwEcxjiajbuD3crdFJrlQ
+	 vhETjnlkodBxideiwS2hW5dlj4edPQFtyLWdliomcbiWVhinyZOHQtv+41BFIKIqg8kqj
+	 nzuUYaIjmS0RzamGWfwSvFwASyWu0tb883FoIuFmb9Y+WPi/3utlBxsGLUHckHPMToMuU
+	 j5IArC++eghP8142rWrgaZ73QiUyqJjMFALT9/qKKkCHuoAoxZ3WpxP18byQpACLfdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454111;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xzrN4mYwjWLnn0Eq+L+2ebYB+S69MLFYUyydXQDyGv8=;
-	b=R7cp1YLkSkPkHiF5T23KNXly6wg9+b56vuhKhcp/GEu9HETaMpE5vu1TTp94v9AXk7dz
-	 aJehrav/LBI8gvuuhfOfug97VVSmk936x1CU+vPAU6o12OUq8VuSRyQOsywCy8843I7AW
-	 I76RiD0zsAzLfp+0m76mY07CKVEdzbuNJisaMCWuQWqsAraX58yxivkX3SKEl3Qnrk3fs
-	 72Yz7wQPiLO+7B22ahaqOfL6xMNVx2nK3I8GoryYbWUvdEBgyrnyOIlOss7aKDsSobEk8
-	 t985d4tn7/XA/GqToudy5NpMOKYwe3VRlVkW2Tt6bf8R3aufmS642VUEbdHW4styzcg==
+	bh=iiARGpmXEoKFKjjYczBalAR7Mzwzr8W+9BntCxeDelM=;
+	b=BVMPgslA9Fn1hliei3qDCzqNIDmF+EVZc0JhbR8Hcp2wAsWUrI8SddM2xnn0xwLSgjzD
+	 WDRWiC08cX/LZ5pRDCW1ki8VSk7DH9s1SNfASrAJkiYNIdKuuDstIfvSPl3Z23vin2TG9
+	 gHS8+0kkXV8G+Jq03jyxjSzrohdgZd1P1CkouwehtWGD2aR3Eoi9dDZDQWaPE6To7OaRL
+	 Tdj1/gTmL1tLVM3eRrK+PeFKNFqu/6C7T6HlftrXuTYKG+/tKb1bDeAXlGg05MgJpRN7n
+	 V1JetALSZaIAkV/Rd6YmqHFOyvRsjmp4H3TZKroSVc8I/hyiywR4g78oLAghrqR/wog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LolxxblI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVM6Y8+F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E066A606A31F
-	for <linux-hyperv@vger.kernel.org>; Mon, 28 Dec 2026 10:34:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32BAB606A31F
+	for <linux-hyperv@vger.kernel.org>; Mon, 28 Dec 2026 10:35:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LolxxblI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67FCE1F000D9;
-	Mon, 28 Dec 2026 10:34:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVM6Y8+F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD171F000D9;
+	Mon, 28 Dec 2026 10:35:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454054;
-	bh=xzrN4mYwjWLnn0Eq+L+2ebYB+S69MLFYUyydXQDyGv8=;
+	s=k20260515; t=1798454110;
+	bh=iiARGpmXEoKFKjjYczBalAR7Mzwzr8W+9BntCxeDelM=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=LolxxblIebJ60JHcZTyDLAcnxzYbF5gfT7N3xHU7c+o3+Nayqp6xgoV4QO5sPkykd
-	 T+zSoU+qwDtOsQeNdWF77ZveeXmlEwAaVQTsBzrPXp8cc0NkFooAenfnR9AvhdggH6
-	 WCvE5rBbt+uIjTL6RAORVrhQUOJ4uxmN78STaH3eKX8+mjqXfDaUCBPJNi9jhPnlS0
-	 PDX/HahBIs7LW9CfDdnD/ka4rNjUPTli1W1ZeN86vwbyvIN+69H+O2VsaPahT4mp//
-	 QciszL9b11gfTfe6Ih102p1NJ6ZUnoHcIdREpFDcVxVNWZ2p7jgGX57Ewp+3r5+lTZ
-	 +qZDTWEFjpmpg==
-Message-ID: <sashiko-outbox-290232@kernel.org>
+	b=OVM6Y8+FDV/iDoY7ci3ydbWUS32rUmIG0oV4EqSZUU3QYqCQ41VffKShFVLbiOJEu
+	 oi2aBgiDHlsHVwuOdd85RAle1cPYDB8DElobYHThiGDOTyqJqJV1ePYKrDKQSyfb2G
+	 u7XV4T7QLfYjlQ6zv+MrSEUffKD56jBUNrx966jGvdEZtrVlic9aOEuldA/R3Th+be
+	 Uw9S+MfVvwHsLHAuJR32hRYQFzS6VdS2gLPG4sKNZ+ovdF+wA6yx5EcQ5uF7IGpMIz
+	 /GByuLSs2Jc9ACrWW9VDVSSNboJP7cgwe14RrkjFazzTzwsQ4fKQRdMb+RU1XtA9So
+	 z73Ut9xAqZ/RQ==
+Message-ID: <sashiko-outbox-290234@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 02/13] mshv: retain memory regions until unmap
- succeeds
+Subject: Re: [PATCH v9 10/13] mshv: wire SEV-SNP partition ioctls
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wei Hu" <weh@linux.microsoft.com>, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261228101345.4087506-3-weh@linux.microsoft.com>
+In-Reply-To: <20261228101345.4087506-11-weh@linux.microsoft.com>
 References: <20261026141512.2987985-1-weh@linux.microsoft.com>
  <20261228101345.4087506-1-weh@linux.microsoft.com>
- <20261228101345.4087506-3-weh@linux.microsoft.com>
+ <20261228101345.4087506-11-weh@linux.microsoft.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -61,462 +60,227 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 10:34:14 +0000
+Date: Mon, 28 Dec 2026 10:35:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] mshv: 2M fallback in mshv_region_interval_invalidate() fails
-  on 1G SLAT entries
-- [Medium] mshv: TOCTOU race on faults_blocked in
-  mshv_region_range_fault()
-- [Medium] mshv: NULL deref in mshv_debugfs_partition_remove() after
-  init unwind failure
-- [Medium] mshv: incomplete quarantine for running VPs and
-  faults_blocked TOCTOU
-- [Medium] mshv: lost-update race on region->faults_blocked in
-  mshv_unmap_user_memory()
-- [Medium] mshv: hv_unmap_vp_state_page() frees overlay page on error
-  leaving dangling ptr
-- [Medium] mshv: -EAGAIN deposit retries discard partial progress in
-  movable regions
-- [Medium] mshv: redundant GPA unmaps before finalization in
-  destroy_partition()
-- [Low] mshv: unchecked hv_call_withdraw_memory() in
-  mshv_partition_ioctl_initialize()
+- [Medium] mshv: 2M host-access ioctl splits 128-page requests into 16
+  hypercalls
+- [Medium] mshv: per-page region lookup and lock churn in
+  mshv_gpfns_to_host_pages()
+- [Medium] mshv: redundant O(N log N) heapsorts and 512 KB alloc in
+  host-access ioctl
+- [Medium] mshv: MSHV_PT_ISOLATION_SNP leaves isolation_host_type unset
+  in create_partition
 --
 
-commit 054e4e18f4bcf0d921f0239b29dd28356a0503a4
-Author: Wei Hu <weh@linux.microsoft.com>
+commit 64bd9bf0b9a9b633fd457501d38193acf1506c7d
+Author: Wei Liu <wei.liu@kernel.org>
 
-mshv: retain memory regions until unmap succeeds
+mshv: wire SEV-SNP partition ioctls
 
-This commit retains memory regions until a checked UnmapGpaPages hypercall
-completes, avoids memory deposits under movable-region locks, and quarantin=
-es
-partitions whose cleanup fails.
-
-> diff --git a/drivers/hv/mshv_regions.c b/drivers/hv/mshv_regions.c
-> index d5f3c75abd899..ad3eec03767de 100644
-> --- a/drivers/hv/mshv_regions.c
-> +++ b/drivers/hv/mshv_regions.c
-
-[ ... ]
-
-> @@ -432,27 +567,53 @@ static int mshv_region_range_fault(struct mshv_mem_=
-region *region,
->  	range.start =3D region->start_uaddr + page_offset * HV_HYP_PAGE_SIZE;
->  	range.end =3D range.start + page_count * HV_HYP_PAGE_SIZE;
-> =20
-> -again:
-> +retry:
-> +	deposit_status =3D 0;
-> +	retry_seq =3D false;
-> +	mm =3D NULL;
-> +	down_read(&region->mreg_fault_lock);
-> +	if (READ_ONCE(region->faults_blocked) ||
-> +	    !mmget_not_zero(region->mreg_mni.mm)) {
-> +		ret =3D -ECANCELED;
-> +		goto out_unlock_faults;
-> +	}
-> +	mm =3D region->mreg_mni.mm;
-> +
->  	ret =3D hmm_range_fault_unlocked_timeout(&range, 0);
->  	if (ret)
-> -		goto out;
-> +		goto out_unlock_faults;
-> =20
->  	mutex_lock(&region->mreg_mutex);
-> -
->  	if (mmu_interval_read_retry(range.notifier, range.notifier_seq)) {
->  		mutex_unlock(&region->mreg_mutex);
-> -		cond_resched();
-> -		goto again;
-> +		retry_seq =3D true;
-> +		goto out_unlock_faults;
->  	}
-> =20
->  	for (i =3D 0; i < page_count; i++)
->  		region->mreg_pages[page_offset + i] =3D hmm_pfn_to_page(pfns[i]);
-> =20
-> -	ret =3D mshv_region_remap_pages(region, region->hv_map_flags,
-> -				      page_offset, page_count);
-> -
-> +	ret =3D mshv_region_remap_pages_nodeposit(region, region->hv_map_flags,
-> +						page_offset, page_count,
-> +						&deposit_status);
->  	mutex_unlock(&region->mreg_mutex);
-
-[Severity: Medium]
-Can mshv_region_range_fault() still install GPA mappings after a failed
-invalidation sets region->faults_blocked?
-
-mshv_region_interval_invalidate() sets faults_blocked under mreg_mutex
-without taking mreg_fault_lock, while mshv_region_range_fault() only checks
-faults_blocked before hmm_range_fault_unlocked_timeout() samples
-notifier_seq:
-
-CPU0                                  CPU1
-mshv_region_range_fault()
-  down_read(&region->mreg_fault_lock)
-  READ_ONCE(region->faults_blocked)
-    -> false
-  hmm_range_fault_unlocked_timeout()
-                                      mshv_region_interval_invalidate()
-                                        mutex_lock(&region->mreg_mutex)
-                                        mmu_interval_set_seq()
-                                        WRITE_ONCE(region->faults_blocked,
-                                                   true)
-                                        mutex_unlock(&region->mreg_mutex)
-    mmu_interval_read_begin()
-  mutex_lock(&region->mreg_mutex)
-  mmu_interval_read_retry() -> false
-  mshv_region_remap_pages_nodeposit() <-- maps into blocked region
-
-Because CPU0 samples notifier_seq after CPU1 finishes,
-mmu_interval_read_retry() returns false and new pages are mapped into the
-failed, quarantined region.  Re-checking READ_ONCE(region->faults_blocked)
-under mreg_mutex would close this window.
-
-> +out_unlock_faults:
-> +	up_read(&region->mreg_fault_lock);
-> +	if (mm)
-> +		mmput(mm);
-> +	if (retry_seq) {
-> +		cond_resched();
-> +		goto retry;
-> +	}
-> +	if (ret =3D=3D -EAGAIN && deposit_status) {
-> +		ret =3D hv_deposit_memory(region->partition->pt_id,
-> +					deposit_status);
-> +		if (!ret) {
-> +			cond_resched();
-> +			goto retry;
-> +		}
-> +	}
-
-[Severity: Medium]
-Does retrying from retry: after a memory deposit discard all partial progre=
-ss
-made before -EAGAIN?
-
-hv_do_map_gpa_hcall() breaks out on -EAGAIN without reporting done, and
-mshv_region_remap_pages_nodeposit() returns without reporting completed
-chunks.  Since mshv_region_handle_gfn_fault() faults 512 pages per intercept
-while HV_MAP_GPA_BATCH_SIZE is 509, every non-2M fault spans at least two
-batches; hitting -EAGAIN on a later batch or chunk re-runs the full 512-page
-HMM walk and remaps already-mapped pages from offset 0.  The same discard
-happens in mshv_region_interval_invalidate(), where the fallback re-process=
-es
-the full range from page_offset even after earlier chunks succeeded.
-
-[ ... ]
-
-> @@ -516,35 +693,64 @@ static bool mshv_region_interval_invalidate(struct =
-mmu_interval_notifier *mni,
-> =20
->  	page_offset =3D HVPFN_DOWN(mstart - region->start_uaddr);
->  	page_count =3D HVPFN_DOWN(mend - mstart);
-> +	inv_offset =3D page_offset;
-> +	inv_count =3D page_count;
-> =20
-> -	if (mmu_notifier_range_blockable(range))
-> -		mutex_lock(&region->mreg_mutex);
-> -	else if (!mutex_trylock(&region->mreg_mutex))
-> -		goto out_fail;
-> -
-> +	mutex_lock(&region->mreg_mutex);
->  	mmu_interval_set_seq(mni, cur_seq);
-> =20
-> -	ret =3D mshv_region_remap_pages(region, HV_MAP_GPA_NO_ACCESS,
-> -				      page_offset, page_count);
-> -	if (ret)
-> -		goto out_unlock;
-> +	if (region->mapping_may_exist && page_count) {
-> +		u64 deposit_status =3D 0;
-> =20
-> -	mshv_region_invalidate_pages(region, page_offset, page_count);
-> +		/*
-> +		 * Never deposit memory from an MMU notifier callback. If
-> +		 * splitting a 2M mapping needs a deposit, widen to the
-> +		 * enclosing 2M-aligned range within the region so no split is
-> +		 * needed, and fall back to UnmapGpaPages if remapping still
-> +		 * fails.
-> +		 */
-> +		ret =3D mshv_region_remap_pages_nodeposit(region,
-> +							HV_MAP_GPA_NO_ACCESS,
-> +							page_offset, page_count,
-> +							&deposit_status);
-> +		if (ret) {
-> +			u64 gfn =3D region->start_gfn + page_offset;
-> +			u64 reg_end =3D region->start_gfn + region->nr_pages;
-> +			u64 aligned =3D ALIGN_DOWN(gfn, HV_PAGES_PER_LARGE_PAGE);
-> +			u64 start_gfn =3D max(region->start_gfn, aligned);
-> +			u64 end_gfn =3D gfn + page_count;
-> +			u64 rem =3D end_gfn & (HV_PAGES_PER_LARGE_PAGE - 1);
-> +
-> +			if (rem)
-> +				end_gfn +=3D min(HV_PAGES_PER_LARGE_PAGE - rem,
-> +					       reg_end - end_gfn);
-> +
-> +			inv_offset =3D start_gfn - region->start_gfn;
-> +			inv_count =3D end_gfn - start_gfn;
-> +			ret =3D mshv_region_invalidate_fallback(region, start_gfn,
-> +							      inv_count, ret,
-> +							      deposit_status);
-> +		}
-> +	}
-
-[Severity: Medium]
-Can this 2M-aligned fallback still fail with insufficient memory if Hyper-V
-coalesced the mapping into a 1G SLAT entry?
-
-As noted in commit 98e0fc32e53d ("mshv: support 1G hugepages by passing them
-as 2M-aligned chunks"), Hyper-V coalesces contiguous 2M-aligned chunks into
-1G SLAT mappings when alignment permits.  A sub-1G invalidation widened only
-to 2M boundaries still requires splitting the 1G SLAT entry, so both 2M
-fallback hypercalls fail when the partition pool is exhausted; the notifier
-then clears mreg_pages[] and returns true, allowing the host to free pages
-still mapped to the guest.  Widening the fallback to the enclosing 1G
-boundary clamped to the region would avoid the split.
-
-[ ... ]
+This commit wires up the five SEV-SNP partition ioctls, enables
+MSHV_PT_ISOLATION_SNP partition creation, and uses
+mshv_vp_interrupt_pending() in trace_mshv_hvcall_dispatch_vp().
 
 > diff --git a/drivers/hv/mshv_root_main.c b/drivers/hv/mshv_root_main.c
-> index 1a0739aee4138..5230f517d8f00 100644
+> index 472ce1caeac10..fbd71b82132eb 100644
 > --- a/drivers/hv/mshv_root_main.c
 > +++ b/drivers/hv/mshv_root_main.c
 
 [ ... ]
 
-> @@ -1431,33 +1487,65 @@ mshv_unmap_user_memory(struct mshv_partition *par=
-tition,
->  		       struct mshv_user_mem_region *mem)
->  {
->  	struct mshv_mem_region *region;
-> +	bool was_blocked;
-> +	long ret;
-
-[ ... ]
-
-> +	was_blocked =3D READ_ONCE(region->faults_blocked);
-> +	WRITE_ONCE(region->faults_blocked, true);
-> +	hlist_del_init(&region->hnode);
->  	spin_unlock(&partition->pt_mem_regions_lock);
-> =20
-> -	mshv_region_put(region);
-> +	/* Drain admitted faults, then serialize against the notifier remap. */
-> +	down_write(&region->mreg_fault_lock);
-> +	mutex_lock(&region->mreg_mutex);
-> +	ret =3D mshv_region_unmap(region);
-> +	if (ret)
-> +		goto restore_region;
-
-[ ... ]
-
-> +restore_region:
-> +	/* Restore lookup visibility before allowing remappers to proceed. */
-> +	spin_lock(&partition->pt_mem_regions_lock);
-> +	hlist_add_head(&region->hnode, &partition->pt_mem_regions);
-> +	WRITE_ONCE(region->faults_blocked, was_blocked);
-> +	spin_unlock(&partition->pt_mem_regions_lock);
-
-[Severity: Medium]
-Can restoring was_blocked here overwrite a permanent faults_blocked =3D true
-set by a concurrent MMU notifier failure?
-
-was_blocked is sampled under pt_mem_regions_lock without holding mreg_mutex,
-while mshv_region_interval_invalidate() sets faults_blocked under mreg_mutex
-only:
-
-CPU0                                  CPU1
-mshv_unmap_user_memory()
-  spin_lock(&pt_mem_regions_lock)
-  was_blocked =3D region->faults_blocked
-    -> false
-  region->faults_blocked =3D true
-  spin_unlock(&pt_mem_regions_lock)
-                                      mshv_region_interval_invalidate()
-                                        mutex_lock(&region->mreg_mutex)
-                                        /* invalidation fails */
-                                        region->faults_blocked =3D true
-                                        mutex_unlock(&region->mreg_mutex)
-                                        mshv_quarantine_partition()
-  down_write(&region->mreg_fault_lock)
-  mutex_lock(&region->mreg_mutex)
-  mshv_region_unmap() -> error
-  region->faults_blocked =3D was_blocked
-    <-- overwrites true with false
-
-If mshv_region_unmap() fails, faults are re-enabled on a failed, quarantined
-region.  Separating permanent fault blocking from temporary unmap blocking
-would avoid this lost update.
-
-[ ... ]
-
-> @@ -1641,7 +1743,12 @@ mshv_partition_ioctl_initialize(struct mshv_partit=
-ion *partition)
->  	return 0;
-> =20
->  finalize_partition:
-> -	hv_call_finalize_partition(partition->pt_id);
-> +	if (hv_call_finalize_partition(partition->pt_id)) {
-> +		partition->pt_initialized =3D true;
-> +		mshv_quarantine_partition(partition);
-> +		return ret;
-> +	}
-> +	mshv_partition_clear_mapped(&partition->pt_mem_regions);
-
-[Severity: Medium]
-Can setting pt_initialized =3D true here cause a NULL pointer dereference in
-mshv_debugfs_partition_remove() during teardown?
-
-This error path is reached when mshv_debugfs_partition_create() fails, which
-leaves partition->pt_stats_dentry NULL.  When the partition fd is later
-closed, destroy_partition() sees pt_initialized =3D=3D true and calls
-mshv_debugfs_partition_remove(), which passes the NULL dentry to
-partition_debugfs_remove():
-
-drivers/hv/mshv_debugfs.c:partition_debugfs_remove() {
-    ...
-	pstats =3D dentry->d_inode->i_private;
-
-	debugfs_remove_recursive(dentry->d_parent);
-    ...
-}
-
-With CONFIG_DEBUG_FS enabled, dereferencing dentry->d_inode crashes the
-kernel.
-
->  withdraw_mem:
->  	hv_call_withdraw_memory(U64_MAX, NUMA_NO_NODE, partition->pt_id);
-> =20
->  	return ret;
-
-[Severity: Low]
-The commit message states that hv_call_withdraw_memory() is checked during
-partition initialization unwind as well as teardown, but this call in
-mshv_partition_ioctl_initialize() still ignores its return value.
-
-[ ... ]
-
-> @@ -1845,10 +1962,60 @@ remove_partition(struct mshv_partition *partition)
->  	synchronize_rcu();
+> @@ -643,6 +641,74 @@ mshv_partition_region_by_gfn_get(struct mshv_partiti=
+on *p, u64 gfn)
+>  	return region;
 >  }
 > =20
-> +void mshv_quarantine_partition(struct mshv_partition *partition)
+> +#ifdef HV_SUPPORTS_SEV_SNP_GUESTS
+> +static int
+> +mshv_gpfns_to_host_pages(struct mshv_partition *partition, const u64 *gp=
+fns,
+> +			 u64 page_count,
+> +			 struct mshv_host_access_page *host_pages)
 > +{
-> +	if (atomic_xchg(&partition->teardown_quarantined, 1))
-> +		return;
+> +	struct mshv_mem_region *region;
+> +	u64 i;
+> +	int ret =3D 0;
 > +
-> +	/* Retain both the partition and the cleanup code indefinitely. */
-> +	__module_get(THIS_MODULE);
-> +}
+> +	for (i =3D 0; i < page_count; i++) {
+> +		u64 offset;
+> +
+> +		region =3D mshv_partition_region_by_gfn_get(partition, gpfns[i]);
+> +		if (!region) {
+> +			pt_err_ratelimited(partition,
+> +					   "Failed to find region for GFN %#llx\n",
+> +					   gpfns[i]);
+> +			ret =3D -ERANGE;
+> +			goto put_pages;
+> +		}
+> +
+> +		offset =3D gpfns[i] - region->start_gfn;
+> +		mutex_lock(&region->mreg_mutex);
+> +		if (region->mreg_type !=3D MSHV_REGION_TYPE_MEM_PINNED ||
+> +		    !region->host_access_read || offset >=3D region->nr_pages ||
+> +		    !region->mreg_pages[offset]) {
+> +			ret =3D -EFAULT;
+> +			mutex_unlock(&region->mreg_mutex);
+> +			mshv_region_put(region);
+> +			goto put_pages;
+> +		}
+> +
+> +		host_pages[i].page =3D region->mreg_pages[offset];
+> +		host_pages[i].region =3D region;
+> +		host_pages[i].index =3D offset;
+> +		mutex_unlock(&region->mreg_mutex);
+> +		mshv_user_loop_cond_resched(i + 1);
+> +	}
+> +	return 0;
 
 [Severity: Medium]
-Does mshv_quarantine_partition() stop VPs that are already running inside
-MSHV_RUN_VP?
+Can mshv_gpfns_to_host_pages() cache the last resolved region instead of
+repeating the lookup, refcount update, and mutex cycle for every 4K page?
 
-teardown_quarantined is only checked on ioctl entry in mshv_vp_ioctl() and
-mshv_partition_ioctl(), and mshv_quarantine_partition() never suspends VPs =
-or
-wakes vp->run.vp_suspend_queue.  When mshv_region_interval_invalidate()
-fails, quarantines the partition, and returns true so the host can free the
-pages, already-running VPs continue executing with live SLAT mappings to
-those pages.  In addition, mshv_region_range_fault() never checks
-teardown_quarantined, so those running VPs can continue faulting pages into
-other movable regions on the quarantined partition.
+On a 65536-page MSHV_MODIFY_GPA_HOST_ACCESS call, this loop acquires
+partition->pt_mem_regions_lock, linearly scans partition->pt_mem_regions,
+increments region->mreg_refcount, and locks region->mreg_mutex 65536 times,
+followed by 65536 refcount decrements in mshv_host_pages_put().  Because
+pt_mem_regions_lock is shared with mshv_handle_gpa_intercept() on running
+vCPUs, this creates avoidable spinlock contention and O(N * R) overhead whi=
+le
+holding partition->pt_mutex.
+
+Checking whether gpfns[i] still falls within the previously resolved region
+(since pt_mutex already stabilizes the region list and pinned SNP regions do
+not mutate mreg_pages[]) would avoid the per-page lock and refcount churn.
 
 [ ... ]
 
-> @@ -1864,16 +2031,44 @@ static void destroy_partition(struct mshv_partiti=
-on *partition)
-> =20
->  	trace_mshv_destroy_partition(partition->pt_id);
-> =20
-> +	/*
-> +	 * Best-effort unmap every region before finalization. Keep faults
-> +	 * blocked even if an unmap fails; finalization revokes remaining GPA
-> +	 * mappings for initialized partitions.
-> +	 */
-> +	hlist_for_each_entry(region, &partition->pt_mem_regions, hnode) {
-> +		int unmap_ret;
+> +	duplicates =3D kvmalloc_array(args.page_count, sizeof(*duplicates),
+> +				    GFP_KERNEL);
+> +	pages =3D kvmalloc_array(MSHV_USER_PAGE_BATCH_SIZE, sizeof(*pages),
+> +			       GFP_KERNEL);
+> +	if (!host_pages || !duplicates || !pages) {
+> +		ret =3D -ENOMEM;
+> +		goto out;
+> +	}
 > +
-> +		spin_lock(&partition->pt_mem_regions_lock);
-> +		WRITE_ONCE(region->faults_blocked, true);
-> +		spin_unlock(&partition->pt_mem_regions_lock);
+> +	for (i =3D 0; i < args.page_count; i++) {
+> +		if (!IS_ALIGNED(gpfns[i], MSHV_HV_PAGE_SIZE)) {
+> +			ret =3D -EINVAL;
+> +			goto out;
+> +		}
+> +		gpfns[i] =3D HVPFN_DOWN(gpfns[i]);
+> +		duplicates[i] =3D gpfns[i];
+> +		mshv_user_loop_cond_resched(i + 1);
+> +	}
+> +	if (mshv_u64_array_has_duplicates(duplicates, args.page_count)) {
+> +		ret =3D -EINVAL;
+> +		goto out;
+> +	}
 > +
-> +		down_write(&region->mreg_fault_lock);
-> +		mutex_lock(&region->mreg_mutex);
-> +		unmap_ret =3D mshv_region_unmap(region);
-> +		mutex_unlock(&region->mreg_mutex);
-> +		up_write(&region->mreg_fault_lock);
+> +	ret =3D mshv_gpfns_to_host_pages(partition, gpfns, args.page_count,
+> +				       host_pages);
+> +	if (ret)
+> +		goto out;
 > +
-> +		if (unmap_ret)
-> +			pt_err(partition,
-> +			       "Failed to unmap region at GFN %#llx: %d\n",
-> +			       region->start_gfn, unmap_ret);
-> +		else if (region->mreg_type =3D=3D MSHV_REGION_TYPE_MEM_MOVABLE)
-> +			mshv_region_movable_fini(region);
+> +	for (i =3D 0; i < args.page_count; i++) {
+> +		duplicates[i] =3D page_to_pfn(host_pages[i].page);
+> +		mshv_user_loop_cond_resched(i + 1);
+> +	}
+> +	if (mshv_u64_array_has_duplicates(duplicates, args.page_count)) {
+> +		ret =3D -EINVAL;
+> +		goto out_put_pages;
+> +	}
+> +
+> +	if (args.flags & BIT(MSHV_GPA_HOST_ACCESS_BIT_LARGE_PAGE)) {
+> +		if (!mshv_host_pages_are_valid_2m(gpfns, host_pages,
+> +						  args.page_count)) {
+> +			ret =3D -EINVAL;
+> +			goto out_put_pages;
+> +		}
+> +		flags |=3D HV_MODIFY_SPA_PAGE_HOST_ACCESS_LARGE_PAGE;
 > +	}
 
 [Severity: Medium]
-Is it necessary to call mshv_region_unmap() on every region before
-mshv_teardown_finalize_partition() for initialized partitions?
+Are both sort_nonatomic() passes and the 512 KB duplicates allocation needed
+here?
 
-For an initialized partition, finalization immediately bulk-unmaps all GPA
-mappings and clears mapping_may_exist, and if finalization fails the
-partition is quarantined regardless of prior unmap attempts.  Unmapping eve=
-ry
-region beforehand adds O(total guest memory) synchronous UnmapGpaPages
-hypercalls (in 512-page batches) on every VM shutdown, even for sparsely
-faulted movable regions.
+mshv_region_check_duplicate_pfns() already enforces unique backing PFNs acr=
+oss
+all active and retired pinned regions at map time, and
+mshv_gpfns_to_host_pages() only accepts pinned regions, so once duplicate
+GPAs are rejected the second PFN heapsort is redundant.
+
+For strictly increasing GPAs, checking monotonicity in the alignment loop
+verifies uniqueness in O(N) without allocating the duplicates buffer or
+running heapsort.  For MSHV_GPA_HOST_ACCESS_BIT_LARGE_PAGE requests,
+validating 2M grouping first also reduces duplicate checking from 65536
+entries to at most 128 2M base GPAs.
+
+On a 65536-page request, running both heapsorts incurs roughly 2 million
+indirect-call comparisons and a 512 KB vmalloc/vfree cycle while holding
+partition->pt_mutex.
+
+> +	while (offset < args.page_count) {
+> +		struct mshv_host_access_result result =3D {};
+> +		u64 count =3D min_t(u64, args.page_count - offset,
+> +				  MSHV_USER_PAGE_BATCH_SIZE);
+> +
+> +		for (i =3D 0; i < count; i++)
+> +			pages[i] =3D host_pages[offset + i].page;
+> +
+> +		mshv_modify_host_access(partition->pt_id, pages, count,
+> +					host_access, flags, acquire, &result);
+
+[Severity: Medium]
+Does capping each batch at MSHV_USER_PAGE_BATCH_SIZE (4096 4K entries)
+unnecessarily split 2M host-access requests into 16 hypercalls?
+
+In hv_call_modify_spa_host_access(), HV_MODIFY_SPA_PAGE_HOST_ACCESS_LARGE_P=
+AGE
+shifts page_count right by 9, turning a 4096-entry batch into only 8 2M
+hypercall reps even though HV_MODIFY_SPARSE_SPA_PAGE_HOST_ACCESS_MAX_PAGE_C=
+OUNT
+allows 510 reps per hypercall.  A full 65536-entry (128 x 2M) request fits =
+in
+a single hypercall, as mshv_region_modify_host_access() already does, inste=
+ad
+of 16 hypercalls while holding partition->pt_mutex.
+
+For 4K requests, batching at 4096 also adds an extra 16-entry tail hypercall
+per batch (144 vs 129 hypercalls per 65536 pages), and the fixed pages array
+allocates 32 KB even for single-page requests.
 
 [ ... ]
 
-> @@ -1883,56 +2078,88 @@ static void destroy_partition(struct mshv_partiti=
-on *partition)
->  					    vp->vp_stats_pages);
-> =20
->  			if (vp->vp_register_page) {
-> -				(void)hv_unmap_vp_state_page(partition->pt_id,
-> -							     vp->vp_index,
-> -							     HV_VP_STATE_PAGE_REGISTERS,
-> -							     virt_to_page(vp->vp_register_page),
-> -							     input_vtl_zero);
-> -				vp->vp_register_page =3D NULL;
-> +				u64 pt_id =3D partition->pt_id;
-> +				u32 type =3D HV_VP_STATE_PAGE_REGISTERS;
-> +
-> +				page =3D virt_to_page(vp->vp_register_page);
-> +				if (!hv_unmap_vp_state_page(pt_id, vp->vp_index,
-> +							    type, page,
-> +							    input_vtl_zero))
-> +					vp->vp_register_page =3D NULL;
->  			}
+> @@ -2654,6 +3366,13 @@ static long mshv_ioctl_process_pt_flags(void __use=
+r *user_arg, u64 *pt_flags,
+>  	case MSHV_PT_ISOLATION_NONE:
+>  		isol_props->isolation_type =3D HV_PARTITION_ISOLATION_TYPE_NONE;
+>  		break;
+> +#ifdef HV_SUPPORTS_SEV_SNP_GUESTS
+> +	case MSHV_PT_ISOLATION_SNP:
+> +		isol_props->isolation_type =3D HV_PARTITION_ISOLATION_TYPE_SNP;
+> +		break;
+> +#endif
+> +	default:
+> +		return -EINVAL;
+>  	}
 
 [Severity: Medium]
-Does keeping vp->vp_register_page (and vp_intercept_msg_page / vp_ghcb_page)
-non-NULL on failure leave dangling pointers to a freed page on L1VH?
+Should the MSHV_PT_ISOLATION_SNP case also set isol_props->isolation_host_t=
+ype
+to HV_PARTITION_ISOLATION_HOST_TYPE_HARDWARE?
 
-hv_unmap_vp_state_page() unconditionally frees the overlay page even when t=
-he
-hypercall fails:
-
-drivers/hv/mshv_root_hv_call.c:hv_unmap_vp_state_page() {
-	int ret =3D hv_call_unmap_vp_state_page(partition_id, vp_index, type, inpu=
-t_vtl);
-
-	if (mshv_use_overlay_gpfn() && state_page)
-		__free_page(state_page);
-
-	return ret;
-}
-
-When mshv_use_overlay_gpfn() is true and the unmap fails, the page is
-returned to the page allocator while still mapped by the hypervisor, and
-destroy_partition() leaves the VP state page pointers dangling.  Guarding
-__free_page(state_page) with !ret would keep the page retained on failure.
+isol_props->as_uint64 is zeroed just above this switch, so
+isolation_host_type is passed to HVCALL_CREATE_PARTITION as
+HV_PARTITION_ISOLATION_HOST_TYPE_NONE (0), leaving
+HV_PARTITION_ISOLATION_HOST_TYPE_HARDWARE unused anywhere in the driver.  If
+the hypervisor requires HV_PARTITION_ISOLATION_HOST_TYPE_HARDWARE for SEV-S=
+NP
+partitions, partition creation will be rejected or misconfigured.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228101345.4087=
-506-1-weh@linux.microsoft.com?part=3D2
+506-1-weh@linux.microsoft.com?part=3D10
