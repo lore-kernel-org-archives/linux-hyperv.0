@@ -1,96 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798521460;
-	b=HZ3PLtiLzjDyNbLDfCfsCPOC/CWizrpeDG85mvkLDW0lkiBOAAQjNeZOhTA7vTT9CQMT
-	 aLlY1UKCujiqt9MixO96jdhinANLcCVIeqc4movxKZJ4yuGL9sVlSit+FveUOSsFtxwrg
-	 JNDF6PHWC8caHbN8+vxdGr9K9e5OZnDQi81cS1cu+mJ4mBj7mXtwZVytJIytYHHDlm98b
-	 aCBTCCXuEAJpUyYrF76BpNiFDM6D3K67MyD7IUSz7vl/qtMkVcLSya0XZ1HM6TyhU9ygx
-	 k8SnArKPaB0Ahzu/R3c+f6/sdBUA0YVBqWw44ZNJ/NMd14wQH0Q2jax07ZYiFlJdyoA==
+	t=1798523930;
+	b=zkZaTpL0qfdkyBAA+wVWU2ry694UG7bpGlU6q5XCcW/ktkAjia4HjfA87lT+f+yS8iSs
+	 HtgP/D34EITRu/sXxkCW0dXqwzrdsYd4i3cGEJEeBvw42bd7iqUa2sOTySA52fgrMzEHa
+	 /tWSObxGwJ/LsmWiZIM+7FdSO4gT8FGwXHzNInPtf246JUYBXe09pVosYKuzupx4pJRpH
+	 IibCoM/nSiJ9mLzFqN5e3SMiPros2B2mdH5CW/Dm4D8SsMOQZImfRUSEG1Lx5OFfJJ9cF
+	 A5vCz3YG+nXuPhP8gKHRtHCMa0iS4MgfxuKNzdVqSRlzzJCea8OFwI6WvuMnbmK/ysw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798521460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798523930;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lB9tvqG4YN+JD3LemvT292xXmk/Q4tpujc6B+rnao1k=;
-	b=rPr/AXoiySeju5pVLdeQ9U/baxzL2kfOG31ClwQS8lVQufqG4CCqhI4t6no0DfFxXOz6
-	 bR1uTiTyGAnqOWbNbiJqPb+ObWtqPnD+gkkVL39+fzP6Ac5ekWozCNzaUr60sC4cZXVN4
-	 FQHXVVpFz2jQ9aLgtB51gpKOWgmiTWf2QQxI/wMEkA/YkCTrgY1rlUPp/jdRz5+zesKPo
-	 qlxprvRlQCA7azcsiFw/BwQ/lUnRkr7VSSaGHBqlb37y4gCE+/mwwZv2LXjLQ4G4O1xMe
-	 xUVfYh2BL/qzLSYBiqPftx5g+piGVmEkYAWtDUU74OrUPCEmwmxb0sXQGjhJL4UFidA==
+	bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+	b=tWfMfzZNPBBTYJZWDWOIsY0xSYltHBo9dHgSWnXa57FEmpmk7+fg0s5BUMfzQmU6fEMD
+	 tWKkdjg6/BkownMUzTXRfJEcCGIwvpTVZ1VO8yj+KIJil5wRLhlrOZ9R2FPFQpM4tERWH
+	 fv8w/puF/a5vyLmwLJhmbsLCywsOXQ3Hp82yPDA2HgPP85WsOYoJFLIojPSk49UsQJ+Q+
+	 KQrOrWCKip659yoDQIf3KZQQBKwZPbVy8aCB6qFht65NOZj0hPTW3bun2gt7njRwX0ZYT
+	 kHIGXBKJo0xhlGfK96ety0+PJrGIiz++1elHpWv77/x6QnKwJwa/G+46ttL/kvM7NVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Of7WPyIa;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKOLYzHk;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D30A3606A31F
-	for <linux-hyperv@vger.kernel.org>; Tue, 29 Dec 2026 05:17:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D30A3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44180606A31F
+	for <linux-hyperv@vger.kernel.org>; Tue, 29 Dec 2026 05:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44180606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Of7WPyIa
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce466812626so243088a12.0
-        for <linux-hyperv@vger.kernel.org>; Mon, 28 Dec 2026 21:17:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKOLYzHk
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b9b4c43f12so2641546a91.1
+        for <linux-hyperv@vger.kernel.org>; Mon, 28 Dec 2026 21:58:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798521459; x=1799126259; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798523930; x=1799128730; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lB9tvqG4YN+JD3LemvT292xXmk/Q4tpujc6B+rnao1k=;
-        b=Of7WPyIa+tL2g/Htg++EJ+j7iWDBD1nNAsnF6wNmhCcBQTx66+3Z2EHLlkyX2M6ssB
-         bvRL8OhVGeBh6KS4FbmJvqcHX3D2FVoSZULwxjB0NTZedzbGQu1BlcY7xzUVwxBzqMLE
-         c8d08RxKmclftU1JlE7KK4iqgmttUPO/Pkat46zZEMW0vcZnhPDzUtOkULvBnMcI5VIB
-         JTrO+ooDN5sKeDr2aiFj6pJSBImFaDdE5jqgZHlWEalFodSV5i5lC/9Bygh0w02SZdND
-         HAdbBIUSJZTRus/++y8NJ5OV531VrQ7S2XWnyfdNt3T0hDh2nOUYO6zyGgWCXeEMEJyb
-         1dQA==
+        bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+        b=yKOLYzHkXEiaauq2cgsUib/drAPFCnPkKW7koutU8K0NXDSEtHaMKUgbs75KYjQ2oV
+         MMsGqqbhWcWJmpjYY58pJeC6Z70PQI2hclBNqCChXC2wbX23DJUZDuYkQ+gl4y2x0l4y
+         2GyXCHGQXkesDF1URctmWWntj+EYfDcb0DHEGXpwYubE5ZVOBed61ngo8aZI4IlLbE0k
+         JOe8Ppa3z3I6YLiVM2ZrVR3YiDG6GIEzMfGQ5q+umpiTzI2w22VfyM+475OygpE6FsNG
+         1Cq550pBg1aXnrd1NB6+PcEftn7pevSgzsJi06gCAwJt6TDaQfFO+wMMiKSVgSaMdIgs
+         Nu6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798521459; x=1799126259;
+        d=1e100.net; s=20260707; t=1798523930; x=1799128730;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lB9tvqG4YN+JD3LemvT292xXmk/Q4tpujc6B+rnao1k=;
-        b=Ew7k6tpC3YHAxvSrGbaScsyNzlt+M6yoauHpEC3m0t9XFosQ3Lvq/JS1OYBorL/YuS
-         puwKzKKXvT+88PrFPdd52vqCvnYmzAvPHFdt54bmhiBbVgiLTZoWJUFE+vpSMhVAF9T/
-         WIb0+WiEXqXXlF5g2c9Kan07We1EVOVLY41dbMoA3c1Fciu8qaoVfSSs54R8tlwatqEi
-         VHpkRWn+QT2cXPmJ5lVFFKU0FDPEeLuXUDlYPkv/lQBCZSNwm0WctvZAcz2Ke3/nAvMa
-         mX2kt+MLhlpbydIvZh9GQ9KREqvDm3ChQwn85FZXlwvmhaSu/KGNfsZsl9PM8RJtbMum
-         PxRQ==
-X-Forwarded-Encrypted: i=1; AL+hErHATe+CPBXkVWCkJLe2pqzkt1Ji/2OEval1BMARQBnA1DlUqGoA80TmdLL5x32BZ8LO2yXSU6exUCveks8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXsMpM5ah/J4c+g3CE2+V0/eUHVoKutobZVyUX2RpKv4SAux0L
-	gZGOIex18kmigAYONIDglBtpjPfyhFSRJAOVoG2Z0kje7vzkAdXHgawY
-X-Gm-Gg: AZFdTZf5E1Ck8vLkyxVDqriiG4eHMv40S/Uu+KgiYw4Ngjh6D4TlqNozN019KNN4Gg0
-	7vm6Eg1jGuYjb5b8oJzqZJHDinIFRZD8lf0lz4FIgE2MN69ItOmY2WSEZU/Z2FIU8BVY2qGZtQ8
-	b2qzQ0MpWHYd7RmXvmYGNor2pMKUJHWuTnaKL/a9dfAkeocqE557AfHGJice92Z4htLvGa2zdLy
-	kQO+uXnzUEOKDXonyr8dCUb9E3yLSzWpBSD/4xkpaUFOcgvYk6GetYd8lsGVVTXqGDQwVBRjGOe
-	oWkSrYs7twFVuVwmpX28lz0Bx3RAobLoTn63LZnHgaXCT6Gks5bYMBD4KJUCh8MEDYhR+1vJRA8
-	6N1Hp3jiWb+Q0w52MXAK0CzHH3qvRSx02sobhvfhQXWLSa0R5297+zyrnYJjUFOlFQ8ih3mT/ji
-	QTe626/TOob/j6XXKjhTgyTT6uiCS4vUn3W0dK7c/DU0gSKT8uD2bqau6QuZFelVndtk9GIMmUA
-	6apNTOWkl6DuUnA0MmoriNuBaC3Tt8uRiwfU0lobAP14p1fjnHHUZRVoIDEJIrZPhXFThJ2lJNM
-	Rbkz/qndvdQffbSNJ8CO+jHh91YMfQ5PJxIDTK3yrUgpTUP6o4La/GY8WknDWA==
-X-Received: by 2002:a17:90b:1b0e:b0:3bb:c9da:5225 with SMTP id 98e67ed59e1d1-3bbc9da546cmr29042256a91.5.1798521459068;
-        Mon, 28 Dec 2026 21:17:39 -0800 (PST)
-Received: from gmail.com ([219.142.237.12])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm41223602a91.4.2026.12.28.21.17.31
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 21:17:38 -0800 (PST)
-From: Ziyu Zhang <ziyuzhang201@gmail.com>
+        bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+        b=Mn4r2nmoMjC+tZcN6XL4L7AymCNiOJQGDCewZRECX5tCoCUYV81EorwJ35dva3+43P
+         oE1vPpeMnEXwJueMFx1IB/W0734fv/eOnXPs8GIHMjhontrboaWNw733WqHYTAJGjG/2
+         PowaXLM43n+/NocjFfTXI6pXsfxH7PJ7YjFlRWClKkeHszp7GByzCumoRV/hdns3ThVZ
+         omyFsmvXI+TGoXPbMs1SLAHF4np7lqtf3WPzxM1rxb2aFx9qPpcllGOZjC930ofjEYlI
+         0ObxluOrXYBPeYEZv9VLc25Q1JJBZZ2OZPQB4/gzFY6q5k65f3/tRhbdk09iIT61HhUM
+         yd/A==
+X-Forwarded-Encrypted: i=1; AL+hErEcntll6tfO1Lb7QxTS29cyBFZbkHSjd3ueI+fdI58BHDLxAFI3PHk+pV8v34xRX/OF+HMt+DoOcK/eT94=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmxYm5HPSHoCikk1lVCxs+8qHAhQ5ZdDHBooBRZSkn2UKKq14k
+	GAz2oY4BO+lWOg4cpCojBZ6ljBumrXee4C4dzmlJvk2GapmfQxM9+ITX
+X-Gm-Gg: AZFdTZcLg/9woyuRehzdtXq/ZZ8OxkgKn17rw1Ft+Z8SwbyntkLpOJ2BZ0iKTRatuoU
+	LLudJ2qDhsC7L3HAHbYo1eHBwyhtmt/pk0psG/UPSSrufgVpmjR63p9OmcJD0SQ0e22FbuZyCa5
+	mVNWVg+LybhpiaodavlHVfrugcbX+jhMSbL63UBTEBeRFlWnYN1F/qswdWYBZQ13/oTN7qFEZ00
+	bDC0DezWc6ibHewlF6YDFohnObqp21NrE4egUjAJr+x5eui3KPYnuQwEuv2/w5WYOtUQ7c9gh9T
+	Shkrhn/CCLQFt+I6UgZ9cfEiSLpLrpwv5HioDZ2a/3FM3S/LlHp3SsNk+VZj5BTZhdBBkho0Nmc
+	0u2VfnxDx61tiMUzPMjHuNg/wg8kkk+4ry4sG8r0a3MDOc1ey5QJ8dNBB2h7Ee3Qs7PVf6z48O0
+	EALPGBBwP6923JCmLRn2fogrH5xj1gpja9JFdxQZnyliNr6LPJjaGD7WuB+jfxCeJcd3mk7MItO
+	UrX7Fm+pQKRDk62KFbY6KjqfJU5mUi6oFW7SkJ3+S4rW47UNkKOkqvPJuk+1G5PKMUlcf9ONB6F
+	TdHf747IZCVSNGR7sTKYzQrqfRp3lIdA9u2qtTXqw8CM0DXrv9KO7um5DP0=
+X-Received: by 2002:a17:90b:1cc5:b0:3bb:f927:d8c1 with SMTP id 98e67ed59e1d1-3bbf927da62mr12805427a91.7.1798523929234;
+        Mon, 28 Dec 2026 21:58:49 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm52158464a91.0.2026.12.28.21.58.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 21:58:48 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
 To: Haiyang Zhang <haiyangz@microsoft.com>,
 	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
+	Dexuan Cui <decui@microsoft.com>,
+	Stefano Garzarella <sgarzare@osdev.it>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
 	linux-hyperv@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com,
-	Ziyu Zhang <ziyuzhang201@gmail.com>
-Subject: [PATCH] Drivers: hv: vmbus: Avoid channel_mutex deadlock during GPADL teardown
-Date: Tue, 29 Dec 2026 13:17:22 +0800
-Message-Id: <20261229051722.47042-1-ziyuzhang201@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+	Yangxi Xiang <xyangxi5@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] hv_sock: release sock lock before sock_put() in hvs_open_connection()
+Date: Tue, 29 Dec 2026 13:58:41 +0800
+Message-Id: <20261229055841.218990-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -102,116 +110,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vmbus_disconnect_ring() holds channel_mutex while waiting for
-CHANNELMSG_GPADL_TORNDOWN. If the host rescinds the channel instead,
-vmbus_rescind_cleanup() must wake the waiter, but the rescind handler
-first needs channel_mutex, resulting in a deadlock:
+In hvs_open_connection(), vsock_find_bound_socket() takes a reference on
+sk before lock_sock(sk), but the out: path calls sock_put(sk) before
+release_sock(sk).
 
-  vmbus_disconnect_ring           vmbus_onoffer_rescind
-  ---------------------           ---------------------
-  mutex_lock(&channel_mutex)
-  vmbus_close_internal()
-    vmbus_teardown_gpadl()
-      wait_for_completion(
-          &info->waitevent)
-                                  mutex_lock(&channel_mutex) /* blocks */
-                                  ...
-                                  vmbus_rescind_cleanup()    /* never */
+If the socket is closed via __vsock_release() between
+vsock_find_bound_socket() and lock_sock(sk), it is removed from the
+bound table and its other references are dropped, leaving
+hvs_open_connection() with the last reference on sk. When jumping to
+out: (for example on a state mismatch or vmbus_open() failure),
+sock_put(sk) can free sk before release_sock(sk), causing a
+use-after-free.
 
-send_modifychannel_with_ack() already drops channel_mutex across its
-wait on info->waitevent for the same reason.
+Call release_sock(sk) before sock_put(sk), matching
+hvs_close_connection() and hvs_close_timeout().
 
-Add CHANNEL_CLOSING_STATE and set channel->state to it before sending
-Drop channel_mutex around vmbus_teardown_gpadl(). Introduce
-CHANNEL_CLOSING_STATE to prevent CPU reassignment and concurrent
-sub-channel removal while the mutex is dropped. Wait for any
-in-progress sub-channel rescind before finishing close, and use
-complete_all() to allow repeated waits on rescind_event.
+Found by static analysis and manual code inspection. The race was not
+reproduced at runtime. Built hyperv_transport.o with W=1 and tested the
+patched kernel with KASAN enabled on Hyper-V (WSL2, VMBus 6.0) across
+20 concurrent hv_sock sessions.
 
-Fixes: 192b2d78722f ("Drivers: hv: vmbus: Fix bugs in rescind handling")
-Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
+Fixes: b4562ca7925a ("hv_sock: add locking in the open/close/release code paths")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
- drivers/hv/channel.c      | 22 +++++++++++++++++++++-
- drivers/hv/channel_mgmt.c |  2 +-
- include/linux/hyperv.h    |  1 +
- 3 files changed, 23 insertions(+), 2 deletions(-)
+ net/vmw_vsock/hyperv_transport.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-index 997e78182f8d..2abbddf7a1f9 100644
---- a/drivers/hv/channel.c
-+++ b/drivers/hv/channel.c
-@@ -1119,7 +1119,7 @@ static int vmbus_close_internal(struct vmbus_channel *channel)
- 	if (channel->state != CHANNEL_OPENED_STATE)
- 		return -EINVAL;
+diff --git a/net/vmw_vsock/hyperv_transport.c b/net/vmw_vsock/hyperv_transport.c
+index 551eabe..7746807 100644
+--- a/net/vmw_vsock/hyperv_transport.c
++++ b/net/vmw_vsock/hyperv_transport.c
+@@ -427,10 +427,10 @@ static void hvs_open_connection(struct vmbus_channel *chan)
+ 	sk->sk_state_change(sk);
  
--	channel->state = CHANNEL_OPEN_STATE;
-+	channel->state = CHANNEL_CLOSING_STATE;
- 
- 	/* Send a closing message */
- 
-@@ -1143,7 +1143,14 @@ static int vmbus_close_internal(struct vmbus_channel *channel)
- 
- 	/* Tear down the gpadl for the channel's ring buffer */
- 	else if (channel->ringbuffer_gpadlhandle.gpadl_handle) {
-+		/*
-+		 * Release channel_mutex while waiting for GPADL_TORNDOWN;
-+		 * otherwise vmbus_onoffer_rescind() could block on it and
-+		 * fail to signal the completion if the channel is rescinded.
-+		 */
-+		mutex_unlock(&vmbus_connection.channel_mutex);
- 		ret = vmbus_teardown_gpadl(channel, &channel->ringbuffer_gpadlhandle);
-+		mutex_lock(&vmbus_connection.channel_mutex);
- 		if (ret) {
- 			pr_err("Close failed: teardown gpadl return %d\n", ret);
- 			/*
-@@ -1153,9 +1160,22 @@ static int vmbus_close_internal(struct vmbus_channel *channel)
- 		}
- 	}
- 
-+	/*
-+	 * If a rescind for a sub-channel is in progress, wait for
-+	 * vmbus_onoffer_rescind() to finish before transitioning to
-+	 * CHANNEL_OPEN_STATE and letting vmbus_disconnect_ring() free it.
-+	 */
-+	if (channel->primary_channel && channel->rescind_ref) {
-+		mutex_unlock(&vmbus_connection.channel_mutex);
-+		wait_for_completion(&channel->rescind_event);
-+		mutex_lock(&vmbus_connection.channel_mutex);
-+	}
+ out:
++	release_sock(sk);
 +
- 	if (!ret)
- 		vmbus_free_requestor(&channel->requestor);
- 
-+	channel->state = CHANNEL_OPEN_STATE;
-+
- 	return ret;
+ 	/* Release refcnt obtained when we called vsock_find_bound_socket() */
+ 	sock_put(sk);
+-
+-	release_sock(sk);
  }
  
-diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
-index c42def04ac41..ab61a60352b1 100644
---- a/drivers/hv/channel_mgmt.c
-+++ b/drivers/hv/channel_mgmt.c
-@@ -1291,7 +1291,7 @@ static void vmbus_onoffer_rescind(struct vmbus_channel_message_header *hdr)
- 			 */
- 			hv_process_channel_removal(channel);
- 		} else {
--			complete(&channel->rescind_event);
-+			complete_all(&channel->rescind_event);
- 		}
- 		mutex_unlock(&vmbus_connection.channel_mutex);
- 	}
-diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index 2c1cbd56fbcb..29d262503246 100644
---- a/include/linux/hyperv.h
-+++ b/include/linux/hyperv.h
-@@ -723,6 +723,7 @@ enum vmbus_channel_state {
- 	CHANNEL_OPENING_STATE,
- 	CHANNEL_OPEN_STATE,
- 	CHANNEL_OPENED_STATE,
-+	CHANNEL_CLOSING_STATE,
- };
- 
- /*
+ static u32 hvs_get_local_cid(void)
 -- 
 2.34.1
+
 
