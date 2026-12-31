@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742729;
-	b=f7kO0XUgDt+iTGOP6HRhYPxVJxZxpFO1IM2t43g+8E2Aj4xW3GvWg8aCsVcj3o66Plq5
-	 fH4zVM1aeph5r5m5c4XfQuU009T58Bgf1q1yFaYYS7J3Bt+1/bME9bVdvjqtkSCU1/XyY
-	 DhC0R1H+fdUeHVqWOt9Wv2GL/UkHFr8wcQU5XYOQX2qxqs+UFfnCCBZnKQOnAkX9NSkqn
-	 r6vCACyOvMFQKdKr3NQOmMWTpdxMfLMrBpjFteo8i4koAqmc3+CZNt6QaQYof6kuvXYfg
-	 cF2ddOwwpMZU8eeUf2AkTX9tQBtCH+Uq8WFUpERWG41GO3kys8FOPvQKE+NdoHA4Vhw==
+	t=1798743051;
+	b=ucmcx1XYnEb0PvDFeWH4WJr4mFOrux36m41wn6qpzAvQrWBFC9+E5fa7YDpTrj/vPfFc
+	 qEGYNQyxB+YijF04+OPQKV980MccoHC6OkwOyjKE6mVyIQH4sxtTyNsc1XUQ9jYbj8M9s
+	 dloihC/M+FQnOWtN42RnaSs2oz1tRkG7nt1xWz9nPV/Ey/JvMEUSl5KvJfeppC2e3anW2
+	 4eywoqh1d5U3/mFmn70p2FQtcShQP+9tidKZ4Rdtn+eTqexzT9R4DmHkT4sO1U2Wy1fVe
+	 ++a2dnhKpN7g8Uq2T2b7yUdD27pOYQM5TO6nDFGlBTFRtmxnRhqRWTKYFCXZaiNTnrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742729;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qC4bRKJhJ61aCRdJ2DqTAPn/bOJRnUXGvbhrnGaPPGY=;
-	b=UkBMv3nbWrQzBcYKimNJiexvCoh9vTiBM4CqcOaBMVLkMss8d5+qV8z1UlKzI7JJlwFj
-	 RgnmY9nPyAcWZ8XHUnEgP2n2m+iwUl9amUlGLbU/wzOTB1N/hhRtASvltHVjGv6AcrEQk
-	 Rr6lZgZsj+jbXb53ym21P8MOg75bHV1sHgwvAGcR1ogHj4I9mKJRq1TX9UA8iaGHKyUHb
-	 sPuUmzCOoxCtL9/ZaEsAA7K07sN0XoSXHc56YySThYIZcvmxoIghSdHVxEUUkDHrublf0
-	 zY0jB40z6J4+eY6MkjhwuIvqJipRHCmu6cFDRw8XMaQP8pZNRtPUVKEhNdGl4lIdWsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743051;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=cBjjQK+DgHJklfaPeEMqDlSYXAInhreM3A60lrM5i+PEkYSeHe/thKW+lv59uRt7ZEuB
+	 LuN6FItPz5ebnqCgkjoBlXwv7qbhDoCpoN0kFc2Ju98VSakglPJ7edFplnohGvKruOSBJ
+	 Pb3lgDyZ54P2jEMJyz7c61Equr6DAtpi0zaCraNCtUhSVCnOXx57na40iYFOEBMOXOeBc
+	 3a9vqRaa7OE0PUzr0L23vG9a2RuHOJABpc4XpSwxZyFohK6r3nmSVUvmlT5IRj/JzwLoi
+	 Gmmn9AuCHmKTZOkwU0dXOmijdhfH3yNaXbBklg1YkFvo9jOTWtzu2wYaOsV+RmOWAZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lU8PHjli;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktRNjjJZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85A0606A683
-	for <linux-hyperv@vger.kernel.org>; Thu, 31 Dec 2026 18:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A85A0606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6704606A31F;
+	Thu, 31 Dec 2026 18:50:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lU8PHjli
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so59557695e9.0
-        for <linux-hyperv@vger.kernel.org>; Thu, 31 Dec 2026 10:45:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798742727; x=1799347527; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qC4bRKJhJ61aCRdJ2DqTAPn/bOJRnUXGvbhrnGaPPGY=;
-        b=lU8PHjliquXAfrDtPT+3fq1pnuhG1rWkiZKCryNwNPFXLKflInNixCg7E27uREn9VQ
-         DLNd4a0i5dZb/1189PY/PTVef0xPmVSrRM9rljhOZGFWx+XahghuUMDuCF0DdQW7SnKu
-         yO3DT3TBWyhTjplepkiaFJz8A/eBIfvSDDS3W/ksCyU7iuKzrrSGzVNsgmZ1G7TcJ83u
-         1o4T0MCQaCNxgpkQCgpN6TRduN01wboRo7gwEm+D+oGlltSEb2IPs0fMAMOmFVf6QjHx
-         Y1bS962mqMDI9bUuU36lKYDZDXtPSBTnmYcv/XvuU84gIFgQFOAPb4kouffbqlDTUMe0
-         gjpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798742727; x=1799347527;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qC4bRKJhJ61aCRdJ2DqTAPn/bOJRnUXGvbhrnGaPPGY=;
-        b=kPiM4vfU5iNkpLPBuvM/uunbMnO2y6d/pNi2FDWJ5emab+2DbuHsgckAz7Qap/ChxW
-         pPeND1KgDm8qyrgBK1XuzTrYPpJ37AKYc6b1GH/dg7xsDMsQZFHp5wD9Fu7phx+vYwxH
-         x67OBlG9sO3L5pX5Ock1Xpbv5OthP98p+hygMvcLbhKSB207T0JdpEsis2lCl5uWAVFQ
-         Hss0scB7HZp8HqjE4qH5vmvf6AtXQvm6JpIRQJ/0/RMcFFPI818OTDLCQJw78yhRsyr8
-         qtIu1qbspqisRuTDWGPd36YphAzjIoycyM3FEjcDSe7j1zvJJeYeXQZu1UReSVilsyJm
-         tLHQ==
-X-Forwarded-Encrypted: i=1; AL+hErH1sbE1MqTPYcRK9SlRetGigFtCDXjng57HiX4nydi3UeAVZ7zg3W+P8Auu1yO4jsiSVCD9jXar2BRLlVs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7EuA/DLvNZfFTiE8dIbr82gk98Ec14UimACwEfjgBs/Zyvlg7
-	L6Q99FrM2uUc75USHdtozka/cAbcUWAJOwfECZLQldJDAgLfgou9vcI=
-X-Gm-Gg: AZFdTZdO7N7M78Ah+YzSKQurZF2sFf1J/j0+inbnK/gQpj9t5zyI8+ZSDaZRBoOubpM
-	xEE/nbLhxzEahwTI8ke7Y03AGrFyCqARAOW9ED2OB5gUPmq7BxN04f40MQonZBlPv4In1wbbzOt
-	ONl0quXAvJOBLavXLN5N4wx6a5ut97Z5l4NLUQFxcPrYfSydU29WaujLYnuWEwfOX3fJs0nIg/x
-	uTR+PN7IOCNeSNpiyX1P8iPChEOC5a9yilrVpjHk6JvBIh8J/4WaTIffKOxoVTkRHEQChNQY4pd
-	o+en+LnLiAGDmubvBzIPvnL04TQ4oX7zbrrVzrZs5fmlxBhR8ss2qxJ77bS90JPJwL6kZLIGiCl
-	cCMlLHBxchYAj9ctoxEDFHXpKltwRJq6MXslGDF1+EBs+g/HTlANfn0zcmLW5KCuwYCgGuBrl0D
-	WsxE74uk5uuHwgFnRwQHPrqLMayVgOtzauDp4JZP7w332zD2mclRCEYMOuGoyxn0OiuRaIjrnbo
-	kfWG83qRdv6j5vH+2M/XeCN1ssODL31hLRajnhEXE/fcUJUAak0s08vP7WsucE3lifLIR2W+fW3
-	UM4l8sGuSz2vx7lwKYapglhF+vfzJ9m8KI76
-X-Received: by 2002:a05:600c:8709:b0:4bd:bba8:3ca1 with SMTP id 5b1f17b1804b1-4bdcf88fc41mr474580395e9.3.1798742726997;
-        Thu, 31 Dec 2026 10:45:26 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm608721515e9.4.2026.12.31.10.45.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 10:45:26 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>
-Cc: "K . Y . Srinivasan" <kys@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH net] hv_netvsc: clamp pkt_alignment_factor to prevent shift overflow
-Date: Thu, 31 Dec 2026 18:45:18 +0000
-Message-ID: <20261231184518.4045250-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktRNjjJZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 118121F000C4;
+	Thu, 31 Dec 2026 18:50:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798743050;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ktRNjjJZ2Wt1UuPaYn+LBhF8uwCuFm/F0IjO7bWuDhsznhvoE5Ga8RfS7/0/7UDwz
+	 Bsk3inl1tY7v/QYpTuVnBc0CH5450otQC0/lT6LJTUkO972bTcHN3vMz5nDLFZCnbt
+	 14A7rvKbSr3NDbvrROupevIyns/kW6PpTqk4GoWp+EkCHmuIeLluJo7ujlG6DEYm6a
+	 WrM9/fhl/Fc2ZiWTL1twb4yUeQOm6OuRGVK3/wRgDOebSYbDjNjnJGOq2TDWvd3u6q
+	 roIcAjdOxwy6oLBmpFeJ86LTne3b/q6zPxvdCocOO8EW0GRiCb1z1LNwr8Od/FxFQv
+	 78PGjq0+QwaaQ==
+From: netdev-bot+sinfo@kernel.org
+To: Tristan Madani <tristmd@gmail.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, "K . Y . Srinivasan" <kys@microsoft.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, linux-hyperv@vger.kernel.org,
+ netdev@vger.kernel.org, stable@vger.kernel.org,
+ Tristan Madani <tristan@talencesecurity.com>
+Subject: Re: [PATCH net] hv_netvsc: clamp pkt_alignment_factor to prevent
+ shift overflow
+Date: Thu, 31 Dec 2026 18:50:49 +0000
+Message-ID: <179874304956.3287.17606567406320262999@kernel.org>
+In-Reply-To: <20261231184518.4045250-1-tristmd@gmail.com>
+References: <20261231184518.4045250-1-tristmd@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -104,42 +67,26 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Tristan Madani <tristan@talencesecurity.com>
+Hi!
 
-rndis_filter_init_device() computes nvdev->pkt_align as
-1 << init_complete->pkt_alignment_factor, where the factor
-comes from the RNDIS INITIALIZE_COMPLETE message. When the
-factor exceeds 31, the shift produces undefined behavior.
-Values above PAGE_SIZE alignment are nonsensical for packet
-padding.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Clamp the factor to ilog2(PAGE_SIZE) so that the shift
-result stays within a valid and useful range.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: 7c3877f275ee ("hv_netvsc: Implement batching in send buffer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
----
- drivers/net/hyperv/rndis_filter.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index 9622513275069..7ecb721ce694d 100644
---- a/drivers/net/hyperv/rndis_filter.c
-+++ b/drivers/net/hyperv/rndis_filter.c
-@@ -1118,7 +1118,9 @@ static int rndis_filter_init_device(struct rndis_device *dev,
- 	if (status == RNDIS_STATUS_SUCCESS) {
- 		dev->state = RNDIS_DEV_INITIALIZED;
- 		nvdev->max_pkt = init_complete->max_pkt_per_msg;
--		nvdev->pkt_align = 1 << init_complete->pkt_alignment_factor;
-+		nvdev->pkt_align = 1 << min_t(u32,
-+					      init_complete->pkt_alignment_factor,
-+					      ilog2(PAGE_SIZE));
- 		ret = 0;
- 	} else {
- 		dev->state = RNDIS_DEV_UNINITIALIZED;
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.47.3
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
