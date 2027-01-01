@@ -1,99 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798802396;
-	b=xSPBQ3/zI6snSkylcwMxb0oeNcZcudget2kpMuHuc++tUmDI6CQMhZHYGnUWG/vbVsf8
-	 jkIDb5pKLo2Cd3N9J8Ei/oClrcyWL3/6NnGiiRbotfx1hfT6b5fiUFUFsQixhwDg4IZfq
-	 1ZwnGbSUzvGhoTgVBArTooIK35LzRFeh6YNkCaipZFB2+bHO3Ogv1VBC2wJ3Vhopmt3//
-	 /Cet50WqbdwVNql2+5jel8Oe67/x1z47GrfFpDDXkRDQg2N4J4fWKGtXhWlFh5AF4tQde
-	 lX1EEovQRN5dOrTo535G3VbviALrXi+0fZIwtS8HvJuVtLSeiLhYQix5ZvQYS50+YpA==
+	t=1798809679;
+	b=LTyirKlxHVPSKhlVD/8LXOjhtjLMIwfRnSJEc4mtYakkMmoM4apdhYc4ng0NQddBGebo
+	 k0b1t8iznaWCi2xBBuVbjjletLT5JXVc5PlsbPoxUky8isneawTdNrW/eVxOkqhEQgL6V
+	 rSmndx2IsaY2Aa++h6j0UW+xzeiT1AE8RXMHI+wGjxqVB/bStz+JdDcQEz5BW1e+R/VcX
+	 4/s05+6LOLggqeQcdIuRIpVaQevFbvdSGS3heXTFLbldElUGacxmHjKq9fTpWXgdw2h3Q
+	 oNDjGcFXnHPa9dNNzSoFXhw+xRerV2EQa8M8QRD/E6G9kBjOO2kbc2NiSZLRQRrmktg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798802396;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=FhwWT9LMKSY2kB+bivkalP/vEVl16vnKIikvc48FNLc=;
-	b=KJRWYefS3Yj8LAarJ26yK7qnxCV6C9ihq2Fu7DmnkfjxSydmeew+kJQXIfIvbHUyY/vn
-	 hFPUpjZ86xEyQq0eDAcqPEpR0FGdyTItPEN8UVvX4XDJ8D/e0YasYZ56L9IADLwlGh5WC
-	 I3MsJ0O9QgjF5+FcBiJ80uV0HKJlD4wFeNFgh1Hq6kjbvtfpRLlkrhVPzjGQemliEw0+L
-	 F8SGQyzv1cSZHt0Jv9IizG+prxbgbRiSZE9We5+KUpGfYSHX4BNvim5Rtd9CVaqW6fEb6
-	 EHUQenINimEBqZmP+urpJO5Gq06YuH5Vxes2YA29Fy+oxpbNH9qC/03gfvpFsZzapOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809679;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jmNRv+4JJekAYI2ra29OshTnXSmHtfB+BqQVE05QpjI=;
+	b=Okk3KscLxTV/t2XqpzTtGtK+mF56gUxqxTvrwWsuOJnFoTW5YxAuaJiH/sSoRBk/FAMf
+	 KmuWx9bZFflGwTGJnGvbRtt8VpvyNqicnTbpHNE4xN6zqytR89aeT7AwB+gTOcGq94tn6
+	 X0RrKrkCvjC5VQz3LCdUpcF7MFsYYkYdxijOTy9ZFV3FpGQQQ9GZZGOM2c4rooYgfBx5C
+	 o2svIzWYYpiB0+dfAlOpcKFNyJy3vsR99M84Uo9qPKQlUPIKzh9varrToXJaelYVufrRa
+	 0ygbDOV1lSzTAGqQ0BttaC4ZdUYznjYmFvHBxhZf4rKB8X8DTM6uyYE0L9+KlrF5GBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0HyEGN6D;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YCpkh4FF;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C52606A683
-	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 11:19:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8C52606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43591606A31F;
+	Fri,  1 Jan 2027 13:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43591606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0HyEGN6D
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bf4602d727so14482965e9.0
-        for <linux-hyperv@vger.kernel.org>; Fri, 01 Jan 2027 03:19:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798802394; x=1799407194; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FhwWT9LMKSY2kB+bivkalP/vEVl16vnKIikvc48FNLc=;
-        b=0HyEGN6DsgM9nOW9/wwBWsDDrVg689w5yTUq+JKTybVY7Dz2WgN/GFtAnjDJIcCq0I
-         BvZjWClMEVwUJ59QNufL3krm9EpNuRmYznKl/lXLo8g3gLJDthtaYvIcWYtmAwDkvdlb
-         OxtXWeOImNi9pjz3OI1D+LeEowkernbbq/xooXhmtIsb13Xv5Dmdc/3LBDta4oHcejg+
-         1iIvbDv9Mkus+PKwx1i+PZpMP2CWZLi7cD6YlncDHTpW78G+zqaSGTS0x0Jqyak9QtW6
-         Y2yKy8Va4sZwciItRBvQwFpF0etWfynzLdhyx+36KMgjBUdDzzHt0JpO2ZRC7+VqYbHi
-         Vigw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798802394; x=1799407194;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FhwWT9LMKSY2kB+bivkalP/vEVl16vnKIikvc48FNLc=;
-        b=UKCl0LR6ookT+9V5JHE7LAptllaOkVZyPpNnckUxEDz0bxVTCDHpW51js3wQADz/3m
-         LL8yw2+uS565Orio4R3dKf/uAFfkLCdVGGmhQNbPUduLz52vhnPg+YPYsta+bj8pCQU6
-         JcutpBm9gUlE7AfwAsiEJNJ6WI3zC701t4iWjwEk6CwSs5jzF6l6ysv/2VYscBOM+SV4
-         pf1nXLBdpEu3Lw8kWUzciRqY9R0AQJjlAXvtiJ0xMKr1i51oiP5MuRChNPcO59Fnnexk
-         9DExvTopyAX3B7xWgvuITRCWqQmeUp3024FRERB1WpHh+O5yduzZCENG5n1QUrYnmEGL
-         Ym5Q==
-X-Forwarded-Encrypted: i=1; AL+hErF6tChQZ4ji6NEPj/IGRYxcU7IU31luc8serDMgHj5i4riO6rRFO8QMgXjNL9teScIhxIVbrlZXrseT910=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGouLGMUNRvgX9uanyGUSmm2NWcGoL0DCFPYklRERYeFw0srhMG
-	cRH5YQiEhq3YxMdccGBVcUlWC0UCj/1bkinGmpVakvwOwnCl83Vne8I=
-X-Gm-Gg: AZFdTZdqIfzuCmnWp+DvNjm15qnJHauCPql3IGzg5p8CZ0RQv4ElFi36kQJ9nTQgWFq
-	R/0mSE6ykT54TRNddBMFVKeDRfmcCS78nNo9gdp+pV5mpCBnjoi2j6JQr9gTurZ6UopIdxRQayM
-	Qajph1KEfdSgxY2scX0MMH5In242wfL8fDa4lpq7nCCaPshTd4BZRUXqcz4iRLrt58LfHPtILIN
-	59PgbdZNOrzef1SepvxSRAZNns5np5JRKHDK2fOO+3sgIXH3RQjlHkDPm9hY3tP2adR7RW2fPQ3
-	8To/eIp2UeUoFtBFMPRO/SUz/oNHtHwbi5tHiTlfzJOmxcEBFX7ubaq3byGN+Vb0JggU7bqB3D2
-	Dr5iVDn2VNKaamgavSO3w4Im8nqVJry+pwgU0JB+ZwzE0ghrmNLMerTsLmICZvoxTeJi+PT9kWD
-	PH3+4UQ4k/8TvvUTBpE8bDqVomawo28tG5RdMKHOjMe72l5ZY/n6kYTODhUP5gyGJf4JnQrA3fd
-	pJ4ukU5rkNaVIxbStglovpFjYJdT2TGmsrYlvAYxSTf/6LMX98DnNSuYJYl0RyrFebtUC3y/odB
-	POki9Iny9Dvi2Q3Q
-X-Received: by 2002:a05:600c:c107:b0:4bb:6687:5394 with SMTP id 5b1f17b1804b1-4bdcf8ba145mr389301035e9.9.1798802394283;
-        Fri, 01 Jan 2027 03:19:54 -0800 (PST)
-Received: from debian ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4edd25sm986831075e9.11.2027.01.01.03.19.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 03:19:54 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: andrew@lunn.ch
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, stephen@networkplumber.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH net] net: mana: prevent integer overflow in DMA buffer allocation
-Date: Fri, 01 Jan 2027 11:19:53 -0000
-Message-ID: <179880239363.2013558.4570246737821182969@gmail.com>
-In-Reply-To: <7b283114-fc47-4dc5-ba2c-62526da53067@lunn.ch>
-References: <20261231195222.4076988-1-tristmd@gmail.com>
- <7b283114-fc47-4dc5-ba2c-62526da53067@lunn.ch>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YCpkh4FF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=jm
+	NRv+4JJekAYI2ra29OshTnXSmHtfB+BqQVE05QpjI=; b=YCpkh4FFj34YPnR4Iv
+	jYe2U0KrUyR7RwJe9zcm5s4Hth5jWONjdiHV9XG3Rje2TwF9FzSwGbG6TeoAkMPF
+	On7S8uUgIdLIqTXR3sGuXhxBace4Z9AmEoVKQ2V7fdP7Ufe1CpxRoQwuPULwcPQ8
+	kkI3cZFqlGNSLZSy15tiNsLgM=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnrxUaqDdrJe5BUA--.3396S2;
+	Fri, 01 Jan 2027 21:20:27 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: haiyangz@microsoft.com,
+	wei.liu@kernel.org,
+	decui@microsoft.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: stephen@networkplumber.org,
+	shacharr@microsoft.com,
+	linux-hyperv@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net: mana: initialize EQ fields before registering IRQ
+Date: Fri,  1 Jan 2027 21:20:25 +0800
+Message-ID: <20270101132025.3169483-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -103,19 +69,71 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnrxUaqDdrJe5BUA--.3396S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1rZryrCryUZw15ZrykGrg_yoW5Gr43pr
+	4Fg34jkr48tF42v34jqws5XF15Ca9Y9F4q9Fn7GF43ur47GFn7XryDGryYvrs7Zwn3W3WF
+	yF13Za9xJF1DAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UfwIgUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RvYKWs3qBu7pAAA33
 
-On Thu, Dec 31, 2026 at 10:45:37PM +0100, Andrew Lunn wrote:
-> > +	if (check_mul_overflow((u32)q_depth, max_msg_size, &buf_size))
->
-> Why cast to u32?
+mana_gd_create_eq() calls mana_gd_register_irq() before setting
+queue->eq.callback, queue->eq.context, queue->head's initial owner
+bit, and queue->eq.log2_throttle_limit.  mana_gd_register_irq()
+publishes the queue to gic->eq_list via list_add_rcu(), making it
+immediately visible to mana_gd_intr() on that MSI-X vector.
 
-q_depth is a u16, while max_msg_size and buf_size are u32. The cast
-makes both operands the same type as the result.
+If an interrupt arrives before queue->head is initialized with
+INITIALIZED_OWNER_BIT(log2_num_entries), mana_gd_process_eq_events()
+computes a non-zero old_bits against a zeroed EQE ring, fails to
+stop at the empty-ring check, consumes up to 5 zeroed entries,
+permanently misaligns queue->head by advancing it before the owner
+bit is ORed in, and rings the hardware doorbell with
+INVALID_QUEUE_ID.  callback, context, and log2_throttle_limit are
+likewise uninitialized when the queue enters gic->eq_list.
 
-Mainline does not need it any more, but before v6.1 (d219d2a9a92e,
-"overflow: Allow mixed type arguments") check_mul_overflow() rejected
-operands of different types at build time. The driver goes back to
-5.13, so the cast keeps the patch applicable to 5.15.y as is.
+Initialize callback, context, head, and log2_throttle_limit before
+calling mana_gd_register_irq().
 
-Thanks,
-Tristan
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
+
+Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network Adapter (MANA)")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/net/ethernet/microsoft/mana/gdma_main.c |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/ethernet/microsoft/mana/gdma_main.c b/drivers/net/ethernet/microsoft/mana/gdma_main.c
+index ab942d5bfe05..5dc5ab0a4939 100644
+--- a/drivers/net/ethernet/microsoft/mana/gdma_main.c
++++ b/drivers/net/ethernet/microsoft/mana/gdma_main.c
+@@ -1071,17 +1071,18 @@ static int mana_gd_create_eq(struct gdma_dev *gd,
+ 		return -EINVAL;
+ 	}
+ 
++	queue->eq.callback = spec->eq.callback;
++	queue->eq.context = spec->eq.context;
++	queue->head |= INITIALIZED_OWNER_BIT(log2_num_entries);
++	queue->eq.log2_throttle_limit = spec->eq.log2_throttle_limit ?: 1;
++
++	/* Initialize EQ fields before publishing queue to gic->eq_list. */
+ 	err = mana_gd_register_irq(queue, spec);
+ 	if (err) {
+ 		dev_err(dev, "Failed to register irq: %d\n", err);
+ 		return err;
+ 	}
+ 
+-	queue->eq.callback = spec->eq.callback;
+-	queue->eq.context = spec->eq.context;
+-	queue->head |= INITIALIZED_OWNER_BIT(log2_num_entries);
+-	queue->eq.log2_throttle_limit = spec->eq.log2_throttle_limit ?: 1;
+-
+ 	if (create_hwq) {
+ 		err = mana_gd_create_hw_eq(gc, queue);
+ 		if (err)
+--
+2.43.0
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+
