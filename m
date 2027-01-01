@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832049;
-	b=os+7ihEpxWgPIUciGcBfSjSyfdccW3g+eGZ4udvyeCKCWuVH+UFEMj8GRckxy3KjSky4
-	 IV+7LNmni0ZX18Bk2YugPb+U4cUEl25Sd5r6qLzQsm3N9Ee6fCeRJ/gNRV0i/tmXyA22D
-	 eDWAdmOBdvzWes3TZKxy4TR9pUK2ksM4Oa8ATfDVcSI108ZtiuNPTXo87/qSiYmqkK5Eo
-	 YcTP6tCVy9TDeuCEjU1Lce8/SOLxEq2UnX5pQEMGIdcusR9QVNGAvHe4++XWqp0EBrgJS
-	 +0RpYGSmrQx7FCXcW9quGconw61MgQhBoG6o1pXKcuzwMonp7PAilkfVHTy9HYoPu5A==
+	t=1798833170;
+	b=QrDv5wRb1sk0BjMtzFRejAB2UDMEcy1anY++f92p2jacCax0/jZrSvB5MkkpXJ0U8d3d
+	 meZSdRgtCz+pfP1SS+d6mlg/CliLQorKYxFl7oqw4R9mlcjZHLXDvG608JFb5w42IPjjy
+	 5wwxaXKAbZhRcBOMVRa+NYa9SxVZL9j5+NhAvZV8aAHfTDbVOORIagf6rD+ji5/StdlQM
+	 3avLxIQxGTsesIgwrYRNlmUhr1ACMzIo78lfs2MBBbod3tFX4SeagK5HLLc53bN3QQKrW
+	 4K8UtzUwpko9ZJlf9+I9eUUwiwQwtvPBm5RKmMLxaJGqxYMuMxE8Ah87wUHq+RifjkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798833170;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=gM/do0nVQvs37nmBMnuuPliW05KPfkYNcPUlFbTWcrA=;
-	b=Qh+8EGzzW+aKisMN4GeyqIAHgaQ5gkWhmBFE57PWV6I7o+AjT2FIRYXBMBwlrNRFfqSv
-	 pwCcpam+mrcdLqYgNR2Ot2PWGX1+EsjAzoAMHw7X47z8xo7htL9wpD9pDK3MbdeGNF3Yt
-	 EhFvs7lZvs3Nx+HMVD8/U9//M/RsCg4AKHzaMZoeyWxXpm9Ys8VaFs3xFv9qT734fA+Aa
-	 kowfnhJXHKlMhw0VX89ATAHjnNk5W53pHbYrTqvY+U49Ol7X7FQvdAz/QstV4vT4nBNu6
-	 /LJfgR4SEC+5h4FIGWHbtbR05dCWmELfUmBLk+P5QBOFeIM8RVyggG9PrJUOzyPulrg==
+	bh=KCjdYGc0zxjCaYndWUIlxK7Ds4pQ415JLtUTeERfvRU=;
+	b=ws3LFUezgZOmHBHzTpE+3uwXZIfjnSRC7JlLOZerrTtqLF65Szex7daaW+1pcWZs+0qC
+	 avAwbItZNA6mUPupFt6mlHyh32hSU1+LDA8X7R6a3LL+1ATyPhA3zMnyM85+h7cUqbsEJ
+	 /3bkCXM2aZGAD8rKjNyF03ORdUq6tW28k36p6e8GIzVIlRTk+sH7xRWgh1sT4n3gCkoTx
+	 GyrwsxEqvHGe4boMcxqoJ5qKiHUTLNFc4Pro9ZFlyiLcefcQaVSBHzua4nIkSyMkoGwV+
+	 /7YCq4QFUF9Mn5vwVqaHz5BQ9mUmiYP8hWQh5vvFJ7MCHxiWcqDY4TrC6ZN+1iWClsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ornizw/M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmENmJem;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241DA606A31F;
-	Fri,  1 Jan 2027 19:34:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45FDB606A31F
+	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 19:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ornizw/M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4376F1F000C4;
-	Fri,  1 Jan 2027 19:34:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DmENmJem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B402A1F000CA;
+	Fri,  1 Jan 2027 19:52:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798832048;
-	bh=gM/do0nVQvs37nmBMnuuPliW05KPfkYNcPUlFbTWcrA=;
+	s=k20260515; t=1798833169;
+	bh=KCjdYGc0zxjCaYndWUIlxK7Ds4pQ415JLtUTeERfvRU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ornizw/MrLLhNVRhwkO7+6j0TuyhxFFYwU2KwJ5pGSM5OvDbws7wVT+IcxUNOGfw2
-	 3ArEmz0tSIozsOtLljkMJqmNaEgW4s2LF/XqOgpzDq6KovmZU3aHC+j5+8RO+SD/LH
-	 KgEL7Jc2NzExg8PnFsOCDFxoxuFFjaiGTEgBzdRa2yx533NbqCGV3kbJGO0txVtWah
-	 Hh0h92IO9JJTDw8WO8QokGpKfTzZA3jzD6UfAEaiI1VKNehjqzPj8f89LvYdPbF2Vw
-	 Vw8Sq0hspLia6nlbyQ9ddVvVaWvYqJTyDXKc3Trb5dJspy8nrkikeH+nJf/wQnuQ3Y
-	 KmPefGoXOD7cg==
-Message-ID: <sashiko-outbox-294977@kernel.org>
+	b=DmENmJem1kgFOg0ESMbM3EzvWJE6kGdsrGu7lvln1RcVSKDbA10buF/azyHiTYF9u
+	 BAB8Ga6XkLXxuE1MxBMmYHX1K4Q09HUnFPLLEgn3o8EnTiys7eWfXlh8BY4fQM2Emx
+	 ibfMKHLVL/vtzF3Me1vC3Q/tQMaPqYhp6Uahctbdwmr2apq2tlYicWcD4XdOokigd4
+	 yHQltY2R1OnpyRDojUa5nJn2NbcsANCQTkHgs1OALgjTWJKNoi9oM9Thais7VFVpdc
+	 dcMqFDVN5AjHU6R2gUZy+QF/wuQ1/Ie32HPicO84YNZDrRxVzpyQ0zQre18UH68G12
+	 AACg/wq40V0Ow==
+Message-ID: <sashiko-outbox-294985@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2] vsock: drop the transport of a failed connect()
- in listen()
+Subject: Re: [PATCH net] net: mana: prevent integer overflow in DMA buffer
+ allocation
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arnav Garg" <gargarnav2007@gmail.com>
-Cc: virtualization@lists.linux.dev, linux-hyperv@vger.kernel.org, "Michael
- S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261231193341.8077-1-gargarnav2007@gmail.com>
-References: <20261231193341.8077-1-gargarnav2007@gmail.com>
+To: "Tristan Madani" <tristmd@gmail.com>
+Cc: linux-hyperv@vger.kernel.org
+In-Reply-To: <20261231195222.4076988-1-tristmd@gmail.com>
+References: <20261231195222.4076988-1-tristmd@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -61,50 +60,56 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 19:34:07 +0000
+Date: Fri, 01 Jan 2027 19:52:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] vsock: vsock_listen() deassigns transport before bound check
+- [Low] net: mana: false commit message rationale and unwarranted
+  Fixes/stable tags
 --
 
-commit 43c6fede32802db8890e0da63ba7dc5ad40ca882
-Author: Arnav Garg <gargarnav2007@gmail.com>
+commit eb12b52bee1397cf48e007f51a317ebe4c2e13fa
+Author: Tristan Madani <tristan@talencesecurity.com>
 
-vsock: drop the transport of a failed connect() in listen()
-
-This commit calls vsock_deassign_transport() in vsock_listen() so that a
-socket entering TCP_LISTEN drops any transport left over from a previously
-failed connect().
-
-> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> index 4d37980f477a5..d755c3361bb46 100644
-> --- a/net/vmw_vsock/af_vsock.c
-> +++ b/net/vmw_vsock/af_vsock.c
-> @@ -1989,6 +1989,11 @@ static int vsock_listen(struct socket *sock, int b=
-acklog)
-> =20
->  	vsk =3D vsock_sk(sk);
-> =20
-> +	/* If a transport is inherited from a failed connect(), drop it.
-> +	 * No point invoking transport->release() for unconnected sockets.
-> +	 */
-> +	vsock_deassign_transport(vsk);
-> +
->  	if (!vsock_addr_bound(&vsk->local_addr)) {
->  		err =3D -EINVAL;
->  		goto out;
+> net: mana: prevent integer overflow in DMA buffer allocation
+>
+> mana_hwc_alloc_dma_buf() computes q_depth * max_msg_size to
+> determine the DMA buffer size. Both values originate from the
+> hardware channel initialization. When their product exceeds
+> U32_MAX, the multiplication wraps around, allocating a buffer
+> much smaller than expected while the subsequent per-request
+> pointer arithmetic writes past the allocation.
+>
+> Add a check_mul_overflow() guard before the allocation. This
+> mirrors the fix in commit 0c5517452422 ("RDMA/mana_ib: Fix
+> integer overflow during queue creation") for the same pattern
+> in the RDMA path.
+>
+> Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Network=
+ Adapter (MANA)")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 
 [Severity: Low]
-Should vsock_deassign_transport(vsk) be called after the vsock_addr_bound()
-check so that a failing listen() does not tear down vsk->transport?
+Is the commit message accurate in claiming that q_depth and max_msg_size
+originate from hardware channel initialization and can overflow u32?
 
-In vsock_connect(), vsock_assign_transport() runs before
-transport->stream_allow() and vsock_auto_bind(), so an unbound socket can
-return to SS_UNCONNECTED with vsk->transport set.  Calling listen() on it
-then fails with -EINVAL while still clearing vsk->transport, which alters
-subsequent setsockopt(SO_ZEROCOPY) results despite the failed syscall.
+The only call chain reaching mana_hwc_alloc_dma_buf() is
+mana_hwc_create_channel() -> mana_hwc_init_queues() -> mana_hwc_create_wq(),
+which runs before mana_hwc_establish_channel() and passes only compile-time
+constants (queue depth 1 and 0x1000 message sizes).
+
+The hardware-reported values returned later by mana_hwc_establish_channel()
+are never passed to mana_hwc_alloc_dma_buf(), so q_depth * max_msg_size is
+always 0x1000 and cannot wrap around (unlike 0c5517452422 ("RDMA/mana_ib:
+Fix integer overflow during queue creation"), which bounded userspace input=
+).
+
+Because there is no reachable overflow, the Fixes: and Cc: stable tags would
+unnecessarily queue a non-fix for stable backporting.  If the check is kept
+as defensive hardening, should the commit message describe it as such and
+drop the Fixes: and Cc: stable@vger.kernel.org trailers?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231193341.8077=
--1-gargarnav2007@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231195222.4076=
+988-1-tristmd@gmail.com?part=3D1
