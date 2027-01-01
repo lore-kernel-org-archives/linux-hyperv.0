@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829133;
-	b=OlatBfHaHNKfLTOrNSPzqJADixCwzRIJc+jef+jR5ifjK9ACdQxSoy6OCpU82aDQOXJL
-	 CDeQKm324amjYvrJPubcAiAKic+UKD5ABbKFWEXdyc3EKaXjHrUOXUU0fswYXPm8KrNzT
-	 2GaYFeIYpJ0XaC1S69qeOvw37ml9T9KahSqHwiqCXjdtOywqseQXE498DEsDCGGb1dkqO
-	 sJw1YMQ+n06Ax8wGUKBte+bbl192x8KUYKs9zE5fe28YhMbrOHmhbib5WxQnXzj5CMz4Y
-	 fTZS1aF0Eyy6iAgx52mOfmZIhRhtOZ7exbVCKbrJapCv8wiBZYvO7omtY3mI+YtzC2w==
+	t=1798832049;
+	b=os+7ihEpxWgPIUciGcBfSjSyfdccW3g+eGZ4udvyeCKCWuVH+UFEMj8GRckxy3KjSky4
+	 IV+7LNmni0ZX18Bk2YugPb+U4cUEl25Sd5r6qLzQsm3N9Ee6fCeRJ/gNRV0i/tmXyA22D
+	 eDWAdmOBdvzWes3TZKxy4TR9pUK2ksM4Oa8ATfDVcSI108ZtiuNPTXo87/qSiYmqkK5Eo
+	 YcTP6tCVy9TDeuCEjU1Lce8/SOLxEq2UnX5pQEMGIdcusR9QVNGAvHe4++XWqp0EBrgJS
+	 +0RpYGSmrQx7FCXcW9quGconw61MgQhBoG6o1pXKcuzwMonp7PAilkfVHTy9HYoPu5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798832049;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=UB6lNEzidR/dFcuavSUitsnodWPPOHmar0X+1Sk6PLQ=;
-	b=C0xKv6wM2PEDci66jXjTioTkL0S/iOML39tdi5fswS8M5oQj/3jGl+WiHbT3ODvYoyxg
-	 6+/5VGS8DF4uCzCAducbi18QVmV0KaXNXs5uKunoTX/lmYciNde6Fyg2Lfc3LyIA4xPxk
-	 XhaPVIengWq/4OnBVUZg2wC9sJjuPwDPSA3FT/IQ+tI/mL6l6/RrfP8YsjcYCWAj+nuLC
-	 pNZPZi6IuC6z3ezHHLninv9YlG9KCb+3OGfrS0LwNZxeT3RSf0f1qEt/eUvYIHBIgjoeM
-	 sjMEi73E8BFcXnmNjx7vGqAoPtYCcTmN7A54aSORbiA/+2YwoowhMb4JQj6j/BobNlw==
+	bh=gM/do0nVQvs37nmBMnuuPliW05KPfkYNcPUlFbTWcrA=;
+	b=Qh+8EGzzW+aKisMN4GeyqIAHgaQ5gkWhmBFE57PWV6I7o+AjT2FIRYXBMBwlrNRFfqSv
+	 pwCcpam+mrcdLqYgNR2Ot2PWGX1+EsjAzoAMHw7X47z8xo7htL9wpD9pDK3MbdeGNF3Yt
+	 EhFvs7lZvs3Nx+HMVD8/U9//M/RsCg4AKHzaMZoeyWxXpm9Ys8VaFs3xFv9qT734fA+Aa
+	 kowfnhJXHKlMhw0VX89ATAHjnNk5W53pHbYrTqvY+U49Ol7X7FQvdAz/QstV4vT4nBNu6
+	 /LJfgR4SEC+5h4FIGWHbtbR05dCWmELfUmBLk+P5QBOFeIM8RVyggG9PrJUOzyPulrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA83mCFj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ornizw/M";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA7D606A31F
-	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 18:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 241DA606A31F;
+	Fri,  1 Jan 2027 19:34:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA83mCFj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CFF81F000C4;
-	Fri,  1 Jan 2027 18:45:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ornizw/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4376F1F000C4;
+	Fri,  1 Jan 2027 19:34:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798829133;
-	bh=UB6lNEzidR/dFcuavSUitsnodWPPOHmar0X+1Sk6PLQ=;
+	s=k20260515; t=1798832048;
+	bh=gM/do0nVQvs37nmBMnuuPliW05KPfkYNcPUlFbTWcrA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cA83mCFjZgYOUeuWrnZpGYvVVko8VVsw3/3MdVbc/akJ9MxiT4fAwhxPdLSlsqbY4
-	 Z45vgufKPfB3yb0xkbmZRtk+N8Qo6S94chCFBp2iB9txGrTTpbQc61yHVtObphCYZl
-	 UJ/DShvcOwu1DhuEi08DviND9v79X+I8rguUevRHEnlZfphBpxPk0U3rhjmoGbW4sF
-	 WSmoUBvEvAcEOH5VQvR5cJslzqr2J/hFPbegxsvzR40G67YMrk3loWnIE60wNCsI5k
-	 +21Utd+5VukchAtvECjvqoQa2McVBOxGg82J55fs+xeSlEXAE7IEmWVtuMChBz+825
-	 /jeVWU/DWS9yQ==
-Message-ID: <sashiko-outbox-294924@kernel.org>
+	b=ornizw/MrLLhNVRhwkO7+6j0TuyhxFFYwU2KwJ5pGSM5OvDbws7wVT+IcxUNOGfw2
+	 3ArEmz0tSIozsOtLljkMJqmNaEgW4s2LF/XqOgpzDq6KovmZU3aHC+j5+8RO+SD/LH
+	 KgEL7Jc2NzExg8PnFsOCDFxoxuFFjaiGTEgBzdRa2yx533NbqCGV3kbJGO0txVtWah
+	 Hh0h92IO9JJTDw8WO8QokGpKfTzZA3jzD6UfAEaiI1VKNehjqzPj8f89LvYdPbF2Vw
+	 Vw8Sq0hspLia6nlbyQ9ddVvVaWvYqJTyDXKc3Trb5dJspy8nrkikeH+nJf/wQnuQ3Y
+	 KmPefGoXOD7cg==
+Message-ID: <sashiko-outbox-294977@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] hv_netvsc: clamp pkt_alignment_factor to prevent
- shift overflow
+Subject: Re: [PATCH net v2] vsock: drop the transport of a failed connect()
+ in listen()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tristan Madani" <tristmd@gmail.com>
-Cc: linux-hyperv@vger.kernel.org
-In-Reply-To: <20261231184518.4045250-1-tristmd@gmail.com>
-References: <20261231184518.4045250-1-tristmd@gmail.com>
+To: "Arnav Garg" <gargarnav2007@gmail.com>
+Cc: virtualization@lists.linux.dev, linux-hyperv@vger.kernel.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261231193341.8077-1-gargarnav2007@gmail.com>
+References: <20261231193341.8077-1-gargarnav2007@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
@@ -60,64 +61,50 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 18:45:32 +0000
+Date: Fri, 01 Jan 2027 19:34:07 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] hv_netvsc: clamping pkt_alignment_factor to PAGE_SIZE breaks
-  RNDIS contract
+- [Low] vsock: vsock_listen() deassigns transport before bound check
 --
 
-commit cf420d3ef14251b6ddfecf2364697a2d98debc13
-Author: Tristan Madani <tristan@talencesecurity.com>
+commit 43c6fede32802db8890e0da63ba7dc5ad40ca882
+Author: Arnav Garg <gargarnav2007@gmail.com>
 
-hv_netvsc: clamp pkt_alignment_factor to prevent shift overflow
+vsock: drop the transport of a failed connect() in listen()
 
-This commit clamps init_complete->pkt_alignment_factor to ilog2(PAGE_SIZE)
-before computing nvdev->pkt_align in rndis_filter_init_device().
+This commit calls vsock_deassign_transport() in vsock_listen() so that a
+socket entering TCP_LISTEN drops any transport left over from a previously
+failed connect().
 
-> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis=
-_filter.c
-> index 9622513275069..7ecb721ce694d 100644
-> --- a/drivers/net/hyperv/rndis_filter.c
-> +++ b/drivers/net/hyperv/rndis_filter.c
-> @@ -1118,7 +1118,9 @@ static int rndis_filter_init_device(struct rndis_de=
-vice *dev,
->  	if (status =3D=3D RNDIS_STATUS_SUCCESS) {
->  		dev->state =3D RNDIS_DEV_INITIALIZED;
->  		nvdev->max_pkt =3D init_complete->max_pkt_per_msg;
-> -		nvdev->pkt_align =3D 1 << init_complete->pkt_alignment_factor;
-> +		nvdev->pkt_align =3D 1 << min_t(u32,
-> +					      init_complete->pkt_alignment_factor,
-> +					      ilog2(PAGE_SIZE));
->  		ret =3D 0;
->  	} else {
->  		dev->state =3D RNDIS_DEV_UNINITIALIZED;
+> diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
+> index 4d37980f477a5..d755c3361bb46 100644
+> --- a/net/vmw_vsock/af_vsock.c
+> +++ b/net/vmw_vsock/af_vsock.c
+> @@ -1989,6 +1989,11 @@ static int vsock_listen(struct socket *sock, int b=
+acklog)
+> =20
+>  	vsk =3D vsock_sk(sk);
+> =20
+> +	/* If a transport is inherited from a failed connect(), drop it.
+> +	 * No point invoking transport->release() for unconnected sockets.
+> +	 */
+> +	vsock_deassign_transport(vsk);
+> +
+>  	if (!vsock_addr_bound(&vsk->local_addr)) {
+>  		err =3D -EINVAL;
+>  		goto out;
 
 [Severity: Low]
-Should rndis_filter_init_device() reject an out-of-range
-pkt_alignment_factor instead of silently clamping it to ilog2(PAGE_SIZE)?
+Should vsock_deassign_transport(vsk) be called after the vsock_addr_bound()
+check so that a failing listen() does not tear down vsk->transport?
 
-Per MS-RNDIS (struct rndis_init_c in include/linux/usb/rndis_host.h),
-pkt_alignment_factor is at most 7 (128 bytes) and sets the alignment for
-batched messages.  Clamping it with nvdev->max_pkt enabled accepts invalid
-responses instead of returning -EINVAL like netvsc_init_buf() does.
-
-On a 4 KiB guest with the default 6144-byte send_section_size, clamping a
-large factor to 4096 still lets netvsc_send() and netvsc_copy_to_send_buf()
-pad frames by up to 4095 zero bytes and batch a second RNDIS message at
-offset 4096 via cp_partial.
-
-Using guest PAGE_SIZE also makes wire-protocol behavior diverge by guest
-page size rather than fixed HV_HYP_PAGE_SIZE: on 64 KiB guests, clamping to
-65536 exceeds NETVSC_SEND_SECTION_SIZE and bypasses send-buffer copying
-entirely.
-
-Validating pkt_alignment_factor against a fixed protocol limit (such as 7)
-and returning -EINVAL, or disabling batching with nvdev->max_pkt =3D 1, wou=
-ld
-avoid fabricating an alignment.
+In vsock_connect(), vsock_assign_transport() runs before
+transport->stream_allow() and vsock_auto_bind(), so an unbound socket can
+return to SS_UNCONNECTED with vsk->transport set.  Calling listen() on it
+then fails with -EINVAL while still clearing vsk->transport, which alters
+subsequent setsockopt(SO_ZEROCOPY) results despite the failed syscall.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231184518.4045=
-250-1-tristmd@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231193341.8077=
+-1-gargarnav2007@gmail.com?part=3D1
