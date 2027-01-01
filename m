@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798781233;
-	b=GMTKM9iYWgFslaIT96eP6ZgtNKUtVhS9e8XEUtUc2yjgsHiaI1B/NGaeUSXMz+du3/M6
-	 xiRN6SO54bIhmXxYjf6VJCfVyAzzTkQ6DKf5ZO8gDKS6tu+mAdBkONFDizaKAWunZnw7k
-	 4Hn7Ei7yOLyFOmqEuG9XQXVCI5t+h1F9+LrwX5rpMTqq4rB3Wj2BoHLanAtUtvwwKG2a2
-	 RQOWUeEKSV1tBSRiyG84Mr2PlkC9QXWuPHs2ZjW1GGYF7rczVcJekx+8fKinFrepXnytQ
-	 Udxv5lt3Zicel0ZlrQC1r0aB3cFhj6sAuRrbDWag2/k7dk9iaYbkYOH0EnLBSwD0vlA==
+	t=1798799047;
+	b=VJJ7vlFqSJa/Dvdow0WOizuPoniYsKXhWuVUnvRQ19+lYcdnvg/3nxs+p4peZp4w1yDI
+	 BP28d7lJSA9TdqSVoMA754kU+hTAZHsyOgNUvbZpL6J7P1UqXYQpvz/EKZC/rA58z4tjR
+	 9dZI4vZJBZeu5QWYwofqhoIKKLJ2Gh5WXze2jlhdb5uik047lcKG4h6UZ+VY9rMbf9cwi
+	 /+qeEoEZJu7jIbg21BJyG2TIzthu+muhGmlb1OohbhupkkIEhDmZyGmf+Pf7iUjGJm3B7
+	 bKI0sQoO/PdcGOENk2tTkw1FLgt4H0a7s763r1F+fNulfeu1kexCvuenqQdct/5Y3lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798781233;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=3ERxyyB7d4POiQof965PJODFhUYLAtOuHcUtUjMXdUs=;
-	b=c7Em2g2DOd1Bl6NpSNwk9XuYcc4cmiHk0LtdIbCGabs2H2Wlwn4KkfrYiee++3lpz51+
-	 O+F+T7iiMGqjKqVzquUSsRYwUgSmWJfna9tE7MKSA0wb0+tcLuXVfsNkA054N6vkl6gg8
-	 nTKClSbNAIM0YJ53f6K5I5mEIb146llNn0yjEILn2/FHxC5k6craXgkkAYRjIH9RuTy64
-	 7oATyZDA25JLvykjTdidD/tIoNKHWkWVETJzc5djkfCUygym1uv+4UepTMe9WPiPOH8MG
-	 ZFc2DHS2lKk9xwMCswIqqZSbxn/tbvkvNR9ZzwadPDzYI6so6d7wTAxlCd2IayWITYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798799047;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JFDI9iOPK0hoM5XKP3dzndze112/SE7t/4xIYewYfkQ=;
+	b=OzBniT/5gUHg/Gwxio6VOYxkZn97DTFHKFEu3f8Wa6z9mwCh89jUnBt1AhUlcWoSwAjI
+	 7P87CL01wbou5CM2U5pPhg7wcwM0RM/X05BfdF8grFV8/ur7GhfkEJCBEK6NRsTVSXD2M
+	 Lbw8gXpnMCjstHOm6QuWC6/I308wYQka+aRVkxGOHaranq2iw5cjPnlv5jJM+tHs2+0Zy
+	 sm/Pfztrlw0PWy3r0JBtqQiU5XnPhMGGxcXuIlTTbj42JcP+Ngq6B+igxLuHnpJ70D4PM
+	 YQs/vDvG6eFppqK+2AfJDW0ifLb9ePP4z7ZbCuI9y7Q4pI7ieDZunbVN/3+iaLJPqjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOpdNaAn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hCTuqRS8;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C90606A31F
-	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 05:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5DB606A684
+	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 10:24:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5DB606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOpdNaAn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CABD21F000C4;
-	Fri,  1 Jan 2027 05:27:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798781232;
-	bh=3ERxyyB7d4POiQof965PJODFhUYLAtOuHcUtUjMXdUs=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=oOpdNaAnn6kCiMvm7hwrtuS7qE+eYDZnHiq+XJPxhpDxVdqa49YI/JyXPZmxaOPGs
-	 ya7heDHMhJK5qY29kTifv0glCDzf45ULy6LTzJfXrMQPpk/f0wMfWhxQ5PO/4IONc0
-	 ozhNGW568Y4iLnqINh5RhGcPUqACIU1KrLSuBITvzMV2Qhr7FZbWfL2uOqAL0StIbm
-	 FQ3gEUSnXBomUj3HD/RT1jWcQF69HYHE4y5JsvmPtWZOj/TczZPzt2M2uyR/T8QZRI
-	 FS82NP+qgaDj51WhP61s+jjBu7Rauh2vfwaHHrxPLUA6TeIdudrt7kfll6LeBTGlG9
-	 CK8Djo5ZT3H0Q==
-Message-ID: <sashiko-outbox-294512@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v5] net: hv_netvsc: Preserve RSS indirection table
- across device recreation
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Garg" <gargaditya@linux.microsoft.com>, linux-hyperv@vger.kernel.org
-In-Reply-To: <20261231052638.1594501-1-gargaditya@linux.microsoft.com>
-References: <20261231052638.1594501-1-gargaditya@linux.microsoft.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hCTuqRS8
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so77333135e9.0
+        for <linux-hyperv@vger.kernel.org>; Fri, 01 Jan 2027 02:24:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798799045; x=1799403845; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JFDI9iOPK0hoM5XKP3dzndze112/SE7t/4xIYewYfkQ=;
+        b=hCTuqRS8ranbm8A+G9XFyyPPaNW1kVBxUo4y9WXR7lT/1pSVzjnpO6RWBLNS8VjDns
+         jpsr5wjWQ+CsE6Di6Qwzn76Ve5dDbs3CUe3uxfPGjqMegOGyOD+Y3x4f+Htcn5t5gxNt
+         QoYEFUd/cSC0SMBrrcmWBHZmhgABPkrHjLOL0y8yTf59va2FvKx1gDxOst+TUCOFLRg7
+         VAt9OwERLMxlxH49DjE+KFQ54Giay6vmvlacpP8lQuOTm7OhwM2QA31DyHLtiOaWetPW
+         fcZPG51JU1U8N2a6TvHJIaN0/DCpkF2BqxQl6+a+yYIfwVpeCVXFZs9Z0HvHRSOM6ErG
+         3+Ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798799045; x=1799403845;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JFDI9iOPK0hoM5XKP3dzndze112/SE7t/4xIYewYfkQ=;
+        b=WYu+jZvl3yqh2QPNXu1+DoIFrwwddBVitgBC/fKqya1M39/6XWasWhlqL+id5J6pIY
+         R4PtOwUEbpI1oLbngTJeAwGLraXS9UXSthxlN6OEjJZ/FQYVedmI1d+vUhZ0n3jwWMJn
+         m49e3vN8cT5Feq0DdcgS9McI/FJUDBzWal53Q93nqKuoPdFsuIYDq94FE2klE69B2/A+
+         Dx6eQF5yq0Pr5FucZ1WzxAd/6ixsMVbWnYbonEg19fhP9mg+aclUaEPFzFVV8HRqwQs5
+         apDVYu2A5QES7iJaTeQFMKcyCGeNqCyGlm0qOEIqP79YWHh0cp3nwEaFbzGg4pXXkXks
+         zqeg==
+X-Forwarded-Encrypted: i=1; AL+hErElvLGR4OfL7qdJa3aiZGIo04/kvQEyLqTVcPj8AX3BpbuZJMkwIqEzA8t1qrfhlltfnAejRbdJmRsk3rg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdQG2bJ3ji3ZwkheK1P1mU6UlWyxdnoauNOweIKX5j5+cQ3bW3
+	y5t1qWffgKlfRQ0uUxHZyBl6VYF3lI5OuWlAhLDOx6+PVordNx535Ms=
+X-Gm-Gg: AZFdTZfWncnEozQpS6nnuQ5fI48wHNIPVwcLkRys+H+hL3te2d6GHWRZRbCJEWua4w5
+	jrJ7GOSupxL1WNELPxpIhkfQceESm1sL58I1LrzYwVWqUZa/OanuhzPcOIU55xmGSa9yjtTLgX8
+	FvkPxCgO47wLXti2OQc1DQWhV+5Qi7IhBKGybxgzTNQCyvgegNuTtGd0+COAqV0xeM8aHx+TU/0
+	BLNSCb/bqVNa2tuD7Vq5Zj/6/mRGwb0Jve/HjEzbUQyA/nVaneC6y/4TY4h/gDWbXWmSe2QutcD
+	jBraRbONOw5bOONJoB132jClwsZjlzdXLfHLiZXvKUTGYWLfmvP0yPIy14AfrL7qKGFlnuYH67k
+	EH5/RWkPv/jKpAJOOHCf0VuiD1PMs/tr3Z36Mh8O/wiOyj2oz5dFI73ilReS8YYs9CvDyfp1+Cf
+	RxbEkKIpCYbcDjPPdZSB1teQONwk5mylkwpCkjtSkfMgdk+MFlhhjdew713pAU3mgJQBHTz+p73
+	0AkNOCs3rTxb24eHhVFnshB0rxiuy50goExA/Mekd9/OmtzSaOQYYSxOt7aiEuYZ1fq6B7gN0F/
+	Yaoit5tR47nQKtFej1Ic2+kOSUIDlcECKODwdMcGdkrQCkyiwkIoYi1pJA==
+X-Received: by 2002:a05:600c:4e54:b0:4bd:c354:387f with SMTP id 5b1f17b1804b1-4bdcf8be555mr483550875e9.27.1798799045034;
+        Fri, 01 Jan 2027 02:24:05 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1033035045e9.6.2027.01.01.02.24.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 02:24:04 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Allen Pais <apais@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-hyperv@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH v2 1/2] Drivers: hv: hv_balloon: validate the length of unballoon requests
+Date: Fri,  1 Jan 2027 10:23:54 +0000
+Message-ID: <20270101102355.1971008-2-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20270101102355.1971008-1-tristmd@gmail.com>
+References: <20270101102355.1971008-1-tristmd@gmail.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -59,181 +105,94 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 05:27:12 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] net: hv_netvsc: zeroing rx_table and rss_key on error poisons
-  later RSS
-- [Medium] net: hv_netvsc: stale rss_key cache and missed lost-table
-  notify on 1 channel
-- [Low] hv_netvsc: rndis_filter_device_add() frees rss_indir_table
-  before rollback
-- [Low] hv_netvsc: netvsc_attach() misses ethtool_rxfh_indir_lost() on
-  alloc fallback
---
+From: Tristan Madani <tristan@talencesecurity.com>
 
-commit c0b73aa4369dc62eb383cd8a6b2ff5611d5dbcd0
-Author: Aditya Garg <gargaditya@linux.microsoft.com>
+balloon_down() walks req->range_array for range_count entries, but
+range_count is taken from the message and is never compared with the
+number of bytes that were received. Entries past the end of a short
+message read as zero because recv_buffer is cleared before each
+receive, but once range_count exceeds the 510 ranges that fit in
+recv_buffer the loop reads past the buffer and hands whatever it finds
+there to free_balloon_pages() as page ranges.
 
-net: hv_netvsc: Preserve RSS indirection table across device recreation
+Pass the received length to balloon_down() and drop a request that is
+shorter than its fixed part, or whose range_count does not fit in the
+bytes that were received. A dropped request is not acted upon and is
+not answered, and the device state is left unchanged, as for any other
+message the driver does not handle.
 
-This commit saves the user-configured RSS indirection table before RNDIS
-device teardown, resizes it to the host table size when possible, and
-restores it along with the cached RSS hash key after subchannel
-negotiation.  On restoration or single-channel fallback errors, it clears
-the cached RSS state and notifies ethtool when a custom table is lost.
+Fixes: 9aa8b50b2b3d ("Drivers: hv: Add Hyper-V balloon driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+Changes in v2:
+- Split out of the v1 patch.
+- Bound range_count by the received length and not by
+  sizeof(recv_buffer), and reject a packet that is shorter than the
+  fixed part of the request.
+- Drop an invalid request without a response, instead of handling it
+  as a request with no ranges.
+- Keep range_count unsigned and ratelimit the warnings.
 
-> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_=
-drv.c
-> index 6fb5c21b88dc5..68a202ff6df6d 100644
-> --- a/drivers/net/hyperv/netvsc_drv.c
-> +++ b/drivers/net/hyperv/netvsc_drv.c
+ drivers/hv/hv_balloon.c | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-[ ... ]
+diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
+index 39c1b793a8934..0ae00e784bab6 100644
+--- a/drivers/hv/hv_balloon.c
++++ b/drivers/hv/hv_balloon.c
+@@ -1340,14 +1340,34 @@ static void balloon_up(struct work_struct *dummy)
+ }
+ 
+ static void balloon_down(struct hv_dynmem_device *dm,
+-			 struct dm_unballoon_request *req)
++			 struct dm_unballoon_request *req, u32 recvlen)
+ {
+ 	union dm_mem_page_range *range_array = req->range_array;
+-	int range_count = req->range_count;
+ 	struct dm_unballoon_response resp;
+-	int i;
++	u32 range_count;
++	u32 i;
+ 	unsigned int prev_pages_ballooned = dm->num_pages_ballooned;
+ 
++	/*
++	 * The range array ends where the received packet ends. Drop a
++	 * request that is truncated or that claims more ranges than it
++	 * carries, without acting on any part of it.
++	 */
++	if (recvlen < sizeof(*req)) {
++		pr_warn_ratelimited("Unballoon request too short: %u bytes\n",
++				    recvlen);
++		return;
++	}
++
++	range_count = req->range_count;
++	if (range_count > (recvlen - sizeof(*req)) / sizeof(*range_array)) {
++		pr_warn_ratelimited("Unballoon request with %u ranges in %u bytes\n",
++				    range_count, recvlen);
++		return;
++	}
++
++	dm->state = DM_BALLOON_DOWN;
++
+ 	for (i = 0; i < range_count; i++) {
+ 		free_balloon_pages(dm, &range_array[i]);
+ 		complete(&dm_device.config_event);
+@@ -1517,9 +1537,9 @@ static void balloon_onchannelcallback(void *context)
+ 				break;
+ 			}
+ 
+-			dm->state = DM_BALLOON_DOWN;
+ 			balloon_down(dm,
+-				     (struct dm_unballoon_request *)recv_buffer);
++				     (struct dm_unballoon_request *)recv_buffer,
++				     recvlen);
+ 			break;
+ 
+ 		case DM_MEM_HOT_ADD_REQUEST:
+-- 
+2.47.3
 
-> @@ -1036,6 +1057,21 @@ static int netvsc_attach(struct net_device *ndev,
->  		if (ret) {
->  			nvdev->max_chn =3D 1;
->  			nvdev->num_chn =3D 1;
-> +		} else {
-> +			ret =3D rndis_filter_set_rss_param(nvdev->extension,
-> +							 dev_info->rss_key);
-> +		}
-> +
-> +		if (ret) {
-> +			netdev_err(ndev,
-> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS =
-hash key and indirection table.\n",
-> +				   ret);
-> +			/* Do not report the saved parameters as restored. */
-> +			memset(ndev_ctx->rx_table, 0, ndev_ctx->rx_table_sz *
-> +			       sizeof(*ndev_ctx->rx_table));
-> +			memset(nvdev->extension->rss_key, 0,
-> +			       NETVSC_HASH_KEYLEN);
-> +			rss_failed =3D true;
->  		}
->  	}
-
-[Severity: Medium]
-Can zeroing ndev_ctx->rx_table and nvdev->extension->rss_key here poison
-later RSS programming?
-
-If rndis_set_subchannel() succeeds with multiple queues and
-rndis_filter_set_rss_param() fails, a later key-only update via
-netvsc_set_rxfh() sends the zeroed rx_table to the host and steers all RX
-traffic to queue 0 while returning 0.
-
-Similarly, zeroing rss_key here (and in rndis_filter_device_add()'s out
-label) causes a later table-only netvsc_set_rxfh() update or any subsequent
-device recreation via netvsc_devinfo_get() -> netvsc_attach() to program
-and persist an all-zero Toeplitz hash key, hashing all flows to rx_table[0].
-
-[ ... ]
-
-> @@ -1066,6 +1102,17 @@ static int netvsc_attach(struct net_device *ndev,
->  			netif_carrier_on(ndev);
->  	}
-> =20
-> +	/* Notify ethtool if the custom RSS table was not restored. */
-> +	if (netif_is_rxfh_configured(ndev)) {
-> +		if (!ndev_ctx->rx_table_sz || !dev_info->rss_indir_table)
-> +			rss_failed =3D true;
-> +		for (i =3D 0; !rss_failed && i < ndev_ctx->rx_table_sz; i++)
-> +			rss_failed =3D ndev_ctx->rx_table[i] !=3D
-> +				     dev_info->rss_indir_table[i];
-> +		if (rss_failed)
-> +			ethtool_rxfh_indir_lost(ndev);
-> +	}
-> +
->  	return 0;
-
-[Severity: Low]
-Will this miss calling ethtool_rxfh_indir_lost() when
-rndis_filter_device_add() falls back to one channel after a ring allocation
-failure?
-
-If netvsc_alloc_recv_comp_ring() fails, rndis_filter_device_add() jumps to
-out:, downgrades num_chn to 1, zeroes ndc->rx_table, and warns that RSS is
-unavailable while leaving ndc->rx_table_sz non-zero and
-dev_info->rss_indir_table populated.
-
-Because nvdev->num_chn is 1, netvsc_attach() skips the subchannel block and
-leaves rss_failed false.  If the user had configured an all-zero custom
-indirection table, the comparison matches (0 =3D=3D 0) and
-ethtool_rxfh_indir_lost() is never called, leaving rss_indir_user_size set.
-
-[ ... ]
-
-> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis=
-_filter.c
-> index 9622513275069..a61be874a57f0 100644
-> --- a/drivers/net/hyperv/rndis_filter.c
-> +++ b/drivers/net/hyperv/rndis_filter.c
-
-[ ... ]
-
-> @@ -1500,6 +1516,8 @@ struct netvsc_device *rndis_filter_device_add(struc=
-t hv_device *dev,
-> =20
->  	net_device->extension =3D rndis_device;
->  	rndis_device->ndev =3D net;
-> +	memcpy(rndis_device->rss_key, device_info->rss_key,
-> +	       NETVSC_HASH_KEYLEN);
-
-[Severity: Medium]
-Does populating rndis_device->rss_key here leave an unprogrammed hash key
-cached when attaching with a single channel?
-
-On an RSS-capable host with device_info->num_chn =3D=3D 1 (for example after
-ethtool -L combined 1 or a recreation while at one channel),
-rndis_filter_device_add() returns normally with num_chn =3D=3D 1 and
-netvsc_attach() skips rndis_filter_set_rss_param().
-
-Host Toeplitz hashing for NETIF_F_RXHASH is never programmed with that key,
-yet netvsc_get_rxfh() reports it as active and ethnl_rss_set() skips
-reprogramming the same key because it sees no change.
-
-With an all-zero custom indirection table on one channel, netvsc_attach()
-also misses ethtool_rxfh_indir_lost() because RSS programming was skipped
-while rss_failed stayed false.
-
-[ ... ]
-
-> @@ -1561,6 +1579,21 @@ struct netvsc_device *rndis_filter_device_add(stru=
-ct hv_device *dev,
->  		goto err_dev_remv;
->  	}
-> =20
-> +	/* Fit the saved table to the host table size, or drop it. */
-> +	if (device_info->rss_indir_table && netif_is_rxfh_configured(net) &&
-> +	    ethtool_rxfh_indir_can_resize(net, device_info->rss_indir_table,
-> +					  device_info->rss_indir_size,
-> +					  ndc->rx_table_sz)) {
-> +		ethtool_rxfh_indir_resize(net, device_info->rss_indir_table,
-> +					  device_info->rss_indir_size,
-> +					  ndc->rx_table_sz);
-> +		device_info->rss_indir_size =3D ndc->rx_table_sz;
-> +	} else {
-> +		kfree(device_info->rss_indir_table);
-> +		device_info->rss_indir_table =3D NULL;
-> +		device_info->rss_indir_size =3D 0;
-> +	}
-
-[Severity: Low]
-Should rndis_filter_device_add() avoid freeing device_info->rss_indir_table
-before attachment commits?
-
-Callers such as netvsc_set_channels(), netvsc_change_mtu(), and
-netvsc_set_ringparam() reuse the same device_info snapshot for a rollback
-netvsc_attach() retry if the first attempt fails in netvsc_xdp_set() or
-rndis_filter_open().
-
-If ethtool_rxfh_indir_can_resize() fails during the aborted first attempt,
-freeing device_info->rss_indir_table here prevents the rollback attach from
-restoring the custom table even if the host reports a compatible size on
-retry.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231052638.1594=
-501-1-gargaditya@linux.microsoft.com?part=3D1
