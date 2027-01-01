@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798799047;
-	b=UX+LxEQK0e7yhjKHN5XdJqfAXPGnUtanXdh5+RLdGj8zr73yNmLHSfPcQqPDhVpojFOA
-	 agpJ5I8ubrlJjUQJPHlvRDibsBAtVT+kzp57Jl6KOoUSsVianSmquPbQK10cRlORejXvu
-	 Zg6mUbVds4K9ZU8OFhb2TkekTGNb2TIyfj9qUK6QsmQYLV8NvsP6uvMOv0YhZgd77fEES
-	 Z5GJCeZEHsN+AtYvp6+oMV2RFebl6eyPDTHcl/McrW/+4cdbgmMpmvaYf4Im4OWXImcw+
-	 N0tF1sUEeOhbURqNrJOEkayv3GmkFcya284jYxIF5UrM+sdMjuMN1d1BzO5WyXYzZMA==
+	t=1798799048;
+	b=QWxq0E/fiDnfbDMe5M5/osg0f/L5P06LfEJ1QYkS1Jq0t1XpI2OVV6oCjwoGQAd+elMa
+	 29IAUBEy10cdXqLU90pOOzrjRt9J1PRdp98fnKoMW372pheklV6fTekMR7KM1LFY4xjSM
+	 yYSk3QhkCodTNNLKU9gT5JfMpP9PfAXTFLNylNrvecZdUEWono8qK8ToCgruXuwUN/mua
+	 MsMbQ94ziDsaRzS3hyg6czFly1hMmriHjQyrmvvmD0gVhymq2/imYOPqZB9u0ZAEuRPIc
+	 jBFlI2iHOfRerc3EE3P+6Cs0aDWA17+BZEigGMU8dz+MSP61hEtyNdo72Clh5Ir6uvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798799047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798799048;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Gvt3SNPf98kcCgyyl4WtkLhXUo9eTbUZon74sVv5d3k=;
-	b=fA1hlyaTS9C1+H0Wgcyq8YxB0kw5CvxLS0zVtp2sa3vd6DXdpk4FjuDmZAzInS6jYesx
-	 GghIBlqzwCC8TZBhTqcCoRjc1+RepBwue852sX9fidk/ux39djWXzF/eamqknrIAaLi5p
-	 zB7hDlmyzXA/CDDMMdr4IgBYVq2x10vkCkLHMPsxCq+RtDoci+PV7fIomp3o43BOL1dS2
-	 5gi64m/Nek4X9jqB4BcINHYMNMXDIl21PxQVAhQyDbrkAxe2EjzADfezXh2ZwpeHN0iOc
-	 XvyYjlZyGnLMk4m5rY7HYe088/7r+cJCBNC+5gDoEdD/DP8KsLmPxK54KFhfRfVrMLg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TtNhanUPb+s/ZXfl+Km1HOAkJ1x+zz/YU8sKSTX5pBc=;
+	b=tRqpaYRKf3+SX6I5WhLlAdG7bla91EjUxsrGs4JoIzK+Wa0mp9M5POQAngvbe3yfyHmb
+	 KB8ZpVc4VuLrN0N3R0czcjxf0j7QzKkhNgDHPXil3M/WtXkPccolKiPi943ZcDO3MPtgM
+	 JICQi9TspncMIorAyF7OHxdmgTEmCP0j8ex3I8lqciiB6Cj22Z9PhD13ftgdpRIKpfdmv
+	 suN+IvTLXVjgbs5tbcmXlm4TFq7Mnp7zbVvsJ+YzdciC+kI/VILvMlZFtoKohU+N//Qbi
+	 tJSXib7n/Iwm3gcHo+YC5aBPhmatqZQpHlsVUNd9530cb1M2ky7NaHC5hag6xX1gPHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CHEcRLhr;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcTAFd95;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F8B606A683
-	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 10:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F8B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2CD606A685
+	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 10:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2CD606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CHEcRLhr
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f16b711e33so2974001f8f.2
-        for <linux-hyperv@vger.kernel.org>; Fri, 01 Jan 2027 02:24:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcTAFd95
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f1579078b9so5098706f8f.1
+        for <linux-hyperv@vger.kernel.org>; Fri, 01 Jan 2027 02:24:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798799045; x=1799403845; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gvt3SNPf98kcCgyyl4WtkLhXUo9eTbUZon74sVv5d3k=;
-        b=CHEcRLhrMQYSj+Lhy/Mh0/oGvu8gG6sGGHkhUsLwG7ORkYhGzpbXlwJWrYWPH90T+c
-         Jp0/010FGXYSedsA8ZdRCVlUtkeSNLEwZNwnyFyOwN60lGn2JO5ENKK+RYwTkbChNyFN
-         Xz4lnGo7SxWbDFX4DTIpMfrbDY10j2pWVdvWuuxsS7qV7Zwd7s9leLOPrj6GjG0FlLqQ
-         PqB+q8xwnSTY2k2WbSB9f8NdhKqHusZiLcLSWC3E2KHXSU83rCUZ9vFQa1FWn1xx1ZT0
-         iq2Cs9ejigM7jOfD+OB8+GzCVCymAEaCeZh4w09CP9Bx2eQK5/0TOazxn22rjy2Ud3lS
-         FANA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798799045; x=1799403845;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798799046; x=1799403846; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Gvt3SNPf98kcCgyyl4WtkLhXUo9eTbUZon74sVv5d3k=;
-        b=1k2AQmXmqlNv/idVh4IiWmXub2gEfB0QQav3qnwGOky/UNd5bH0ts/pCj665pu/dnC
-         OdnEZ+T4LIR+L+RdaDykDsjDt9tnFOPFTy+dLJ3784Tmg5m2gS5wiw/nkAdUkmFcVUTz
-         F8xF/so0K5Q3OAi6/akF4X3Nsiyq1KX7crmv1ucOT8r0W1vrVV5w2gzgw085U4oS2M0B
-         3BmLA456QNzQJXPldtUbDdpaz6QGiCHkDkbLq+QDdX+UDqszVncFUHE0ed+Qxv2JbxS7
-         O9/1jikwmYBMJd970U0YjuzsUGz0q5A63AM4/E1PiN0wn75SAQCWPej5PMiiwwkqwyB3
-         jb2g==
-X-Forwarded-Encrypted: i=1; AL+hErG/U9Fa2HBgkRtC8cd76mSRdBs7tMxaN+c2M2gfLBrnRh/+2n6B3WAI4vbH6O+vDU/1SBv+e+ElR/eDG0k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENfJ1KoSPOga6D8jCzBPVmhN67+iENSA/vus4ghTFiAQLzHSLC
-	pF6r1siJC2d8wzupe/Zs1X6Ag6uxysvHnVI9wYcYAWlvwRwqUkMvQ1B8r23H
-X-Gm-Gg: AZFdTZetEZJ6UuR3v1QnhbH+izXfEx/c99+9Ye9KblGkOwAeWmxpU5sG+JGOKNq4V03
-	NzDRaJmxtFCcE+KgRh1SpKMHKuqftKEh9XkVC2pFco+pnlseqtCo60YBgwG8iGeqjIM2avLYgWf
-	eZwsbg6G1FxtLId7I7anjAwWuvT3o52ud9w3zObdNrlWiOT9dX88aMaS/yJcj/SENX9r1fFWnMD
-	LsznkX7qgA+dZl3EBBApL7+fcFs84Ga/LVsuJKotHw27Vp3pRezOR6LKgsnZTx7fR6GbPvZrH+J
-	cQE55NutFgKXZUFUKHwlSb9AflMq539KR0ynpon1pEw0z6Z8MvoL0sxfmj7vYervoVwbVxebq7D
-	NApO3upFAl+0N85v+iqGEdwd+hFEo8T9BhICqmqtJKK6x85c98nQIvqR13RzNd9/l9qu3y4QwQ8
-	chOJU4QfBkC+jmUPcdgonit4ND+KNcMNooh3cUKHyHU1sdJ9tp3AsaWeuoi51uDUH4hZyPBh5e2
-	fUUWxEuQjRD9+MGnykwsoISSsBhaet4i4dYGot2csJT50NUixv+uw5ndSELquN6G6/PRaORKVUt
-	D5t326UQLk2zaUTOTicrFe1X0TMycSH8tA/lb22IY9HosoePnZTGIR4GsA==
-X-Received: by 2002:a05:600c:800e:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bdcf8ecfb2mr427345925e9.33.1798799044567;
-        Fri, 01 Jan 2027 02:24:04 -0800 (PST)
+        bh=TtNhanUPb+s/ZXfl+Km1HOAkJ1x+zz/YU8sKSTX5pBc=;
+        b=hcTAFd95URPC0wnsatj30v/4qHrnADaCJeVfZQdFiHK4suCDoM4IuC3dY45MhGKaHt
+         5T+iVN3+szEb7532bMVO0YfPemjM7sEF1rTUjE/9c2jsAaA+Xh0AEpsnGdZZRja1UqGB
+         hxdMOAAJxoK9ZIhUTU/nXJeDtqz/Q9kmlAm/tHTqK9BJl1uKvVnutQECDXYeeDLInrKC
+         yc4jy+vtB/oJe/88XrfBMsQQ2cm/MkBq9Pgm1bo3rqvJVIVG5gKoIjF6pqencaEmdtBq
+         F3e2nm33PIavcRByDfAmKsoMUTGwm/ZpDqHwXlVlBxU6Dhz04i8B630NnVvWNwVq+3yl
+         GCOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798799046; x=1799403846;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TtNhanUPb+s/ZXfl+Km1HOAkJ1x+zz/YU8sKSTX5pBc=;
+        b=ZRmdsaJ6Ko6rFQ2Wi+eILqU7yI7ykeWjoQ1SLs5PTUHnZm8w0oBpJlBw1dpwUzEXY3
+         VkH4x4DKAL9ItEw4i+d2Wt6F/9Giq4njDBOTZRw+mOOtR4ifzID9sp+hIkrK+9xdAJFn
+         jMPewCb5T3zd1LRpSRHTGi+nBt6541zQVKZHgkrs3oj4txTAiwrHd0ZUNX0XgujpblWZ
+         RN/C0AnI+s2ZsdB220Fq8IoNiR1asZzwkS+jB9YVZEszAAFivLDi9rv51ExNe/F27QbE
+         gSXeCREAGpLNRQYnilyeWYeYF2JV/hbFpcdDXeRxc1hFjrOtLMqpRvEGsvFgkZ8lP7d6
+         s0EA==
+X-Forwarded-Encrypted: i=1; AL+hErH3ajJFavuZ7IwoZjzmBf36KlbgsC4SjwQhC4dUUsDBuqcyp1aG5KA+0mp1pyYuIyrldWo2RUKZJoKvT4Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZ14he87q1uJ7PClDSXpn3ggeJun+Rt1sacJ6XFPCI1sXznobU
+	UsTQU8DG6HBtQ+4tzkZoR4ENi4j1gFURrdobXHS+NiPs/ouMaNZcKuA=
+X-Gm-Gg: AZFdTZe06Svgmr2HPpUrJCYCgxb35bvofOfmT20UzAk6p3lpB/VlbTOWXSxshzabMj8
+	DNvRMQFVmVKMWYWPVUVoBNBZK59jyqcUz+4MBaY3uWkw6nnF23VcZ8m2qUhQnS6kxveebBGAvYU
+	0MHMQLj6Vt2+TiBvXary4hfnpxCj0fL9PNknm7HyJpdbV1AA0dVKnJ+ANKZ3bnyGP28IBl4iCCd
+	lbWSkVHAlbutyg3WfHeNNjMuAMYvkIdNOLZtwipPhGR02Ol4qX8UvARsCSe4nDgsMIEIctbVjGi
+	g7RapjEnlcAlSJ9klFlbZLqlPGq88fWdkMcwH5MjPP3BhaqpFTh4hYpkaiXacIc4MF9nfgDziTb
+	l0WH2eR9WQTUZreQJmmbZ+T5GZX7LSkTQD19QP5Wbg9whjpCF9heu/+jhqubD91AnCndbPyvDk5
+	BK2DfgfiVAqxxasbWQOEOLlDbPcrfZK+B50oRAYH+nVnK6r60lmlCsoFIeAfZi7LzQxTv1Enrwy
+	KDBLKqKiWjGvx3585P1IClj2O+4fEpIWdVXtd0bZDygbCs2SMaVpt2+/64HuW2TWmpw0sCmuXB9
+	jt1Iai7Jem5zdxR/FKKA/Ii+ApuYaoNLCJV+
+X-Received: by 2002:a05:600c:3f0d:b0:4bd:c97a:7e96 with SMTP id 5b1f17b1804b1-4bdcf8ba039mr439058455e9.30.1798799045905;
+        Fri, 01 Jan 2027 02:24:05 -0800 (PST)
 Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1033035045e9.6.2027.01.01.02.24.04
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1033035045e9.6.2027.01.01.02.24.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 02:24:04 -0800 (PST)
+        Fri, 01 Jan 2027 02:24:05 -0800 (PST)
 From: Tristan Madani <tristmd@gmail.com>
 To: Haiyang Zhang <haiyangz@microsoft.com>,
 	Wei Liu <wei.liu@kernel.org>,
@@ -89,10 +90,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-hyperv@vger.kernel.org,
 	stable@vger.kernel.org,
 	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH v2 0/2] Drivers: hv: hv_balloon: validate unballoon requests
-Date: Fri,  1 Jan 2027 10:23:53 +0000
-Message-ID: <20270101102355.1971008-1-tristmd@gmail.com>
+Subject: [PATCH v2 2/2] Drivers: hv: hv_balloon: only free ballooned pages on unballoon
+Date: Fri,  1 Jan 2027 10:23:55 +0000
+Message-ID: <20270101102355.1971008-3-tristmd@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20270101102355.1971008-1-tristmd@gmail.com>
+References: <20270101102355.1971008-1-tristmd@gmail.com>
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -106,53 +109,196 @@ Content-Transfer-Encoding: 8bit
 
 From: Tristan Madani <tristan@talencesecurity.com>
 
-The v1 patch added pfn_valid() and PageOffline() checks to
-free_balloon_pages() and a range_count bound to balloon_down(). The
-automated review of v1 showed that neither was sufficient, so this
-version reworks both and splits them in two patches.
+free_balloon_pages() converts every PFN of an unballoon request with
+pfn_to_page(), clears PageOffline and frees the page. Nothing checks
+that the PFN refers to a page that the driver ballooned earlier. A
+request that names any other PFN frees a page that is still in use or
+touches a struct page that does not exist, and a range with a large
+page count keeps the channel tasklet busy for all of it.
 
-Patch 1 bounds range_count by the length of the received packet and
-drops a request that does not fit, instead of walking range_array
-beyond what was received.
+Mark the pages in alloc_balloon_pages() with a tag in page->private,
+next to PageOffline. In free_balloon_pages(), look the page up with
+pfn_to_online_page(), so that a PFN without an online memmap is
+rejected, and free the page only if it is PageOffline and carries the
+tag. PageOffline alone is not enough, because hv_page_online_one() also
+sets it on hot-added pages that are not backed yet.
 
-Patch 2 makes free_balloon_pages() free only pages that
-alloc_balloon_pages() handed to the host. Ballooned pages get a tag in
-page->private at inflate time; on unballoon the page is looked up with
-pfn_to_online_page() and is freed only if it is PageOffline and has the
-tag, with the test and the update done under ha_lock. Processing stops
-at the first page that does not qualify.
+Test and clear the tag under ha_lock, which hv_page_online_one()
+already runs under, and set it under the same lock. This also
+serializes the updates of num_pages_ballooned, which were done from the
+channel tasklet and from the balloon work without a common lock.
 
-balloon_down() runs in the channel tasklet and cannot take
-mem_hotplug_lock, which is why the lookup uses pfn_to_online_page()
-and not more than that.
+Stop at the first page that fails the test and abandon the request
+without sending the response, as the protocol has no way to report a
+failure. The work done for one request is then bounded by the number of
+pages that are ballooned. Also reject a PFN that does not fit in an
+unsigned long, which is possible on 32-bit as start_page is 40 bits
+wide.
 
-A request that fails either check is dropped without a
-DM_UNBALLOON_RESPONSE, since the response has no status field. I would
-appreciate feedback on whether this is the preferred behavior.
+Fixes: 9aa8b50b2b3d ("Drivers: hv: Add Hyper-V balloon driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+Changes in v2:
+- Split out of the v1 patch.
+- Identify ballooned pages by a tag set in page->private when they
+  are ballooned; pfn_valid() and PageOffline() alone also matched
+  pages that were never ballooned.
+- Use pfn_to_online_page() and not pfn_valid().
+- Test and update the page state under ha_lock.
+- Stop at the first page that is rejected, and abandon the request,
+  instead of skipping the page and continuing.
+- Reject a PFN that does not fit in an unsigned long.
+- Ratelimit the warning.
 
-Testing: both patches were backported to 6.12.117 and run in a Debian
-guest on Windows Server 2025 Hyper-V with Dynamic Memory enabled. Two
-balloon/unballoon cycles driven by memory demand in the guest,
-including a memory hot-add, returned 687104 pages over 12 unballoon
-requests with no request rejected. The rejection paths were exercised
-with a debugfs hook that is not part of this series and that passes a
-synthetic request to balloon_down(): short packet, range_count larger
-than the packet, PFN of a page in use, PFN without a memmap, and a
-range with the maximum page count. All were dropped and no page was
-freed. On current mainline the series is compile-tested on x86_64 and
-i386 with W=1.
+ drivers/hv/hv_balloon.c | 79 +++++++++++++++++++++++++++++++++++------
+ 1 file changed, 68 insertions(+), 11 deletions(-)
 
-v1: https://lore.kernel.org/linux-hyperv/20261231184334.4043747-1-tristmd@gmail.com/
-
-Tristan Madani (2):
-  Drivers: hv: hv_balloon: validate the length of unballoon requests
-  Drivers: hv: hv_balloon: only free ballooned pages on unballoon
-
- drivers/hv/hv_balloon.c | 109 ++++++++++++++++++++++++++++++++++------
- 1 file changed, 93 insertions(+), 16 deletions(-)
-
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+diff --git a/drivers/hv/hv_balloon.c b/drivers/hv/hv_balloon.c
+index 0ae00e784bab6..3edc5a697fb51 100644
+--- a/drivers/hv/hv_balloon.c
++++ b/drivers/hv/hv_balloon.c
+@@ -500,6 +500,15 @@ static unsigned long ha_pages_in_chunk;
+ 
+ #define PAGES_IN_2M (2 * 1024 * 1024 / PAGE_SIZE)
+ 
++/*
++ * Stored in page->private of each page handed to the host by
++ * alloc_balloon_pages(). Together with PageOffline it tells the pages that
++ * an unballoon request may return to the page allocator from every other
++ * page. A constant is used so that pages left ballooned when the driver is
++ * unbound are still recognized after it is bound again.
++ */
++#define HV_BALLOON_PAGE_TAG	0x4856424cUL
++
+ struct hv_dynmem_device {
+ 	struct hv_device *dev;
+ 	enum hv_dm_state state;
+@@ -543,7 +552,9 @@ struct hv_dynmem_device {
+ 
+ 	/*
+ 	 * Protects ha_region_list, num_pages_onlined counter and individual
+-	 * regions from ha_region_list.
++	 * regions from ha_region_list. Also protects num_pages_ballooned
++	 * and the marking of ballooned pages (PageOffline and the tag in
++	 * page->private).
+ 	 */
+ 	spinlock_t ha_lock;
+ 
+@@ -1181,22 +1192,55 @@ static void post_status(struct hv_dynmem_device *dm)
+ 				VM_PKT_DATA_INBAND, 0);
+ }
+ 
+-static void free_balloon_pages(struct hv_dynmem_device *dm,
++/*
++ * Return the pages of one range to the page allocator. Stops at the first
++ * page that is not a ballooned page and returns false in that case.
++ */
++static bool free_balloon_pages(struct hv_dynmem_device *dm,
+ 			       union dm_mem_page_range *range_array)
+ {
+-	int num_pages = range_array->finfo.page_cnt;
++	unsigned int num_pages = range_array->finfo.page_cnt;
+ 	__u64 start_frame = range_array->finfo.start_page;
++	unsigned long flags;
++	unsigned long pfn;
+ 	struct page *pg;
+-	int i;
++	unsigned int i;
++	bool ballooned;
+ 
+ 	for (i = 0; i < num_pages; i++) {
+-		pg = pfn_to_page(i + start_frame);
+-		__ClearPageOffline(pg);
++		/* start_page is 40 bits wide and may not fit in a pfn */
++		pfn = start_frame + i;
++		if (pfn != start_frame + i)
++			goto not_ballooned;
++
++		pg = pfn_to_online_page(pfn);
++		if (!pg)
++			goto not_ballooned;
++
++		spin_lock_irqsave(&dm->ha_lock, flags);
++		ballooned = PageOffline(pg) &&
++			    page_private(pg) == HV_BALLOON_PAGE_TAG;
++		if (ballooned) {
++			set_page_private(pg, 0);
++			__ClearPageOffline(pg);
++			dm->num_pages_ballooned--;
++		}
++		spin_unlock_irqrestore(&dm->ha_lock, flags);
++
++		if (!ballooned)
++			goto not_ballooned;
++
+ 		__free_page(pg);
+-		dm->num_pages_ballooned--;
+ 		mod_node_page_state(page_pgdat(pg), NR_BALLOON_PAGES, -1);
+ 		adjust_managed_page_count(pg, 1);
+ 	}
++
++	return true;
++
++not_ballooned:
++	pr_warn_ratelimited("PFN %llu is not a ballooned page\n",
++			    start_frame + i);
++	return false;
+ }
+ 
+ static unsigned int alloc_balloon_pages(struct hv_dynmem_device *dm,
+@@ -1205,6 +1249,7 @@ static unsigned int alloc_balloon_pages(struct hv_dynmem_device *dm,
+ 					int alloc_unit)
+ {
+ 	unsigned int i, j;
++	unsigned long flags;
+ 	struct page *pg;
+ 
+ 	for (i = 0; i < num_pages / alloc_unit; i++) {
+@@ -1223,7 +1268,6 @@ static unsigned int alloc_balloon_pages(struct hv_dynmem_device *dm,
+ 		if (!pg)
+ 			return i * alloc_unit;
+ 
+-		dm->num_pages_ballooned += alloc_unit;
+ 		mod_node_page_state(page_pgdat(pg), NR_BALLOON_PAGES, alloc_unit);
+ 
+ 		/*
+@@ -1234,11 +1278,17 @@ static unsigned int alloc_balloon_pages(struct hv_dynmem_device *dm,
+ 		if (alloc_unit != 1)
+ 			split_page(pg, get_order(alloc_unit << PAGE_SHIFT));
+ 
+-		/* mark all pages offline */
++		/* mark all pages offline and ballooned */
++		spin_lock_irqsave(&dm->ha_lock, flags);
+ 		for (j = 0; j < alloc_unit; j++) {
+ 			__SetPageOffline(pg + j);
+-			adjust_managed_page_count(pg + j, -1);
++			set_page_private(pg + j, HV_BALLOON_PAGE_TAG);
+ 		}
++		dm->num_pages_ballooned += alloc_unit;
++		spin_unlock_irqrestore(&dm->ha_lock, flags);
++
++		for (j = 0; j < alloc_unit; j++)
++			adjust_managed_page_count(pg + j, -1);
+ 
+ 		bl_resp->range_count++;
+ 		bl_resp->range_array[i].finfo.start_page =
+@@ -1369,7 +1419,14 @@ static void balloon_down(struct hv_dynmem_device *dm,
+ 	dm->state = DM_BALLOON_DOWN;
+ 
+ 	for (i = 0; i < range_count; i++) {
+-		free_balloon_pages(dm, &range_array[i]);
++		/*
++		 * There is no way to report a failure to the host. Give up
++		 * on the request without confirming it.
++		 */
++		if (!free_balloon_pages(dm, &range_array[i])) {
++			dm->state = DM_INITIALIZED;
++			return;
++		}
+ 		complete(&dm_device.config_event);
+ 	}
+ 
 -- 
 2.47.3
 
