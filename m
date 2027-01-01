@@ -1,63 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798822264;
-	b=nqClEUiH/l7iOqad9RngV1Y9qWyD9pECuwKziri1cVXrQLkwkRXbaMVpY5qvZ+PQV+gv
-	 EGJ5xbsZcLAnJKXABny0MP6xuNkNBPgSvov8GgfB+06catxRgIQwK6FLb+ybxz1Rpa0uE
-	 oRNE6guptlI5/LPAUpKf61O3PTcg8xoBDnxNRTQ8peK6vAIyQA4kLdnvzWMYsjO1N8Kuc
-	 0eMl2LaKqH4BZTcL3e73jfUGxjeUdcHfGxqYWNGi/8OarJ4AoZ5cKSs1vODVogM8AfSVB
-	 0aBoTGF/tKzwXQRh3e4q8IOvAss7yD4xUKTuGArKFKbDJ4tQhUnkrdqBIl8MBzznSxw==
+	t=1798829133;
+	b=OlatBfHaHNKfLTOrNSPzqJADixCwzRIJc+jef+jR5ifjK9ACdQxSoy6OCpU82aDQOXJL
+	 CDeQKm324amjYvrJPubcAiAKic+UKD5ABbKFWEXdyc3EKaXjHrUOXUU0fswYXPm8KrNzT
+	 2GaYFeIYpJ0XaC1S69qeOvw37ml9T9KahSqHwiqCXjdtOywqseQXE498DEsDCGGb1dkqO
+	 sJw1YMQ+n06Ax8wGUKBte+bbl192x8KUYKs9zE5fe28YhMbrOHmhbib5WxQnXzj5CMz4Y
+	 fTZS1aF0Eyy6iAgx52mOfmZIhRhtOZ7exbVCKbrJapCv8wiBZYvO7omtY3mI+YtzC2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798822264;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=hGcfBco7ErAnpcWnxERT6pnla8XpiuJT9oboGKIaOsI=;
-	b=tUwBJDTh3tKr4Aub2gXz8DLXsOlxA31maUWK7ArOOObAMKwFC+qmNtnLi3yDlAqRLHM+
-	 Fw0IgNLvraEpqgX2fFrxQh8ebMJ6xiq8AyksFUm1uSLEYg9uB1lD/OErEpLxjUiHEPxSq
-	 4hcM20FaWwQks9aLd13+JejCOHCVshqPFeKON6Sd9piFVSUIYq/B2PTbVzOePTTp66X08
-	 te4Fb3OL7hT1vjYruwM7hBnDkAVdzxFwXlDNRwBtQsQJw+h/XJo9zW6g9LcGN83STJBx1
-	 q1EqljyeawdHqiYmGZUXGRi8tBa4kw8Zsbs1L0abssmK5CKvv8WmTY/8JGSEsIfkzYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829133;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=UB6lNEzidR/dFcuavSUitsnodWPPOHmar0X+1Sk6PLQ=;
+	b=C0xKv6wM2PEDci66jXjTioTkL0S/iOML39tdi5fswS8M5oQj/3jGl+WiHbT3ODvYoyxg
+	 6+/5VGS8DF4uCzCAducbi18QVmV0KaXNXs5uKunoTX/lmYciNde6Fyg2Lfc3LyIA4xPxk
+	 XhaPVIengWq/4OnBVUZg2wC9sJjuPwDPSA3FT/IQ+tI/mL6l6/RrfP8YsjcYCWAj+nuLC
+	 pNZPZi6IuC6z3ezHHLninv9YlG9KCb+3OGfrS0LwNZxeT3RSf0f1qEt/eUvYIHBIgjoeM
+	 sjMEi73E8BFcXnmNjx7vGqAoPtYCcTmN7A54aSORbiA/+2YwoowhMb4JQj6j/BobNlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Jn7AluZi;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA83mCFj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F532606A31F;
-	Fri,  1 Jan 2027 16:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F532606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA7D606A31F
+	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 18:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Jn7AluZi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=hGcfBco7ErAnpcWnxERT6pnla8XpiuJT9oboGKIaOsI=; b=Jn7AluZiSkDoq8wTOVvmcdlDlS
-	+29a+Y+2gsFjdEOoX/MS9yufEUACjYebduF5IHf8EEWIuKFTsruCkY8hf/4kdOI4t3n1GFuhT0N7G
-	wcE0CgCaqsPyMEDc0ed+jMmc5EvNNMScIOAJXE25ChlhJWDhMX4UzvM2lIRUMVKI9vAE=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xjfq5-007r9k-KB; Fri, 01 Jan 2027 17:50:49 +0100
-Date: Fri, 1 Jan 2027 17:50:49 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Tristan Madani <tristmd@gmail.com>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
-	kuba@kernel.org, pabeni@redhat.com, stephen@networkplumber.org,
-	linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] net: mana: prevent integer overflow in DMA buffer
- allocation
-Message-ID: <78405750-db68-4cc1-961c-220aaae6406f@lunn.ch>
-References: <20261231195222.4076988-1-tristmd@gmail.com>
- <7b283114-fc47-4dc5-ba2c-62526da53067@lunn.ch>
- <179880239363.2013558.4570246737821182969@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cA83mCFj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CFF81F000C4;
+	Fri,  1 Jan 2027 18:45:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798829133;
+	bh=UB6lNEzidR/dFcuavSUitsnodWPPOHmar0X+1Sk6PLQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cA83mCFjZgYOUeuWrnZpGYvVVko8VVsw3/3MdVbc/akJ9MxiT4fAwhxPdLSlsqbY4
+	 Z45vgufKPfB3yb0xkbmZRtk+N8Qo6S94chCFBp2iB9txGrTTpbQc61yHVtObphCYZl
+	 UJ/DShvcOwu1DhuEi08DviND9v79X+I8rguUevRHEnlZfphBpxPk0U3rhjmoGbW4sF
+	 WSmoUBvEvAcEOH5VQvR5cJslzqr2J/hFPbegxsvzR40G67YMrk3loWnIE60wNCsI5k
+	 +21Utd+5VukchAtvECjvqoQa2McVBOxGg82J55fs+xeSlEXAE7IEmWVtuMChBz+825
+	 /jeVWU/DWS9yQ==
+Message-ID: <sashiko-outbox-294924@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] hv_netvsc: clamp pkt_alignment_factor to prevent
+ shift overflow
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tristan Madani" <tristmd@gmail.com>
+Cc: linux-hyperv@vger.kernel.org
+In-Reply-To: <20261231184518.4045250-1-tristmd@gmail.com>
+References: <20261231184518.4045250-1-tristmd@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -67,51 +60,64 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179880239363.2013558.4570246737821182969@gmail.com>
+Date: Fri, 01 Jan 2027 18:45:32 +0000
 
-On Fri, Jan 01, 2027 at 11:19:53AM -0000, Tristan Madani wrote:
-> On Thu, Dec 31, 2026 at 10:45:37PM +0100, Andrew Lunn wrote:
-> > > +	if (check_mul_overflow((u32)q_depth, max_msg_size, &buf_size))
-> >
-> > Why cast to u32?
-> 
-> q_depth is a u16, while max_msg_size and buf_size are u32. The cast
-> makes both operands the same type as the result.
-> 
-> Mainline does not need it any more,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] hv_netvsc: clamping pkt_alignment_factor to PAGE_SIZE breaks
+  RNDIS contract
+--
 
-That was my thinking, looking at
+commit cf420d3ef14251b6ddfecf2364697a2d98debc13
+Author: Tristan Madani <tristan@talencesecurity.com>
 
-#define check_mul_overflow(a, b, d)	\
-	__must_check_overflow(__builtin_mul_overflow(a, b, d))
+hv_netvsc: clamp pkt_alignment_factor to prevent shift overflow
 
-and
+This commit clamps init_complete->pkt_alignment_factor to ilog2(PAGE_SIZE)
+before computing nvdev->pkt_align in rndis_filter_init_device().
 
-https://gcc.gnu.org/onlinedocs/gcc/Integer-Overflow-Builtins.html
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis=
+_filter.c
+> index 9622513275069..7ecb721ce694d 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+> @@ -1118,7 +1118,9 @@ static int rndis_filter_init_device(struct rndis_de=
+vice *dev,
+>  	if (status =3D=3D RNDIS_STATUS_SUCCESS) {
+>  		dev->state =3D RNDIS_DEV_INITIALIZED;
+>  		nvdev->max_pkt =3D init_complete->max_pkt_per_msg;
+> -		nvdev->pkt_align =3D 1 << init_complete->pkt_alignment_factor;
+> +		nvdev->pkt_align =3D 1 << min_t(u32,
+> +					      init_complete->pkt_alignment_factor,
+> +					      ilog2(PAGE_SIZE));
+>  		ret =3D 0;
+>  	} else {
+>  		dev->state =3D RNDIS_DEV_UNINITIALIZED;
 
-Built-in Function: bool __builtin_mul_overflow (type1 a, type2 b, type3 *res) 
+[Severity: Low]
+Should rndis_filter_init_device() reject an out-of-range
+pkt_alignment_factor instead of silently clamping it to ilog2(PAGE_SIZE)?
 
-The types can be different.
+Per MS-RNDIS (struct rndis_init_c in include/linux/usb/rndis_host.h),
+pkt_alignment_factor is at most 7 (128 bytes) and sets the alignment for
+batched messages.  Clamping it with nvdev->max_pkt enabled accepts invalid
+responses instead of returning -EINVAL like netvsc_init_buf() does.
 
->                                        but before v6.1 (d219d2a9a92e,
-> "overflow: Allow mixed type arguments") check_mul_overflow() rejected
-> operands of different types at build time. The driver goes back to
-> 5.13, so the cast keeps the patch applicable to 5.15.y as is.
+On a 4 KiB guest with the default 6144-byte send_section_size, clamping a
+large factor to 4096 still lets netvsc_send() and netvsc_copy_to_send_buf()
+pad frames by up to 4095 zero bytes and batch a second RNDIS message at
+offset 4096 via cp_partial.
 
-So this is where you need to submit different patches to different
-stable trees.
+Using guest PAGE_SIZE also makes wire-protocol behavior diverge by guest
+page size rather than fixed HV_HYP_PAGE_SIZE: on 64 KiB guests, clamping to
+65536 exceeds NETVSC_SEND_SECTION_SIZE and bypasses send-buffer copying
+entirely.
 
-https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
+Validating pkt_alignment_factor against a fixed protocol limit (such as 7)
+and returning -EINVAL, or disabling batching with nvdev->max_pkt =3D 1, wou=
+ld
+avoid fabricating an alignment.
 
-See section:
-
-Point out kernel version prerequisites:
-
-Submit a version without the cast for mainline, and use the annotation
-to indicate which versions it will apply to. Under the --- say you
-will provide another version of the patch for older kernels, once this
-version has been accepted.
-
-	Andrew
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231184518.4045=
+250-1-tristmd@gmail.com?part=3D1
