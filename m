@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798776320;
-	b=CyA7sCZG85h/8EBjlAUw44h02if09ZA7z8GbfXjcQk1RXobj/4l5N42o5YPA1GKdMTNB
-	 pvp2NCBZKd5tVEiuD2Ny5wyuPEYZtllhAmq3KVlAcQcIYGNg3KrEtMhdgAxtDgt8/WOca
-	 3PYaqAyVhaw6xcEX+18bMkrQpoCP6Th60ajlIZCi+1nIPW3p9HrQUZFfWb9rXDBLxKuLK
-	 uCyhttmwspVOHPGLFFyq0yEDNW9C3NdMnSn8mfKWOImbhw+RXvzATqo8KNCeIMVp3g4MJ
-	 XacOXmGJrqAGZtKQPLYFcjaha1ihsZv49Quixo35Bk0wxTcl4P+Cy0/a2pa4kwe0uPg==
+	t=1798781233;
+	b=GMTKM9iYWgFslaIT96eP6ZgtNKUtVhS9e8XEUtUc2yjgsHiaI1B/NGaeUSXMz+du3/M6
+	 xiRN6SO54bIhmXxYjf6VJCfVyAzzTkQ6DKf5ZO8gDKS6tu+mAdBkONFDizaKAWunZnw7k
+	 4Hn7Ei7yOLyFOmqEuG9XQXVCI5t+h1F9+LrwX5rpMTqq4rB3Wj2BoHLanAtUtvwwKG2a2
+	 RQOWUeEKSV1tBSRiyG84Mr2PlkC9QXWuPHs2ZjW1GGYF7rczVcJekx+8fKinFrepXnytQ
+	 Udxv5lt3Zicel0ZlrQC1r0aB3cFhj6sAuRrbDWag2/k7dk9iaYbkYOH0EnLBSwD0vlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798776320;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
-	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
-	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=ZvJw/WE7KFenmh+cRa2Flv0+pfu/ytOzm3t2A/famng=;
-	b=tu325iWe+QyyuSJiIh5rTf8Mk9bxUs1XhvqxvLZi04TYI5OiPcZlMMehrst/vkTAX8sT
-	 ViPzicWa53cCoS/ywKau2D4r9vG0WRtvUBCmgK4lSbX1lMMKJ+4+nZ5vGVn3DVc34Ksqy
-	 UkpFSG9YO7RuNs40pNlhvfKZqMOaTP8hWdoM6ABYJNettImQ2f8YsTDyv0lWLn1qJ23UE
-	 lrRHBgg7yXrSemdFnmwF/0ZqWyJ10I4Vpo5X5taGCF22gU+wHLXaMwfT9viJ8izi3ntZ/
-	 HfvNGTtDjyf7F/XbUzSsW95/sfCmX0TgUIedXVKX6ySXKQiuj8a+JhjgcecGASO1oOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798781233;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3ERxyyB7d4POiQof965PJODFhUYLAtOuHcUtUjMXdUs=;
+	b=c7Em2g2DOd1Bl6NpSNwk9XuYcc4cmiHk0LtdIbCGabs2H2Wlwn4KkfrYiee++3lpz51+
+	 O+F+T7iiMGqjKqVzquUSsRYwUgSmWJfna9tE7MKSA0wb0+tcLuXVfsNkA054N6vkl6gg8
+	 nTKClSbNAIM0YJ53f6K5I5mEIb146llNn0yjEILn2/FHxC5k6craXgkkAYRjIH9RuTy64
+	 7oATyZDA25JLvykjTdidD/tIoNKHWkWVETJzc5djkfCUygym1uv+4UepTMe9WPiPOH8MG
+	 ZFc2DHS2lKk9xwMCswIqqZSbxn/tbvkvNR9ZzwadPDzYI6so6d7wTAxlCd2IayWITYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kfSiBP2W;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOpdNaAn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0611E606A31F;
-	Fri,  1 Jan 2027 04:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0611E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C90606A31F
+	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 05:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kfSiBP2W
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4k0qw46p2lzKnDB;
-	Fri, 01 Jan 2027 05:05:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798776308;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ZvJw/WE7KFenmh+cRa2Flv0+pfu/ytOzm3t2A/famng=;
-	b=kfSiBP2WU5gSyjcRkxIOWoOFHM/8v9bn+sT5x5zHwNpssPDalrr/XCx6sZvfiR+Fp/ddwb
-	5sPirPWDRlkvln5654EQQkvnRne0I4ml03kP5/QFh88DBLKAlgxSL0F6CroZ8sE3DqpMd3
-	o9ODSipU/DMpU1gm5CUrIEaEQQoo3Ev4m9SNapSGmZaymKdSNV9IX6hKNymHLQtZzoyB2J
-	tbH7nEDGco5q0KVT+EtVUXnUmzpPUOkb+C54QPqxBZ9zEQKKaOJaVs17XDEMVvbrZsw0ce
-	Z+HL2SHXfxUuiSuR4hgiJl5LORXMnKOa2360Tk5fys12upCR4ZBTTeiNnVdrOA==
-Date: Thu, 31 Dec 2026 20:05:07 -0800 (PST)
-From: Roman Kisel <vdso@mailbox.org>
-To: Hardik Garg <hargar@linux.microsoft.com>
-Cc: Naman Jain <namjain@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>, Wei Liu <wei.liu@kernel.org>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>, linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Dexuan Cui <decui@microsoft.com>
-Message-ID: <2041653486.264766.1798776307596@app.mailbox.org>
-In-Reply-To: <20261230055639.757132-1-hargar@linux.microsoft.com>
-References: <20261230055639.757132-1-hargar@linux.microsoft.com>
-Subject: Re: [PATCH v2] mshv_vtl: Set up the register page on all CPUs or
- none
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOpdNaAn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CABD21F000C4;
+	Fri,  1 Jan 2027 05:27:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798781232;
+	bh=3ERxyyB7d4POiQof965PJODFhUYLAtOuHcUtUjMXdUs=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=oOpdNaAnn6kCiMvm7hwrtuS7qE+eYDZnHiq+XJPxhpDxVdqa49YI/JyXPZmxaOPGs
+	 ya7heDHMhJK5qY29kTifv0glCDzf45ULy6LTzJfXrMQPpk/f0wMfWhxQ5PO/4IONc0
+	 ozhNGW568Y4iLnqINh5RhGcPUqACIU1KrLSuBITvzMV2Qhr7FZbWfL2uOqAL0StIbm
+	 FQ3gEUSnXBomUj3HD/RT1jWcQF69HYHE4y5JsvmPtWZOj/TczZPzt2M2uyR/T8QZRI
+	 FS82NP+qgaDj51WhP61s+jjBu7Rauh2vfwaHHrxPLUA6TeIdudrt7kfll6LeBTGlG9
+	 CK8Djo5ZT3H0Q==
+Message-ID: <sashiko-outbox-294512@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v5] net: hv_netvsc: Preserve RSS indirection table
+ across device recreation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Garg" <gargaditya@linux.microsoft.com>, linux-hyperv@vger.kernel.org
+In-Reply-To: <20261231052638.1594501-1-gargaditya@linux.microsoft.com>
+References: <20261231052638.1594501-1-gargaditya@linux.microsoft.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -76,236 +59,181 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
-X-Mailer: Open-Xchange Mailer v8.54.538
-X-Originating-Client: open-xchange-appsuite
-X-MBO-RS-META: cna36hm3qyckbt8eibxom3gigydkzuxf
-X-MBO-RS-ID: 6ff79ad87c72f24b0cb
+Date: Fri, 01 Jan 2027 05:27:12 +0000
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] net: hv_netvsc: zeroing rx_table and rss_key on error poisons
+  later RSS
+- [Medium] net: hv_netvsc: stale rss_key cache and missed lost-table
+  notify on 1 channel
+- [Low] hv_netvsc: rndis_filter_device_add() frees rss_indir_table
+  before rollback
+- [Low] hv_netvsc: netvsc_attach() misses ethtool_rxfh_indir_lost() on
+  alloc fallback
+--
 
-> On 12/29/2026 9:56 PM PST Hardik Garg <hargar@linux.microsoft.com> wrote:
-> 
->  
-> When the hypervisor provides the intercept page, mshv_vtl_alloc_context()
-> sets up a register page on each CPU as it comes online. If allocating or
-> enabling the page fails, it only warns, and the CPU comes online without
-> a register page. The global mshv_has_reg_page is set as soon as setup
-> succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
-> space. User space checks the capability once and then maps the register
-> page of every CPU, so it gets SIGBUS on a CPU without one. Commit
-> 874194a8de75 ("mshv_vtl: Check per-CPU register page before mmap")
-> turned the NULL pointer dereference on that path into SIGBUS, but the
-> capability still reports a register page that a CPU does not have.
-> 
-> Decide once whether the register page is used, and then require it on
-> every CPU:
-> 
-> - Allocate the register pages of all possible CPUs up front with
->   vzalloc(), so that a CPU coming online only has to enable its page.
-> - Some hypervisors reject HV_X64_REGISTER_REG_PAGE even though they
->   provide the intercept page, and user space can do without it. Support
->   does not depend on the CPU, so try to enable the page on the CPU
->   running the driver init. If that fails, free the pages and run without
->   them.
-> - Otherwise, fail the online of any CPU whose register page cannot be
->   enabled, which fails the driver init for the CPUs online at that time.
->   Log the error with pr_err() instead of WARN(), as it comes from the
->   hypervisor, not from a kernel bug.
-> 
-> Replace mshv_has_reg_page with a check of the page allocation, which is
-> made before the hotplug state is set up and does not change after that.
-> As before, the register pages are not freed when the driver is removed,
-> as nothing disables their overlays.
-> 
-> Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
-> Reported-by: Michael Kelley <mhklinux@outlook.com>
-> Closes: https://lore.kernel.org/all/SN6PR02MB4157E82658A24F00691EEC8BD4832@SN6PR02MB4157.namprd02.prod.outlook.com/
-> Link: https://lore.kernel.org/linux-hyperv/SN6PR02MB4157CF364DA2C0CC657A6DCBD450A@SN6PR02MB4157.namprd02.prod.outlook.com/
-> Suggested-by: Michael Kelley <mhklinux@outlook.com>
-> Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
+commit c0b73aa4369dc62eb383cd8a6b2ff5611d5dbcd0
+Author: Aditya Garg <gargaditya@linux.microsoft.com>
 
-Hi Hardik,
+net: hv_netvsc: Preserve RSS indirection table across device recreation
 
-LGTM.
+This commit saves the user-configured RSS indirection table before RNDIS
+device teardown, resizes it to the host table size when possible, and
+restores it along with the cached RSS hash key after subchannel
+negotiation.  On restoration or single-channel fallback errors, it clears
+the cached RSS state and notifies ethtool when a custom table is lost.
 
-Reviewed-by: Roman Kisel <vdso@mailbox.org>
+> diff --git a/drivers/net/hyperv/netvsc_drv.c b/drivers/net/hyperv/netvsc_=
+drv.c
+> index 6fb5c21b88dc5..68a202ff6df6d 100644
+> --- a/drivers/net/hyperv/netvsc_drv.c
+> +++ b/drivers/net/hyperv/netvsc_drv.c
 
-> ---
-> Changes in v2:
-> - Allocate the register pages of all possible CPUs up front with
->   vzalloc() and enable them from the existing hotplug state, instead of
->   allocating them per CPU from a separate hotplug state (Michael).
-> - Probe the register page once during driver init and run without it
->   if the hypervisor rejects it. After that, fail the CPU online instead
->   of falling back. This removes the per-CPU state tracking, the teardown
->   callback and the RCU and acquire/release ordering (Michael).
-> - Keep the comment that CPU hotplug is not supported in VTL2 (Michael).
-> - Change the subject to match the new approach.
-> - Drop Naman's Acked-by, as the patch was reworked.
-> - Rebase on hyperv-next.
-> 
-> v1: https://lore.kernel.org/all/20261214213358.547122-1-hargar@linux.microsoft.com/
-> 
->  drivers/hv/mshv_vtl_main.c | 82 +++++++++++++++++++++++++++-----------
->  1 file changed, 59 insertions(+), 23 deletions(-)
-> 
-> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
-> index b71e441308f0..c4651d7cb235 100644
-> --- a/drivers/hv/mshv_vtl_main.c
-> +++ b/drivers/hv/mshv_vtl_main.c
-> @@ -55,7 +55,12 @@ static wait_queue_head_t fd_wait_queue;
->  static bool has_message;
->  static struct eventfd_ctx *flag_eventfds[HV_EVENT_FLAGS_COUNT];
->  static DEFINE_MUTEX(flag_lock);
-> -static bool __read_mostly mshv_has_reg_page;
-> +
-> +/*
-> + * Register pages of all possible CPUs, or NULL if the register page is not
-> + * used. Never freed, as nothing disables the hypervisor overlays on them.
-> + */
-> +static void *mshv_vtl_reg_pages __read_mostly;
->  
->  /* hvcall code is of type u16, allocate a bitmap of size (1 << 16) to accommodate it */
->  #define MAX_BITMAP_SIZE ((U16_MAX + 1) / 8)
-> @@ -86,7 +91,6 @@ struct mshv_vtl {
->  
->  struct mshv_vtl_per_cpu {
->  	struct mshv_vtl_run *run;
-> -	struct page *reg_page;
->  };
->  
->  /* SYNIC_OVERLAY_PAGE_MSR - internal, identical to hv_synic_simp */
-> @@ -164,7 +168,7 @@ mshv_ioctl_check_extension(void __user *user_arg)
->  	case MSHV_CAP_CORE_API_STABLE:
->  		return 0;
->  	case MSHV_CAP_REGISTER_PAGE:
-> -		return mshv_has_reg_page;
-> +		return !!mshv_vtl_reg_pages;
->  	case MSHV_CAP_VTL_RETURN_ACTION:
->  		return mshv_vsm_capabilities.return_action_available;
->  	case MSHV_CAP_DR6_SHARED:
-> @@ -216,35 +220,53 @@ static struct mshv_vtl_run *mshv_vtl_cpu_run(int cpu)
->  
->  static struct page *mshv_vtl_cpu_reg_page(int cpu)
->  {
-> -	return *per_cpu_ptr(&mshv_vtl_per_cpu.reg_page, cpu);
-> +	return vmalloc_to_page(mshv_vtl_reg_pages + cpu * PAGE_SIZE);
->  }
->  
-> -static void mshv_vtl_configure_reg_page(struct mshv_vtl_per_cpu *per_cpu)
-> +/* Enable @reg_page as the register page of the current CPU. */
-> +static int mshv_vtl_configure_reg_page(struct page *reg_page)
->  {
->  	struct hv_register_assoc reg_assoc = {};
->  	union hv_synic_overlay_page_msr overlay = {};
-> -	struct page *reg_page;
-> -
-> -	reg_page = alloc_page(GFP_KERNEL | __GFP_ZERO | __GFP_RETRY_MAYFAIL);
-> -	if (!reg_page) {
-> -		WARN(1, "failed to allocate register page\n");
-> -		return;
-> -	}
->  
->  	overlay.enabled = 1;
->  	overlay.pfn = page_to_hvpfn(reg_page);
->  	reg_assoc.name = HV_X64_REGISTER_REG_PAGE;
->  	reg_assoc.value.reg64 = overlay.as_uint64;
->  
-> -	if (hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
-> -				     1, input_vtl_zero, &reg_assoc)) {
-> -		WARN(1, "failed to setup register page\n");
-> -		__free_page(reg_page);
-> -		return;
-> +	return hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
-> +					1, input_vtl_zero, &reg_assoc);
-> +}
-> +
-> +static int mshv_vtl_setup_reg_pages(void)
-> +{
-> +	void *reg_pages;
-> +	int cpu, ret;
-> +
-> +	/* Each page is mapped to user space on its own, so use PAGE_SIZE. */
-> +	reg_pages = vzalloc(array_size(nr_cpu_ids, PAGE_SIZE));
-> +	if (!reg_pages)
-> +		return -ENOMEM;
-> +
-> +	/*
-> +	 * Some hypervisors reject the register page even though they provide
-> +	 * the intercept page, and user space can do without it. Support does
-> +	 * not depend on the CPU, so try it on this one and use the register
-> +	 * page on all CPUs or none.
-> +	 */
-> +	cpu = get_cpu();
-> +	ret = mshv_vtl_configure_reg_page(vmalloc_to_page(reg_pages +
-> +							  cpu * PAGE_SIZE));
-> +	put_cpu();
-> +	if (ret) {
-> +		pr_info("%s: register page not available: %d\n", __func__, ret);
-> +		vfree(reg_pages);
-> +		return 0;
->  	}
->  
-> -	per_cpu->reg_page = reg_page;
-> -	mshv_has_reg_page = true;
-> +	mshv_vtl_reg_pages = reg_pages;
-> +
-> +	return 0;
->  }
->  
->  static void mshv_vtl_synic_enable_regs(unsigned int cpu)
-> @@ -342,14 +364,22 @@ static void mshv_vtl_vmbus_isr(void)
->  static int mshv_vtl_alloc_context(unsigned int cpu)
->  {
->  	struct mshv_vtl_per_cpu *per_cpu = this_cpu_ptr(&mshv_vtl_per_cpu);
-> +	int ret;
-> +
-> +	/* Once the register page is in use, no CPU may come online without it. */
-> +	if (mshv_vtl_reg_pages) {
-> +		ret = mshv_vtl_configure_reg_page(mshv_vtl_cpu_reg_page(cpu));
-> +		if (ret) {
-> +			pr_err("%s: CPU %u: failed to set up register page: %d\n",
-> +			       __func__, cpu, ret);
-> +			return ret;
+[ ... ]
+
+> @@ -1036,6 +1057,21 @@ static int netvsc_attach(struct net_device *ndev,
+>  		if (ret) {
+>  			nvdev->max_chn =3D 1;
+>  			nvdev->num_chn =3D 1;
+> +		} else {
+> +			ret =3D rndis_filter_set_rss_param(nvdev->extension,
+> +							 dev_info->rss_key);
 > +		}
-> +	}
->  
->  	per_cpu->run = (struct mshv_vtl_run *)__get_free_page(GFP_KERNEL | __GFP_ZERO);
->  	if (!per_cpu->run)
->  		return -ENOMEM;
->  
-> -	if (mshv_vsm_capabilities.intercept_page_available)
-> -		mshv_vtl_configure_reg_page(per_cpu);
-> -
->  	mshv_vtl_synic_enable_regs(cpu);
->  
->  	return 0;
-> @@ -361,6 +391,12 @@ static int hv_vtl_setup_synic(void)
->  {
->  	int ret;
->  
-> +	if (mshv_vsm_capabilities.intercept_page_available) {
-> +		ret = mshv_vtl_setup_reg_pages();
-> +		if (ret)
-> +			return ret;
+> +
+> +		if (ret) {
+> +			netdev_err(ndev,
+> +				   "unable to restore RSS parameters (ret %d); reconfigure both RSS =
+hash key and indirection table.\n",
+> +				   ret);
+> +			/* Do not report the saved parameters as restored. */
+> +			memset(ndev_ctx->rx_table, 0, ndev_ctx->rx_table_sz *
+> +			       sizeof(*ndev_ctx->rx_table));
+> +			memset(nvdev->extension->rss_key, 0,
+> +			       NETVSC_HASH_KEYLEN);
+> +			rss_failed =3D true;
+>  		}
+>  	}
+
+[Severity: Medium]
+Can zeroing ndev_ctx->rx_table and nvdev->extension->rss_key here poison
+later RSS programming?
+
+If rndis_set_subchannel() succeeds with multiple queues and
+rndis_filter_set_rss_param() fails, a later key-only update via
+netvsc_set_rxfh() sends the zeroed rx_table to the host and steers all RX
+traffic to queue 0 while returning 0.
+
+Similarly, zeroing rss_key here (and in rndis_filter_device_add()'s out
+label) causes a later table-only netvsc_set_rxfh() update or any subsequent
+device recreation via netvsc_devinfo_get() -> netvsc_attach() to program
+and persist an all-zero Toeplitz hash key, hashing all flows to rx_table[0].
+
+[ ... ]
+
+> @@ -1066,6 +1102,17 @@ static int netvsc_attach(struct net_device *ndev,
+>  			netif_carrier_on(ndev);
+>  	}
+> =20
+> +	/* Notify ethtool if the custom RSS table was not restored. */
+> +	if (netif_is_rxfh_configured(ndev)) {
+> +		if (!ndev_ctx->rx_table_sz || !dev_info->rss_indir_table)
+> +			rss_failed =3D true;
+> +		for (i =3D 0; !rss_failed && i < ndev_ctx->rx_table_sz; i++)
+> +			rss_failed =3D ndev_ctx->rx_table[i] !=3D
+> +				     dev_info->rss_indir_table[i];
+> +		if (rss_failed)
+> +			ethtool_rxfh_indir_lost(ndev);
 > +	}
 > +
->  	/* Use our isr to first filter out packets destined for userspace */
->  	hv_setup_vmbus_handler(mshv_vtl_vmbus_isr);
->  
-> @@ -926,7 +962,7 @@ static vm_fault_t mshv_vtl_fault(struct vm_fault *vmf)
->  	if (real_off == MSHV_RUN_PAGE_OFFSET) {
->  		page = virt_to_page(mshv_vtl_cpu_run(cpu));
->  	} else if (real_off == MSHV_REG_PAGE_OFFSET) {
-> -		if (!mshv_has_reg_page)
-> +		if (!mshv_vtl_reg_pages)
->  			return VM_FAULT_SIGBUS;
->  		page = mshv_vtl_cpu_reg_page(cpu);
->  	} else {
-> 
-> base-commit: 155cc39c019b5f0a2dbc85601064e09a920129c2
-> -- 
-> 2.34.1
+>  	return 0;
+
+[Severity: Low]
+Will this miss calling ethtool_rxfh_indir_lost() when
+rndis_filter_device_add() falls back to one channel after a ring allocation
+failure?
+
+If netvsc_alloc_recv_comp_ring() fails, rndis_filter_device_add() jumps to
+out:, downgrades num_chn to 1, zeroes ndc->rx_table, and warns that RSS is
+unavailable while leaving ndc->rx_table_sz non-zero and
+dev_info->rss_indir_table populated.
+
+Because nvdev->num_chn is 1, netvsc_attach() skips the subchannel block and
+leaves rss_failed false.  If the user had configured an all-zero custom
+indirection table, the comparison matches (0 =3D=3D 0) and
+ethtool_rxfh_indir_lost() is never called, leaving rss_indir_user_size set.
+
+[ ... ]
+
+> diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis=
+_filter.c
+> index 9622513275069..a61be874a57f0 100644
+> --- a/drivers/net/hyperv/rndis_filter.c
+> +++ b/drivers/net/hyperv/rndis_filter.c
+
+[ ... ]
+
+> @@ -1500,6 +1516,8 @@ struct netvsc_device *rndis_filter_device_add(struc=
+t hv_device *dev,
+> =20
+>  	net_device->extension =3D rndis_device;
+>  	rndis_device->ndev =3D net;
+> +	memcpy(rndis_device->rss_key, device_info->rss_key,
+> +	       NETVSC_HASH_KEYLEN);
+
+[Severity: Medium]
+Does populating rndis_device->rss_key here leave an unprogrammed hash key
+cached when attaching with a single channel?
+
+On an RSS-capable host with device_info->num_chn =3D=3D 1 (for example after
+ethtool -L combined 1 or a recreation while at one channel),
+rndis_filter_device_add() returns normally with num_chn =3D=3D 1 and
+netvsc_attach() skips rndis_filter_set_rss_param().
+
+Host Toeplitz hashing for NETIF_F_RXHASH is never programmed with that key,
+yet netvsc_get_rxfh() reports it as active and ethnl_rss_set() skips
+reprogramming the same key because it sees no change.
+
+With an all-zero custom indirection table on one channel, netvsc_attach()
+also misses ethtool_rxfh_indir_lost() because RSS programming was skipped
+while rss_failed stayed false.
+
+[ ... ]
+
+> @@ -1561,6 +1579,21 @@ struct netvsc_device *rndis_filter_device_add(stru=
+ct hv_device *dev,
+>  		goto err_dev_remv;
+>  	}
+> =20
+> +	/* Fit the saved table to the host table size, or drop it. */
+> +	if (device_info->rss_indir_table && netif_is_rxfh_configured(net) &&
+> +	    ethtool_rxfh_indir_can_resize(net, device_info->rss_indir_table,
+> +					  device_info->rss_indir_size,
+> +					  ndc->rx_table_sz)) {
+> +		ethtool_rxfh_indir_resize(net, device_info->rss_indir_table,
+> +					  device_info->rss_indir_size,
+> +					  ndc->rx_table_sz);
+> +		device_info->rss_indir_size =3D ndc->rx_table_sz;
+> +	} else {
+> +		kfree(device_info->rss_indir_table);
+> +		device_info->rss_indir_table =3D NULL;
+> +		device_info->rss_indir_size =3D 0;
+> +	}
+
+[Severity: Low]
+Should rndis_filter_device_add() avoid freeing device_info->rss_indir_table
+before attachment commits?
+
+Callers such as netvsc_set_channels(), netvsc_change_mtu(), and
+netvsc_set_ringparam() reuse the same device_info snapshot for a rollback
+netvsc_attach() retry if the first attempt fails in netvsc_xdp_set() or
+rndis_filter_open().
+
+If ethtool_rxfh_indir_can_resize() fails during the aborted first attempt,
+freeing device_info->rss_indir_table here prevents the rollback attach from
+restoring the custom table even if the host reports a compatible size on
+retry.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231052638.1594=
+501-1-gargaditya@linux.microsoft.com?part=3D1
