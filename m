@@ -1,99 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798761402;
-	b=wJLyIgLwtDsPDC4J44ZnDuW4kBl89pFOR3usAMZ7Dl6a4Uhm52wWL01EVYSJgIdETBFm
-	 5JL83vzr6ELOQhiHmjEhtQtZzRPBOvJC2CS0TlyWAYwmFtTyRvZV9PiEteCnHDWWNFbqc
-	 Qee0AWB50SE9eztjJrxImt/CpVa2dyiwv20f1VUwVHvuhem3MQLxZ5ObvJWEcaN20wuw9
-	 283N8CGIqNdUR7swySUls76w3wn3UT8xsvkB9HqHAEr9iIb6dQc/tfOxEG0RH92t7mBO8
-	 qoF2iqRNoVhY9fEJ/dtJ7C+sw0uMFkgRByO4aPoI63F8ZMhZuFKyjMyoPcDRzJJm8RA==
+	t=1798776320;
+	b=CyA7sCZG85h/8EBjlAUw44h02if09ZA7z8GbfXjcQk1RXobj/4l5N42o5YPA1GKdMTNB
+	 pvp2NCBZKd5tVEiuD2Ny5wyuPEYZtllhAmq3KVlAcQcIYGNg3KrEtMhdgAxtDgt8/WOca
+	 3PYaqAyVhaw6xcEX+18bMkrQpoCP6Th60ajlIZCi+1nIPW3p9HrQUZFfWb9rXDBLxKuLK
+	 uCyhttmwspVOHPGLFFyq0yEDNW9C3NdMnSn8mfKWOImbhw+RXvzATqo8KNCeIMVp3g4MJ
+	 XacOXmGJrqAGZtKQPLYFcjaha1ihsZv49Quixo35Bk0wxTcl4P+Cy0/a2pa4kwe0uPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798761402;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=ypgkBXhhYHSUukyKf0xNTSZ1MBU3sW4iKKBz0D14MWc=;
-	b=KO5XoaF3DLnwrw7K8GN+9Pjqk9DN9Cash+Tk1zgx4kpFYVr0RO7uBD/SxXwzRApbagWf
-	 dwZ+fuxvpQouiG0r6zHSdGXddVe0ZA8f42jg/PlVEfpmjG80YZpjsuoZ0oXEtl+B2ZEYA
-	 Vc9DDNwikULkUPcT5P4bv89oD9sMcnPHHUIOr9CNNZuWzwf/hru9Fx6v/SXSbDuYnvVb4
-	 WNiqGChpZ1nUY+N2tIyPxmfvuTx0Ne8nXUniWNyOg0B5evOzLiYE3cIIO+XKTNJLypiy7
-	 AANHEsq+uklV2w7H4D78TB4AzN7eoyvzqIFBFs3nLeDLLVmxjDiA3XIN0BRKXU3ISyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798776320;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=ZvJw/WE7KFenmh+cRa2Flv0+pfu/ytOzm3t2A/famng=;
+	b=tu325iWe+QyyuSJiIh5rTf8Mk9bxUs1XhvqxvLZi04TYI5OiPcZlMMehrst/vkTAX8sT
+	 ViPzicWa53cCoS/ywKau2D4r9vG0WRtvUBCmgK4lSbX1lMMKJ+4+nZ5vGVn3DVc34Ksqy
+	 UkpFSG9YO7RuNs40pNlhvfKZqMOaTP8hWdoM6ABYJNettImQ2f8YsTDyv0lWLn1qJ23UE
+	 lrRHBgg7yXrSemdFnmwF/0ZqWyJ10I4Vpo5X5taGCF22gU+wHLXaMwfT9viJ8izi3ntZ/
+	 HfvNGTtDjyf7F/XbUzSsW95/sfCmX0TgUIedXVKX6ySXKQiuj8a+JhjgcecGASO1oOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PObl1c0f;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kfSiBP2W;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CF7606A6A9
-	for <linux-hyperv@vger.kernel.org>; Thu, 31 Dec 2026 23:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CF7606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0611E606A31F;
+	Fri,  1 Jan 2027 04:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0611E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PObl1c0f
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so76753525e9.1
-        for <linux-hyperv@vger.kernel.org>; Thu, 31 Dec 2026 15:56:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798761400; x=1799366200; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ypgkBXhhYHSUukyKf0xNTSZ1MBU3sW4iKKBz0D14MWc=;
-        b=PObl1c0f33l0o/6qF1/HCCvuurPJFE1B1fSYmn+r4j7/5pE0BTdfTPfyVCytJLKnp2
-         wBBnz6vkMdYP6VcauGAEKLlGqutZ3x06wuyiVlH94EfOHx6f5TjAnZOGQ0AdzUTkH385
-         Iy7VGrNx23N+LwaOsL+pUyUHGFtCvAbYa+flViswnUaUvX/Pd0aTgrJ//PvDL4wmD+3m
-         LXqn4vRAmjdvbktVEaPIGgaeu62fLIbHHAb9QOUIlKSvqXkoE3xz18RKPdq2jQRtK98o
-         BKsZ2qSpoF3u9w7aohs/84jfpUBZTkOyyPqIB2Ajg5I4a2YjiCFOUUUeP8Kkr4Tm3WYx
-         ajIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798761400; x=1799366200;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ypgkBXhhYHSUukyKf0xNTSZ1MBU3sW4iKKBz0D14MWc=;
-        b=wORZpHN5P9/UlM6SnokrPmAQ8AEtfTby1yyBhppG2L8IM3qrgTxSXWgft6EAoTxSb/
-         6edZgnTOdWqg0dO6LE1VhaL+g2fFwi3UvUw1qdhxEvizmb4+QYwd2686PUIrfn+0YWcV
-         4arkXo55XUIbk68g5lRQ0fedRmTuznUC3qhSCn/IRiOwpGDtSIzCyUs9QpBPbhMb7Dva
-         9lBDKfpgwk+XXcByuvat5LwGqOa5X5FsUWNf0GbgYtENGCe4Ar/B5V0GKIQC9B0PjPhe
-         gZ6NcR1yf1cuoiRR5QkoMe66ry9Cbn31pUnGUvZYr+vagiyGqBWjBhI6x98v7chuTaRq
-         t7Ig==
-X-Forwarded-Encrypted: i=1; AL+hErGdsDvaTGh5OLJ1XkdoaAp7EqsYrjU2NzDUvHXleIPL6KiKKlnp5De7oSNrco4Y4bBQRR729B1JzS/md9k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvzj2+mhkqIeqQBdG+4x3kESOMj/gOlv4nmT5d0K8/MqE8OHse
-	QJ1OW0BK/daA4ValJX4MhGC1gyCRpSkYXwo6iTRPzJ13hhXJDqkiGZI=
-X-Gm-Gg: AZFdTZecSGwXl9q4RhfZM8j0o2UhSWdxRdw+O0X6020M3tgDB1WICfJCwQ1YQolRPd9
-	tT7bANOP0eVXR0ubJl09Vc4Jdqn2ndIIUjYYyjlokhc05mUsVL6Q2vPcqY0aN2EQ1GxlEgrU/lK
-	tCp15tdslHsfmPE7APRG/KuIZop7ttyBN7nDk70peTHe4tFv9bcdWrJelQ2ep2EKJxb1zM4xZUh
-	/g3w2zL0kDiGanoNJOn0x7s2LuO+6+vyoSiFZUL+gtyaBDCSCqNwpUYdPGS2eX2NpZOO93aJg2x
-	sz41ydq8OYElGrBdtMac5EyDoUe8F93c334lM2nJvBrzA4Y/0Qt/i+8vwHLmwWHzAcKkSmTiUB4
-	Q1wAtvT9r7iIMDZrcqjksjDVv7tuEPKlfUsMQy2aas2B8d/sDSDjM4PT5zYI4dQ8oGUuRmV+LLt
-	wo5BhMlXzWRXHO9Hll12mdLRmCJ02ZYb08ncqdSRHqwu8tlpmcbzTXNYZvOUoTPZcEldc/509z2
-	uP9Ks/zt8TNjob0/3lKytgJLpU+DQ8DBC83c02vhbSXkjeDDwoVJ0LlLwj48I4QjPev6KADLX5r
-	ovWtsz0VqRGSh2lIZtUtzWGOi85jJiKaQdDjcA==
-X-Received: by 2002:a05:600c:628f:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bdcf85c8e6mr519149465e9.1.1798761400041;
-        Thu, 31 Dec 2026 15:56:40 -0800 (PST)
-Received: from debian ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb3sm91337145e9.1.2026.12.31.15.56.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 15:56:39 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, stephen@networkplumber.org,
- linux-hyperv@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH net] net: mana: prevent integer overflow in DMA buffer allocation
-Date: Thu, 31 Dec 2026 23:56:39 -0000
-Message-ID: <179876139931.1340713.10194169769080809437@gmail.com>
-In-Reply-To: <179874689325.3287.4289753144845558360@kernel.org>
-References: <20261231195222.4076988-1-tristmd@gmail.com>
- <179874689325.3287.4289753144845558360@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=kfSiBP2W
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4k0qw46p2lzKnDB;
+	Fri, 01 Jan 2027 05:05:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1798776308;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZvJw/WE7KFenmh+cRa2Flv0+pfu/ytOzm3t2A/famng=;
+	b=kfSiBP2WU5gSyjcRkxIOWoOFHM/8v9bn+sT5x5zHwNpssPDalrr/XCx6sZvfiR+Fp/ddwb
+	5sPirPWDRlkvln5654EQQkvnRne0I4ml03kP5/QFh88DBLKAlgxSL0F6CroZ8sE3DqpMd3
+	o9ODSipU/DMpU1gm5CUrIEaEQQoo3Ev4m9SNapSGmZaymKdSNV9IX6hKNymHLQtZzoyB2J
+	tbH7nEDGco5q0KVT+EtVUXnUmzpPUOkb+C54QPqxBZ9zEQKKaOJaVs17XDEMVvbrZsw0ce
+	Z+HL2SHXfxUuiSuR4hgiJl5LORXMnKOa2360Tk5fys12upCR4ZBTTeiNnVdrOA==
+Date: Thu, 31 Dec 2026 20:05:07 -0800 (PST)
+From: Roman Kisel <vdso@mailbox.org>
+To: Hardik Garg <hargar@linux.microsoft.com>
+Cc: Naman Jain <namjain@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>, Wei Liu <wei.liu@kernel.org>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Allen Pais <apais@linux.microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>, linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Dexuan Cui <decui@microsoft.com>
+Message-ID: <2041653486.264766.1798776307596@app.mailbox.org>
+In-Reply-To: <20261230055639.757132-1-hargar@linux.microsoft.com>
+References: <20261230055639.757132-1-hargar@linux.microsoft.com>
+Subject: Re: [PATCH v2] mshv_vtl: Set up the register page on all CPUs or
+ none
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -103,25 +76,236 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-MBO-RS-META: cna36hm3qyckbt8eibxom3gigydkzuxf
+X-MBO-RS-ID: 6ff79ad87c72f24b0cb
 
-Hi,
 
-Answering the questions above:
+> On 12/29/2026 9:56 PM PST Hardik Garg <hargar@linux.microsoft.com> wrote:
+> 
+>  
+> When the hypervisor provides the intercept page, mshv_vtl_alloc_context()
+> sets up a register page on each CPU as it comes online. If allocating or
+> enabling the page fails, it only warns, and the CPU comes online without
+> a register page. The global mshv_has_reg_page is set as soon as setup
+> succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
+> space. User space checks the capability once and then maps the register
+> page of every CPU, so it gets SIGBUS on a CPU without one. Commit
+> 874194a8de75 ("mshv_vtl: Check per-CPU register page before mmap")
+> turned the NULL pointer dereference on that path into SIGBUS, but the
+> capability still reports a register page that a CPU does not have.
+> 
+> Decide once whether the register page is used, and then require it on
+> every CPU:
+> 
+> - Allocate the register pages of all possible CPUs up front with
+>   vzalloc(), so that a CPU coming online only has to enable its page.
+> - Some hypervisors reject HV_X64_REGISTER_REG_PAGE even though they
+>   provide the intercept page, and user space can do without it. Support
+>   does not depend on the CPU, so try to enable the page on the CPU
+>   running the driver init. If that fails, free the pages and run without
+>   them.
+> - Otherwise, fail the online of any CPU whose register page cannot be
+>   enabled, which fails the driver init for the CPUs online at that time.
+>   Log the error with pr_err() instead of WARN(), as it comes from the
+>   hypervisor, not from a kernel bug.
+> 
+> Replace mshv_has_reg_page with a check of the page allocation, which is
+> made before the hotplug state is set up and does not change after that.
+> As before, the register pages are not freed when the driver is removed,
+> as nothing disables their overlays.
+> 
+> Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
+> Reported-by: Michael Kelley <mhklinux@outlook.com>
+> Closes: https://lore.kernel.org/all/SN6PR02MB4157E82658A24F00691EEC8BD4832@SN6PR02MB4157.namprd02.prod.outlook.com/
+> Link: https://lore.kernel.org/linux-hyperv/SN6PR02MB4157CF364DA2C0CC657A6DCBD450A@SN6PR02MB4157.namprd02.prod.outlook.com/
+> Suggested-by: Michael Kelley <mhklinux@outlook.com>
+> Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
 
-- Discovery: found during a source review of the MANA hardware
-  channel setup path.
+Hi Hardik,
 
-- Not triggered, and I should correct the commit message: on current
-  mainline it is not reachable. Both mana_hwc_init_queues() callers pass
-  q_depth = HW_CHANNEL_VF_BOOTSTRAP_QUEUE_DEPTH (1), so the product
-  cannot exceed U32_MAX. Only max_msg_size comes from the device. The
-  check is hardening in case q_depth is ever taken from
-  hwc_init_q_depth_max.
+LGTM.
 
-- Not tested on MANA hardware; compile-tested only.
+Reviewed-by: Roman Kisel <vdso@mailbox.org>
 
-Given the above, the Fixes: and Cc: stable tags are not justified. I can
-respin for net-next without them, or drop the patch if you prefer.
-
-Thanks,
-Tristan
+> ---
+> Changes in v2:
+> - Allocate the register pages of all possible CPUs up front with
+>   vzalloc() and enable them from the existing hotplug state, instead of
+>   allocating them per CPU from a separate hotplug state (Michael).
+> - Probe the register page once during driver init and run without it
+>   if the hypervisor rejects it. After that, fail the CPU online instead
+>   of falling back. This removes the per-CPU state tracking, the teardown
+>   callback and the RCU and acquire/release ordering (Michael).
+> - Keep the comment that CPU hotplug is not supported in VTL2 (Michael).
+> - Change the subject to match the new approach.
+> - Drop Naman's Acked-by, as the patch was reworked.
+> - Rebase on hyperv-next.
+> 
+> v1: https://lore.kernel.org/all/20261214213358.547122-1-hargar@linux.microsoft.com/
+> 
+>  drivers/hv/mshv_vtl_main.c | 82 +++++++++++++++++++++++++++-----------
+>  1 file changed, 59 insertions(+), 23 deletions(-)
+> 
+> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+> index b71e441308f0..c4651d7cb235 100644
+> --- a/drivers/hv/mshv_vtl_main.c
+> +++ b/drivers/hv/mshv_vtl_main.c
+> @@ -55,7 +55,12 @@ static wait_queue_head_t fd_wait_queue;
+>  static bool has_message;
+>  static struct eventfd_ctx *flag_eventfds[HV_EVENT_FLAGS_COUNT];
+>  static DEFINE_MUTEX(flag_lock);
+> -static bool __read_mostly mshv_has_reg_page;
+> +
+> +/*
+> + * Register pages of all possible CPUs, or NULL if the register page is not
+> + * used. Never freed, as nothing disables the hypervisor overlays on them.
+> + */
+> +static void *mshv_vtl_reg_pages __read_mostly;
+>  
+>  /* hvcall code is of type u16, allocate a bitmap of size (1 << 16) to accommodate it */
+>  #define MAX_BITMAP_SIZE ((U16_MAX + 1) / 8)
+> @@ -86,7 +91,6 @@ struct mshv_vtl {
+>  
+>  struct mshv_vtl_per_cpu {
+>  	struct mshv_vtl_run *run;
+> -	struct page *reg_page;
+>  };
+>  
+>  /* SYNIC_OVERLAY_PAGE_MSR - internal, identical to hv_synic_simp */
+> @@ -164,7 +168,7 @@ mshv_ioctl_check_extension(void __user *user_arg)
+>  	case MSHV_CAP_CORE_API_STABLE:
+>  		return 0;
+>  	case MSHV_CAP_REGISTER_PAGE:
+> -		return mshv_has_reg_page;
+> +		return !!mshv_vtl_reg_pages;
+>  	case MSHV_CAP_VTL_RETURN_ACTION:
+>  		return mshv_vsm_capabilities.return_action_available;
+>  	case MSHV_CAP_DR6_SHARED:
+> @@ -216,35 +220,53 @@ static struct mshv_vtl_run *mshv_vtl_cpu_run(int cpu)
+>  
+>  static struct page *mshv_vtl_cpu_reg_page(int cpu)
+>  {
+> -	return *per_cpu_ptr(&mshv_vtl_per_cpu.reg_page, cpu);
+> +	return vmalloc_to_page(mshv_vtl_reg_pages + cpu * PAGE_SIZE);
+>  }
+>  
+> -static void mshv_vtl_configure_reg_page(struct mshv_vtl_per_cpu *per_cpu)
+> +/* Enable @reg_page as the register page of the current CPU. */
+> +static int mshv_vtl_configure_reg_page(struct page *reg_page)
+>  {
+>  	struct hv_register_assoc reg_assoc = {};
+>  	union hv_synic_overlay_page_msr overlay = {};
+> -	struct page *reg_page;
+> -
+> -	reg_page = alloc_page(GFP_KERNEL | __GFP_ZERO | __GFP_RETRY_MAYFAIL);
+> -	if (!reg_page) {
+> -		WARN(1, "failed to allocate register page\n");
+> -		return;
+> -	}
+>  
+>  	overlay.enabled = 1;
+>  	overlay.pfn = page_to_hvpfn(reg_page);
+>  	reg_assoc.name = HV_X64_REGISTER_REG_PAGE;
+>  	reg_assoc.value.reg64 = overlay.as_uint64;
+>  
+> -	if (hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
+> -				     1, input_vtl_zero, &reg_assoc)) {
+> -		WARN(1, "failed to setup register page\n");
+> -		__free_page(reg_page);
+> -		return;
+> +	return hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
+> +					1, input_vtl_zero, &reg_assoc);
+> +}
+> +
+> +static int mshv_vtl_setup_reg_pages(void)
+> +{
+> +	void *reg_pages;
+> +	int cpu, ret;
+> +
+> +	/* Each page is mapped to user space on its own, so use PAGE_SIZE. */
+> +	reg_pages = vzalloc(array_size(nr_cpu_ids, PAGE_SIZE));
+> +	if (!reg_pages)
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * Some hypervisors reject the register page even though they provide
+> +	 * the intercept page, and user space can do without it. Support does
+> +	 * not depend on the CPU, so try it on this one and use the register
+> +	 * page on all CPUs or none.
+> +	 */
+> +	cpu = get_cpu();
+> +	ret = mshv_vtl_configure_reg_page(vmalloc_to_page(reg_pages +
+> +							  cpu * PAGE_SIZE));
+> +	put_cpu();
+> +	if (ret) {
+> +		pr_info("%s: register page not available: %d\n", __func__, ret);
+> +		vfree(reg_pages);
+> +		return 0;
+>  	}
+>  
+> -	per_cpu->reg_page = reg_page;
+> -	mshv_has_reg_page = true;
+> +	mshv_vtl_reg_pages = reg_pages;
+> +
+> +	return 0;
+>  }
+>  
+>  static void mshv_vtl_synic_enable_regs(unsigned int cpu)
+> @@ -342,14 +364,22 @@ static void mshv_vtl_vmbus_isr(void)
+>  static int mshv_vtl_alloc_context(unsigned int cpu)
+>  {
+>  	struct mshv_vtl_per_cpu *per_cpu = this_cpu_ptr(&mshv_vtl_per_cpu);
+> +	int ret;
+> +
+> +	/* Once the register page is in use, no CPU may come online without it. */
+> +	if (mshv_vtl_reg_pages) {
+> +		ret = mshv_vtl_configure_reg_page(mshv_vtl_cpu_reg_page(cpu));
+> +		if (ret) {
+> +			pr_err("%s: CPU %u: failed to set up register page: %d\n",
+> +			       __func__, cpu, ret);
+> +			return ret;
+> +		}
+> +	}
+>  
+>  	per_cpu->run = (struct mshv_vtl_run *)__get_free_page(GFP_KERNEL | __GFP_ZERO);
+>  	if (!per_cpu->run)
+>  		return -ENOMEM;
+>  
+> -	if (mshv_vsm_capabilities.intercept_page_available)
+> -		mshv_vtl_configure_reg_page(per_cpu);
+> -
+>  	mshv_vtl_synic_enable_regs(cpu);
+>  
+>  	return 0;
+> @@ -361,6 +391,12 @@ static int hv_vtl_setup_synic(void)
+>  {
+>  	int ret;
+>  
+> +	if (mshv_vsm_capabilities.intercept_page_available) {
+> +		ret = mshv_vtl_setup_reg_pages();
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	/* Use our isr to first filter out packets destined for userspace */
+>  	hv_setup_vmbus_handler(mshv_vtl_vmbus_isr);
+>  
+> @@ -926,7 +962,7 @@ static vm_fault_t mshv_vtl_fault(struct vm_fault *vmf)
+>  	if (real_off == MSHV_RUN_PAGE_OFFSET) {
+>  		page = virt_to_page(mshv_vtl_cpu_run(cpu));
+>  	} else if (real_off == MSHV_REG_PAGE_OFFSET) {
+> -		if (!mshv_has_reg_page)
+> +		if (!mshv_vtl_reg_pages)
+>  			return VM_FAULT_SIGBUS;
+>  		page = mshv_vtl_cpu_reg_page(cpu);
+>  	} else {
+> 
+> base-commit: 155cc39c019b5f0a2dbc85601064e09a920129c2
+> -- 
+> 2.34.1
