@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835447;
-	b=vNnX82kOR6kUwzh/pQ/NciZwzHj6B7u+GY3H6IQK3m6g36C5hYOizGNaunBZ4HcxtAe7
-	 ry3ABKpnDrOqVrUD/hkjVaHR6qXWSmzsyJ1u78DC1WdY2WzWblEgEo7HUL+vMkGnHj5iJ
-	 XD93DPcguW2fajhMT8camXUR/fQz8J8RK2ZcYBDJ/o9Vn8bJCIdumN3WOnRPT3wPMP/SR
-	 sU1gLtDGViOy/jkOEHBh4WLPIgC+nH7PSPpOB2HJsUi7OrDsvfPSn+6Gv0wbv/ivWjZeq
-	 M14dAseeNd13N509NaFRzoyk114eSXzVuwtWUGn8yKdmCJ1VDV13tjYJmTAXHqaETZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835447;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798836138;
+	b=cqIlztdtbvmwXQUyLjQGB+Qh5t1+/lGvsUHlRbvI5xwOv2Vs1+IQRRic+tsqUo4cRsgm
+	 NhFl2Si8NjnmbvpMLDApRJXJLHzK2Nxs7KT3zZmgsemktV/Lf4VJBDq2rhLYo0H9rvtdp
+	 qpJ6vxAynhFzPSwWTqD6nOlufbMRNVzmBczl1O3Fs1G7T7jOav0llTPcPyM1Mwv8qT+K+
+	 9XKWwyVQQ9fL5AB4S9GEX6xePr5N6cZgyKaIiK0IByZuIOMta8ln8760IbhOyCu8dcFgU
+	 MIqlVDUHfElgUnklls5FsLzt14tR7wJ4gf/hDJeLFjvzDC4qxLMIdODCGPRWT4EeoNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798836138;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JfA8zO7ze1GpHZX2DuwetxH2A1pLk1mIRpPmpU3+lrg=;
-	b=5rWG/222DKy6RMMoyCwJ2bqBrw4dPbpqJdP+NX/E85uXRKjorJi2TTvmC0rE04zd0Uin
-	 zC79iP64ERXo9DiB3o/OM9azqWkREKmUC4l/+D0SFtscazf2niLeFaK3QlnVD6FPYjNMv
-	 L1IGrMWmDBI3aJswM0H4L9Mf70h7ux4wvvqIVZ6A6wltAuuOAuNykqGVgEvfREAkR/Zev
-	 NNjGp1vKTYlalkbOklLZ3al6+FUpZtqKHaanwYu327rnGTV6qxmFoYfpW8IG8+TFKKLin
-	 r3XJEeLOF+qomwKhVWFBhf0mMo2OCzZnNoEeNzNNEOoI6HFZu8vcb4v17zKDuG6clAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=CAsW6mP5G1BC1QAH0y1cMimgSwLHqssmxpOtgjeFol8=;
+	b=JvIzps1DUVApzIU7ToLMydB13q6C6d5tuBHE5Gc0Z2gTKy09w02nRqYovIGe9izqXf1e
+	 /ajsQmKC/+fkcW8fMR5DKAebvn2nAhhVIQ75cXyhVrsjLt1cTti/oPVH5hzzHETl9nTPw
+	 nT62d3MMnPc7BfVg6JYFOHbL/fEuhTJjTXFsJ5koZJUDz5+9L04/aZKcFQg2bOkfH1iUy
+	 rN1JdfnBRNwZjkJ7RwbeFUxAJQBeI5hupJQriQLFRflSapl3vRRQNd86NpSPttMvb0aft
+	 l361j4fvARG2fdIieUlJEt0gi2Fu5qmxfLfgvkNzrkQY3x241CcpuloKlLULb2jGCAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvEHFjYq;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BWqwpbDQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11829606A683
-	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 20:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11829606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78ADA606A685
+	for <linux-hyperv@vger.kernel.org>; Fri,  1 Jan 2027 20:42:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78ADA606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pvEHFjYq
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f15e363f36so4882210f8f.2
-        for <linux-hyperv@vger.kernel.org>; Fri, 01 Jan 2027 12:30:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BWqwpbDQ
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-560203069c7so108829281cf.1
+        for <linux-hyperv@vger.kernel.org>; Fri, 01 Jan 2027 12:42:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798836137; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R6Axj1Upnrn8GmycqntR/07wH1SpyN7mKmWZ+0fNM2jdYWmmWIvuc3rtrdSBhXfHc9
+         8ORaOC2g5FHw5l3DA9YDz5CpfWPUEeDlF44sUC9TSUhtnd+Id/IsxBumMaL5Wgkkiy47
+         yI4hNHSm9Oi/+HzNO23NIuSBRknrfoK+yf7EaW5yhOFsa9W0VO9xeiYdzTR+05zrfbLV
+         /GmLJ6h89GkHLP1PQJ19ZfRvy2i78EcHFlIhGxI8DvIcJHQdJn3A1vVMe+HQVcA0tSF/
+         u3EYRdbnk4ZVlgEjxCYVP3LOh0kZcLWBlQ8Z3x2mtNgHILwR9UAAJ+3d5aviWgl5lqxl
+         2xgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=CAsW6mP5G1BC1QAH0y1cMimgSwLHqssmxpOtgjeFol8=;
+        fh=iFaDJ/KS0RtLOBSwd2bgDF15IRTklMI4TONchtAESGY=;
+        b=bMWgk6fnJK5Mol0Cltlcje9YeeXQZH0UY7zstrHYejQE5caw2p6OYGgTBFVdWwvmDk
+         0ji9w4uYdR1mtwZxPoe5u7kwyKnOgAlu+Rp0t1MvDHEsFYVgpNm8FmL2H/ZG9p9T5Vzk
+         fsFMOtRVb06lFm4Bag1jTTIw/KtbaFotfiXVDNEi2/Ls9ezO5CmxVtPDL2qzsw6ZV/4A
+         Q4iG6pQWG/C2VvquYvYyKXb3mD9mBkSf7mye+zHEgjlUUpwLnOMkmQIzzFrcoNAIRNhB
+         chAxYOZH6caDu2WF62ed5ni2y+FExNIJqau8jKI3hBydCQA8jpRmsY1ip/sbdHGpMnAf
+         vsYw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798835445; x=1799440245; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JfA8zO7ze1GpHZX2DuwetxH2A1pLk1mIRpPmpU3+lrg=;
-        b=pvEHFjYqgxWaAco1Uc7UnAT9hmS1yRFRgopqw2NYMgYi5flJ+Jjs7q1yPiaLlMSjwH
-         2MTN+E20ojlfmZVsi4maA+Beq6kLOLm/7PFGiboDk2Dc3b+u5ou5YoHZiwCIH0SxMTpI
-         YmOVDIOGX8t2gCrtiAYampsL90xMa5Bw8IIa6NIO/ZZWzRkcp7sOYCQmNVstrilcZODL
-         04uT+MmWfcBH3o2BGd7lDQo3QeoefgP59mZqDzmvJA9Y8jeENWBfsgn/F+jUz6rqCVoB
-         2nWWedGg93482m3wh9+qr8gJn5CP/YCA58UodC3ni9bVzVB8chePlWrsVMtLU2XEYuy1
-         L3Tw==
+        d=gmail.com; s=20260707; t=1798836137; x=1799440937; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CAsW6mP5G1BC1QAH0y1cMimgSwLHqssmxpOtgjeFol8=;
+        b=BWqwpbDQoS2mbwlamh+7NEQ32wYIHzIKXIaJmq9iQJNFSgx3ltPsUSUmPFvZwd0x8x
+         oIdtBuZNrCGK79yiugsdBhGKFf2lI0sFUsF2ID4akHCaGVoQTH916C/xBvJhcIs7pzAf
+         cqIiC1GrReFEqru/38bUHisYi/750552pwNUQDfvFkWWWXHj+EeTcSTmpdliANt4uIDN
+         zDIlbJk2wtkEGq6lBzo3BmsOSbhQa0b24b5VQQhVcVJdgMDUOW4CvWPfLJ/MygnUp20R
+         wldaAy92Q+hZRNHdmYX6uhxed1A5xUisCjx0o5MdpZQjyemoB+749bquG+aFgcL4O2rq
+         nijw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798835445; x=1799440245;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JfA8zO7ze1GpHZX2DuwetxH2A1pLk1mIRpPmpU3+lrg=;
-        b=sC48Z52rYpwuONxagasv4MvdQYQ6JLh1RTjs6I+wrXZuTT2ZOc4g0fNKa0Gwa2By6p
-         a+V9Vj+KrpqGUhyi6M46TpbkCDydJO3vU/6YEwSvl5uyF9Ic5asRgqFlaY3vana8V2nY
-         eqQEguh2aoosSDesLyolK+PiV3V3e+VFA5eeRT4fdfyCxjamtfOkqCIBpq2WH7unwk0V
-         FjDi4RC5VQd+VulRYLPkvUrKWdE7kmHAezIVp4g6oEE0U7pejpwIsW1D4JcuIT2fUl5X
-         5L5CkN/VtwWtoHaQljtJDLokz0GIqeRmsWaJtkCVkPVbAwlfQGsB2K9oO0S/qRSrZP9X
-         U4wQ==
-X-Gm-Message-State: AB4q+uHfBAKvToGArM4U7Lne/T7MRQ8gDU8lur9Gq45MvqjQKDGLU5Mb
-	mYBV+eTzvb1P3QCipPJuE9Dr3Y1psnyyXjWRzlmYiaN9oo3fE5oU4Xo=
-X-Gm-Gg: AZFdTZe5tMYwZl4p6WYMgfMNd9Al7RdynAFyg8MgM4ifeNyh7yGLuiUmBMbOpso2W7D
-	76Wq+hcNTk43PHSAEXpr1fQqQ+Dt5J5XSLl+PR5c+X9jjTsIAqdPQuOmP+qnRbyDGnoYdsLrsmK
-	CalGwRThyvEf3MDIw2fK4u0hXWcMBAkIqya+ok7eU3wgBIOaNTzsbLUFlVS6wEeKY16agOAaGOm
-	R0EUNQ96M1Vb8vtbwryCu4PNfHVAvjrnFNmUNRlAVlB96fJFoxlSL6nCY/U9NFxKMjTx814Avtu
-	+5gZsLbCuTSN7jCCBM5U3EXBt1NbMKj/X5L0eADSz0vt25owvdnFq1BABcSswM5ox1NNXquioFP
-	IN52mPXiRjSg38+b2oeNr2jUOSp3MLLwrH8HhKdUsmJpuPMWgny5YEENI72tLGINVgihOIOT+nN
-	4KtM76ZCQxXm+jAFxGLS0y1t4R7qq5BMyng85yFEh/2o8WGWY6kxPbbd4r5GTXsfIFTwnBkAtTy
-	sKQQSxdxW0fmPaCQQMlte80tPbMhcJmo9RqTfto68IUn+z3X5DTf13EJYvGp069bGY1rjfAfais
-	OCfsv4rXIDdTc1eNTFgO5mSguMnr9vEoh0UC
-X-Received: by 2002:a5d:59c5:0:b0:4e9:b74e:67e with SMTP id ffacd0b85a97d-4f00dbfc844mr49283842f8f.21.1798835445151;
-        Fri, 01 Jan 2027 12:30:45 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm66097954f8f.33.2027.01.01.12.30.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:30:44 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>
-Cc: linux-hyperv@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH net v2] hv_netvsc: reject an invalid RNDIS packet alignment factor
-Date: Fri,  1 Jan 2027 20:30:35 +0000
-Message-ID: <20270101203036.2791546-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+        d=1e100.net; s=20260707; t=1798836137; x=1799440937;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CAsW6mP5G1BC1QAH0y1cMimgSwLHqssmxpOtgjeFol8=;
+        b=XRpFmdUubL0ng9UpKj6fCtwGBkTM5rNfqLcLYPDa/WhDquGrsHvdOYBk+AiplF4f9B
+         Gv96srlYC8HXsRz4yn5wMfQTi45uA5Bb1pqTeNqJoLRgbcVbb0LSbZoYGu7Msjojm1Wy
+         vwcVkkvnvpj6RyENc/q2srNL1jrqtlJ9wRUGrxR7PLhURzbCzko3G0zwzwUPcSnxuXSC
+         BABeavqtTvDgWuFLWndUeEriKluaBz7lCneLxthL1+q81MxzGlz4hqyrjd677nZrm0mD
+         OYumRH7IGVxAbpFCN7AakkXXbFiUTmxzf+a+5i9g9earAfBs/7FTVgkcBUzohx7JmL3a
+         gb8g==
+X-Forwarded-Encrypted: i=1; AL+hErEZ7IQGE+0FbV5l5hyt7uyTKBqkO+pKGphIEnzGCsbU4zXztuRFXYiQjVNVTbKKl0TjbvvCnpH0bd/LyKk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnlp1mppPtc4yuyVChDNFUh7o1ce4heaWAQJVlj/mJmSqTgaJ8
+	vFGLOuYwnYfaWDyu8rg46EQFyeKkSb9W2NrU7cIPRxj9w5IP25hhG3n+Ibb/BvaWKmJYazdL7pQ
+	ksBuEG6I32m1lFythbrJfXdLGjo4y2eC09E6RhOYi7Q==
+X-Gm-Gg: AZFdTZd8HFilG6GhCywdmAEmuOE3y81ydzFyRwsVs6OzGyOQXnDXvitfpCTfzZ7BrHo
+	so9OG/f8ASPvvXOqhS1AHL/YIe4cY8jMU73WEeokD5DbumdQKYLubtFfxNR6yKYwQUcUZmM8GRv
+	2rR72sOEHiU2OHCskg5oOHs69jPrqy7SxpfPVbIApRGFqO7//OtnzWYID6Vt3TLTsp6PsiekZ0r
+	6edyd6YUPxeH7xKZ1YhtUtUdbV1QNqNI71LF7LnlCWV/artIFP72POB8/+5Wp4rHjFeXO9cR0Uw
+	RNKA5FlBX//tKsNt4XQ3l7VjUVOqzH6fflIVfIf7+R0p/c08H/00H+5o6JCUKsvKxHOUAxZeYXo
+	Y2+k+jlSStaAo1dX7H84qQ5dZMa4o1l60341UKbes4RryVl977fpE5+ZwaQ8=
+X-Received: by 2002:ac8:5716:0:b0:560:2320:8ab2 with SMTP id
+ d75a77b69052e-5608f3d4b67mr541338741cf.1.1798836137416; Fri, 01 Jan 2027
+ 12:42:17 -0800 (PST)
 X-Mailing-List: linux-hyperv@vger.kernel.org
 List-Id: <linux-hyperv.vger.kernel.org>
 List-Post: <mailto:linux-hyperv@vger.kernel.org>
@@ -105,82 +103,29 @@ List-Unsubscribe: <mailto:linux-hyperv+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hyperv+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261231193341.8077-1-gargarnav2007@gmail.com> <sashiko-outbox-294977@kernel.org>
+In-Reply-To: <sashiko-outbox-294977@kernel.org>
+From: Arnav Garg <gargarnav2007@gmail.com>
+Date: Sat, 2 Jan 2027 02:12:06 +0530
+X-Gm-Features: Aa3M54qSmdob-UKdHXi6VshjcG0MVqqFpptfi2Q1vBLDMH0id6qsFXsBBXeCpe4
+Message-ID: <CADNP_kr1nAW-jTTQKS_x2jnGiLKMrCC0iYh7NwxT+xeNKy=pmA@mail.gmail.com>
+Subject: Re: [PATCH net v2] vsock: drop the transport of a failed connect() in listen()
+To: sashiko-reviews@lists.linux.dev
+Cc: virtualization@lists.linux.dev, linux-hyperv@vger.kernel.org, 
+	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>, netdev@vger.kernel.org, 
+	sgarzare@osdev.it, bobbyeshleman@meta.com, Michal Luczaj <mhal@rbox.co>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Tristan Madani <tristan@talencesecurity.com>
+> Should vsock_deassign_transport(vsk) be called after the vsock_addr_bound()
+> check so that a failing listen() does not tear down vsk->transport?
 
-rndis_filter_init_device() computes nvdev->pkt_align as
-1 << init_complete->pkt_alignment_factor. The factor is taken from the
-host's reply and is not checked. The shift is undefined for a factor of
-32 or more, and it overflows a signed int for 31. Smaller values that
-are still out of range give an alignment that makes the driver add up
-to 4 KB of padding between batched packets, or that does not fit in a
-send buffer section, so that the send buffer is no longer used.
+True, but I think it's harmless. An unbound socket only loses the
+transport left over from the failed connect(), and the next connect()
+assigns one again.
 
-RNDIS limits the factor to 7, which is an alignment of 128 bytes. Fail
-the initialization with -EINVAL if the host sends a larger value, like
-netvsc_init_buf() does for invalid buffer parameters. The host is not
-trusted in a confidential VM, where this driver is also used.
+Moving it below the check would fix the bug just as well, since an unbound
+socket never gets to TCP_LISTEN. I don't mind either way. Stefano, Michal,
+do you want a v3 for that?
 
-This was found by code review. A regular Hyper-V host is not expected to
-send such a value.
-
-Fixes: 7c3877f275ee ("hv_netvsc: Implement batching in send buffer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
----
-Changes in v2:
-- Reject a factor above the RNDIS limit of 7 instead of clamping it to
-  ilog2(PAGE_SIZE), which accepted invalid values and made the limit
-  depend on the page size of the guest.
-- Describe the effect of an invalid value in the commit message, and how
-  the issue was found.
-
-Tested with a backport to 6.12 in a guest on Windows Server 2025, where
-the host sends a factor of 3. The device works as before. With the
-received value overwritten for the test, 7 is accepted, and 8, 12, 31,
-32 and 0xffffffff are rejected on an MTU change, as are 8 and 32 in
-probe. The device recovers once the value is valid again.
-
-v1: https://lore.kernel.org/netdev/20261231184518.4045250-1-tristmd@gmail.com/
-
- drivers/net/hyperv/hyperv_net.h   | 1 +
- drivers/net/hyperv/rndis_filter.c | 8 +++++++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/hyperv/hyperv_net.h b/drivers/net/hyperv/hyperv_net.h
-index 4841367fdab2f..2ecd7f5db7528 100644
---- a/drivers/net/hyperv/hyperv_net.h
-+++ b/drivers/net/hyperv/hyperv_net.h
-@@ -887,6 +887,7 @@ struct nvsp_message {
- 
- #define RNDIS_MAX_PKT_DEFAULT 8
- #define RNDIS_PKT_ALIGN_DEFAULT 8
-+#define RNDIS_PKT_ALIGN_FACTOR_MAX 7 /* 128 bytes, limit set by RNDIS */
- 
- #define NETVSC_XDP_HDRM 256
- 
-diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
-index 9622513275069..1da2b3594e89b 100644
---- a/drivers/net/hyperv/rndis_filter.c
-+++ b/drivers/net/hyperv/rndis_filter.c
-@@ -1115,7 +1115,13 @@ static int rndis_filter_init_device(struct rndis_device *dev,
- 
- 	init_complete = &request->response_msg.msg.init_complete;
- 	status = init_complete->status;
--	if (status == RNDIS_STATUS_SUCCESS) {
-+	if (status == RNDIS_STATUS_SUCCESS &&
-+	    init_complete->pkt_alignment_factor > RNDIS_PKT_ALIGN_FACTOR_MAX) {
-+		netdev_err(dev->ndev, "invalid RNDIS packet alignment factor %u\n",
-+			   init_complete->pkt_alignment_factor);
-+		dev->state = RNDIS_DEV_UNINITIALIZED;
-+		ret = -EINVAL;
-+	} else if (status == RNDIS_STATUS_SUCCESS) {
- 		dev->state = RNDIS_DEV_INITIALIZED;
- 		nvdev->max_pkt = init_complete->max_pkt_per_msg;
- 		nvdev->pkt_align = 1 << init_complete->pkt_alignment_factor;
-
-base-commit: a3aa9c4fb37098bc972a552399045aedb911300c
--- 
-2.47.3
-
+Thanks,
+Arnav
